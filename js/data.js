@@ -46,7 +46,7 @@ export const cases = [
     client: "Альфа-Банк",
     img: {
       w: 970, h: 788, bg: "#050506", radius: 32,
-      alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по дням и календарь событий",
+      alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
       note: "Актуальная версия дашборда. Данные на картинке и в демо синтетические",
       layers: [
         { src: "assets/alfa/dashboard.webp", box: [0, 0, 970, 788], radius: 0, crop: null },
@@ -198,7 +198,7 @@ export const en = {
   "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги": "The app creates a QR for the amount, the ATM scans it, and the owner confirms on the phone. A copy of the QR isn't enough to get cash",
   "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью": "Built a clickable prototype of the phone and the ATM with failure branches: no connection, someone else's request, partial cash-out",
   "Открыть живое демо": "Open the live demo (in Russian)",
-  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по дням и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, daily trend and event calendar",
+  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, weekly trend and event calendar",
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",

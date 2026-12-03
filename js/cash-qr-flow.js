@@ -1,12 +1,11 @@
 // SVG flow diagrams of the cash QR case. "*" marks a bold line, "|" a line break, "!" the end node.
 const LINE = 23;
-const label = (text, cx, cy) => {
+const label = (text, cx, cy, cls = "") => {
   const lines = text.split("|");
-  return `<text>${lines.map((l, i) => `<tspan x="${cx}" y="${cy + 6 + (i - (lines.length - 1) / 2) * LINE}"${l[0] === "*" ? ' class="b"' : ""}>${l.replace("*", "")}</tspan>`).join("")}</text>`;
+  return `<text${cls && ` class="${cls}"`}>${lines.map((l, i) => `<tspan x="${cx}" y="${cy + 6 + (i - (lines.length - 1) / 2) * LINE}"${l[0] === "*" ? ' class="b"' : ""}>${l.replace("*", "")}</tspan>`).join("")}</text>`;
 };
 const shape = (kind, x, y, w, h) => {
-  if (kind === "ask") return `<polygon class="ask" points="${x + 26},${y} ${x + w - 26},${y} ${x + w},${y + h / 2} ${x + w - 26},${y + h} ${x + 26},${y + h} ${x},${y + h / 2}"/>`;
-  return `<rect class="${kind}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${kind === "end" ? Math.min(h / 2, 31) : 14}"/>`;
+  return `<rect class="${kind}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${kind === "end" || kind === "ask" ? h / 2 : 16}"/>`;
 };
 const node = (kind, x, y, w, h, text) => shape(kind, x, y, w, h) + label(text, x + w / 2, y + h / 2);
 const right = (kind, x1, x2, y) => `<path class="${kind}" d="M${x1} ${y}H${x2 - 8}"/><path class="head ${kind}" d="M${x2} ${y}l-10 -5v10z"/>`;
@@ -32,11 +31,11 @@ export function userFlow({ lanes, flowLabels: [cancelled, no, meanwhile], flowNo
 }
 
 export function checkFlow(rows, no, title) {
-  const W = 218, H = 64, GAP = 30, X2 = 250, W2 = 222, mid = W / 2;
+  const W = 218, H = 64, GAP = 30, X2 = 258, mid = W / 2;
   const body = rows.map((row, i) => {
     const y = 1 + i * (H + GAP), c = y + H / 2;
     const next = i < rows.length - 1 ? down("main", mid, y + H, y + H + GAP) : "";
-    if (Array.isArray(row)) return node("ask", 1, y, W, H, row[0]) + right("back", W + 1, X2, c) + `<text x="234" y="${c - 9}">${no}</text>` + node("bad", X2, y, W2, H, row[1]) + next;
+    if (Array.isArray(row)) return node("ask", 1, y, W, H, row[0]) + right("back", W + 1, X2, c) + `<text x="238" y="${c - 9}">${no}</text>` + label(row[1], X2 + 12, c, "no") + next;
     return (row[0] === "!" ? node("end", 1, y, W, H, row.slice(1)) : node("box", 1, y, W, H, row)) + next;
   });
   return `<svg class="flow" viewBox="0 0 473 ${rows.length * (H + GAP) - GAP + 2}" role="img" aria-label="${title}">${body.join("")}</svg>`;
