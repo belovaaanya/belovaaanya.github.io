@@ -74,7 +74,7 @@ export const cases = [
       ],
     },
     links: [
-      { label: "Открыть прототип", href: "https://belovaaanya.github.io/cash-qr/" },
+      { label: "Смотреть кейс и прототип", href: "cash-qr/" },
     ],
     summary: [
       "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги",
@@ -191,7 +191,7 @@ export const cases = [
 export const en = {
   "Спроектировала снятие наличных **без карты**": "Designed cash withdrawal **without a card**",
   "Экраны приложения и банкомата: QR на $1,000, подтверждение, карта банкоматов, возврат и чек": "App and ATM screens: a QR for $1,000, confirmation, ATM map, refund and receipt",
-  "Открыть прототип": "Open the prototype",
+  "Смотреть кейс и прототип": "View the case and prototype",
   "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги": "The app creates a QR for the amount, the ATM scans it, and the owner confirms on the phone. A copy of the QR isn't enough to get cash",
   "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью": "Built a clickable prototype of the phone and the ATM with failure branches: no connection, someone else's request, partial cash-out",
   "Открыть живое демо": "Open the live demo (in Russian)",

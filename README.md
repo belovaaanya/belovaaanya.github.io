@@ -81,10 +81,10 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 ### Cash QR prototype (`cash-qr/`)
 
-A static copy of the prototype from the private `plata-qr-withdrawal` repo, hosted here so its link
-does not depend on a Claude account. `cash-qr/` is `prototype/app` without its checks, tests and build
-scripts; `flow/`, `qr-screen/` and `first/` are the user flow map, the QR screen and the first
-prototype. Edit the source repo and copy again; don't edit the copy.
+`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`). `cash-qr/app/` is a static
+copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer.css` / `layer.js` are
+ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
+from the PDF. Edit the prototype in the source repo and copy it again.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected).
