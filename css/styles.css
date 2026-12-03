@@ -1,6 +1,6 @@
 /* Same visual system as the "Итоги 2026" page: 1080px column, pill eyebrow + two-tone
    Unbounded headings, Manrope 300 body, 24px-radius surfaces, monochrome palette, soft
-   breathing glows. Orange is the only accent and appears once — in the bio headline. */
+   breathing glows. Green is the only accent and appears once — in the bio headline. */
 
 :root {
   color-scheme: dark;
@@ -16,7 +16,7 @@
   --eyebrow-bg: rgba(118, 145, 247, 0.07);
   --eyebrow-line: rgba(154, 168, 255, 0.22);
   --shine: linear-gradient(180deg, #ffffff 25%, #8a8a94 135%);
-  --shine-accent: linear-gradient(180deg, #ff9466 15%, #ee5219 110%);
+  --shine-accent: linear-gradient(180deg, #7df0bc 25%, #2fa872 135%);
   --media-line: rgba(255, 255, 255, 0.1);
   --media-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -41,7 +41,7 @@
   --eyebrow-bg: rgba(83, 84, 245, 0.05);
   --eyebrow-line: rgba(83, 84, 245, 0.22);
   --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
-  --shine-accent: linear-gradient(180deg, #ee5219 30%, #cc4410 120%);
+  --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
   --media-line: rgba(255, 255, 255, 0.9);
   --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
 }
@@ -60,7 +60,7 @@
     --eyebrow-bg: rgba(83, 84, 245, 0.05);
     --eyebrow-line: rgba(83, 84, 245, 0.22);
     --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
-    --shine-accent: linear-gradient(180deg, #ee5219 30%, #cc4410 120%);
+    --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
     --media-line: rgba(255, 255, 255, 0.9);
     --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
   }

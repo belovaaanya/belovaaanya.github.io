@@ -15,7 +15,7 @@ html.layer .chrome.device__actions { top: calc(100% + 18px); width: 320px; heigh
 html.layer .chrome .bar__row--forks:has(> .parent[hidden]) { display: none; }
 
 html.embed .chrome.topbar { display: none; }
-html.embed body { background: none; }
+html.embed body { background: var(--shell-solid); }
 
 html.one .chrome.topbar { display: flex; margin: 6px 8px 0; height: 44px; }
 html.one .chrome .topbar__title { display: none; }

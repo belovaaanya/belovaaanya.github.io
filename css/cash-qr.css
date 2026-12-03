@@ -1,5 +1,5 @@
 /* Cash QR case page — builds on styles.css */
-.qr-page { --accent: #ee5219; }
+.qr-page { --accent: light-dark(#12845a, #4fd39a); }
 .qr-bar { margin-bottom: 56px; }
 .qr-space { flex: 1; }
 .qr-head h1 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.12; letter-spacing: -0.035em; }
@@ -12,7 +12,7 @@
 .lane li, .node { position: relative; padding: 14px; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--pill-line); font-size: 15px; font-weight: 400; }
 .lane li + li::before { content: "→"; position: absolute; left: -22px; top: 50%; translate: 0 -50%; color: var(--accent); }
 .checks { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.card i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 14px/1 var(--font-body); }
+.card i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #12845a; color: #fff; font: 600 14px/1 var(--font-body); }
 .card dl { margin: 0; }
 .card dt { margin-top: 18px; font-weight: 600; }
 .card dd { margin: 4px 0 0; color: var(--text-2); }
