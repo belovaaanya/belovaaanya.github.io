@@ -1,5 +1,5 @@
 /* Cash QR case page — builds on styles.css */
-.qr-page { --accent: light-dark(#12845a, #4fd39a); }
+.qr-page { --accent: var(--text-2); --line-strong: light-dark(#9a9aa6, #6d6d76); --qr-link: light-dark(#5354f5, #9aa8ff); }
 .qr-bar { margin-bottom: 56px; }
 .qr-space { flex: 1; }
 .qr-head h1 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.12; letter-spacing: -0.035em; }
@@ -10,7 +10,7 @@
 .card { width: 100%; padding: 24px; border-radius: 24px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
 .node { position: relative; padding: 14px; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--pill-line); font-size: 15px; font-weight: 400; }
 .checks { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.card i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #12845a; color: #fff; font: 600 14px/1 var(--font-body); }
+.card i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 600 14px/1 var(--font-body); }
 .team { width: 100%; display: flex; align-items: center; gap: 12px; }
 .team > .node, .node-stack { flex: 1; }
 .node-stack { display: grid; gap: 8px; }
@@ -27,30 +27,30 @@
 .flow .b { fill: var(--fg); font-weight: 600; }
 .flow .lane-name { font-size: 22px; text-anchor: start; }
 .flow .lane-bg { fill: var(--pill-bg); stroke: var(--pill-line); }
-.flow .box { fill: var(--bg); stroke: var(--pill-line); }
-.flow .ask { fill: light-dark(#ffefd0, #33270f); stroke: light-dark(#d99a24, #b98a35); }
-.flow .bad { fill: light-dark(#fde8ea, #33171c); stroke: light-dark(#e59aa3, #8d4650); }
-.flow .step { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.flow .box { fill: light-dark(#fff, #1d1d20); stroke: none; }
+.flow .ask { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.flow .no { text-anchor: start; }
+.flow .step { fill: light-dark(#fff, #1d1d20); stroke: var(--line-strong); stroke-width: 1.5; }
 .flow .end { fill: var(--fg); }
 .flow .end + text, .flow .end + text .b { fill: var(--bg); }
-.flow .badge { fill: #12845a; }
-.flow .badge + text { fill: #fff; font-weight: 600; }
-.flow path { fill: none; stroke-width: 2; }
-.flow .main { stroke: var(--accent); }
-.flow .back { stroke: var(--text-2); }
-.flow .qr { stroke: light-dark(#6b55d9, #a896ff); stroke-dasharray: 7 5; }
+.flow .badge { fill: var(--fg); }
+.flow .badge + text { fill: var(--bg); font-weight: 600; }
+.flow path { fill: none; stroke-width: 1.5; }
+.flow .main { stroke: var(--fg); }
+.flow .back { stroke: var(--line-strong); }
+.flow .qr { stroke: var(--qr-link); stroke-dasharray: 7 5; }
 .flow .head { stroke: none; }
-.flow .head.main { fill: var(--accent); }
-.flow .head.back { fill: var(--text-2); }
-.flow .head.qr, .flow .qr-name { fill: light-dark(#6b55d9, #a896ff); }
+.flow .head.main { fill: var(--fg); }
+.flow .head.back { fill: var(--line-strong); }
+.flow .head.qr, .flow .qr-name { fill: var(--qr-link); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 14px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .key { width: 22px; height: 14px; box-sizing: border-box; border-radius: 4px; }
-.key--main, .key--back, .key--qr { height: 0; border-top: 2px solid var(--accent); border-radius: 0; }
-.key--back { border-color: var(--text-2); }
-.key--qr { border-top: 2px dashed light-dark(#6b55d9, #a896ff); }
-.key--ask { background: light-dark(#d99a24, #b98a35); clip-path: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%); }
-.key--step { border: 2px solid var(--accent); }
+.key--main, .key--back, .key--qr { height: 0; border-top: 2px solid var(--fg); border-radius: 0; }
+.key--back { border-color: var(--line-strong); }
+.key--qr { border-top: 2px dashed var(--qr-link); }
+.key--ask { border: 1.5px solid var(--line-strong); border-radius: 7px; }
+.key--step { border: 1.5px solid var(--line-strong); background: light-dark(#fff, #1d1d20); }
 .key--end { border-radius: 7px; background: var(--fg); }
 .shots { display: flex; align-items: flex-end; gap: 20px; }
 .shot { flex: calc(var(--ratio) * 10) 1 0; min-width: 0; margin: 0; }
