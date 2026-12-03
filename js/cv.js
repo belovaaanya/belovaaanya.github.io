@@ -1,4 +1,4 @@
-import { cv as CV } from "./data.js";
+import { bio, cv as CV } from "./data.js";
 import { nbsp, makeLink, initTheme } from "./shared.js";
 
 // Renders cv.html from the `cv` object in data.js. The same DOM is printed to
@@ -32,7 +32,7 @@ function section(title, ...children) {
 
 /* toolbar (screen only): back to portfolio · download PDF · theme toggle */
 const bar = el("nav", "cv-bar");
-const back = makeLink({ label: t.back, href: "./" }, "action action--ghost");
+const back = makeLink({ label: t.back, href: "./" }, "action action--ghost cv-back");
 const right = el("div", "actions");
 const langs = el("div", "lang-switch");
 langs.setAttribute("aria-label", "Language");
@@ -45,7 +45,7 @@ langs.setAttribute("aria-label", "Language");
   if (l === lang) a.setAttribute("aria-current", "true");
   langs.append(a);
 });
-const dl = makeLink({ label: t.download, href: cv.pdf }, "action action--tg");
+const dl = makeLink({ label: t.download, href: cv.pdf }, "action action--primary");
 dl.setAttribute("download", cv.pdfName);
 right.append(langs, dl);
 const toggle = document.getElementById("theme-toggle");
@@ -54,10 +54,26 @@ bar.append(back, right);
 
 /* header */
 const head = el("header", "cv-head");
-head.append(el("h1", "cv-head__name", cv.name), el("p", "cv-head__role", cv.role));
+const photo = el("img", "cv-head__photo");
+photo.src = bio.photo;
+photo.alt = "";
+const who = el("div");
+const name = el("h1", "cv-head__name", cv.name);
+name.append(" ", el("span", "cv-head__role", cv.role));
+who.append(name, el("p", "cv-head__focus", cv.focus));
 const contacts = el("p", "cv-head__contacts");
-cv.contacts.forEach((c) => contacts.append(makeLink(c, "cv-link")));
-head.append(contacts, el("p", "cv-head__loc", cv.location));
+cv.contacts.forEach((c) => contacts.append(makeLink(c, "text-link")));
+who.append(contacts, el("p", "cv-head__loc", cv.location));
+head.append(who, photo);
+
+/* results */
+const highlights = el("ul", "cv-results");
+cv.highlights.forEach((h, i) => {
+  const li = el("li");
+  li.style.setProperty("--i", i);
+  li.append(el("b", null, h.value), el("span", null, h.text));
+  highlights.append(li);
+});
 
 /* summary */
 const summary = el("div", "cv-summary");
@@ -67,9 +83,9 @@ cv.summary.forEach((t) => summary.append(el("p", null, t)));
 const jobs = cv.experience.map((j) => {
   const a = el("article", "cv-job");
   const top = el("div", "cv-job__top");
-  const name = el("h3", "cv-job__role");
-  name.append(document.createTextNode(j.role + " · "), el("span", "cv-job__company", j.company));
-  top.append(name, el("span", "cv-job__period", j.period));
+  const title = el("h3", "cv-job__role");
+  title.append(document.createTextNode(j.role + " · "), el("span", "cv-job__company", j.company));
+  top.append(title, el("span", "cv-job__period", j.period));
   a.append(top);
   if (j.about) a.append(el("p", "cv-job__about", j.about));
   const ul = el("ul", "cv-job__points");
@@ -87,7 +103,7 @@ const jobs = cv.experience.map((j) => {
 const arts = el("ul", "cv-list");
 cv.artifacts.forEach((x) => {
   const li = el("li");
-  li.append(makeLink(x, "cv-link"), document.createTextNode(" — " + nbsp(x.text)));
+  li.append(makeLink(x, "text-link"), document.createTextNode(" — " + nbsp(x.text)));
   arts.append(li);
 });
 
@@ -110,6 +126,7 @@ cv.courses.forEach((c) => courses.append(el("li", null, c)));
 root.append(
   bar,
   head,
+  highlights,
   section(t.about, summary),
   section(t.experience, ...jobs),
   section(t.artifacts, arts),

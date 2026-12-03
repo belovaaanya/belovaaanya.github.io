@@ -1,13 +1,13 @@
 # Анна Белова — Portfolio
 
 A single-page personal portfolio for **Анна Белова (Anna Belova), product designer** — a bio
-header, **7 case studies**, and a contact footer. Vanilla HTML/CSS/JS (ES modules), **no build
+header, **case studies**, and a contact footer. Vanilla HTML/CSS/JS (ES modules), **no build
 step, no framework, no dependencies**.
 
 - **Vertical scroll with reveal-on-enter:** every block stays on the page; each fades in + slides
   up once (small stagger across its tags, title, image and text) as it scrolls into view.
 - **Light / dark theme** (dark by default), following the OS or an explicit toggle.
-- Content is **Russian (Cyrillic)**; the whole page is rendered from data at load — there is no
+- Content is **Russian and English** (RU | EN switch); the whole page is rendered from data at load — there is no
   content HTML in `index.html`.
 
 **Live:** https://belovaaanya.github.io/
@@ -40,9 +40,9 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
 - `bio`:
   - `name`, `role`, `photo`
   - `credentials` — plain-text pills (e.g. `"6 лет в UX"`)
-  - `actions` — contact buttons `{ label, href, variant: "ghost" | "tg", inHeader? }`. All appear
+  - `actions` — contact buttons `{ label, href, variant: "ghost" | "primary", inHeader? }`. All appear
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
-    **top-right header buttons**. `ghost` = translucent, `tg` = solid orange.
+    **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
   - `text` — the bio paragraph
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
@@ -53,20 +53,19 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
 - `cases[]` — per case:
   - `tags` — array of short labels (`[]` to omit the row)
   - `title` — wrap the highlighted fragment in `**double asterisks**`
-  - `accent` — color of that highlighted fragment (`null` for none)
-  - `client` — small italic line under the title (`null` to omit)
+  - `client` — pill above the title (`null` = the first tag takes its place)
   - `img` — the image box: `w`, `h`, `bg`, `radius`, and positioned `layers` (raw Figma design px;
     `crop` = inner `[left%,top%,width%,height%]` or `null` for `object-fit:cover`). Rendered at
-    design size and scaled to fit its column.
-  - `summary` — array of paragraph strings shown beside the image (one `<p>` each)
-  - `link` — optional `{ label, href }` under the summary: where to read the full story
-    (journal, Figma, Behance); opens in a new tab. Add the label to `en` too.
+    design size and scaled to fit its column. Optional `alt` and `note` (caption under the image).
+  - `summary` — array of paragraph strings shown under the title (one `<p>` each)
+  - `links` — optional `[{ label, href }]` under the summary (live demo, journal, Figma); they open
+    in a new tab, and the first one also opens on a click on the image. Add the labels to `en` too.
 
 ### CV page
 
 The header **«Смотреть CV»** button opens **`cv.html`** — a web version of the CV rendered by
 `js/cv.js` from the **`cv`** object in `js/data.js`, which has two languages, `cv.ru` and `cv.en`
-(each: `ui` labels, contacts, summary, `experience[]` with `{ title, text }` points, `artifacts`,
+(each: `ui` labels, contacts, `highlights` — the result strip, summary, `experience[]` with `{ title, text }` points, `artifacts`,
 `skills`, `education`, `courses`, `languages`). The **RU / EN** switch opens `cv.html` /
 `cv.html?lang=en`; write each language natively, not as a literal translation. **«Скачать PDF»**
 downloads that language's static file, `assets/cv/anna-belova-cv-ru.pdf` or `-en.pdf` — the same
@@ -75,17 +74,25 @@ regenerate both PDFs:**
 
 ```bash
 python3 serve.py 5555 &
-NODE_PATH=$(npm root -g) node tools/build-cv-pdf.mjs   # needs Playwright + Chromium
+node tools/build-cv-pdf.mjs   # prints with the installed Google Chrome (CHROME=… for another binary)
 ```
+
+Keep each PDF at two pages: trim copy rather than shrink the print type.
+
+### Cash QR prototype (`cash-qr/`)
+
+A static copy of the prototype from the private `plata-qr-withdrawal` repo, hosted here so its link
+does not depend on a Claude account. `cash-qr/` is `prototype/app` without its checks, tests and build
+scripts; `flow/`, `qr-screen/` and `first/` are the user flow map, the QR screen and the first
+prototype. Edit the source repo and copy again; don't edit the copy.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected).
 
 ## Fonts
 
-- Everything uses **Rubik** — self-hosted, split latin + cyrillic per weight, system stack only as
-  fallback. Bio name/role, case titles, CV/TG buttons (**500**); tags/pills and the bio paragraph +
-  case summaries (**400**, 14px body); client names (**500 italic**).
+- **Unbounded** 600 for headings, **Manrope** for everything else, both from Google Fonts (linked in
+  `index.html` and `cv.html`) and both with Cyrillic. Same pair as on the «Итоги 2026» page.
 
 ## Theming & motion
 
@@ -93,12 +100,12 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
   (top-right, next to the CV/TG buttons). The choice is persisted in `localStorage`, and an inline
   script in `<head>` applies it before first paint (no flash).
 - Colors are CSS custom properties on `:root`; light overrides live under
-  `:root[data-theme="light"]` and the light media query. Per-case title accents are darkened on
-  light backgrounds so light hues stay readable.
+  `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
-- **Micro-interactions** (block at the end of `css/styles.css`): press feedback on buttons, a gentle
-  lift on case images and a tilt on the bio photo on hover, CV sections fading up on load, and a
-  circular reveal from the toggle when switching theme (View Transitions API, in `initTheme`).
+- **Micro-interactions** (block near the end of `css/styles.css`): the name, photo and role come into
+  focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while
+  the copy cross-fades, links underline on hover, buttons press, the photo tilts, and the theme switches
+  with a circular reveal (View Transitions API, `initTheme`). Only clickable images lift on hover.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 
@@ -114,8 +121,8 @@ js/main.js          renders bio/cases/footer from data.js, scales showcase image
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle
-tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (Playwright)
-fonts/              Rubik (400 / 500 / 500-italic) — self-hosted (latin + cyrillic)
+tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
+cash-qr/            hosted copy of the cash QR prototype (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server
 .github/workflows/  GitHub Pages deploy (Actions workflow; retries the deploy step)

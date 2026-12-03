@@ -1,0 +1,13 @@
+<svg width="739" height="745" viewBox="-200 -200 739 745" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The top white ray of Atoms/Backdrop Type=Shimmer at full strength; its rest opacity is set by the component. Figma blurs it progressively, 0 at the tip to 30 at the tail: a sharp copy fades into a blurred one. -->
+<defs>
+<linearGradient id="top-fill" x1="66.4864" y1="28.8656" x2="340.358" y2="186.712" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="top-fade" x1="308.543" y1="30" x2="30" y2="314.813" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<linearGradient id="top-rise" x1="308.543" y1="30" x2="30" y2="314.813" gradientUnits="userSpaceOnUse"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="top-sharp" maskUnits="userSpaceOnUse" x="-200" y="-200" width="739" height="745"><rect x="-200" y="-200" width="739" height="745" fill="url(#top-fade)"/></mask>
+<mask id="top-soft" maskUnits="userSpaceOnUse" x="-200" y="-200" width="739" height="745"><rect x="-200" y="-200" width="739" height="745" fill="url(#top-rise)"/></mask>
+<filter id="top-blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="739" height="745" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<path mask="url(#top-sharp)" d="M176.182 160.058L308.543 30.0001L203.327 141.723L30 314.813L176.182 160.058Z" fill="url(#top-fill)"/>
+<g mask="url(#top-soft)"><path filter="url(#top-blur)" d="M176.182 160.058L308.543 30.0001L203.327 141.723L30 314.813L176.182 160.058Z" fill="url(#top-fill)"/></g>
+</svg>

@@ -1,0 +1,362 @@
+/* Presenter chrome «Smoke», ADR-0039: own --shell-* tokens, never over the devices. */
+:root {
+  --shell-nav-w: 270px;
+  --shell-notes-w: 240px;
+  --shell-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --shell-round: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --shell-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --shell-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shell-bg: #0e0e10;
+  --shell-backdrop:
+    var(--shell-grain),
+    radial-gradient(38% 46% at 52% 56%, rgb(255 120 60 / .11), transparent 70%),
+    radial-gradient(50% 60% at 0% 0%, rgb(96 108 136 / .22), transparent 70%),
+    radial-gradient(40% 50% at 100% 100%, rgb(120 96 88 / .14), transparent 70%),
+    linear-gradient(180deg, #141417, #0c0c0e);
+  --shell-panel: rgb(24 24 28 / .56);
+  --shell-solid: #18181b;
+  --shell-edge: rgb(255 255 255 / .08);
+  --shell-sheen: rgb(255 255 255 / .06);
+  --shell-ink: #ededf0;
+  --shell-ink-2: #9a9aa3;
+  --shell-ink-3: #77777f;
+  --shell-hover: rgb(255 255 255 / .05);
+  --shell-current: rgb(255 255 255 / .09);
+  --shell-ember: #ff8a4c;
+  --shell-cta: #ededf0;
+  --shell-on-cta: #121214;
+  --shell-key: linear-gradient(180deg, #2c2c32, #1c1c21);
+  --shell-key-ink: #a6a6ae;
+  --shell-key-shadow: 0 1px 0 #000, inset 0 1px 0 rgb(255 255 255 / .08);
+  --shell-bezel: #050506;
+  --shell-atm-bezel: #1d1d21;
+  --shell-device-shadow: 0 0 0 11px rgb(255 255 255 / .06), 0 30px 80px rgb(0 0 0 / .55);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --shell-bg: #eceef1;
+    --shell-backdrop:
+      var(--shell-grain),
+      radial-gradient(38% 46% at 52% 56%, rgb(255 140 90 / .14), transparent 70%),
+      radial-gradient(50% 60% at 0% 0%, rgb(160 172 196 / .38), transparent 70%),
+      radial-gradient(40% 50% at 100% 100%, rgb(200 184 176 / .3), transparent 70%),
+      linear-gradient(180deg, #f2f3f5, #e6e8eb);
+    --shell-panel: rgb(255 255 255 / .55);
+    --shell-solid: #f6f6f8;
+    --shell-edge: rgb(20 20 30 / .08);
+    --shell-sheen: rgb(255 255 255 / .85);
+    --shell-ink: #16161a;
+    --shell-ink-2: #686871;
+    --shell-ink-3: #8a8a92;
+    --shell-hover: rgb(0 0 0 / .04);
+    --shell-current: rgb(255 255 255 / .9);
+    --shell-ember: #e2662e;
+    --shell-cta: #16161a;
+    --shell-on-cta: #ffffff;
+    --shell-key: linear-gradient(180deg, #ffffff, #ececef);
+    --shell-key-ink: #6a6a72;
+    --shell-key-shadow: 0 1px 0 rgb(0 0 0 / .14), inset 0 -1px 0 rgb(0 0 0 / .05);
+    --shell-bezel: #17171a;
+    --shell-atm-bezel: #2a2d33;
+    --shell-device-shadow: 0 0 0 11px rgb(0 0 0 / .06), 0 24px 60px rgb(20 20 40 / .18);
+    color-scheme: light;
+  }
+}
+
+:where(body, body *:not(.device__screen, .device__screen *)) { box-sizing: border-box; }
+.chrome[hidden], .chrome [hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; }
+:where(.chrome button) {
+  font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer;
+  position: relative; border: 0; margin: 0; padding: 0; background: none;
+}
+.chrome button:disabled { cursor: default; }
+.chrome .icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+.chrome.topbar { display: flex; align-items: center; gap: 8px; flex: none; }
+.chrome .topbar__title { flex: 1; text-align: center; }
+.chrome .toggle { display: grid; place-items: center; }
+
+body > .layout {
+  flex: 1; min-height: 0;
+  display: grid;
+  grid-template-columns: var(--shell-nav-w) minmax(0, 1fr) var(--shell-notes-w);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+body.no-nav > .layout { grid-template-columns: 0 minmax(0, 1fr) var(--shell-notes-w); }
+body.no-notes > .layout { grid-template-columns: var(--shell-nav-w) minmax(0, 1fr) 0; }
+body.no-nav.no-notes > .layout { grid-template-columns: 0 minmax(0, 1fr) 0; }
+body.no-nav > .layout > .navigator, body.no-notes > .layout > .narrator { display: none; }
+/* Pinned columns: a hidden panel leaves the grid, and auto-placement would shift the stage into its track. */
+.layout > .navigator { grid-column: 1; grid-row: 1 / span 2; }
+.layout > .stage { grid-column: 2; grid-row: 1; position: relative; }
+/* Notes is a card as tall as its text, top of its own column: a longer note never moves the stage or the bar (ADR-0060). */
+.layout > .narrator { grid-column: 3; grid-row: 1; align-self: start; max-height: calc(100% - 10px); }
+/* The bar takes the width the notes card leaves free under it. */
+.layout > .bar { grid-column: 2 / span 2; grid-row: 2; }
+
+.chrome.navigator, .chrome.narrator { overflow-y: auto; min-height: 0; }
+.chrome.navigator :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.chrome .nav-item { display: flex; align-items: center; width: 100%; text-align: left; }
+.chrome .nav-branch { display: flex; align-items: center; }
+
+.layout > .stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 10px 16px; gap: 10px; }
+.chrome.problems {
+  white-space: pre-wrap; font: 12px/16px var(--shell-mono);
+  background: color-mix(in srgb, #e5383b 22%, var(--shell-solid)); color: var(--shell-ink); border-radius: 10px; padding: 8px 12px;
+}
+/* Slots for both devices on every step, sized by fit() in shell/main.js: a device that is not on stage leaves its slot empty. */
+.stage > .devices {
+  flex: 1; min-height: 0;
+  display: grid; grid-template: var(--slot-h, 0) / var(--slot-phone, 0) var(--slot-atm, 0);
+  place-content: center; place-items: center; column-gap: 44px;
+}
+.devices > .device { position: relative; }
+.devices > .device--phone { grid-area: 1 / 1; }
+.devices > .device--atm { grid-area: 1 / 2; }
+/* Screens start from a neutral base: nothing of the shell reaches them. */
+.device > .device__screen {
+  transform-origin: 0 0; overflow: hidden; position: absolute; top: 0; left: 0;
+  font: 400 16px/1.3 -apple-system, system-ui, sans-serif; letter-spacing: normal;
+  color: #000; background: #fff; color-scheme: light; isolation: isolate;
+}
+:where(.device__screen button) { font: inherit; color: inherit; cursor: pointer; }
+.device--phone > .device__screen { border-radius: 48px; box-shadow: 0 0 0 10px var(--shell-bezel), var(--shell-device-shadow); }
+.device--atm > .device__screen { border-radius: 12px; background: var(--plata-atm-bg); box-shadow: 0 0 0 16px var(--shell-atm-bezel), var(--shell-device-shadow); }
+.devices > .device--phone[data-idle] > .device__screen { opacity: .45; }
+/* In flow the idle dim and the wake fade at `quick`, beside the other device's move; a jump builds the stage at once (ADR-0064). */
+.devices > .device--phone[data-dim] > .device__screen { transition: opacity var(--motion-quick) var(--ease-out); }
+/* The device's status bar over its pages; a page's own is kept for layout but not seen (ADR-0064). */
+.device__screen > .device__statusbar { position: absolute; left: 0; top: 0; width: 100%; z-index: 10; pointer-events: none; opacity: 0; transition: opacity var(--motion-quick) var(--ease-out); }
+.device__screen > .device__statusbar[data-shown] { opacity: 1; }
+.device__statusbar > .p-status-bar { transition: color var(--motion-quick) var(--ease-out); }
+.device--phone .device__page .p-status-bar { visibility: hidden; }
+/* A page of the device's stack and a sheet over it fill the screen; a page under the top is kept but not shown (ADR-0055). */
+.device__screen > .device__page, .device__page > .device__body, .device__page > .device__sheet { position: absolute; inset: 0; }
+.device__page > .device__sheet { z-index: 1; }
+/* Under a sheet the step is the sheet's: a screen's fork button on the page below is not shown. */
+.device__body[inert] [data-screen-fork] { visibility: hidden; }
+.device__screen > .device__page[data-covered] { visibility: hidden; }
+/* A hidden page's glass still blurs whatever lies over it, so a covered page drops its backdrop filters. */
+.device__screen > .device__page[data-covered] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.chrome.device__source {
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 11px; white-space: nowrap;
+  font: 500 11px/14px var(--shell-mono); color: var(--shell-ink-2); text-decoration: none;
+  background: var(--shell-panel); box-shadow: inset 0 0 0 1px var(--shell-edge);
+}
+/* Under each device, below the review mark if there is one, a flow of fixed size: the step's forks for the device that acts and the ATM's scan (ADR-0064).
+   Two chips a row, two rows held always, so the room fit() keeps under the devices does not change from step to step. */
+.chrome.device__actions { position: absolute; top: calc(100% + 28px); left: 50%; translate: -50% 0; width: 280px; height: 72px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: center; gap: 8px; white-space: nowrap; }
+.chrome.device__source + .device__actions { top: calc(100% + 60px); }
+.chrome .device__scan:not([data-shown]) { display: none; }
+.chrome.device__source::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--shell-ink-3); }
+.chrome.device__source--redesign { color: var(--shell-ink); }
+.chrome.device__source--redesign::before { background: var(--shell-ember); box-shadow: 0 0 8px var(--shell-ember); }
+.chrome.device__source--draft { box-shadow: inset 0 0 0 1px var(--shell-ink-3); }
+.chrome.device__source--draft::before { background: none; box-shadow: inset 0 0 0 1.5px var(--shell-ink-2); }
+a.chrome.device__source:hover { color: var(--shell-ink); background: var(--shell-current); }
+a.chrome.device__source:focus-visible { outline: 2px solid var(--shell-ember); outline-offset: 2px; }
+.chrome.device__source--stale { color: var(--shell-ember); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shell-ember) 55%, transparent); }
+/* Prototype hint over the tapped device (ADR-0057): the shell's voice, not the app's; it takes no taps and moves nothing. */
+.chrome.device__hint {
+  position: absolute; z-index: 5; pointer-events: none; display: flex; align-items: center; gap: 8px;
+  width: max-content; max-width: calc(100% - 24px); padding: 7px 12px 7px 10px; border-radius: 14px;
+  font: 500 12.5px/16px var(--shell-round); color: var(--shell-ink);
+  background: color-mix(in srgb, var(--shell-solid) 94%, transparent); box-shadow: inset 0 0 0 1px var(--shell-edge), 0 8px 24px rgb(0 0 0 / .22);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  animation: device-hint-in var(--motion-quick) var(--ease-out) backwards;
+}
+.chrome.device__hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--shell-ember); box-shadow: 0 0 8px var(--shell-ember); }
+.chrome.device__hint[data-side="below"] { --hint-from: -4px; }
+.chrome .device__hint-note { color: var(--shell-ink-2); }
+.chrome.device__hint[data-leaving] { animation: device-hint-out var(--motion-quick) var(--ease-out) forwards; }
+@keyframes device-hint-in { from { opacity: 0; translate: 0 var(--hint-from, 4px); } }
+@keyframes device-hint-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .chrome.device__hint { animation-name: device-hint-fade; }
+}
+@keyframes device-hint-fade { from { opacity: 0; } }
+
+.chrome.bar { display: flex; flex-direction: column; flex: none; }
+.chrome .bar__row { display: flex; align-items: center; gap: 16px; }
+/* One row of fixed height on every step, empty or not: the stage above it never changes height. */
+.chrome .bar__row--forks { height: 28px; gap: 8px; }
+.chrome .nav-btn, .chrome .chip, .chrome .device__scan, .chrome .parent { display: inline-flex; align-items: center; white-space: nowrap; }
+.chrome .progress { flex: 1; min-width: 0; }
+.chrome .bar__row > .progress { padding: 0 8px; }
+.chrome .progress__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chrome .progress__fill { height: 100%; transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome *, .chrome *::before, .chrome *::after { transition: none !important; }
+}
+@media (max-width: 900px) {
+  :root { --shell-nav-w: 220px; --shell-notes-w: 200px; }
+}
+
+body { background: var(--shell-backdrop); background-color: var(--shell-bg); background-attachment: fixed; counter-reset: phase; }
+.chrome { color: var(--shell-ink); font: 400 13px/18px var(--shell-font); -webkit-font-smoothing: antialiased; }
+.chrome button:focus-visible { outline: 2px solid var(--shell-ember); outline-offset: 2px; }
+.chrome.topbar, .chrome.navigator, .chrome.bar, .chrome.narrator {
+  background: var(--shell-panel);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--shell-edge);
+  box-shadow: inset 0 1px 0 var(--shell-sheen), 0 12px 40px rgb(0 0 0 / .18);
+}
+.chrome .nav-btn::after {
+  font: 500 10px/16px var(--shell-mono); min-width: 18px; padding: 0 4px; border-radius: 5px; text-align: center;
+  background: var(--shell-key); color: var(--shell-key-ink); box-shadow: var(--shell-key-shadow);
+}
+
+.chrome.topbar { height: 46px; margin: 10px 10px 0; padding: 0 6px; border-radius: 14px; position: relative; }
+/* The live screen's word to the presenter: over the phone, in the room the stage keeps above the frame, so showing it moves nothing (ADR-0071). */
+.chrome.device__notice {
+  position: absolute; bottom: calc(100% + 24px); left: 50%; translate: -50% -4px; z-index: 1; display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 4px 0 10px; border-radius: 14px; white-space: nowrap; font: 500 12px/16px var(--shell-font);
+  color: var(--shell-ink); background: var(--shell-panel); box-shadow: inset 0 0 0 1px var(--shell-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--motion-quick) var(--ease-out), translate var(--motion-quick) var(--ease-out), visibility 0s linear var(--motion-quick);
+}
+.chrome.device__notice::before { content: ""; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; flex: none; background: var(--shell-ember); box-shadow: 0 0 8px var(--shell-ember); }
+.chrome.device__notice[data-shown] { opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s; }
+/* After the rule it overrides: same specificity, so source order decides. */
+@media (prefers-reduced-motion: reduce) { .chrome.device__notice { translate: -50% 0; } }
+.chrome .device__notice-close { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 11px; background: none; color: var(--shell-ink-2); cursor: pointer; }
+.chrome .device__notice-close:hover { color: var(--shell-ink); background: var(--shell-current); }
+.chrome .device__notice-close .icon { width: 14px; height: 14px; }
+.chrome .topbar__title { font: 600 13px/18px var(--shell-round); }
+.chrome .topbar__title::before { content: "prototype \2022  "; font-weight: 500; color: var(--shell-ink-3); }
+.chrome .toggle { width: 32px; height: 32px; border-radius: 9px; color: var(--shell-ink-3); }
+.chrome .toggle .icon { width: 17px; height: 17px; }
+.chrome .toggle:hover { color: var(--shell-ink); background: var(--shell-hover); }
+.chrome .toggle[aria-pressed="true"] { color: var(--shell-ink); background: var(--shell-current); }
+
+.chrome.navigator { margin: 10px 0 10px 10px; padding: 6px 8px 20px; border-radius: 18px; }
+/* Sections of the map (ADR-0060): «Start» with the ways in, then the happy path numbered by phase, branches under their step. */
+.chrome .nav-section + .nav-section { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--shell-edge); }
+.chrome .nav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 4px 6px 10px; }
+.chrome.navigator h3 { margin: 14px 10px 6px; font: 650 13px/18px var(--shell-round); color: var(--shell-ink); }
+.chrome .nav-head > h3 { margin: 0; }
+.chrome.navigator h4 { margin: 12px 10px 2px; font: 500 10px/14px var(--shell-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--shell-ink-3); }
+.chrome .nav-allways { height: 24px; padding: 0 10px; border-radius: 12px; font: 500 11.5px/14px var(--shell-round); color: var(--shell-ink-2); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome .nav-allways:hover { color: var(--shell-ink); background: var(--shell-hover); }
+.chrome .nav-section--start .nav-steps .nav-steps { margin-left: 14px; }
+.chrome .nav-section--happy { counter-reset: step; }
+/* A branch starts under its step's name, not under its number. */
+.chrome .nav-section--happy .nav-branches { margin-left: 30px; }
+.chrome .nav-section--happy > ol > li > .nav-item { counter-increment: step; }
+.chrome .nav-item { gap: 10px; min-height: 30px; padding: 5px 10px; border-radius: 9px; color: var(--shell-ink-2); }
+.chrome .nav-item::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none; background: var(--shell-ink-3); opacity: .6; }
+.chrome .nav-item:hover { color: var(--shell-ink); background: var(--shell-hover); }
+/* The current step changes colour only, never weight: its line keeps its width and height. */
+.chrome .nav-item[aria-current] { color: var(--shell-ink); background: var(--shell-current); box-shadow: inset 0 1px 0 var(--shell-sheen); }
+.chrome .nav-item[aria-current]::before { background: var(--shell-ember); opacity: 1; box-shadow: 0 0 10px var(--shell-ember); }
+.chrome .nav-section--happy > ol > li > .nav-item::before {
+  content: counter(step); width: 16px; height: auto; border-radius: 0; background: none; opacity: 1; box-shadow: none;
+  font: 500 10px/16px var(--shell-mono); text-align: right; color: var(--shell-ink-3);
+}
+.chrome .nav-section--happy > ol > li > .nav-item[aria-current]::before { background: none; box-shadow: none; color: var(--shell-ember); }
+.chrome .nav-branches { margin: 0 0 4px 14px; padding-left: 6px; border-left: 1px dashed var(--shell-edge); }
+.chrome .nav-branch { gap: 5px; padding: 8px 10px 2px; font: 500 11px/14px var(--shell-round); color: var(--shell-ink-2); }
+.chrome .nav-branch .icon { width: 13px; height: 13px; color: var(--shell-ember); }
+
+
+.chrome.bar { margin: 0 10px 10px 16px; padding: 8px 10px; gap: 6px; border-radius: 18px; }
+.chrome .nav-btn { gap: 6px; height: 34px; padding: 0 8px; border-radius: 10px; font-weight: 500; }
+.chrome .nav-btn .icon { width: 16px; height: 16px; }
+.chrome .nav-btn:hover:not(:disabled) { background: var(--shell-hover); }
+.chrome [data-nav="back"]::after { content: "\2190"; }
+.chrome [data-nav="next"]::after { content: "\2192"; }
+.chrome .nav-btn--next { padding: 0 6px 0 12px; background: var(--shell-cta); color: var(--shell-on-cta); }
+.chrome .nav-btn--next:hover:not(:disabled) { background: color-mix(in srgb, var(--shell-cta) 88%, var(--shell-bg)); }
+.chrome .nav-btn--next::after { background: color-mix(in srgb, var(--shell-on-cta) 10%, transparent); color: var(--shell-on-cta); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shell-on-cta) 18%, transparent); }
+.chrome .nav-btn:disabled { color: var(--shell-ink-3); }
+.chrome .nav-btn--next:disabled { background: var(--shell-hover); }
+.chrome .progress__text { font: 500 12px/16px var(--shell-round); text-align: center; color: var(--shell-ink-2); font-variant-numeric: tabular-nums; }
+.chrome .progress__track { height: 4px; margin-top: 6px; border-radius: 2px; background: var(--shell-hover); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome .progress__fill { border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--shell-ember) 25%, transparent), var(--shell-ember)); box-shadow: 0 0 8px color-mix(in srgb, var(--shell-ember) 45%, transparent); transition: transform .3s; }
+.chrome .bar__row--forks { justify-content: center; }
+.chrome :is(.chip, .device__scan) { gap: 6px; height: 28px; padding: 0 12px 0 8px; border-radius: 14px; font-size: 12.5px; font-weight: 500; background: var(--shell-hover); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome :is(.chip, .device__scan):hover:not(:disabled) { background: var(--shell-current); }
+.chrome :is(.chip, .device__scan) .icon { width: 14px; height: 14px; color: var(--shell-ember); }
+.chrome .device__scan { padding: 0 12px; }
+.chrome .parent { gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; font-size: 12.5px; font-weight: 500; color: var(--shell-ink-2); }
+.chrome .parent:hover { color: var(--shell-ink); background: var(--shell-hover); }
+
+.chrome.narrator { margin: 10px 10px 0 0; padding: 0 16px 14px; border-radius: 18px; }
+.chrome.narrator::before {
+  content: "Notes"; display: block; margin: 0 -16px 12px; padding: 12px 16px 10px; border-bottom: 1px solid var(--shell-edge);
+  font: 600 12px/16px var(--shell-round); color: var(--shell-ink-3);
+}
+.chrome .narrator__scenario { font: 500 11px/14px var(--shell-mono); color: var(--shell-ink-2); }
+.chrome .narrator__step { margin-top: 4px; font: 650 16px/21px var(--shell-round); letter-spacing: -.01em; }
+.chrome .narrator__note { margin: 8px 0 0; font-size: 13.5px; line-height: 20px; }
+
+.chrome .toggle--review { position: relative; }
+.chrome .toggle__count {
+  position: absolute; top: 2px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
+  font: 600 10px/15px var(--shell-mono); background: var(--shell-ember); color: var(--shell-on-cta);
+}
+body.review-on .chrome.narrator::before { content: "Review"; }
+.chrome .review__summary { margin: 0 0 12px; font: 600 15px/20px var(--shell-round); }
+.chrome .review__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.chrome .review__item { padding: 10px 12px; border-radius: 12px; background: var(--shell-hover); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome .review__code { margin: 0; font: 500 12px/16px var(--shell-mono); }
+.chrome .review__why { margin: 2px 0 8px; font-size: 12px; line-height: 16px; color: var(--shell-ember); }
+.chrome .review__steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chrome .review__step { height: 24px; padding: 0 9px; border-radius: 12px; font-size: 12px; color: var(--shell-ink-2); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome .review__step:hover { color: var(--shell-ink); background: var(--shell-current); }
+.chrome .review__figma { font-size: 12px; color: var(--shell-ink-2); }
+.chrome .review__figma:hover { color: var(--shell-ink); }
+.chrome .review__figma:focus-visible { outline: 2px solid var(--shell-ember); outline-offset: 2px; }
+.chrome .review__checked { margin: 14px 0 0; font: 500 11px/14px var(--shell-mono); color: var(--shell-ink-2); }
+
+/* Start picker over the stage (ADR-0060): the presenter's dialog, in the shell's voice like the hint; it moves nothing under it. */
+.chrome.start {
+  position: absolute; z-index: 6; top: 50%; left: 50%; translate: -50% -50%;
+  width: min(340px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; padding: 16px 12px 12px; border-radius: 18px;
+  background: color-mix(in srgb, var(--shell-solid) 92%, transparent); border: 1px solid var(--shell-edge);
+  box-shadow: inset 0 1px 0 var(--shell-sheen), 0 24px 64px rgb(0 0 0 / .35);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  animation: start-in var(--motion-quick) var(--ease-out) backwards;
+}
+.chrome.start[data-leaving] { pointer-events: none; animation: start-out var(--motion-quick) var(--ease-out) forwards; }
+.chrome .start__head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 10px 8px; }
+.chrome .start__title { margin: 0; font: 650 16px/21px var(--shell-round); letter-spacing: -.01em; }
+.chrome .start__title::before { content: "prototype"; display: block; margin-bottom: 2px; font: 500 11px/14px var(--shell-mono); letter-spacing: 0; color: var(--shell-ink-3); }
+.chrome .start__close { width: 28px; height: 28px; border-radius: 9px; font-size: 18px; line-height: 28px; color: var(--shell-ink-2); }
+.chrome .start__close:hover { color: var(--shell-ink); background: var(--shell-hover); }
+.chrome .start__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.chrome .start__option { display: grid; grid-template-columns: 6px 1fr; align-items: center; column-gap: 12px; width: 100%; padding: 7px 10px; border-radius: 10px; text-align: left; }
+.chrome .start__option::before { content: ""; grid-row: 1 / span 2; width: 6px; height: 6px; border-radius: 50%; background: var(--shell-ember); box-shadow: 0 0 8px var(--shell-ember); }
+.chrome .start__option:hover, .chrome .start__option:focus-visible { background: var(--shell-current); }
+.chrome .start__name { font: 600 13px/18px var(--shell-round); }
+.chrome .start__line { min-width: 0; font-size: 12.5px; line-height: 16px; color: var(--shell-ink-2); }
+.chrome .start__foot { margin: 10px 8px 0; font: 500 11px/14px var(--shell-round); color: var(--shell-ink-3); }
+@keyframes start-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes start-out { to { opacity: 0; } }
+@keyframes start-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .chrome.start { animation-name: start-fade; }
+}
+
+/* Start screen: the whole prototype loads before the first step opens (prototype/README.md → «Как открыть»). */
+.chrome.loader { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--shell-backdrop); background-color: var(--shell-bg); }
+.chrome .loader__card {
+  width: min(320px, calc(100% - 32px)); padding: 22px 24px 24px; border-radius: 18px;
+  background: var(--shell-panel); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--shell-edge); box-shadow: inset 0 1px 0 var(--shell-sheen), 0 12px 40px rgb(0 0 0 / .18);
+}
+.chrome .loader__title { font: 650 19px/24px var(--shell-round); letter-spacing: -.01em; }
+.chrome .loader__title::before { content: "prototype"; display: block; margin-bottom: 6px; font: 500 11px/14px var(--shell-mono); color: var(--shell-ink-3); }
+.chrome .loader__text { display: flex; justify-content: space-between; margin-top: 18px; font: 500 12px/16px var(--shell-round); color: var(--shell-ink-2); font-variant-numeric: tabular-nums; }
+.chrome .loader__track { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--shell-hover); box-shadow: inset 0 0 0 1px var(--shell-edge); }
+.chrome .loader__fill { width: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--shell-ember) 25%, transparent), var(--shell-ember)); box-shadow: 0 0 8px color-mix(in srgb, var(--shell-ember) 45%, transparent); transition: width .12s linear; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .chrome.topbar, .chrome.navigator, .chrome.bar, .chrome.narrator, .chrome.start, .chrome .loader__card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--shell-solid); }
+}

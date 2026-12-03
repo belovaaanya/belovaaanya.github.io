@@ -45,10 +45,9 @@ function renderLangBtn() {
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 
-function pill(label, href) {
-  const el = href ? document.createElement("a") : document.createElement("span");
-  if (href) el.href = href;
-  el.className = "pill";
+function pill(label, className = "pill") {
+  const el = document.createElement("span");
+  el.className = className;
   el.textContent = label;
   return el;
 }
@@ -87,7 +86,8 @@ function buildLayer(layer) {
 
 function buildMedia(img) {
   const wrap = document.createElement("div");
-  wrap.className = "showcase-wrap";
+  wrap.className = img.radius ? "showcase-wrap showcase-wrap--framed" : "showcase-wrap"; // radius 0 = free-floating layers, no frame
+  if (img.layers.length > 1) wrap.classList.add("showcase-wrap--layered");
   wrap.style.aspectRatio = `${img.w} / ${img.h}`;
   const sc = document.createElement("div");
   sc.className = "showcase";
@@ -95,7 +95,12 @@ function buildMedia(img) {
   sc.style.cssText =
     `width:${img.w}px; height:${img.h}px; border-radius:${img.radius}px;` +
     (img.bg ? `background:${img.bg};` : "");
-  img.layers.forEach((l) => sc.appendChild(buildLayer(l)));
+  img.layers.forEach((l, i) => {
+    const layer = buildLayer(l);
+    layer.style.setProperty("--layer", i);
+    if (i === 0) layer.firstChild.alt = img.alt || "";
+    sc.appendChild(layer);
+  });
   wrap.appendChild(sc);
   return wrap;
 }
@@ -112,7 +117,7 @@ function renderBio(b) {
   actions.appendChild(langBtn);
   if (toggle) actions.appendChild(toggle);
 
-  const headline = document.createElement("div");
+  const headline = document.createElement("h1");
   headline.className = "bio__headline";
   headline.innerHTML =
     `<span class="bio__name">${b.name}</span>` +
@@ -123,7 +128,7 @@ function renderBio(b) {
   meta.className = "bio__meta";
 
   const pills = document.createElement("div");
-  pills.className = "bio__pills";
+  pills.className = "pills";
   b.credentials.forEach((c) => pills.appendChild(pill(c)));
 
   const text = document.createElement("p");
@@ -146,33 +151,14 @@ function renderCase(c) {
   s.className = "block case";
   let i = 0;
 
-  if (c.tags && c.tags.length) {
-    const tags = document.createElement("div");
-    tags.className = "case__tags";
-    c.tags.forEach((t) => tags.appendChild(pill(t)));
-    s.appendChild(reveal(tags, i++));
-  }
+  // Eyebrow = client; concept cases have none, so their first tag takes the slot.
+  const [eyebrow, ...tags] = c.client ? [c.client, ...c.tags] : c.tags;
+  if (eyebrow) s.appendChild(reveal(pill(eyebrow, "eyebrow"), i++));
 
   const title = document.createElement("h2");
   title.className = "case__title";
-  if (c.accent) title.style.setProperty("--accent", c.accent);
   title.innerHTML = titleHTML(c.title);
   s.appendChild(reveal(title, i++));
-
-  if (c.client) {
-    const client = document.createElement("p");
-    client.className = "case__client";
-    client.textContent = c.client;
-    s.appendChild(reveal(client, i++));
-  }
-
-  const row = document.createElement("div");
-  row.className = "case__row";
-
-  const media = document.createElement("div");
-  media.className = "case__media";
-  media.appendChild(buildMedia(c.img));
-  reveal(media, i++);
 
   const body = document.createElement("div");
   body.className = "case__summary";
@@ -181,12 +167,40 @@ function renderCase(c) {
     p.textContent = nbsp(t);
     body.appendChild(p);
   });
-  // optional "read the full story" link (journal / Figma / Behance)
-  if (c.link) body.appendChild(makeLink(c.link, "case__link"));
-  reveal(body, i++);
+  s.appendChild(reveal(body, i++));
 
-  row.append(media, body);
-  s.appendChild(row);
+  if (tags.length) {
+    const row = document.createElement("div");
+    row.className = "pills";
+    tags.forEach((t) => row.appendChild(pill(t)));
+    s.appendChild(reveal(row, i++));
+  }
+
+  if (c.links) {
+    const links = document.createElement("div");
+    links.className = "case__links";
+    c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
+    s.appendChild(reveal(links, i++));
+  }
+
+  const figure = document.createElement("figure");
+  figure.className = "case__media";
+  const media = buildMedia(c.img);
+  if (c.links) {
+    const open = makeLink({ ...c.links[0], label: "" }, "case__open");
+    open.setAttribute("aria-label", c.links[0].label);
+    open.appendChild(media);
+    figure.appendChild(open);
+  } else {
+    figure.appendChild(media);
+  }
+  if (c.img.note) {
+    const note = document.createElement("figcaption");
+    note.className = "case__note";
+    note.textContent = nbsp(c.img.note);
+    figure.appendChild(note);
+  }
+  s.appendChild(reveal(figure, i++));
   return s;
 }
 
@@ -246,20 +260,24 @@ if (reduce) {
 
 initTheme();
 
-langBtn.addEventListener("click", (e) => {
+langBtn.addEventListener("click", async (e) => {
   const opt = e.target.closest("button");
   if (!opt || opt.dataset.lang === LANG) return;
   LANG = opt.dataset.lang;
   try { localStorage.setItem("lang", LANG); } catch (e) {}
+  renderLangBtn(); // the thumb slides first, while the old copy fades out
+  const fade = (from, to) => app.querySelectorAll(".bio__inner, .case, .footer, .bio__actions .action").forEach(
+    (n) => n.animate([{ opacity: from }, { opacity: to }], { duration: 180, easing: "ease-out", fill: to ? "none" : "forwards" }));
+  if (!reduce) { fade(1, 0); await new Promise((r) => setTimeout(r, 180)); }
   const theme = document.getElementById("theme-toggle");
-  document.body.insertBefore(theme, app); // rescue the toggles before clearing #app
+  document.body.insertBefore(theme, app); // rescue the toggle before clearing #app
   app.innerHTML = "";
-  renderLangBtn();
   renderAll();
-  document.querySelectorAll(".block").forEach((b) => b.classList.add("is-in")); // no re-reveal on switch
+  document.querySelectorAll(".block").forEach((b) => b.classList.add("is-in", "is-instant")); // no re-reveal on switch
   sizeShowcases();
+  if (!reduce) fade(0, 1);
   theme.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
-  langBtn.querySelector(`[data-lang="${LANG}"]`).focus();
+  langBtn.querySelector(`[data-lang="${LANG}"]`).focus({ preventScroll: true });
 });
 
 console.log("[portfolio] rendered", cases.length, "cases (vertical scroll)");
