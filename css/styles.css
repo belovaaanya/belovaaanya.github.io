@@ -185,7 +185,7 @@ html.js .reveal {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
   font-size: clamp(32px, 5.6vw, 64px); line-height: 1.12; letter-spacing: -0.035em;
 }
-.bio__role, .case__title .accent {
+.bio__role {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
@@ -195,7 +195,8 @@ html.js .reveal {
 
 /* ── case block ──────────────────────────────────────────────────────── */
 .case { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: var(--text-2); }
+.case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
+.case__title .accent { color: var(--fg); }
 .case__summary { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; color: var(--text-2); }
 .case__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 4px; }
 .case__note { margin-top: 16px; font-size: 14px; color: var(--text-2); }
