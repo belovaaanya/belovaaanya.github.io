@@ -1,0 +1,39 @@
+/* Portfolio layer over the copied prototype (classes come from layer.js):
+   .layer — devices are sized to the frame, .one — a phone shows one device at a time, .embed — inside the case page. */
+.device-switch { display: none; }
+html.layer { --shell-nav-w: 0px; --shell-notes-w: 0px; }
+html.layer, html.layer body { height: 100dvh; overflow: hidden; }
+html.layer body > .layout { grid-template-columns: minmax(0, 1fr) !important; position: relative; }
+html.layer .layout > .stage { grid-column: 1; padding: 0; }
+html.layer .layout > .bar { grid-column: 1; margin: 0 8px max(8px, env(safe-area-inset-bottom)); }
+html.layer .stage > .devices { grid-template: auto / auto auto; column-gap: 56px; place-content: start center; place-items: center; padding-top: 28px; box-sizing: border-box; }
+html.layer .devices > .device--phone { width: calc(402px * var(--s-phone, .6)) !important; height: calc(874px * var(--s-phone, .6)) !important; }
+html.layer .devices > .device--atm { width: calc(540px * var(--s-atm, .6)) !important; height: calc(960px * var(--s-atm, .6)) !important; }
+html.layer .device--phone > .device__screen { transform: scale(var(--s-phone, .6)) !important; }
+html.layer .device--atm > .device__screen { transform: scale(var(--s-atm, .6)) !important; }
+html.layer .chrome.device__actions { top: calc(100% + 18px); width: 320px; height: 34px; flex-wrap: nowrap; }
+html.layer .chrome .bar__row--forks:has(> .parent[hidden]) { display: none; }
+
+html.embed .chrome.topbar { display: none; }
+html.embed body { background: none; }
+
+html.one .chrome.topbar { display: flex; margin: 6px 8px 0; height: 44px; }
+html.one .chrome .topbar__title { display: none; }
+html.one .chrome .toggle { width: 36px; height: 36px; }
+html.embed .chrome .toggle { display: none; }
+html.one .device-switch { display: flex; flex: 1; justify-content: center; gap: 4px; }
+.device-switch button { height: 34px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: var(--shell-ink-2); font: 600 13px/18px var(--shell-round); }
+.device-switch button[aria-pressed="true"] { background: var(--shell-current); color: var(--shell-ink); }
+html.one .layout > .stage { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; display: block; }
+html.one .layout > .stage::-webkit-scrollbar { display: none; }
+html.one .stage > .devices { width: 200vw; height: 100%; grid-template-columns: 100vw 100vw; column-gap: 0; place-content: start; padding-top: 24px; }
+html.one .devices > .device { scroll-snap-align: center; }
+html.one .chrome.device__actions { width: 94vw; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
+html.one .chrome.device__notice { bottom: auto; top: 4px; z-index: 11; }
+html.one .chrome.bar { padding: 6px; }
+html.one .chrome .bar__row { gap: 8px; }
+html.one .chrome .nav-btn { height: 40px; }
+html.one .chrome .nav-btn::after { content: none !important; }
+html.one .layout > :is(.navigator, .narrator) { grid-column: 1; grid-row: 1 / span 2; position: relative; z-index: 20; margin: 8px; background: var(--shell-solid); }
+html.one .layout > .navigator { margin-bottom: 8px; }
+html.one .layout > .narrator { align-self: start; max-height: 60%; }

@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plata Cash QR Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: two physical objects on a quiet table — the Plata phone and the Plata ATM, nothing else on the page */
+:root{
+  --bg:#E6E7EA; --bg-glow:#F3F3F5;
+  --app:#F5F6F9; --ink:#121416; --mute:#6E7378; --line:#ECEDF1;
+  --or:#FF5B1A; --or2:#FF7A2F; --grad:linear-gradient(180deg,#FF7A2F,#FF3D17);
+  --font-app:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
+  --font-atm:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --dur-object:.6s; /* a bill leaving the ATM slot */
+  --ease-over:cubic-bezier(.34,1.56,.64,1); /* overshoot, reserved for F1 and F5 */
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D0D0F;--bg-glow:#1A1A1E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0D0F;--bg-glow:#1A1A1E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:radial-gradient(70% 60% at 50% 30%,var(--bg-glow),var(--bg));background-color:var(--bg);font-family:var(--font-app);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:56px 64px;max-width:1100px;margin:0 auto}
+.dev{width:min(100%,426px)}
+.fit{width:100%;position:relative}
+.fit>.fit-in{position:absolute;left:50%;top:0;transform-origin:top center}
+
+/* =================================================================
+   PHONE
+   ================================================================= */
+/* screen 402×874, as the board 05 frames */
+.phone{width:414px;height:886px;border-radius:56px;background:#0B0B0C;position:relative;box-shadow:0 0 0 2px #2b2b2e,0 40px 80px -30px rgba(0,0,0,.55)}
+.hw{position:absolute;width:4px;border:0;padding:0;background:#2a2a2d;border-radius:2px;cursor:pointer;transition:background .2s}
+.hw:hover{background:var(--or2)}
+.hw.vol{left:-5px;top:170px;height:58px}
+.hw.vol2{left:-5px;top:240px;height:58px;cursor:default}
+.hw.vol2:hover{background:#2a2a2d}
+.hw.side{right:-5px;top:200px;height:92px}
+.ph,.ph-ov{position:absolute;inset:6px;border-radius:50px;overflow:hidden}
+.ph{z-index:0;background:var(--app);color:var(--ink);font-size:17px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.ph-ov{pointer-events:none;z-index:30;font-size:17px;line-height:1.35}
+.ph-ov>*{pointer-events:auto}
+:where(.ph,.ph-ov) button{border:0;background:none;padding:0;text-align:left;color:inherit}
+.lay{position:absolute;inset:0;z-index:1}
+.layer{position:absolute;inset:0;overflow:hidden;background:var(--app);color:var(--ink);will-change:transform}
+.layer.dark{background:#121010;color:#fff}
+.ph-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:56px 16px 120px;scrollbar-width:none}
+.ph-scroll::-webkit-scrollbar{display:none}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 34px;font-weight:600;font-size:15px;z-index:60;pointer-events:none;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .3s}
+.sb.dk{color:#fff}
+.sb .island{position:absolute;left:50%;top:11px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+.sb-r{display:flex;gap:6px;align-items:center}
+.sb svg{display:block}
+.sheet-host,.lock-host{position:absolute;inset:0;pointer-events:none}
+.sheet-host{z-index:50}.lock-host{z-index:55}
+.sheet-host>*,.lock-host>*{pointer-events:auto}
+.bg-home{position:absolute;inset:0;background:radial-gradient(60% 30% at 20% 8%,#fff 0%,transparent 70%),radial-gradient(70% 35% at 90% 22%,#DADCE2 0%,transparent 70%),linear-gradient(#ECEDF1,var(--app) 60%)}
+.tk-bg{position:absolute;inset:0;background:radial-gradient(90% 45% at 50% 0%,#8a3210 0%,#3a170b 45%,#121010 85%)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.s{width:18px;height:18px}
+.ic.xs{width:14px;height:14px}
+.ic.l{width:28px;height:28px}
+.blk{display:block}
+.muted{color:var(--mute)}
+.sm{font-size:13px}
+.ctr{text-align:center}
+.nope-w{animation:nope .34s}
+@keyframes nope{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+
+.nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin:0 0 12px}
+.nav h1{margin:0;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.rb{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:#fff !important;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.dark .rb,.rb.glass{background:rgba(255,255,255,.14) !important;color:#fff;box-shadow:none}
+.card{background:#fff;border-radius:28px;padding:18px 20px}
+.btn{height:54px;border-radius:27px;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center !important;transition:transform .12s;letter-spacing:-.01em}
+.btn-p{background:var(--grad) !important;color:#fff !important;box-shadow:0 10px 24px -12px #FF3D17}
+.btn-p:disabled{background:#D9DADF !important;box-shadow:none;cursor:not-allowed}
+.btn-k{background:var(--ink) !important;color:#fff !important}
+.btn-gr{background:#E6E7EB !important;color:var(--ink) !important}
+.btn-g{background:rgba(255,255,255,.12) !important;color:#fff !important}
+.btn-r{background:rgba(229,56,59,.18) !important;color:#FF8A8C !important}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:flex;gap:10px}
+.btn:not(:disabled):active,.press:active{transform:scale(.97)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{background:#E0F6E8;color:#0B8A3A}
+.pill.lo{background:#FFF1D6;color:#9A6200}
+.pill.off{background:#ECEDF0;color:var(--mute)}
+.pill.or{background:#FFE6DA;color:#C23F0A}
+.pill.nd:before{display:none}
+.cta-bar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:linear-gradient(rgba(245,246,249,0),var(--app) 30%);z-index:10;display:flex;flex-direction:column;gap:8px}
+.dark .cta-bar{background:linear-gradient(rgba(18,16,16,0),#121010 30%)}
+.cta-bar.on-white{background:linear-gradient(rgba(255,255,255,0),#fff 34%)}
+.foot{margin:2px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.tile-o{width:52px;height:52px;border-radius:16px;background:linear-gradient(160deg,#FF8A45,#FF3D17);display:grid;place-items:center;color:#fff;flex:none;overflow:hidden;box-shadow:0 8px 16px -8px #FF3D17}
+.tile-o.sm{width:44px;height:44px;border-radius:13px}
+@keyframes appear{from{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* timer along the QR outline (ADR-0014): the arc is the time left, its head moves clockwise from 12 o'clock */
+.ring{position:absolute;overflow:visible;pointer-events:none}
+.ring .rt{fill:none;stroke:rgba(255,255,255,.12)}
+.ring .ra{fill:none;stroke:url(#ringGrad);stroke-linecap:round}
+.ring .rh{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,138,85,.9))}
+.qt{position:relative;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18)}
+.qt-s{width:46px;height:46px}.qt-m{width:56px;height:56px;border-radius:14px}
+.qt .deco{width:62%;height:62%}
+.qt .ring{inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px)}
+.hot{color:#FF8A55 !important}
+
+/* home (M1, M9): a Plata copy, plain text keeps Plata's 15 (ADR-0019) */
+.layer[data-screen="home"]{font-size:15px}
+.prof{display:flex;align-items:center;gap:14px;margin:16px 4px 16px}
+.ava{width:52px;height:52px;border-radius:26px;background:linear-gradient(150deg,#B7896B,#6E4A36);color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center;letter-spacing:-.01em}
+.prof b{display:flex;align-items:center;gap:6px;font-size:18px;letter-spacing:-.01em}
+.prof b i{width:16px;height:16px;border-radius:8px;background:linear-gradient(135deg,#FF5B8A,#FF8A2F)}
+.prof .dd{margin-left:auto;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.7) !important;display:grid;place-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.span2{grid-column:1/-1}
+.wg{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:26px;padding:16px 18px;box-shadow:0 8px 24px -16px rgba(20,22,30,.3);display:flex;flex-direction:column;gap:2px;min-height:100px;width:100%}
+.enter .grid2>*{animation:fadeUp .45s var(--ease) both}
+.enter .grid2>*:nth-child(2){animation-delay:.04s}.enter .grid2>*:nth-child(3){animation-delay:.08s}.enter .grid2>*:nth-child(4){animation-delay:.12s}
+.wg .big{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.cbk{font-size:20px;font-weight:700;background:linear-gradient(90deg,#FF5B1A,#C13BE0);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+.dots{display:flex;gap:6px;margin-top:8px;color:#3a3d42}
+.dots i{width:15px;height:15px;border-radius:8px;border:1.5px solid currentColor}
+.wg-cash{flex-direction:row;align-items:center;gap:12px;min-height:92px;background:#fff;box-shadow:0 14px 30px -18px rgba(20,22,30,.35)}
+.wg-cash .tx{flex:1;min-width:0}
+.wg-cash b{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;letter-spacing:-.01em}
+.wg-cash .sub{display:block;font-size:15px;margin-top:3px}
+.new{font-style:normal;font-size:13px;font-weight:700;letter-spacing:0;color:#fff;background:var(--or);border-radius:9px;padding:2px 8px}
+.wg-tk{grid-column:1/-1;border-radius:26px;padding:16px 18px;background:radial-gradient(120% 160% at 88% 0%,#7a3a1e 0%,#2b2423 46%,#151416 82%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;box-shadow:0 14px 30px -16px rgba(255,61,23,.6);width:100%;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.wg-tk .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.wg-tk b{font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-tk .sub{font-size:15px;color:rgba(255,255,255,.7)}
+.wg-tk.pend{grid-template-columns:44px minmax(0,1fr) auto}
+.wg-tk.stack{margin-bottom:6px;box-shadow:0 8px 0 -4px #4a4243,0 20px 30px -16px rgba(255,61,23,.6)}
+.wg-tk .go{background:#fff;color:var(--ink);border-radius:16px;padding:7px 11px;font-weight:600;font-size:13px;white-space:nowrap}
+.wg-tk .t{color:rgba(255,255,255,.85);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.wg-tk.await{animation:pulseW 1.2s ease-in-out infinite}
+@keyframes pulseW{50%{box-shadow:0 0 0 6px rgba(255,91,26,.35)}}
+.orb{width:44px;height:44px;border-radius:22px;background:radial-gradient(circle at 35% 35%,#FFB36B,#E8455F 55%,#7A3BE0);flex:none;animation:orb 8s linear infinite}
+@keyframes orb{to{filter:hue-rotate(360deg)}}
+.acc{margin-top:12px;display:flex;flex-direction:column;gap:2px;width:100%}
+.enter .acc{animation:fadeUp .45s .16s var(--ease) both}
+.acc .amt{font-size:20px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.acc .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.acc .acc-st{justify-content:flex-start;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--or);font-size:15px;font-weight:600}
+.acc .earn{font-size:15px;color:#10A44A}
+.chip-card{width:30px;height:20px;border-radius:5px;background:#1F2023;margin-left:auto}
+.tabbar{position:absolute;left:14px;right:84px;bottom:22px;height:66px;border-radius:33px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px -14px rgba(0,0,0,.3);display:flex;justify-content:space-around;align-items:center;z-index:10}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#3a3d42;font-weight:500;padding:6px 10px !important;border-radius:22px}
+.tabbar button.on{color:var(--or);background:rgba(18,20,22,.06)}
+.tabbar .inv{font-weight:700;font-size:15px;height:22px}
+.chatb{position:absolute;right:14px;bottom:22px;width:62px;height:66px;border-radius:33px;background:rgba(255,255,255,.88) !important;display:grid !important;place-items:center;z-index:10;box-shadow:0 10px 30px -14px rgba(0,0,0,.3)}
+
+/* hub (M2) */
+.hub-map{position:relative;margin:-56px -16px 0;height:480px;overflow:hidden;background:#ECEBE7}
+.hub-map>svg,.atm-map>svg{position:absolute;inset:0;width:100%;height:100%}
+.hub-top{position:absolute;left:16px;right:16px;top:56px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.enter .hub-top{animation:fadeUp .4s .1s var(--ease) both}
+.hub-s{display:flex;gap:10px;align-items:center}
+.search{letter-spacing:-.01em;flex:1;display:flex !important;gap:10px;align-items:center;background:#fff !important;border-radius:22px;padding:12px 14px !important;color:#8B9096 !important;box-shadow:0 6px 20px -10px rgba(0,0,0,.25)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#fff !important;border-radius:14px;padding:8px 13px !important;font-size:13px;font-weight:500;box-shadow:0 4px 12px -8px rgba(0,0,0,.3);transition:background .2s,color .2s}
+.chip.on{background:var(--ink) !important;color:#fff !important}
+.loc-btn{position:absolute;right:16px;bottom:52px;width:44px;height:44px;border-radius:22px;background:#fff !important;display:grid !important;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);z-index:2}
+.enter .pin-in{transform-box:fill-box;transform-origin:50% 100%;animation:pinUp .45s var(--d) var(--ease) both}
+@keyframes pinUp{from{transform:scale(.6);opacity:0}}
+.me-pulse{transform-box:fill-box;transform-origin:center;animation:mePulse 2.2s ease-out infinite}
+@keyframes mePulse{from{transform:scale(.5);opacity:.5}to{transform:scale(1.6);opacity:0}}
+.pin{cursor:pointer}
+.pin.dim{opacity:.5;filter:grayscale(1)}
+.pin:focus{outline:none}
+.pin:focus-visible .tile-r{stroke:var(--ink);stroke-width:3}
+.hsheet{position:relative;margin:-34px -16px 0;background:#fff;border-radius:30px 30px 0 0;padding:10px 18px 12px;min-height:360px;box-shadow:0 -10px 30px -18px rgba(0,0,0,.3);z-index:3}
+.enter .hsheet{animation:sheetRise .6s .05s var(--ease) both}
+@keyframes sheetRise{from{transform:translateY(120px)}}
+.grab{width:40px;height:5px;border-radius:3px;background:#D0D2D6;margin:0 auto 10px}
+.hsheet h2,.lst-h{font-size:20px;margin:0;letter-spacing:-.01em}
+.hub-map.short{height:300px}
+.hsheet.qrs h2{text-align:center;margin-bottom:12px}
+.qcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.qcar::-webkit-scrollbar{display:none}
+.qcard{flex:none;width:82%;scroll-snap-align:start;border-radius:24px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;column-gap:12px;text-align:left;min-height:150px;color:#fff;background:linear-gradient(150deg,#3a3a3e,#121214)}
+.qcard.qc-credito{background:linear-gradient(150deg,#F3DCA8,#C99A4B);color:var(--ink)}
+.qcard.qc-ahorro{background:linear-gradient(150deg,#ECEDF0,#A9ADB3);color:var(--ink)}
+.qc-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;grid-column:1}
+.qc-h .lg{width:28px;height:28px;border-radius:50%;font-size:5px}
+.qc-a{grid-column:1;align-self:end;font-size:28px;letter-spacing:-.02em}
+.qcard .t{grid-column:1;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.8}
+.qc-f{grid-column:1;font-size:13px;opacity:.7}
+.qcard .qt{grid-column:2;grid-row:1/-1;align-self:center}
+.qc-credito .qt,.qc-ahorro .qt{background:rgba(18,20,22,.82);border-color:transparent}
+.qdots{display:flex;justify-content:center;gap:5px;margin:10px 0 2px}
+.qdots i{width:6px;height:6px;border-radius:3px;background:#D0D2D6}
+.qdots i.on{width:16px;background:var(--ink)}
+.sub2{margin:2px 0 8px;color:var(--mute);font-size:13px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.hrow+.hrow{border-top:1px solid var(--line)}
+.hmain{display:grid !important;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0 !important;width:100%}
+.tile{width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#FF8A45,#FF3D17);display:grid;place-items:center;color:#fff}
+.hmain b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.hmain .m{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0 5px}
+.hmain .why{display:block;font-size:13px;color:#9A6200;margin-top:4px}
+.hrow.dim .tile{filter:grayscale(1);opacity:.5}
+.hrow.dim b,.hrow.dim .m{color:#9A9EA4}
+.rt{background:var(--or) !important;color:#fff !important;border-radius:12px;padding:8px 12px !important;font-weight:600;font-size:13px;display:flex !important;gap:6px;align-items:center}
+.lst{background:#fff;border-radius:24px;padding:4px 16px;margin-top:14px}
+.enter .lst .hrow{animation:fadeUp .45s calc(var(--i)*70ms + .1s) var(--ease) both}
+
+/* atm card (M3) */
+.atm-map{position:relative;margin:-56px -16px 0;height:330px;overflow:hidden;background:#ECEBE7}
+.float-back{position:absolute !important;left:16px;top:56px;z-index:3}
+.enter .drop{transform-box:fill-box;transform-origin:50% 50%;animation:pinUp .45s .15s var(--ease) both}
+.atm-sheet{position:relative;margin:-30px -16px 0;background:#fff;border-radius:30px 30px 0 0;padding:22px 18px 16px;min-height:470px;z-index:2}
+.enter .atm-sheet{animation:sheetRise .55s var(--ease) both}
+.atm-sheet h2{font-size:28px;margin:0;letter-spacing:-.02em}
+.addr{color:var(--mute);font-size:17px;margin-top:2px;letter-spacing:-.01em}
+.chips2{display:flex;gap:6px;margin:12px 0 14px;flex-wrap:wrap}
+.info{background:var(--app);border-radius:20px;padding:14px 16px}
+.info b{font-size:17px;letter-spacing:-.01em}
+.busy{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #E3E4E8;margin-top:12px;padding-top:12px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:30px;width:110px}
+.bars i{flex:1;background:#D9DADF;border-radius:2px;transform-origin:bottom}
+.enter .bars i{animation:barUp .5s calc(var(--i)*35ms + .25s) var(--ease) both}
+@keyframes barUp{from{transform:scaleY(0)}}
+.bars i.n{background:var(--or)}
+
+/* amount (M6, M7) */
+.atm-chip{display:inline-block;background:#fff;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.from{display:inline-flex !important;gap:6px;align-items:center;background:#fff !important;border-radius:16px;padding:9px 14px !important;font-size:17px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);letter-spacing:-.01em}
+.amt-d{font-size:60px;font-weight:700;letter-spacing:-.03em;text-align:center;margin:10px 0 8px;font-variant-numeric:tabular-nums;line-height:1.05}
+.amt-d.ph0{color:#C5C7CC}
+.amt-d.err{color:#E5383B;animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.amt-h{text-align:center;font-size:13px;color:#8B9096;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}
+.amt-h.err{color:#E5383B;font-weight:600}
+.amt-x{font-size:13px;color:#A0A4AA}
+.amt-sub{font-weight:500}
+.fixes{display:flex;gap:8px;justify-content:center}
+.fixes button{background:#fff !important;border-radius:12px;padding:7px 12px !important;font-size:13px;font-weight:600;color:var(--ink)}
+.qchips{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}
+.qchips button{background:#fff !important;border-radius:16px;padding:9px 12px !important;font-weight:600;font-size:13px;transition:transform .12s,background .2s,color .2s}
+.qchips button.sel{background:var(--ink) !important;color:#fff}
+.qchips button:not(:disabled):active{transform:scale(.94)}
+.qchips button:disabled{color:#C5C7CC;cursor:not-allowed}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.kp button{height:50px;border-radius:16px;font-size:28px;font-weight:400;text-align:center !important;display:grid !important;place-items:center;transition:background .12s,transform .12s;letter-spacing:-.02em}
+.kp button:active{background:#E2E3E7 !important;transform:scale(.95)}
+
+/* overlays */
+.fid{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);z-index:60;animation:appear .15s both}
+.fid-b{width:150px;height:150px;border-radius:36px;background:rgba(30,30,32,.94);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#fff;animation:appear .2s both}
+.fid svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fid .scan{animation:fidScan .65s ease-in-out}
+@keyframes fidScan{0%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.fid.ok .fid-b{color:#34C759}
+.fid.ok path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .25s forwards}
+.fid.f1 .fid-b{animation:pop .3s var(--ease-over) both}
+.fid.f1.rm .fid-b{animation:appear .15s both !important}
+.fid.f1.rm path{animation:none;stroke-dashoffset:0}
+.toast{position:absolute;left:14px;right:14px;bottom:110px;background:rgba(18,20,22,.95);color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13px;z-index:55;animation:toastIn .3s var(--ease);font-family:var(--font-app)}
+.toast .ac{margin-left:auto;font-weight:700;color:#FF8A55 !important;white-space:nowrap}
+@keyframes toastIn{from{transform:translateY(24px);opacity:0}}
+.push{position:absolute;left:8px;right:8px;top:52px;border-radius:24px;padding:12px 14px !important;background:rgba(245,245,247,.95) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink) !important;display:grid !important;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;z-index:58;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);animation:pushIn .45s var(--ease);font-family:var(--font-app)}
+@keyframes pushIn{from{transform:translateY(-130px)}}
+.push .pl{width:38px;height:38px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.push small{display:block;color:var(--mute);font-size:13px}
+.push b{display:block;font-size:15px}
+.push .bd{display:block;font-size:15px}
+.shot-flash{position:absolute;inset:0;background:#fff;z-index:70;animation:flash .35s forwards}
+@keyframes flash{to{opacity:0}}
+.shot-thumb{position:absolute;left:14px;bottom:170px;width:92px;height:196px;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden;z-index:65;background:#1a1414;animation:thumbIn .4s cubic-bezier(.3,1.3,.5,1)}
+.shot-thumb.lt{background:var(--app)}
+.shot-thumb.lk{background:linear-gradient(#FF7A2F,#7a2a0e)}
+@keyframes thumbIn{from{transform:scale(3.6) translate(40px,40px);opacity:.3}}
+.shot-thumb .plq{position:absolute;left:12px;right:12px;top:66px;height:62px;border-radius:8px;background:#3a3434;color:#bbb;font-size:8px;display:grid;place-items:center;text-align:center;padding:4px}
+.shot-thumb .plq.qr{background:#fff;padding:5px}
+.shot-thumb .plq.qr svg{width:100%;height:100%}
+.shot-thumb .amt{position:absolute;left:0;right:0;top:36px;text-align:center;color:#fff;font-weight:700;font-size:14px}
+
+/* ticket (M8) */
+.tk-top{display:flex;justify-content:space-between;margin-top:4px}
+.tk-top .help{height:40px;padding:0 14px !important;border-radius:20px;background:rgba(255,255,255,.14) !important;color:#fff;font-weight:600;font-size:13px}
+.tk-h{text-align:center;margin:6px 0 14px}
+.tk-h h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.tk-h p{margin:4px 0 0;color:rgba(255,255,255,.68);font-size:17px;letter-spacing:-.01em}
+.tk{background:linear-gradient(#27272b,#1b1b1e);border:1px solid rgba(255,255,255,.08);border-radius:30px;padding:18px 18px 14px;position:relative}
+.enter .tk{animation:fadeUp .35s var(--ease) both}
+.tk-amt{text-align:center;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.tk-from{text-align:center;color:rgba(255,255,255,.62);font-size:13px;margin-top:6px}
+.qr-w{position:relative;width:200px;height:200px;margin:24px auto 24px}
+.qr-w>.ring{inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px)}
+.qr-box{width:100%;height:100%;border-radius:22px;background:linear-gradient(160deg,#3a3a3f,#232326);border:1px solid rgba(255,255,255,.1);padding:13px;position:relative}
+.qr-box svg path{fill:#E6E6EA}
+.qr-box svg{display:block;width:100%;height:100%}
+.qr-box.blur{filter:blur(9px)}
+.qr-box.dim{opacity:.16}
+.qr-box.fresh{animation:unblur .45s ease-out both}
+@keyframes unblur{from{filter:blur(9px)}}
+.qr-box.dimming{animation:dimDown .5s ease-out both}
+@keyframes dimDown{from{opacity:1}}
+.qr-over{position:absolute !important;inset:0;display:grid !important;place-items:center;text-align:center !important;padding:24px !important;color:#fff}
+.qr-over>div{animation:fadeUp .35s var(--ease) both}
+.qr-over .btn{height:46px;font-size:17px;width:auto;padding:0 16px;letter-spacing:-.01em}
+.qr-over p{margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.9)}
+.qr-over .ph-g{color:var(--or2);animation:phP 1.4s ease-in-out infinite;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px}
+@keyframes phP{50%{box-shadow:0 0 0 12px rgba(255,91,26,.14)}}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--or2);animation:sp .8s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tear{position:relative;margin:0 -18px 16px;padding:0 24px;height:16px;display:flex;align-items:center}
+.tear:before,.tear:after{content:"";position:absolute;top:-3px;width:22px;height:22px;border-radius:11px;background:#121010}
+.tear:before{left:-11px}.tear:after{right:-11px}
+.tear i{flex:1;border-top:1.5px dashed rgba(255,255,255,.22)}
+.tk-v .ovl{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tk-vr{display:flex;align-items:center;gap:14px;margin-top:4px}
+.tk-vr b{font-size:28px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.tk-lock{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85)}
+.tk-lock .ic{color:var(--or2);flex:none}
+.tk-warn{max-width:220px;font-size:13px;color:rgba(255,255,255,.62);margin:10px 0 0}
+.tk-note{margin:16px 6px 0;font-size:13px;color:rgba(255,255,255,.75)}
+
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--app);color:var(--ink);border-radius:44px 44px 0 0;padding:24px 16px 30px;display:flex;flex-direction:column;gap:12px;max-height:94%;overflow-y:auto;scrollbar-width:none}
+.sheet-host.in .scrim{animation:appear .25s both}
+.sheet-host.in .sheet,.sheet-host.swap .sheet{animation:sheetUp .45s var(--ease) both}
+.sheet-host.out .scrim{animation:fadeOut .25s forwards}
+.sheet-host.out .sheet{animation:sheetDown .3s var(--ease) forwards}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+@keyframes sheetDown{to{transform:translateY(100%)}}
+@keyframes fadeOut{to{opacity:0}}
+.sheet h3{margin:0;font-size:20px;text-align:center;letter-spacing:-.01em}
+.sheet .h3{font-size:28px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.sheet .lead{margin:0;text-align:center;color:#4a4e54;font-size:17px;text-wrap:balance;letter-spacing:-.01em}
+.sheet .big-a{font-size:52px;font-weight:700;letter-spacing:-.03em;text-align:center;line-height:1}
+.sheet.center-s{align-items:center;text-align:center;gap:8px}
+.sheet.center-s .rows,.sheet.center-s .btn{width:100%}
+.sheet .fine{margin:2px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.grp{background:#fff;border-radius:24px;padding:4px 0}
+.grp-l{font-size:13px;letter-spacing:.06em;font-weight:600;color:var(--mute);margin:6px 8px -4px}
+.sheet-host.in .grp,.sheet-host.in .rows{animation:fadeUp .4s .15s var(--ease) both}
+.acc-r{display:grid !important;grid-template-columns:40px minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:11px 14px !important;width:100%;transition:background .15s}
+.acc-r:not(:disabled):active{background:var(--app) !important}
+.acc-r+.acc-r{border-top:1px solid var(--line)}
+.acc-r b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.acc-r .v{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-r .chv{color:#B9BCC2}
+.acc-r:disabled{cursor:not-allowed;grid-template-columns:40px minmax(0,1fr)}
+.acc-r:disabled>*{opacity:.5}
+.lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:7.5px;font-weight:800;letter-spacing:.14em;color:#fff}
+.lg.dk{background:linear-gradient(160deg,#3a3a3e,#121214)}
+.lg.or{background:linear-gradient(160deg,#FF8A45,#FF3D17)}
+.lg.wm{background:#8EC1F2;color:#FFD34D}
+.lg.pr{background:#FFC7A8;color:#fff}
+.pct{width:64px;height:64px;border-radius:32px;background:#FFE3D4;color:#E2491A;display:grid;place-items:center;font-size:28px;font-weight:700;margin:0 auto;letter-spacing:-.02em}
+.sheet-host.in .pct,.sheet-host.swap .pct{animation:appear .3s .1s both}
+.rows{background:#fff;border-radius:24px;padding:4px 16px}
+.rows>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:17px;letter-spacing:-.01em}
+.rows>div+div{border-top:1px solid var(--line)}
+.rows span:first-child{color:var(--mute)}
+.rows span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rows>div.tot span{color:var(--ink);font-weight:700}
+.wn{color:#E5383B !important;font-weight:600;text-align:center !important;padding:8px !important;font-size:17px;width:100%;letter-spacing:-.01em}
+.steps{display:flex;flex-direction:column;gap:10px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px}
+.sheet-host.in .steps div{animation:fadeUp .4s calc(var(--i)*80ms + .2s) var(--ease) both}
+.steps i{letter-spacing:-.01em;width:36px;height:36px;border-radius:12px;background:#FFE6DA;color:#C23F0A;display:grid;place-items:center;font-style:normal;font-weight:700}
+.steps b{display:block}
+.steps span{font-size:13px;color:var(--mute)}
+.at{font-size:17px;letter-spacing:-.01em}
+
+/* lock screen (M10) */
+.lock{position:absolute;inset:0;background:linear-gradient(170deg,#FF8A3C 0%,#E2531C 38%,#9b3014 66%,#3a1418 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:58px 12px 26px;cursor:pointer;text-align:center}
+.lock-host.in .lock{animation:lockIn .45s ease-out both}
+@keyframes lockIn{from{opacity:0;filter:brightness(0)}}
+.lock-host.out .lock{animation:unlockUp .45s var(--ease) forwards}
+@keyframes unlockUp{to{transform:translateY(-100%)}}
+.lock:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.lock .lk-ic{opacity:.9;margin-bottom:6px}
+.lock .d{font-size:18px;font-weight:600;opacity:.9;letter-spacing:-.01em}
+.lock .t{font-size:92px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.la{margin-top:24px;width:100%;background:linear-gradient(100deg,rgba(18,18,20,.85) 40%,rgba(255,122,47,.75));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,138,85,.45);border-radius:28px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left}
+.lock-host.in .la{animation:fadeUp .5s .25s var(--ease) both}
+.la .s2{display:block;font-size:13px;color:rgba(255,255,255,.65)}
+.la b{display:block;font-size:17px;letter-spacing:-.01em}
+.la .qt{justify-self:end}
+.la-f{font-size:13px;color:rgba(255,255,255,.75)}
+.la-t{font-size:13px;color:rgba(255,255,255,.85);text-align:right}
+.lk-b{width:100%;display:flex;justify-content:space-between;padding:22px 26px 0}
+.lk-b span{width:50px;height:50px;border-radius:25px;background:rgba(0,0,0,.22);display:grid;place-items:center}
+.lock .u{font-size:13px;opacity:.75;margin-top:10px;animation:hintUp 2s ease-in-out infinite}
+@keyframes hintUp{50%{transform:translateY(-4px);opacity:1}}
+
+/* result screens */
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.vcenter{min-height:620px;justify-content:center}
+.big-ic{width:84px;height:84px;border-radius:30px;display:grid;place-items:center;margin:26px 0 8px;position:relative}
+.big-ic.bad{background:#FBE1E1;color:#E5383B}
+.big-ic.or{background:#FFE6DA;color:var(--or)}
+.big-ic.dk{background:rgba(255,255,255,.1);color:var(--or2)}
+.big-ic svg{width:40px;height:40px}
+.enter .pop{animation:fadeUp .4s var(--ease) both}
+.enter .center>h2,.enter .center>p{animation:fadeUp .45s .2s var(--ease) both}
+.h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+/* success (M14) */
+.succ-bg{position:absolute;left:-16px;right:-16px;top:-56px;height:360px;background:radial-gradient(70% 60% at 50% 18%,#FFD7BF,rgba(255,215,191,0) 72%);pointer-events:none}
+.succ-hero{position:relative;height:170px;display:grid;place-items:center;margin-top:6px}
+.succ-hero i{position:absolute;width:112px;height:64px;border-radius:10px;box-shadow:0 10px 20px -12px rgba(0,0,0,.25)}
+.succ-hero .b1{background:linear-gradient(135deg,#FFC2A0,#FF9A66);left:calc(50% - 112px);top:34px;transform:rotate(-14deg)}
+.succ-hero .b2{background:linear-gradient(135deg,#F3DFAA,#D7B46A);left:calc(50% - 8px);top:18px;transform:rotate(-8deg)}
+.enter .succ-hero i{animation:appear .4s .15s both}
+.big-check{width:96px;height:96px;border-radius:50%;background:linear-gradient(160deg,#FF8A45,#FF3D17);color:#fff;display:grid;place-items:center;box-shadow:0 18px 30px -12px #FF3D17;position:relative;z-index:1}
+.big-check svg{width:44px;height:44px;stroke-width:3}
+.enter .big-check{animation:fadeUp .4s var(--ease) both}
+.enter .big-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .35s .3s ease-out forwards}
+.succ .rows{margin-top:16px}
+.enter .succ .rows>div{animation:fadeUp .4s calc(var(--i)*60ms + .3s) var(--ease) both}
+.succ .lnk-o{margin-top:8px}
+.another{display:flex !important;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:12px;padding:12px 14px !important;border-radius:16px;background:#fff !important;font-size:15px;font-weight:600;text-align:left}
+.rate{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding:0 4px}
+.stars{display:flex}
+.stars button{padding:6px !important}
+.stars button{color:#DCDDE2;transition:color .2s,transform .2s}
+.stars button.on{color:var(--or)}
+.stars svg{width:32px;height:32px;fill:currentColor;stroke:none}
+.lnk-o{color:var(--or) !important;font-weight:600;font-size:17px;text-align:center !important;padding:6px !important;width:100%;letter-spacing:-.01em}
+.slot-ill{width:250px;height:150px;border-radius:22px;background:#1c1c1f;position:relative;margin:18px auto;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.slot-ill:before{content:"";position:absolute;left:30px;right:30px;top:72px;height:10px;border-radius:5px;background:#000;box-shadow:0 0 18px var(--or2);z-index:1}
+.slot-ill .out{position:absolute;left:0;right:0;top:0;height:72px;overflow:hidden}
+.slot-ill i{position:absolute;left:65px;width:120px;height:46px;border-radius:5px;background:#cfe3b8;border:1.5px solid #8fb36e;top:28px;transform:translateY(48px)}
+.slot-ill.on i{transform:translateY(0);animation:billOut var(--dur-object) var(--ease) both,wig 1.2s var(--dur-object) var(--ease) infinite}
+@keyframes billOut{from{transform:translateY(48px)}}
+/* status screens (M22–M25): hold released, checking, refund */
+.hold-l{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;padding:8px 14px;border-radius:14px;background:#E0F6E8;color:#0B7A34;font-weight:600;font-size:13px}
+.st-body{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.st-body .grp-l{margin:6px 8px 0}
+.rows.chk>div{justify-content:flex-start;align-items:center;gap:10px}
+.rows.chk svg{color:#10A44A}
+.rows.chk span{color:var(--ink) !important;font-weight:500 !important;text-align:left !important}
+.next{margin:0 8px;font-size:17px;color:#4a4e54;letter-spacing:-.01em}
+.net-pill{align-self:center;display:inline-flex;gap:6px;align-items:center;background:#FFF1D6;color:#8A5600;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600}
+.big-ic .spin{border-color:rgba(255,91,26,.2);border-top-color:var(--or)}
+.btn-x{background:#E5383B !important;color:#fff !important}
+.sheet .sh-x{position:absolute;right:16px;top:16px;width:36px;height:36px;box-shadow:none}
+.hold-n{margin:0 0 2px;font-size:13px;color:var(--mute);text-align:center}
+/* control center: airplane mode is the only network switch in the prototype */
+.sb-hit{position:absolute;top:6px;right:18px;width:110px;height:44px;z-index:66;border-radius:22px}
+.cc{position:absolute;inset:0;z-index:67}
+.cc[hidden]{display:none}
+.cc .scrim{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:appear .2s both}
+.cc-p{position:absolute;top:56px;right:16px;width:200px;padding:14px;border-radius:30px;background:rgba(40,40,44,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-items:center;color:#fff;animation:fadeUp .25s var(--ease) both}
+.cc-p button,.cc-p span.t{width:62px;height:62px;border-radius:31px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.cc-p button[aria-pressed="true"]{background:#FF9500}
+.cc-p span.t.on{background:#34C759}
+.cc-p span.t.on.wf{background:#0A84FF}
+.cc-p small{grid-column:1/-1;font-size:13px;color:rgba(255,255,255,.8);text-align:center}
+/* account (M12) */
+.bal{text-align:center;margin:4px 0 14px}
+.bal .big{font-size:44px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.enter .bal{animation:fadeUp .4s var(--ease) both}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.acts2 button{background:#fff !important;border-radius:24px;height:84px;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;text-align:center !important}
+.acts2 .ic{width:24px;height:24px}
+.res-card{width:100%;border-radius:24px;padding:16px 18px !important;background:linear-gradient(100deg,#1d1d20 30%,#3b3e48 62%,#ff7a2f 100%) !important;color:#fff !important;display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;text-align:left}
+.res-card .rc-v{display:flex;align-items:baseline;gap:12px}
+.res-card .s2{display:block;font-size:13px;color:rgba(255,255,255,.65)}
+.res-card b{font-size:20px;letter-spacing:-.01em}
+.res-card .rc-r{font-size:13px;color:rgba(255,255,255,.85);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.enter .res-card{animation:fadeUp .4s .1s var(--ease) both}
+.sec-h{font-size:20px;margin:22px 4px 10px;letter-spacing:-.01em}
+.hist{background:#fff;border-radius:24px;padding:4px 16px}
+.hist>div,.ip-row>span{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;align-items:center}
+.hist>div+div{border-top:1px solid var(--line)}
+.hist .hi{width:40px;height:40px;border-radius:20px;background:#EEEFF2;display:grid;place-items:center;grid-row:1/3}
+.hist .hi.or{background:#FFE6DA;color:var(--or)}
+.hist b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.hist small{color:var(--mute);font-size:13px;grid-column:2}
+.hist .v{letter-spacing:-.01em;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:3}
+.hist .cd{width:40px;height:26px;border-radius:5px;background:#1F2023;grid-row:1/3}
+.hist .cd.or{background:var(--or)}
+.see-all{letter-spacing:-.01em;display:block;width:100%;margin:6px 0 14px;height:48px;border-radius:24px;background:#EEEFF2 !important;font-size:17px;font-weight:600;text-align:center !important}
+button.ip-row{width:100%;margin-top:10px;background:#fff !important;border-radius:24px;padding:4px 16px !important;text-align:left}
+.acc-cash{margin-top:22px}
+/* payments (M35) and its search (M26): copies of Plata keep Plata's sizes */
+.pay-h{display:flex;align-items:center;justify-content:space-between;margin:28px 4px 20px}
+.pay-h h1{margin:0;font-size:34px;letter-spacing:-.02em}
+.psec{display:block;width:100%;background:#fff;border-radius:24px;padding:20px !important;margin-top:20px;text-align:left}
+.psec .ph2{display:flex;font-weight:700;justify-content:space-between;align-items:center;margin:0 0 20px;font-size:20px;letter-spacing:-.01em}
+.psec .ph2 .ic{color:var(--mute)}
+.ppl{display:grid;grid-template-columns:repeat(4,56px);justify-content:space-between;row-gap:20px}
+.ppl.left{justify-content:start;column-gap:20px}
+.ppl span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;text-align:center;line-height:1.25}
+.ppl i{width:56px;height:56px;border-radius:28px;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:700;color:#fff;background:#EEEFF2}
+.ppl i .ic{color:var(--ink)}
+.pay-cash{margin-top:20px}
+.ps-top{display:flex;align-items:center;gap:16px;margin:8px 0 20px}
+.ps-f{flex:1;display:flex;align-items:center;gap:8px;height:48px;border-radius:24px;background:#fff;padding:0 16px;box-shadow:0 4px 12px -6px rgba(0,0,0,.15);color:var(--mute)}
+.ps-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--ink)}
+.ps-f input::-webkit-search-cancel-button{display:none}
+.ps-x{color:var(--or) !important;font-size:17px;font-weight:600}
+.ps-l{margin:0 4px 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.ps-r{width:100%;display:grid !important;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 16px;align-items:center;background:#fff !important;border-radius:24px;padding:20px !important;margin-bottom:24px;text-align:left}
+.ps-r .tile-o{grid-row:1/4}
+.ps-r b{font-size:17px}
+.ps-r small{grid-column:2;font-size:13px;color:var(--mute)}
+.ps-r .pill{grid-column:2;justify-self:start;margin-top:4px}
+.ps-r>.ic{grid-row:1/4;grid-column:3}
+.ps-none{margin:8px 4px;color:var(--mute);font-size:17px}
+.hist .v.or{color:var(--or)}
+.hist .v.gr{color:#10A44A}
+.enter .hist>div{animation:fadeUp .4s calc(var(--i)*60ms + .15s) var(--ease) both}
+
+/* birth of the ticket (F1–F5): bills gather while the server creates the QR (M19), then the real ticket prints */
+.birth{position:absolute;inset:0;z-index:62;overflow:hidden;animation:appear .18s both;font-family:var(--font-app);color:#fff}
+.birth .ph-scroll{overflow:hidden}
+.birth.wait .tk{clip-path:inset(100% 0 0 0)}
+.birth.wait .tk-top,.birth.wait .tk-h,.birth.wait .cta-bar{opacity:0}
+.birth.go .tk{animation:print .9s both}
+@keyframes print{0%{clip-path:inset(100% 0 0 0);transform:translateY(30px)}55%{clip-path:inset(0 0 0 0);transform:none}80%{clip-path:inset(0 0 0 0);transform:scale(1.03)}100%{clip-path:inset(0 0 0 0);transform:none}}
+.birth.go .qr-box{animation:appear .25s .4s both}
+.birth.go .qr-w>.ring .ra{animation:ringRun .5s .45s var(--ease) both}
+@keyframes ringRun{from{stroke-dasharray:0 1000}}
+.birth.go .qr-w>.ring .rh{animation:appear .15s .9s both}
+.birth.go .tk-top,.birth.go .tk-h,.birth.go .cta-bar{animation:appear .3s .6s both}
+.b-bills{position:absolute;left:50%;top:calc(var(--slot) - 210px);width:0;height:0}
+.b-bill{position:absolute;width:96px;height:46px;left:-48px;top:-23px;border-radius:6px;background:linear-gradient(135deg,#d7eac2,#a9c98a);border:1.5px solid #7fa35e;animation:bGather .45s calc(var(--i)*30ms) var(--ease) both}
+.b-bill:after{content:"200";position:absolute;right:6px;top:4px;font:700 11px var(--font-app);color:#4d6f33}
+@keyframes bGather{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}to{opacity:1;transform:translate(0,calc(var(--i)*-4px))}}
+.birth.go .b-bill{animation:bDrop .35s ease-in both}
+@keyframes bDrop{from{opacity:1;transform:translate(0,calc(var(--i)*-4px))}to{opacity:0;transform:translate(0,210px) scaleY(.15)}}
+.b-slot{position:absolute;left:50%;width:260px;margin-left:-130px;top:var(--slot);height:8px;margin-top:-4px;border-radius:4px;background:#000;opacity:0}
+.birth.go .b-slot{animation:bSlot .7s both}
+@keyframes bSlot{0%{opacity:0}20%{opacity:1;box-shadow:0 0 22px var(--or2)}75%{opacity:1}100%{opacity:0}}
+.b-cap{position:absolute;left:24px;right:24px;top:calc(var(--slot) - 172px);text-align:center;animation:appear .3s .3s both}
+.b-cap b{display:block;font-size:20px;color:#fff;letter-spacing:-.01em}
+.b-cap .b-amt{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.b-cap p{margin:6px auto 0;color:rgba(255,255,255,.78);font-size:17px;max-width:28ch;letter-spacing:-.01em}
+.b-cap .btn{width:auto;padding:0 24px;margin:16px auto 0;height:46px;font-size:17px;letter-spacing:-.01em}
+.b-cap .b-home{color:rgba(255,255,255,.8) !important;margin-top:6px}
+.birth.go .b-cap{display:none}
+.birth.rm,.birth.rm *{animation:none !important}
+.birth.rm{animation:appear .25s both !important}
+.birth.rm.go .b-bills{display:none}
+
+/* =================================================================
+   ATM
+   ================================================================= */
+.atm{width:380px;height:800px;border-radius:30px;background:linear-gradient(#232326,#121214);padding:14px;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);font-family:var(--font-atm);color:#fff}
+:where(.atm) button{border:0;background:none;padding:0;color:inherit}
+.atm-brand{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 6px;font-weight:800;letter-spacing:.24em;font-size:12px;color:var(--or2)}
+.atm-brand span{font-family:var(--mono);font-weight:500;letter-spacing:.04em;color:#8a8a90}
+.scr{height:600px;border-radius:20px;background:#000;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.scr-art{height:240px;flex:none;margin:10px 10px 0;border-radius:16px;background:radial-gradient(60% 70% at 70% 30%,#FF8A45 0%,#C2410C 35%,#3b1306 70%,#120805);background-size:140% 140%;position:relative;overflow:hidden;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 60%}}
+.scr-art:before,.scr-art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,200,170,.35);animation:orbit 18s linear infinite}
+.scr-art:before{width:300px;height:300px;right:-80px;top:-60px}
+.scr-art:after{width:180px;height:180px;right:-20px;top:0;animation-duration:12s;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.scr-art .w{position:absolute;left:18px;bottom:16px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.scr-art .w small{display:block;font-size:13px;font-weight:500;letter-spacing:0;opacity:.85;margin-top:6px}
+.scr-b{flex:1;display:flex;flex-direction:column;padding:4px 18px 18px;gap:10px;min-height:0}
+.scr-chips{display:flex;gap:6px;padding:12px 18px 0}
+.scr-b .scr-chips{padding:0}
+.scr-chips span{font-size:12px;font-weight:600;background:#1d1d20;border-radius:8px;padding:4px 8px}
+.scr-q{font-size:15px;font-weight:600;color:#c4c4c8}
+.abtn{height:56px;border-radius:16px;background:linear-gradient(#2a2a2e,#1e1e21) !important;border:1px solid rgba(255,255,255,.1) !important;font-weight:600;font-size:17px;display:flex !important;align-items:center;justify-content:center;gap:8px;width:100%;transition:transform .12s}
+/* A1: compact ATM glass under Withdraw (ADR-0014), no glow loop */
+.abtn.ol{align-self:flex-end;height:40px;width:auto;gap:6px;padding:0 12px !important;font-size:12px;background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.22) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.abtn:active{transform:scale(.97)}
+.a2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* operation zone under the fixed banner: amount, instruction and status read from arm's length */
+.scr-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 20px 18px;gap:10px;min-height:0}
+.scr.enter .scr-c>*,.scr.enter .scr-b>*{animation:fadeUp .4s calc(var(--k,0)*50ms) var(--ease) both}
+.scr-c h2{margin:0;font-size:26px;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+.scr-c p{margin:0;color:#E2E2E6;font-size:16px;line-height:1.35;max-width:30ch}
+.scr-c p.sm2{font-size:14px;color:#C4C4C9}
+.scr-c .am{font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.scr-c .lnk{color:#FFB58F;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:500}
+.scr-c .abtn{max-width:200px}
+.scr-c .abtn.sm{height:44px;width:auto;padding:0 18px !important;font-size:15px}
+.alt{display:flex;gap:12px;align-items:center;background:#1a1a1d;border-radius:16px;padding:12px 16px;text-align:left;min-width:230px}
+.alt .ai{width:40px;height:40px;border-radius:20px;background:var(--grad);display:grid;place-items:center;color:#fff}
+.alt b{display:block;font-size:15px}
+.alt small{color:#9a9aa0;font-size:13px}
+.wait{display:inline-flex;gap:6px;align-items:center;background:rgba(255,91,26,.22);color:#FFC4A6;border-radius:12px;padding:8px 14px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.arrows{color:var(--or2);animation:arrD 1s ease-in-out infinite}
+@keyframes arrD{50%{transform:translateY(8px)}}
+.count{position:relative;width:120px;height:70px}
+.count i{position:absolute;left:0;top:20px;width:120px;height:46px;border-radius:5px;background:#cfe3b8;border:1.5px solid #8fb36e;transform-origin:50% 100%;animation:flick .6s calc(var(--i)*120ms) ease-in-out infinite}
+@keyframes flick{0%{transform:none}40%{transform:translateY(-14px) rotateX(50deg);opacity:.6}100%{transform:none}}
+.atm-low{height:126px;margin-top:16px;display:grid;grid-template-columns:110px 1fr;gap:14px;padding:0 6px}
+.scanner{border-radius:16px;background:#0b0b0c !important;border:1px solid #2c2c30 !important;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#77777d !important;font-size:11.5px;font-family:var(--mono);letter-spacing:.06em;transition:color .3s,border-color .3s}
+.scanner .gl{width:62px;height:40px;border-radius:8px;background:#141416;border:1px solid #333;position:relative;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.scanner.on{color:#FFB58F !important;border-color:var(--or2) !important}
+.scanner.on .gl{border-color:var(--or2);box-shadow:0 0 18px rgba(255,122,47,.5)}
+.scanner.on .gl:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--or2);animation:scanL 1.2s ease-in-out infinite alternate}
+.scanner.hit .gl{animation:hit .5s ease-out}
+@keyframes hit{0%{box-shadow:0 0 0 0 var(--or2);background:var(--or2)}100%{box-shadow:0 0 30px 6px rgba(255,122,47,0);background:#141416}}
+@keyframes scanL{from{top:4px}to{top:34px}}
+.slot{border-radius:16px;background:#0b0b0c !important;border:1px solid #2c2c30 !important;position:relative;overflow:hidden;font-family:var(--mono);font-size:11.5px;color:#77777d !important;letter-spacing:.06em;display:flex !important;align-items:flex-end;justify-content:center;padding-bottom:10px !important;transition:border-color .3s}
+.slot:before{content:"";position:absolute;left:24px;right:24px;top:40px;height:10px;border-radius:5px;background:#000;border:1px solid #333;z-index:1}
+.slot.cash{border-color:var(--or2) !important;color:#FFB58F !important}
+.slot.cash:before{box-shadow:0 0 22px var(--or2);border-color:var(--or2)}
+.slot .bills{position:absolute;left:50%;top:6px;width:120px;margin-left:-60px;height:38px;border-radius:4px;background:#cfe3b8;border:1.5px solid #8fb36e;opacity:0;transform:translateY(40px);transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+.slot.cash .bills{opacity:1;transform:translateY(0);animation:wig 1.2s .8s ease-in-out infinite}
+.slot.taken .bills{opacity:0;transform:translateY(-60px);transition:transform .35s ease-in,opacity .35s}
+@keyframes wig{50%{transform:translateY(-3px)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.01ms !important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset=".5" stop-color="#FF7A2F"/><stop offset="1" stop-color="#FF3D17"/></linearGradient></defs></svg>
+<main class="stage">
+  <div class="dev" aria-label="Plata app on the customer's phone">
+    <div class="fit" data-w="426" data-h="886"><div class="fit-in">
+      <div class="phone" id="phone">
+        <button class="hw vol" data-act="hwShot" aria-label="Volume up: take a screenshot" title="Screenshot"></button>
+        <span class="hw vol2" aria-hidden="true"></span>
+        <button class="hw side" data-act="hwLock" aria-label="Side button: lock or wake the phone" title="Lock"></button>
+        <div class="ph" id="ph"><div class="lay" id="lay"></div><div class="sb" id="sb"></div><div class="sheet-host" id="sheetEl"></div><div class="lock-host" id="lockEl"></div></div>
+        <div class="ph-ov" id="phov"><button class="sb-hit" data-act="openCC" aria-label="Status bar: open Control Center"></button><div class="cc" id="cc" hidden></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="dev" aria-label="Plata ATM">
+    <div class="fit" data-w="380" data-h="800"><div class="fit-in">
+      <div class="atm" id="atmDev">
+        <div class="atm-brand">PLATA <span>PL-0412</span></div>
+        <div class="scr" id="scr"></div>
+        <div class="atm-low">
+          <button class="scanner" id="scanner" data-act="scan" aria-label="Hold the phone to the QR scanner"><span class="gl"></span>QR SCANNER</button>
+          <button class="slot" id="slot" data-act="takeCash" aria-label="Take the cash from the slot"><span class="bills"></span>CASH</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const HOUR=36e5, DAY=24*HOUR;
+const BASE=new Date(2026,9,22,10,10,0).getTime();
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE="cubic-bezier(.32,.72,0,1)";
+
+const I={
+  back:'<path d="M15 18l-6-6 6-6"/>', close:'<path d="M18 6L6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  face:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  wifioff:'<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4-2.5M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/>',
+  bill:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  home:'<path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',
+  pay:'<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',
+  invest:'<path d="M4 18l5-6 4 3 7-8"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  locate:'<path d="M3 11l18-8-8 18-2-8z"/>',
+  down:'<path d="M12 4v14M6 12l6 6 6-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6M17 17v3"/>',
+  bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  drop:'<path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/>',
+  flame:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-1.5-2-1.5-3C7 10 6 12.5 6 15a6 6 0 0 0 6 6z"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>',
+  toll:'<path d="M5 20L9 4h6l4 16M12 7v2M12 12v2M12 17v2"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  chevd:'<path d="M6 9l6 6 6-6"/>',
+  wifi:'<path d="M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><path d="M12 20h.01"/>',
+  cell:'<path d="M5 19v-3M10 19v-6M15 19V9M20 19V5"/>',
+  refund:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',
+  coins:'<ellipse cx="9" cy="7.5" rx="5" ry="2.5"/><path d="M4 7.5v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4"/><ellipse cx="15" cy="15" rx="5" ry="2.5"/><path d="M10 15v2.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V15"/>',
+  spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5"/>',
+  flash:'<path d="M9 2.5h6l-1 6h-4z"/><rect x="9.5" y="8.5" width="5" height="13" rx="1.5"/>',
+  camera:'<rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6.5l1.5-2h3l1.5 2"/>',
+  bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>'
+};
+const ic=(n,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+/* sample data: ATMs, limits, bills and timings are illustrative, not Plata facts */
+const ATMS={
+  polanco:{name:"Polanco",full:"Plata ATM · Polanco",nm:"Plata ATM Polanco",addr:"Av. Presidente Masaryk 123, Polanco",short:"Av. Presidente Masaryk 123",where:"Lobby of Torre Masaryk, street entrance",dist:"350 m",walk:"5 min walk",hours:"Open 24/7",open:true,busy:"Usually quiet now",busy2:"Busy after 18:00",id:"PL-0412",x:196,y:272,h24:true,small:true,st:"ok",max:5000},
+  antara:{name:"Antara",full:"Plata ATM · Antara",nm:"Plata ATM Antara",addr:"Ejército Nacional 843, Granada",short:"Ejército Nacional 843",where:"Mall entrance B, next to the pharmacy",dist:"1.2 km",walk:"15 min walk",hours:"Open until 22:00",open:true,busy:"Busy now",busy2:"Quieter after 20:00",id:"PL-0388",x:52,y:410,st:"lo"},
+  coyoacan:{name:"Oasis Coyoacán",full:"Plata ATM · Oasis Coyoacán",nm:"Plata ATM Oasis Coyoacán",addr:"Av. Universidad 1778, Coyoacán",short:"Av. Universidad 1778",where:"Parking level, gate 2",dist:"4.8 km",walk:"18 min by car",hours:"Mall hours",open:false,busy:"Closed now",busy2:"Opens at 8:00",id:"PL-0517",st:"off"}
+};
+const ORDER=["polanco","antara","coyoacan"];
+const STATUS={ok:"Cash available",lo:"Low on cash",off:"Opens at 8:00"};
+const ADV_FEE=230.84;
+const LIVE=["active","scanned","awaiting"];
+/* states where the app waits for the server and shows no QR (ADR-0008) */
+const PENDING={creating:"Creating your QR…",cancelling:"Cancelling…",checking:"Checking your withdrawal",refundPending:"Refund in progress"};
+
+let S, EP=0, kbd=false;
+function fresh(){
+  EP++;
+  S={phone:"home", stack:[], tr:null, sheet:null, locked:false, unlocked:false, busy:false, net:true, cc:false, reqShown:false,
+    atm:"idle", atmWhy:"", partial:false,
+    acc:{cuenta:{name:"Cuenta",bal:15104.57,res:0},credito:{name:"Crédito",bal:5289.39,res:0,adv:true},ahorro:{name:"Ahorro Flexible",bal:8483.91,res:0}},
+    limit:8000, t0:Date.now(), first:true,
+    draft:{acc:"cuenta",amount:"",atm:null,flow:"A"}, viewAtm:"polanco",
+    qrs:{}, cur:"cuenta", atmQ:null, viewAcc:"cuenta", session:null, take:null, filters:new Set(), stars:0, hist:[], q:""};
+  /* ADR-0016: one QR process per account; S.qr is the one the phone is showing */
+  Object.defineProperty(S,"qr",{get(){return S.qrs[S.cur]||null;},set(q){if(q){S.qrs[q.acc]=q;S.cur=q.acc;}else delete S.qrs[S.cur];}});
+}
+fresh();
+function later(fn,ms){const ep=EP;return setTimeout(()=>{if(ep===EP)fn();},ms);}
+
+const $=s=>document.querySelector(s);
+const money=(n,d)=>(n<0?"−":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d==null?(Number.isInteger(n)?0:2):d,maximumFractionDigits:2});
+const now=()=>Date.now();
+const clockOf=t=>new Date(BASE+(t-S.t0));
+const hhmm=d=>d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const dateTime=t=>{const d=clockOf(t);return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+hhmm(d);};
+const pad=n=>String(n).padStart(2,"0");
+const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);};
+const mss=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+pad(s%60);};
+const fee=k=>S.acc[k].adv?ADV_FEE:0;
+const holdOf=q=>q.amount+fee(q.acc);
+const cents=n=>money(n,Number.isInteger(n)?0:2);
+const avail=k=>S.acc[k].bal-S.acc[k].res;
+const maxByBal=k=>Math.max(0,Math.floor((avail(k)-fee(k))/100)*100);
+const amt=()=>parseInt(S.draft.amount||"0",10);
+/* helpers take a QR, possibly none; called without one they mean the QR on screen */
+const qa=a=>a.length?a[0]:S.qr;
+const left=(...a)=>{const q=qa(a);return q?q.created+DAY-now():0;};
+const lastHour=(...a)=>left(...a)<HOUR;
+/* QR tile and Live Activity count hours, the last hour in minutes (ADR-0014) */
+const hLeft=(...a)=>{const l=Math.max(0,left(...a));return l>=HOUR?Math.floor(l/HOUR)+"h left":Math.min(59,Math.ceil(l/60000))+"m left";};
+const live=(...a)=>{const q=qa(a);return !!(q&&LIVE.includes(q.state));};
+const held=(...a)=>{const q=qa(a);return !!(q&&(live(q)||q.state==="cancelling"));};
+const inFlight=(...a)=>{const q=qa(a);return !!(q&&(held(q)||PENDING[q.state]));};
+/* ADR-0016: Checking and Refund pending no longer hold the QR place */
+const holdsPlace=(...a)=>{const q=qa(a);return !!(q&&(held(q)||q.state==="creating"));};
+const ACCS=["cuenta","credito","ahorro"];
+/* the prototype keeps one process per account, Checking and Refund pending included (README → «Упрощения») */
+const freeAcc=()=>ACCS.find(k=>!inFlight(S.qrs[k]));
+/* ADR-0016: the QR that needs action comes first — a request at the ATM, then the nearest expiry */
+const byAction=(a,b)=>((b.state==="awaiting"&&S.net)-(a.state==="awaiting"&&S.net))||(live(b)-live(a))||a.created-b.created;
+const tickets=()=>Object.values(S.qrs).filter(q=>live(q)).sort(byAction);
+/* entry-points.md: Creating and Cancelling count in the stack and the list too */
+const places=()=>Object.values(S.qrs).filter(q=>holdsPlace(q)).sort(byAction);
+const firstBusy=()=>(tickets()[0]||Object.values(S.qrs).find(q=>inFlight(q))).acc;
+/* ADR-0016: the daily limit is shared, QRs that hold a place take their amount out of it */
+const limitHeld=k=>Object.values(S.qrs).filter(q=>q.acc!==k&&holdsPlace(q)).reduce((s,q)=>s+q.amount,0);
+const limLeft=k=>Math.max(0,S.limit-limitHeld(k));
+const maxCash=k=>Math.min(maxByBal(k),limLeft(k));
+const refundSum=q=>q.result.refund+(q.result.given?0:fee(q.acc));
+const validUntil=q=>"Valid until tomorrow, "+hhmm(clockOf(q.created+DAY));
+const released=q=>`Hold released · ${cents(holdOf(q))} is available again`;
+const haptic=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}};
+function bills(a){const p=[];if(a<=2000){const n2=Math.floor(a/200),n1=(a%200)/100;n2&&p.push(n2+" × $200");n1&&p.push(n1+" × $100");}else{const n5=Math.floor(a/500),r=a%500,n2=Math.floor(r/200),n1=(r%200)/100;n5&&p.push(n5+" × $500");n2&&p.push(n2+" × $200");n1&&p.push(n1+" × $100");}return p.join(" + ");}
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function qrSvg(seed){
+  const N=25,r=rng(seed),m=[];
+  for(let y=0;y<N;y++){m[y]=[];for(let x=0;x<N;x++)m[y][x]=r()<.48;}
+  const fin=(ox,oy)=>{for(let y=-1;y<8;y++)for(let x=-1;x<8;x++){const X=ox+x,Y=oy+y;if(X<0||Y<0||X>=N||Y>=N)continue;m[Y][X]=x>=0&&x<7&&y>=0&&y<7&&(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4));}};
+  fin(0,0);fin(N-7,0);fin(0,N-7);
+  for(let i=8;i<N-8;i++){m[6][i]=i%2===0;m[i][6]=i%2===0;}
+  for(let y=9;y<16;y++)for(let x=9;x<16;x++)m[y][x]=false;
+  let d="";for(let y=0;y<N;y++){let x=0;while(x<N){if(m[y][x]){const s=x;while(x<N&&m[y][x])x++;d+=`M${s} ${y}h${x-s}v1h-${x-s}z`;}else x++;}}
+  return `<svg viewBox="0 0 25 25" aria-label="QR code" role="img"><path d="${d}" fill="#121416"/><rect x="9.6" y="9.6" width="5.8" height="5.8" rx="1.4" fill="#FF5B1A"/><text x="12.5" y="14" text-anchor="middle" font-size="4.2" font-weight="800" fill="#fff" font-family="Inter,Arial">P</text></svg>`;
+}
+/* rounded-rect outline from 12 o'clock clockwise; the arc covers the time left, the head sits where it ends */
+function ringPt(w,h,r,t){
+  const k=Math.PI*r/2,seg=[w/2-r,k,h-2*r,k,w-2*r,k,h-2*r,k,w/2-r],P=seg.reduce((x,y)=>x+y,0);let d=t*P,i=0;
+  while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++;}
+  const arc=(cx,cy,a0)=>{const a=a0+d/r;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  return [()=>[w/2+d,0],()=>arc(w-r,r,-Math.PI/2),()=>[w,r+d],()=>arc(w-r,h-r,0),()=>[w-r-d,h],()=>arc(r,h-r,Math.PI/2),()=>[0,h-r-d],()=>arc(r,r,Math.PI),()=>[r+d,0]][i]();
+}
+const qOf=el=>el.dataset.k?S.qrs[el.dataset.k]:S.qr;
+function ringSet(svg){
+  const w=+svg.dataset.w,r=+svg.dataset.r,sp=Math.min(1,Math.max(0,1-left(qOf(svg))/DAY))*1000,[x,y]=ringPt(w,w,r,sp/1000);
+  const ra=svg.querySelector(".ra"),rh=svg.querySelector(".rh");ra.setAttribute("stroke-dasharray",`${1000-sp} 1000`);ra.setAttribute("stroke-dashoffset",-sp);rh.setAttribute("cx",x);rh.setAttribute("cy",y);
+}
+function ring(w,r,sw,q){
+  const p=`M${w/2} 0H${w-r}A${r} ${r} 0 0 1 ${w} ${r}V${w-r}A${r} ${r} 0 0 1 ${w-r} ${w}H${r}A${r} ${r} 0 0 1 0 ${w-r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+  const sp=Math.min(1,Math.max(0,1-left(q||S.qr)/DAY))*1000,[x,y]=ringPt(w,w,r,sp/1000);
+  return `<svg class="ring" viewBox="${-sw} ${-sw} ${w+2*sw} ${w+2*sw}" data-t="ring"${q?` data-k="${q.acc}"`:""} data-w="${w}" data-r="${r}" aria-hidden="true"><path class="rt" d="${p}" stroke-width="${sw}"/><path class="ra" d="${p}" pathLength="1000" stroke-width="${sw}" stroke-dasharray="${1000-sp} 1000" stroke-dashoffset="${-sp}"/><circle class="rh" r="${sw*1.2}" cx="${x}" cy="${y}"/></svg>`;
+}
+/* ADR-0017: the tile shows a decorative pattern, never the token */
+const DECO=(()=>{const N=21,r=rng(2117),m=[];for(let y=0;y<N;y++){m[y]=[];for(let x=0;x<N;x++)m[y][x]=r()<.5;}
+  const fin=(ox,oy)=>{for(let y=-1;y<8;y++)for(let x=-1;x<8;x++){const X=ox+x,Y=oy+y;if(X<0||Y<0||X>=N||Y>=N)continue;m[Y][X]=x>=0&&x<7&&y>=0&&y<7&&(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4));}};
+  fin(0,0);fin(N-7,0);fin(0,N-7);let d="";for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(m[y][x])d+=`M${x} ${y}h1v1h-1z`;
+  return `<svg class="deco" viewBox="0 0 21 21" aria-hidden="true"><path d="${d}" fill="#F2F2F4"/></svg>`;})();
+const qrTile=(size,q)=>`<span class="qt qt-${size}">${DECO}${ring(size==="m"?64:54,size==="m"?16:14,2.5,q)}</span>`;
+function altAtm(a){return ORDER.find(k=>k!=="polanco"&&canGive(k,a)[0]);}
+function canGive(k,a){const t=ATMS[k];if(t.st==="off")return[false,""];if((t.max&&a>t.max)||(t.st==="lo"&&a>500))return[false,"May not have "+money(a)];return[true,""];}
+
+/* ---------- phone screens ---------- */
+const DARK=new Set(["ticket","collect"]);
+const nav=(t,end)=>`<div class="nav"><button class="rb press" data-act="back" aria-label="Back">${ic("back")}</button><h1>${t||""}</h1>${end||"<span></span>"}</div>`;
+const P={};
+/* one Cash card for Home and Payments; in Payments Checking and Refund pending stay with the account (ADR-0013) */
+const timeLeft=q=>`<span class="t ${lastHour(q)?"hot":""}" data-t="hot" data-k="${q.acc}"><span data-t="qr" data-k="${q.acc}">${hms(left(q))}</span> left</span>`;
+/* Checking and Refund pending show in the Cash widget only while no QR holds it (entry-points.md) */
+const widgetStatus=pay=>places().length?null:Object.values(S.qrs).find(x=>PENDING[x.state]&&(!pay||holdsPlace(x)));
+function cashCard(pay){
+  const hp=places(),q=live(hp[0])?hp[0]:null,a=q?ATMS[q.atm||"polanco"]:null,ask=q&&q.state==="awaiting"&&S.net;
+  const pq=q?null:hp[0]||widgetStatus(pay);
+  /* M36: two or three QRs fold into one stack card, its tap opens the list in Cash hub */
+  if(hp.length>1){const f=hp[0];return `<button class="wg-tk stack press ${ask?"await":""}" data-act="openHub">
+      <span class="tx"><b>${hp.length} withdrawal QRs · ${money(hp.reduce((s,x)=>s+x.amount,0))}</b><span class="sub">${ask?"Confirm at the ATM":q?`${S.acc[q.acc].name} QR expires first`:PENDING[f.state]}</span>${q?timeLeft(q):""}</span>
+      ${q?qrTile("m",q):""}</button>`;}
+  return q?`<button class="wg-tk press ${ask?"await":""}" data-act="openTicket" data-arg="${q.acc}">
+      <span class="tx"><b>${ask?"Confirm at the ATM":"Withdrawal QR"} · ${money(q.amount)}</b><span class="sub">${a.nm}</span>${timeLeft(q)}</span>
+      ${qrTile("m",q)}</button>`
+    :pq?`<button class="wg-tk pend press" data-act="openStatus" data-arg="${pq.acc}">
+      <span class="tile-o sm">${ic(pq.state==="refundPending"?"refund":"clock")}</span>
+      <span class="tx"><b>${PENDING[pq.state]}</b><span class="sub">${money(pq.amount)} · ${ATMS[pq.atm||"polanco"].nm}</span></span>
+      <span class="go">Details</span></button>`
+    :`<button class="wg wg-cash span2 press" data-act="openHub">
+      <span class="tx"><b>Cash QR withdrawal ${S.first?'<em class="new">New</em>':""}</b><span class="sub">Plata ATM · 350 m · Polanco</span></span>
+      <span class="tile-o">${ic("bill")}</span></button>`;
+}
+/* a status that isn't in the Cash widget sits in its account's Home card; Ahorro Flexible has none and uses Cuenta's */
+function accStatus(k){
+  const w=widgetStatus(false),own=x=>x&&x!==w&&(x.state==="checking"||x.state==="refundPending")?x:null;
+  if(k==="cuenta"){const a=own(S.qrs.ahorro),c=own(S.qrs.cuenta);if(c||a)return{q:c||a,t:c?PENDING[c.state]:`${S.acc.ahorro.name} · ${PENDING[a.state]}`};}
+  const q=own(S.qrs[k]);return q?{q,t:PENDING[q.state]}:null;
+}
+const accCard=(k,act,inner)=>{const st=accStatus(k);
+  return `<button class="card acc press" ${st?`data-act="openStatus" data-arg="${st.q.acc}"`:`data-act="${act}"`}>${inner}${st?`<span class="row acc-st">${ic(st.q.state==="refundPending"?"refund":"clock","s")}<span>${st.t}</span></span>`:""}</button>`;};
+P.home=()=>{
+  const cash=cashCard(false),res=(k,label)=>S.acc[k].res?`${S.acc[k].name} · ${money(S.acc[k].res)} reserved`:label;
+  return `<div class="prof"><span class="ava">S</span><span><b>Santiago <i></i></b><span>1 month with Plata</span></span><button class="dd" data-act="nope" aria-label="Profile">${ic("chevd","s")}</button></div>
+  <div class="grid2">
+    <button class="wg press" data-act="nope"><span>Cashback</span><span class="cbk">$467.18</span><span class="dots"><i></i><i></i><i></i><i></i></span></button>
+    <button class="wg press" data-act="nope"><span>MSI to defer</span><span class="big">12</span><span class="muted" style="margin-top:auto">109 partners</span></button>
+    ${cash}
+    <button class="wg span2 press" data-act="nope" style="flex-direction:row;align-items:center;min-height:80px"><span style="flex:1"><b class="blk" style="font-size:20px;letter-spacing:-.01em">Transactions</b><span class="blk">$14,157 spent in October</span></span><span class="orb"></span></button>
+  </div>
+  ${accCard("credito","openCredito",`<span class="row"><span class="amt">${money(avail("credito"),2)}</span><span class="muted sm">Pay by Nov 4</span></span><span class="row"><span>${res("credito","Available in Crédito")}</span><span class="chip-card"></span></span>`)}
+  ${accCard("cuenta","openCuenta",`<span class="row"><span class="amt">${money(avail("cuenta"),2)}</span><span class="earn">$23.78 earned</span></span><span class="row"><span>${res("cuenta","Cuenta")}</span><span class="chip-card"></span></span>`)}`;
+};
+const TABS={home:"home",payments:"pay",paySearch:"pay"};
+const tabbar=on=>`<div class="tabbar"><button class="${on==="home"?"on":""}" data-act="tabHome">${ic("home")}Home</button><button class="${on==="pay"?"on":""}" data-act="tabPay">${ic("pay")}Pay</button><button data-act="nope">${ic("invest")}Invest</button><button data-act="nope"><span class="inv">$300</span>Invite</button></div><button class="chatb" data-act="nope" aria-label="Chat">${ic("chat")}</button>`;
+
+function visibleAtms(){return ORDER.filter(k=>{const a=ATMS[k];if(S.filters.has("open")&&!a.open)return false;if(S.filters.has("24")&&!a.h24)return false;if(S.filters.has("small")&&!a.small)return false;return true;});}
+const pinG=(a,big)=>{const s=a.st,dot=s==="ok"?"#10BA4C":s==="lo"?"#F2A516":"#A9ADB3",r=big?22:19;
+  return `<rect class="tile-r" x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="${big?r:12}" fill="${s==="off"?"#C9CBD0":"#FF5B1A"}" stroke="#fff" stroke-width="2.5"/>
+  <rect x="-10" y="-6.5" width="20" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><circle r="2.6" fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="${r-3}" cy="-${r-3}" r="5.5" fill="${dot}" stroke="#fff" stroke-width="2"/>`;};
+const streets=(w,h)=>`<rect width="${w}" height="${h}" fill="#ECEBE7"/><rect x="180" y="${h*.47}" width="150" height="${h*.27}" rx="6" fill="#D6E9D0"/>
+  <g stroke="#fff" fill="none" stroke-width="12"><path d="M-10 ${h*.27}H390M-10 ${h*.53}H390M-10 ${h*.79}H390M60-10V${h+10}M140-10V${h+10}M300-10V${h+10}"/></g>
+  <path d="M212-10V${h+10}" stroke="#F6E7C8" stroke-width="16"/><path d="M-20 ${h*.875}L390 ${h*.52}" stroke="#fff" stroke-width="16"/>`;
+/* M18 passes the QR amount: pins of ATMs unlikely to have it are dimmed, the halo marks the one to go to */
+function mapSvg(forAmount){
+  const best=forAmount?ORDER.find(k=>canGive(k,forAmount)[0]):"polanco";
+  const pins=(forAmount?ORDER:visibleAtms()).filter(k=>ATMS[k].x!=null).map((k,i)=>{const a=ATMS[k],dim=forAmount&&!canGive(k,forAmount)[0];
+    return `<g class="pin ${dim?"dim":""}" role="button" tabindex="0" aria-label="${a.full}, ${STATUS[a.st]}" data-act="openAtm" data-arg="${k}" transform="translate(${a.x} ${a.y})"><g class="pin-in" style="--d:${i*140+200}ms">
+      ${k===best?'<circle r="30" fill="#FF5B1A" opacity=".14"/>':""}${pinG(a)}
+      <rect x="24" y="-12" width="${a.dist.length*7.6+16}" height="24" rx="12" fill="#fff"/><text x="32" y="4.5" font-size="12.5" font-weight="600" fill="#121416" font-family="-apple-system,Inter,Arial">${a.dist}</text></g></g>`;}).join("");
+  return `<svg viewBox="0 0 375 480" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of Plata ATMs">${streets(375,480)}
+  <text x="262" y="308" font-size="10.5" fill="#8B9096" font-family="-apple-system,Inter,Arial" transform="rotate(-22.5 262 308)">Av. Presidente Masaryk</text>
+  <circle class="me-pulse" cx="160" cy="300" r="34" fill="#2F7BF6" opacity=".18"/><circle cx="160" cy="300" r="34" fill="#2F7BF6" opacity=".1"/><circle cx="160" cy="300" r="8" fill="#2F7BF6" stroke="#fff" stroke-width="3"/>
+  ${pins}</svg>`;
+}
+function atmMap(k){
+  const a=ATMS[k],pos={polanco:[[232,140],[150,205]],antara:[[250,120],[70,262]],coyoacan:[[200,140],null]}[k],p=pos[0],u=pos[1];
+  return `<svg viewBox="0 0 375 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${streets(375,330)}
+  <text x="40" y="262" font-size="10.5" fill="#8B9096" font-family="-apple-system,Inter,Arial" transform="rotate(-22.5 40 262)">Av. Presidente Masaryk</text>
+  ${u?`<circle class="me-pulse" cx="${u[0]}" cy="${u[1]}" r="30" fill="#2F7BF6" opacity=".18"/><circle cx="${u[0]}" cy="${u[1]}" r="30" fill="#2F7BF6" opacity=".1"/><circle cx="${u[0]}" cy="${u[1]}" r="7" fill="#2F7BF6" stroke="#fff" stroke-width="3"/>`:""}
+  <g transform="translate(${p[0]} ${p[1]})"><g class="drop"><circle r="34" fill="#FF5B1A" opacity=".16"/>${pinG(a,true)}</g></g></svg>`;
+}
+const pillsFor=a=>`<span class="pill ${a.open?"ok":"off"}">${a.hours}</span>${a.open?`<span class="pill ${a.st} nd">${STATUS[a.st]}</span>`:`<span class="pill off nd">${STATUS.off}</span>`}`;
+const atmRow=(k,i)=>{const a=ATMS[k];return `<div class="hrow" style="--i:${i}"><button class="hmain" data-act="openAtm" data-arg="${k}"><span class="tile">${ic("bill")}</span><span><b>${a.full}</b><span class="m">${a.dist} · ${a.hours}${a.small?" · Small bills":""}</span><span class="pill ${a.st}">${STATUS[a.st]}</span></span></button></div>`;};
+P.hub=()=>{
+  const chip=(id,l)=>`<button class="chip ${S.filters.has(id)?"on":""}" data-act="filter" data-arg="${id}" aria-pressed="${S.filters.has(id)}">${l}</button>`;
+  const rows=visibleAtms().map((k,i)=>atmRow(k,i)).join("")||`<p class="muted" style="padding:12px 0">No ATMs match these filters.</p>`;
+  /* M37: with two or three QRs the sheet opens on their carousel, in the order of the Home stack card (ADR-0016, ADR-0025) */
+  const tk=places(),many=tk.length>1;
+  const qcard=q=>`<button class="qcard qc-${q.acc} press" data-act="openQR" data-arg="${q.acc}"><span class="qc-h">${LOGO[q.acc]}${S.acc[q.acc].name}</span><b class="qc-a">${money(q.amount)}</b>${live(q)?timeLeft(q):`<span class="t">${PENDING[q.state]}</span>`}${fee(q.acc)?'<span class="qc-f">fee included</span>':""}${live(q)?qrTile("m",q):""}</button>`;
+  const head=many?`<h2>Your withdrawal QRs</h2><div class="qcar">${tk.map(qcard).join("")}</div><div class="qdots">${tk.map((q,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><p class="sub2 ctr">Plata ATMs nearby · only they accept QR</p>`
+    :`<h2>Plata ATMs nearby</h2><p class="sub2">Only Plata ATMs accept QR</p>`;
+  return `<div class="hub-map ${many?"short":""}">${mapSvg()}
+    <div class="hub-top"><div class="hub-s"><button class="search" data-act="nope">${ic("search","s")}<span>Search address or colonia</span></button><button class="rb press" data-act="back" aria-label="Close">${ic("close")}</button></div>
+    <div class="chips">${chip("open","Open now")}${chip("24","24/7")}${chip("small","Small bills")}</div></div>
+    <button class="loc-btn press" data-act="nope" aria-label="Center on me">${ic("locate","s")}</button></div>
+  <div class="hsheet ${many?"qrs":""}"><div class="grab"></div>${head}${rows}</div>
+  ${freeAcc()?`<div class="cta-bar on-white"><button class="btn btn-p" data-act="startB">Create cash QR</button></div>`:""}`;
+};
+P.atmsFor=()=>{
+  const q=S.qr;if(!q)return "";
+  const list=ORDER.map(k=>[k,canGive(k,q.amount)]).sort((a,b)=>b[1][0]-a[1][0]);let first=true;
+  const rows=list.map(([k,[ok,why]],i)=>{const a=ATMS[k],r=ok&&first;if(ok)first=false;
+    return `<div class="hrow ${ok?"":"dim"}" style="--i:${i}"><button class="hmain" data-act="openAtm" data-arg="${k}"><span class="tile">${ic("bill")}</span><span><b>${a.full}</b><span class="m">${a.dist} · ${a.hours}</span><span class="pill ${a.st}">${STATUS[a.st]}</span>${why?`<span class="why">${why}</span>`:""}</span></button>${r?`<button class="rt press" data-act="route" data-arg="${k}">${ic("route","s")}Route</button>`:""}</div>`;}).join("");
+  return `<div class="hub-map">${mapSvg(q.amount)}</div><button class="rb press float-back" data-act="back" aria-label="Back">${ic("back")}</button>
+  <div class="hsheet"><div class="grab"></div><h2>ATMs for ${money(q.amount)}</h2><p class="sub2">Your QR works at any Plata ATM</p><p class="sub2" style="color:var(--ink)"><b>Likely to have ${money(q.amount)}</b> · <span class="muted">Updated 5 min ago</span></p>${rows}</div>`;
+};
+P.atm=()=>{
+  const k=S.viewAtm,a=ATMS[k],bars=[2,3,5,6,4,3,2,3];
+  const own=tickets()[0],primary=own?`<button class="btn btn-p" data-act="openTicket" data-arg="${own.acc}">Show QR</button>`:`<button class="btn btn-p" data-act="getHere">Get cash here</button>`;
+  return `<div class="atm-map">${atmMap(k)}</div><button class="rb press float-back" data-act="back" aria-label="Back">${ic("back")}</button>
+  <div class="atm-sheet"><h2>${a.full}</h2><div class="addr">${a.addr}</div>
+   <div class="chips2">${pillsFor(a)}${a.small?'<span class="pill off nd">Small bills</span>':""}</div>
+   <div class="info"><b>${a.dist} · ${a.walk}</b><div class="muted sm">${a.where}</div>
+    <div class="busy"><div><b>${a.busy}</b><div class="muted sm">${a.busy2}</div></div><div class="bars">${bars.map((v,i)=>`<i class="${i===1&&a.open?"n":""}" style="height:${v*15}%;--i:${i}"></i>`).join("")}</div></div></div>
+  </div>
+  <div class="cta-bar on-white"><div class="btn-row"><button class="btn btn-gr" data-act="route" data-arg="${k}">Route</button>${primary}</div><p class="foot">Your QR will work at any Plata ATM — this one is just your route</p></div>`;
+};
+function vAmount(){
+  const d=S.draft,a=amt(),acc=S.acc[d.acc],byBal=maxByBal(d.acc),lim=limLeft(d.acc);
+  const base=acc.adv?`Fee ${money(ADV_FEE,2)} · interest from the day you withdraw`:`${money(lim)} cash limit left today`;
+  if(!a)return{ok:false,cls:"",msg:base};
+  /* M7a: money on the account (fee included) — the only fix is a smaller amount */
+  if(a>byBal)return{ok:false,cls:"err",msg:`More than you have ${acc.adv?"on":"in"} ${acc.name}`,sub:`Up to ${money(byBal)}${acc.adv?" with the fee":""}`,fx:byBal&&byBal<=lim?[["setAmt",byBal,"Withdraw "+money(byBal)]]:[]};
+  /* M7b: the client's own daily cash limit — the only error that offers Change limit */
+  if(a>lim)return{ok:false,cls:"err",msg:"Over your daily cash limit",sub:`${money(lim)} left today`,fx:[["nope","","Change limit"]]};
+  /* M63: more digits can still make it valid, so only a failed Create QR turns it red */
+  if(a%100){const lo=a-a%100;return d.missed?{ok:false,cls:"err",msg:"Amounts in multiples of $100",near:[lo,lo+100].filter(n=>n&&n<=maxCash(d.acc))}:{ok:false,typing:true,cls:"",msg:base};}
+  return{ok:true,cls:"",msg:base};
+}
+/* ADR-0016: the amount says how much of today's limit other QRs hold */
+const heldHint=k=>{const o=Object.values(S.qrs).filter(q=>q.acc!==k&&holdsPlace(q)).map(q=>S.acc[q.acc].name);
+  return `${money(limitHeld(k))} of today's limit is held by your ${o.join(" and ")} QR${o.length>1?"s":""}`;};
+P.amount=()=>{
+  const d=S.draft,v=vAmount(),a=amt(),acc=S.acc[d.acc],mx=maxCash(d.acc),at=d.atm?ATMS[d.atm]:null;
+  const disp=money(a);
+  const ch=(v.near||[500,1000,2000,5000]).map(n=>`<button class="${n===a?"sel":""}" data-act="setAmt" data-arg="${n}" ${n>mx?"disabled":""}>${money(n)}</button>`).join("");
+  const kp=["1","2","3","4","5","6","7","8","9","00","0","del"].map(k=>`<button data-act="key" data-arg="${k}" aria-label="${k==="del"?"Delete":k}">${k==="del"?ic("back"):k}</button>`).join("");
+  return nav("Withdraw cash")+`${at?`<div class="ctr"><span class="atm-chip">${at.full} · ${at.dist}</span></div>`:""}
+  <div class="amt-d ${a?"":"ph0"} ${v.cls==="err"?"err":""}" aria-live="polite">${disp}</div>
+  <div class="ctr"><button class="from" data-act="openAcc">From ${acc.name} · ${money(avail(d.acc),2)} ${ic("chev","xs")}</button></div>
+  <div class="amt-h ${v.cls}"><span>${v.msg}${v.sub?`<span class="blk amt-sub">${v.sub}</span>`:""}${!v.cls&&limitHeld(d.acc)?`<span class="blk">${heldHint(d.acc)}</span>`:""}</span>${v.cls?"":`<span class="amt-x">Amounts in multiples of $100</span>`}${v.fx&&v.fx.length?`<span class="fixes">${v.fx.map(f=>`<button data-act="${f[0]}" data-arg="${f[1]}">${f[2]}</button>`).join("")}</span>`:""}</div>
+  <div class="qchips">${ch}</div><div class="kp">${kp}</div><div style="height:84px"></div>
+  <div class="cta-bar" style="padding-top:6px">${v.ok||v.typing?`<p class="hold-n"><span class="blk">Fee ${money(fee(d.acc),2)} · Total ${money(a+fee(d.acc),2)}</span>We’ll hold ${cents(a+fee(d.acc))} while your QR is active</p>`:""}<button class="btn btn-p" data-act="create" ${v.ok||v.typing?"":"disabled"}>Create QR</button></div>`;
+};
+P.ticket=()=>{
+  const q=S.qr;if(!q||!(held()||q.state==="creating"))return `<div class="center vcenter"><p>This QR isn't active anymore.</p><button class="btn btn-g" data-act="home">Back to Home</button></div>`;
+  const acc=S.acc[q.acc],a=ATMS[q.atm||"polanco"];
+  /* offline, the app hears nothing from the ATM, so the ticket keeps the QR as it was */
+  const st=!S.net&&(q.state==="scanned"||q.state==="awaiting")?"active":q.state;
+  let box;
+  if(st==="cancelling")box=`<div class="qr-box dim">${qrSvg(q.seed)}</div><div class="qr-over"><div><div class="spin"></div></div></div>`;
+  else if(st==="scanned")box=`<div class="qr-box dim ${S.anim==="dim"?"dimming":""}">${qrSvg(q.seed)}</div><div class="qr-over"><div><div class="spin"></div><p>The ATM is checking your QR…</p></div></div>`;
+  else if(st==="awaiting")box=`<div class="qr-box dim">${qrSvg(q.seed)}</div><button class="qr-over" data-act="openRequest"><div><span class="ph-g">${ic("phone","l")}</span><p>Scanned at ${ATMS.polanco.nm}.<br>Confirm on your phone.</p></div></button>`;
+  else if(!S.unlocked)box=`<div class="qr-box blur">${qrSvg(q.seed)}</div><div class="qr-over"><div><button class="btn btn-p" data-act="unlockQR">${ic("face","s")}Show QR</button><p>Face ID keeps your QR safe</p></div></div>`;
+  else box=`<div class="qr-box ${S.anim==="unblur"?"fresh":""}">${qrSvg(q.seed)}</div>`;
+  S.anim=null;
+  const off=LIVE.includes(q.state)?"":"disabled";
+  const route=q.flow==="B"?`<button class="btn btn-g" data-act="atmsFor" ${off}>${ic("pin","s")}ATMs for ${money(q.amount)}</button>`:`<button class="btn btn-g" data-act="route" data-arg="${q.atm||"polanco"}" ${off}>Route · ${a.walk.replace(" walk","")}</button>`;
+  const head=st==="cancelling"?`<h1>Cancelling…</h1><p>Waiting for Plata to confirm</p>`:`<h1>Your withdrawal QR is ready</h1><p>Show this QR at any Plata ATM</p>`;
+  return `<div class="tk-top"><button class="rb press" data-act="home" aria-label="Close">${ic("close")}</button><button class="help" data-act="nope">Help</button></div>
+  <div class="tk-h">${head}</div>
+  <div class="tk"><div class="tk-amt">${money(q.amount)}</div><div class="tk-from">from ${acc.name} · works at any Plata ATM</div>
+    <div class="qr-w">${box}${ring(220,30,3)}</div>
+    <div class="tear"><i></i></div>
+    <div class="tk-v"><span class="ovl" data-t="vlabel">${lastHour()?"Expires in":"Valid for"}</span><div class="tk-vr"><b class="${lastHour()?"hot":""}" data-t="hot"><span data-t="qr">${hms(left())}</span></b><span class="tk-lock">${ic("lock","s")}<span>Works only with this phone</span></span></div></div>
+    ${st==="cancelling"?"":`<p class="tk-warn">Show it only to the ATM scanner. Plata never asks for it.</p>`}</div>
+  ${st==="cancelling"?`<p class="tk-note">Until Plata confirms, this QR still works. Offline? We'll keep trying</p>`:`<div style="height:80px"></div>
+  <div class="cta-bar"><div class="btn-row">${route}<button class="btn btn-r" data-act="cancelQR" ${off}>Cancel QR</button></div></div>`}`;
+};
+P.collect=()=>{const q=S.qr;return `<div class="center vcenter"><h2 class="h2" style="color:#fff">Take your cash</h2>
+  <p style="margin:0;color:rgba(255,255,255,.7)">${money(q.amount)} · ${bills(q.amount)}</p>
+  <div class="slot-ill ${S.take?"on":""}"><span class="out"><i></i></span></div>
+  <p style="margin:0;color:rgba(255,255,255,.7);max-width:28ch">${S.take?`Take it within <b data-t="take" style="color:#FFB58F">${Math.ceil((S.take.deadline-now())/1000)}</b> s. If you don't, the ATM takes the bills back and we refund them to ${S.acc[q.acc].name}.`:"The ATM is counting your bills…"}</p></div>`;};
+const feeRows=(q,i)=>{const f=fee(q.acc);return `<div style="--i:${i}"><span>Fee</span><span>${money(f,2)}</span></div><div class="tot" style="--i:${i+1}"><span>Total</span><span>${money(q.amount+f,2)}</span></div>`;};
+P.success=()=>{const q=S.qr,a=ATMS.polanco,acc=S.acc[q.acc];
+  return `<div class="succ-bg"></div><div class="succ"><div class="succ-hero"><i class="b1"></i><i class="b2"></i><div class="big-check">${ic("check")}</div></div>
+  <div class="center"><h2 class="h2">${money(q.amount)} withdrawn</h2><p class="muted" style="margin:0">Your receipt is ready.</p></div>
+  <div class="rows"><div style="--i:0"><span>From</span><span>${acc.name}</span></div><div style="--i:1"><span>ATM</span><span>${a.full}</span></div><div style="--i:2"><span>Time</span><span>${dateTime(q.done)}</span></div><div style="--i:3"><span>Bills</span><span>${bills(q.amount)}</span></div>${feeRows(q,4)}</div>
+  ${(o=>o?`<button class="another press" data-act="openTicket" data-arg="${o.acc}">You have another QR · ${money(o.amount)} from ${S.acc[o.acc].name}${ic("chev","s")}</button>`:"")(tickets().find(x=>x!==q))}
+  <button class="lnk-o" data-act="nope">Problem with this withdrawal?</button>
+  <div class="rate"><span><b>How was it?</b><span class="muted sm blk">Optional</span></span><div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=S.stars?"on":""}" data-act="star" data-arg="${i}" aria-label="${i} stars" aria-pressed="${i<=S.stars}"><svg viewBox="0 0 24 24">${I.star}</svg></button>`).join("")}</div></div></div>
+  <div class="cta-bar"><button class="btn btn-k" data-act="home">Done</button></div>`;};
+const again=`<button class="btn btn-p" data-act="again">Create a new QR</button>`;
+P.outcome=()=>{const q=S.qr,o=q.outcome,hold=`<p class="hold-l">${ic("check","s")}${released(q)}</p>`;
+  if(o==="cancelled")return `<div class="center vcenter" style="min-height:520px"><div class="big-ic or pop">${ic("close","l")}</div><h2 class="h2">QR cancelled</h2>${hold}</div>
+  <div class="rows"><div><span>From</span><span>${S.acc[q.acc].name}</span></div><div><span>Available now</span><span>${money(avail(q.acc),2)}</span></div></div><div style="height:140px"></div>
+  <div class="cta-bar">${again}<button class="btn btn-gr" data-act="home">Done</button></div>`;
+  if(o==="stopped")return `<div class="center" style="margin-top:24px"><div class="big-ic bad pop">${ic("shield","l")}</div><h2 class="h2">We stopped it</h2><p class="muted" style="margin:0;max-width:31ch">Someone scanned your QR at ${ATMS.polanco.full} and you said it wasn't you. Nothing was withdrawn.</p></div>
+  <div class="st-body"><div class="rows chk"><div>${ic("check","s")}<span>ATM session cancelled</span></div><div>${ic("check","s")}<span>QR blocked for good</span></div><div>${ic("check","s")}<span>${released(q)}</span></div></div>
+  <div class="grp-l">WHAT'S NEXT</div><p class="next">The security team will message you in the chat. If your phone is safe, nobody could have taken cash: the ATM needs your Face ID.</p></div><div style="height:140px"></div>
+  <div class="cta-bar"><button class="btn btn-k" data-act="nope">Chat with security</button>${again.replace("btn-p","btn-gr")}</div>`;
+  return `<div class="center vcenter" style="min-height:560px"><div class="big-ic bad pop">${ic("lock","l")}</div><h2 class="h2">QR blocked</h2><p class="muted" style="margin:0;max-width:30ch">3 requests at the ATM weren't confirmed in time, so we blocked this QR.</p>${hold}</div>
+  <div class="cta-bar"><button class="btn btn-gr" data-act="nope">Chat with security</button><button class="btn btn-k" data-act="home">Done</button></div>`;};
+const netPill=()=>S.net?"":`<span class="net-pill">${ic("wifioff","xs")}No internet · we'll update when you're back online</span>`;
+/* M23: the server has cleared the cash, the result is not known yet — no retry, only details and support */
+P.checking=()=>{const q=S.qr;
+  return nav("")+`<div class="center"><div class="big-ic or pop"><div class="spin"></div></div><h2 class="h2">Checking your withdrawal</h2><p class="muted" style="margin:0;max-width:31ch">The ATM didn't confirm how much cash came out. We're asking it now.</p></div>
+  <div class="st-body">${netPill()}<div class="rows"><div><span>ATM</span><span>${ATMS.polanco.full}</span></div><div><span>Time</span><span>${dateTime(q.disp)}</span></div><div><span>Charged</span><span>${money(holdOf(q),2)}</span></div></div>
+  <p class="hold-n">We'll update you here and send a push</p></div><div style="height:120px"></div>
+  <div class="cta-bar"><button class="btn btn-gr" data-act="nope">Withdrawal details</button><button class="lnk-o" data-act="nope">Problem with this withdrawal?</button></div>`;};
+/* M24 and M25: an expected refund is not a confirmed one */
+P.refund=()=>{const q=S.qr,r=q.result,acc=S.acc[q.acc].name,done=q.state==="refunded",back=refundSum(q),fb=back-r.refund;
+  const f=r.given?fee(q.acc):0,rows=`<div><span>Withdrawn</span><span>${money(r.given,2)}</span></div><div><span>${done?"Refunded":"Refund"}</span><span>${money(back,2)}</span></div>${fb?`<div><span>Includes fee</span><span>${money(fb,2)}</span></div>`:""}${done?`<div><span>Fee</span><span>${money(f,2)}</span></div><div class="tot"><span>Total</span><span>${money(r.given+f,2)}</span></div>`:""}`;
+  return nav("")+`<div class="center"><div class="big-ic or pop">${ic(done?"check":"refund","l")}</div><h2 class="h2">${done?`Refunded to ${acc}`:"Refund in progress"}</h2><p class="muted" style="margin:0;max-width:30ch">${done?`${cents(back)} is back in ${acc}`:`${cents(back)} is on its way back to ${acc}`}</p></div>
+  <div class="st-body">${netPill()}<div class="rows">${rows}</div></div><div style="height:120px"></div>
+  <div class="cta-bar"><button class="btn btn-k" data-act="home">Done</button><button class="lnk-o" data-act="nope">${done?"Share receipt (PDF)":"Problem with this withdrawal?"}</button></div>`;};
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const tile=(l,inner,bg)=>`<span><i${bg?` style="background:${bg}"`:""}>${inner}</i>${l}</span>`;
+P.payments=()=>`<div class="pay-h"><h1>Payments</h1><button class="rb press" data-act="openSearch" aria-label="Search">${ic("search")}</button></div>
+  <div class="acts2"><button class="press" data-act="nope">${ic("plus")}Deposit</button><button class="press" data-act="nope">${ic("pay")}Transfer</button></div>
+  <button class="psec press" data-act="nope"><span class="ph2">Recipients ${ic("chev","s")}</span><span class="ppl">${tile("Mamá BBVA","M","#0A3D91")}${tile("Esposa cariña","E","#0E7A4E")}${tile("Ana","A","#7A1FD6")}${tile("Santiago Pérez","S","#E5262C")}</span></button>
+  <button class="psec press" data-act="nope"><span class="ph2">My payments ${ic("chev","s")}</span><span class="ppl left">${tile("Televia","T","#26262A")}${tile("Add",ic("plus"))}</span></button>
+  <div class="pay-cash">${cashCard(true)}</div>
+  <button class="psec press" data-act="nope"><span class="ph2">Bill payments ${ic("chev","s")}</span><span class="ppl">${tile("Mobile",ic("phone"))}${tile("Electricity",ic("bolt"))}${tile("Water",ic("drop"))}${tile("Gas",ic("flame"))}${tile("Internet",ic("wifi"))}${tile("TV",ic("tv"))}${tile("Toll",ic("toll"))}${tile("Catalog",ic("bag"))}</span></button>`;
+/* ADR-0011: these queries find Cash; what else Plata's search finds is not known */
+const CASH_WORDS=["cash","efectivo","cajero","atm","retiro"];
+const singular=t=>{const s=t.replace(/(?:es|s)$/,"");return s.length<2?t:s;};
+const fold=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function payResults(){
+  const q=fold(S.q);if(q.length<2)return "";
+  if(!q.split(/\s+/).map(singular).every(t=>CASH_WORDS.some(w=>w.startsWith(t))))return `<p class="ps-none">No matches</p>`;
+  const all=Object.values(S.qrs).filter(q=>holdsPlace(q)),own=all.length===1?all[0]:null,a=ATMS.polanco;
+  const sub=own?`Withdrawal QR · ${money(own.amount)}`:all.length?`${all.length} withdrawal QRs · ${money(all.reduce((s,q)=>s+q.amount,0))}`:"Withdraw at a Plata ATM with a QR";
+  return `<p class="ps-l">Features</p><button class="ps-r press" data-act="${own?"openQR":"openHub"}"${own?` data-arg="${own.acc}"`:""}><span class="tile-o">${ic("bill")}</span><b>Cash QR withdrawal</b><small>${sub}</small>${ic("chev")}</button>
+  <p class="ps-l">Plata ATMs nearby</p><button class="ps-r press" data-act="openAtm" data-arg="polanco"><span class="tile-o">${ic("bill")}</span><b>${a.full}</b><small>${a.dist} · ${a.hours} · Small bills</small><span class="pill ${a.st}">${STATUS[a.st]}</span>${ic("chev")}</button>`;
+}
+P.paySearch=()=>`<div class="ps-top"><label class="ps-f">${ic("search","s")}<input id="pq" type="search" value="${esc(S.q)}" placeholder="Search" autocomplete="off" aria-label="Search payments"></label><button class="ps-x press" data-act="closeSearch">Cancel</button></div><div id="psr">${payResults()}</div>`;
+/* M12 and M40 (ADR-0015, pair A): In progress and the Cash entry follow entry-points.md, Cash on the account by QR state */
+/* M39: Crédito repeats the M12 layout with its own cards and history (key-decisions.md → «Допущения») */
+const ACC_VIEW={cuenta:{cards:["Plata Card ·· 5853","Virtual card ·· 0937"],hist:[["user","","Ana","Transfer received","+$500.00","gr"]]},credito:{cards:["Crédito card ·· 2214","Virtual card ·· 6370"],hist:[]}};
+P.account=()=>{const k=S.viewAcc,q=S.qrs[k]||null,own=holdsPlace(q)?q:null,ac=S.acc[k],v=ACC_VIEW[k],h=[];let i=0;
+  const row=(icn,ico,t,s,v,vc)=>`<div style="--i:${i++}"><span class="hi ${ico}">${ic(icn,"s")}</span><b>${t}</b><span class="v ${vc}">${v}</span><small>${s}</small></div>`;
+  if(held(q))h.push(row("bill","or","Withdrawal QR",fee(k)?`Reserved · ${money(q.amount)} + ${money(fee(k),2)} fee`:"Reserved · not charged yet",money(-holdOf(q),2),"or"));
+  const w=q&&(q.state==="dispensing"||q.state==="checking")?q:null;
+  if(w)h.push(row("bill","or",`Cash withdrawal · ${PL.name}`,w.state==="checking"?"Checking with the ATM":"In progress",money(-w.amount,2),"or"));
+  S.hist.filter(x=>x.acc===k).forEach(x=>h.push(row(x.i||"bill","",x.t,x.s,x.v,x.c||"")));
+  h.push(row("bag","","OXXO Masaryk","Purchase","−$86.00",""),...v.hist.map(r=>row(...r)));
+  const ip=[];
+  if(own){const t=own.state==="creating"?PENDING.creating:own.state==="cancelling"?PENDING.cancelling:"Reserved for your QR",timer=live(own);
+    ip.push(`<button class="res-card press" data-act="openQR" data-arg="${k}"><span><span class="s2">${t}</span><span class="rc-v"><b>${money(holdOf(own))}</b>${timer?`<span class="rc-r ${lastHour(own)?"hot":""}" data-t="hleft" data-k="${k}">${hLeft(own)}</span>`:""}</span></span>${timer?qrTile("s",own):""}</button>`);}
+  if(q&&(q.state==="checking"||q.state==="refundPending"))
+    ip.push(`<button class="ip-row hist press" data-act="openStatus" data-arg="${k}"><span><span class="hi or">${ic(q.state==="checking"?"clock":"refund","s")}</span><b>${PENDING[q.state]}</b><span class="v">${ic("chev","s")}</span><small>${money(q.amount)} · ${ATMS[q.atm||"polanco"].nm}</small></span></button>`);
+  const reserved=ac.res&&!(own&&own.state==="creating");
+  const card=(c,t,s)=>`<div><span class="cd ${c}"></span><b>${t}</b><span class="v">${money(avail(k),2)}</span><small>${s}</small></div>`;
+  return nav(ac.name,`<button class="rb press" data-act="nope" aria-label="Card and account details">${ic("info")}</button>`)+`<div class="bal"><div class="big">${money(avail(k),2)}</div><div class="muted sm">Available${reserved?` · ${money(ac.res)} reserved`:""}</div></div>
+  <div class="acts2"><button class="press" data-act="nope">${ic("plus")}Deposit</button><button class="press" data-act="nope">${ic("pay")}Transfer</button></div>
+  ${ip.length?`<h3 class="sec-h">In progress</h3>${ip.join("")}`:""}
+  <h3 class="sec-h">Cards</h3><div class="hist">${card("",v.cards[0],"Physical")}${card("or",v.cards[1],"Virtual")}</div>
+  <h3 class="sec-h">Today</h3><div class="hist">${h.join("")}<button class="see-all press" data-act="nope">See all</button></div>
+  <button class="wg wg-cash acc-cash press" data-act="cashAtm"><span class="tx"><b>Cash QR withdrawal ${!own&&S.first?'<em class="new">New</em>':""}</b><span class="sub">${own?`Withdrawal QR · ${money(own.amount)}`:"Plata ATM · 350 m · Polanco"}</span></span><span class="tile-o">${ic("bill")}</span></button>`;};
+
+/* ---------- sheets, lock, overlays ---------- */
+const LOGO={cuenta:'<span class="lg dk">PLATA</span>',credito:'<span class="lg or">PLATA</span>',ahorro:`<span class="lg dk">${ic("coins","s")}</span>`};
+function sheetHtml(){
+  const s=S.sheet,scrim='<div class="scrim" data-act="closeSheet"></div>';
+  if(s==="onboard")return scrim+`<div class="sheet" role="dialog" aria-label="How cash QR works"><h3>Cash without your card</h3>
+    <div class="steps"><div style="--i:0"><i>1</i><span><b>Create a cash QR</b>Pick an account and amount. We hold the money for 24 hours.</span></div>
+    <div style="--i:1"><i>2</i><span><b>Show it at any Plata ATM</b>The scanner is under the screen.</span></div>
+    <div style="--i:2"><i>3</i><span><b>Confirm on this phone</b>Even if someone copies your QR, they can't take the cash.</span></div></div>
+    <button class="btn btn-p" data-act="onboarded">Got it</button></div>`;
+  if(s==="account"){const row=k=>{const a=S.acc[k],q=S.qrs[k],busy=inFlight(q);
+      return `<button class="acc-r" data-act="pickAcc" data-arg="${k}" aria-pressed="${S.draft.acc===k}">${LOGO[k]}<span><b>${a.name}</b><span class="v">${busy?(held(q)?`QR active · ${money(q.amount)}`:`${PENDING[q.state]} · ${money(q.amount)}`):`${money(avail(k),2)} available`}</span></span>${a.adv&&!busy?'<span class="pill or nd">Fee applies</span>':"<span></span>"}<span class="chv">${ic("chev","s")}</span></button>`;};
+    return scrim+`<div class="sheet" role="dialog" aria-label="Withdraw from"><h3>Withdraw from</h3>
+    <div class="grp">${row("cuenta")}${row("credito")}${row("ahorro")}</div>
+    <div class="grp-l">NOT AVAILABLE FOR CASH</div>
+    <div class="grp"><button class="acc-r" disabled><span class="lg wm">${ic("spark","s")}</span><span><b>Walmart loan</b><span class="v">−$5,000 · loans can't be withdrawn</span></span></button>
+    <button class="acc-r" disabled><span class="lg pr">${ic("bill","s")}</span><span><b>Préstamo</b><span class="v">−$10,000 · loans can't be withdrawn</span></span></button></div>
+    <p class="fine">${Object.values(S.qrs).some(q=>inFlight(q))?"One QR per account":"The QR is tied to this account and amount"}</p></div>`;}
+  if(s==="advance"){const a=amt();
+    return scrim+`<div class="sheet" role="dialog" aria-label="Cash advance"><div class="pct">%</div><h3 class="h3">Cash from Crédito is a cash advance</h3>
+    <p class="lead">It works like a short loan with a fee. Interest starts on the day you withdraw.</p>
+    <div class="rows"><div><span>Amount</span><span>${money(a,2)}</span></div><div><span>Fee $199 + IVA</span><span>${money(ADV_FEE,2)}</span></div><div><span>Interest</span><span>from the day you withdraw</span></div><div class="tot"><span>You'll pay back</span><span>${money(a+ADV_FEE,2)} + interest</span></div></div>
+    <button class="btn btn-k" data-act="useCuenta">Use Cuenta instead</button><button class="btn btn-gr" data-act="contCredito">Continue with Crédito</button></div>`;}
+  if(s==="confirm"&&S.session){const q=S.atmQ,a=ATMS.polanco;
+    return scrim+`<div class="sheet center-s" role="dialog" aria-label="Confirm withdrawal"><span class="tile-o sm">${ic("bill")}</span><span class="muted">Confirm withdrawal</span><div class="big-a">${money(q.amount)}</div>
+    <b class="at">at ${a.full}</b><span class="muted sm">${a.short} · ATM ${a.id}</span>
+    <span class="pill or nd"><span data-t="sess">${mss(S.session.deadline-now())}</span>&nbsp;to confirm</span>
+    <div class="rows"><div><span>From</span><span>${S.acc[q.acc].name}</span></div>${feeRows(q,0)}</div>
+    <button class="btn btn-p" data-act="confirmFace">${ic("face","s")}Confirm with Face ID</button><button class="wn" data-act="notMe">It wasn't me</button>
+    <p class="fine">Confirm only if you are standing at this ATM right now</p></div>`;}
+  if(s==="cancel"&&S.qr){const q=S.qr;
+    return scrim+`<div class="sheet center-s" role="dialog" aria-label="Cancel this QR"><button class="rb sh-x" data-act="closeSheet" aria-label="Close">${ic("close","s")}</button><span class="tile-o sm">${ic("bill")}</span><h3 class="h3">Cancel this QR?</h3>
+    <p class="lead">The ${cents(holdOf(q))} hold will be released. You can't undo this.</p>
+    <div class="rows"><div><span>From</span><span>${S.acc[q.acc].name}</span></div><div><span>Hold to release</span><span>${money(holdOf(q),2)}</span></div></div>
+    <button class="btn btn-x" data-act="confirmCancel">Cancel QR</button><button class="btn btn-gr" data-act="closeSheet">Keep QR</button></div>`;}
+  return "";
+}
+function lockHtml(){
+  const q=tickets().find(x=>x.la)||null,d=clockOf(now()),a=ATMS[(q&&q.atm)||"polanco"];
+  const la=q?`<div class="la"><span><span class="s2">${q.state==="awaiting"&&S.net?"Confirm on your phone":"Going to the ATM"}</span><b>${money(q.amount)} · ATM ${a.name}</b></span>${qrTile("s",q)}<span class="la-f">${a.dist} · ${a.walk}</span><span class="la-t ${lastHour(q)?"hot":""}" data-t="hleft" data-k="${q.acc}">${hLeft(q)}</span></div>`:"";
+  return `<div class="lock" data-act="unlock" role="button" tabindex="0" aria-label="Unlock phone"><span class="lk-ic">${ic("lock","s")}</span><div class="d">${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</div><div class="t" data-t="clock">${hhmm(d)}</div>${la}<div class="u" style="margin-top:auto">Tap to open</div><div class="lk-b"><span>${ic("flash")}</span><span>${ic("camera")}</span></div></div>`;
+}
+function ov(html,ms){const d=document.createElement("div");d.innerHTML=html;const el=d.firstElementChild;$("#phov").appendChild(el);if(ms)setTimeout(()=>el.remove(),ms);return el;}
+function toast(text,actLabel,act){if(S.locked)return;$("#phov").querySelectorAll(".toast").forEach(e=>e.remove());
+  const el=ov(`<div class="toast" role="status"><span>${text}</span>${actLabel?`<button class="ac">${actLabel}</button>`:""}</div>`,5200);
+  if(actLabel)el.querySelector(".ac").onclick=e=>{e.stopPropagation();el.remove();act();};}
+function clearReq(){$("#phov").querySelectorAll(".push.req").forEach(e=>e.remove());}
+function push(title,body,onTap,req){
+  if(req)clearReq();
+  const el=ov(`<button class="push ${req?"req":""}"><span class="pl">P</span><span><small>PLATA · now</small><b>${title}</b>${body?`<span class="bd">${body}</span>`:""}</span></button>`,req?0:7000);
+  el.onclick=e=>{e.stopPropagation();el.remove();onTap&&onTap();};
+}
+function wiggle(el){if(!el||!el.classList)return;el.classList.remove("nope-w");void el.getBoundingClientRect();el.classList.add("nope-w");}
+function faceId(then){
+  S.busy=true;$("#lay").inert=true;
+  const el=ov(`<div class="fid"><div class="fid-b"><svg class="scan" viewBox="0 0 24 24">${I.face}</svg></div></div>`);
+  later(()=>{el.classList.add("ok");el.firstElementChild.innerHTML=`<svg viewBox="0 0 24 24">${I.check}</svg>`;haptic(15);},reduced?120:650);
+  later(()=>{el.remove();S.busy=false;then();},reduced?400:1000);
+}
+/* F1: creation isn't confirmed (ADR-0022), so the check appears without a method icon */
+function createdCheck(then){
+  S.busy=true;$("#lay").inert=true;haptic(15);
+  const el=ov(`<div class="fid ok f1 ${reduced?"rm":""}"><div class="fid-b"><svg viewBox="0 0 24 24">${I.check}</svg></div></div>`);
+  later(()=>{el.remove();S.busy=false;then();},reduced?150:300);
+}
+/* F1–F5 + M19: bills wait as a stack until the server answers, the ticket prints only after that */
+function birth(){
+  S.busy=true;$("#lay").inert=true;
+  const b=[[-150,-210,-30],[150,-170,24],[-170,120,14],[150,190,-22],[0,-280,8]].map((p,i)=>`<i class="b-bill" style="--i:${i};--x:${p[0]}px;--y:${p[1]}px;--r:${p[2]}deg"></i>`).join("");
+  const el=ov(`<div class="birth wait ${reduced?"rm":""}"><div class="tk-bg"></div><div class="sb dk">${$("#sb").innerHTML}</div><div class="ph-scroll">${P.ticket()}</div><div class="b-bills">${b}</div><div class="b-slot"></div><div class="b-cap" aria-live="polite"></div></div>`);
+  const tk=el.querySelector(".tk"),sc=el.querySelector(".ph-scroll");el.style.setProperty("--slot",(tk.offsetTop+tk.offsetHeight)+"px");
+  sc.inert=true;sc.setAttribute("aria-hidden","true");
+  $("#sb").classList.add("dk");S.birthEl=el;
+  waitCreate("Creating your QR…");
+}
+function waitCreate(msg,late){
+  const el=S.birthEl;if(!el)return;const cap=el.querySelector(".b-cap"),q=S.qr;
+  cap.innerHTML=`<div class="b-amt">${money(q.amount)}</div>`+(late?`<b>Taking longer than usual</b><p>Your ${cents(holdOf(q))} will only be held once</p><button class="btn btn-p" data-act="retryCreate">Try again</button><button class="lnk-o b-home" data-act="leaveCreate">Back to Home</button>`:`<b>${msg}</b>`);
+  if(late&&kbd)cap.querySelector("button").focus({preventScroll:true});
+  if(!late)later(createReply,reduced?300:900);
+}
+function printTicket(){
+  const el=S.birthEl;S.birthEl=null;
+  el.querySelector(".ph-scroll").innerHTML=P.ticket();
+  el.classList.replace("wait","go");el.title="Tap to skip";
+  let done=false;const fin=()=>{if(done)return;done=true;S.busy=false;S.stack=["home"];S.phone="ticket";S.tr="none";render();requestAnimationFrame(()=>el.remove());};
+  el.onclick=e=>{e.stopPropagation();fin();};
+  later(()=>{if(!done)haptic([10,40,10]);},reduced?0:720);
+  later(fin,reduced?300:950);
+}
+
+/* ---------- ATM screens: the banner zone is fixed on every step, the operation lives below it ---------- */
+const chips=`<div class="scr-chips"><span>ESP</span><span>Support</span></div>`;
+const art=()=>`<div class="scr-art"></div>`+chips;
+const A={};
+const PL=ATMS.polanco;
+A.idle=()=>`<div class="scr-art"><div class="w">Hola<small>Cash in, cash out — with or without your card</small></div></div>
+  <div class="scr-b">${chips}<div class="scr-q" style="--k:1">What would you like to do?</div>
+  <div class="a2" style="--k:2"><button class="abtn" data-act="atmCard">Deposit</button><button class="abtn" data-act="atmCard">Withdraw</button></div>
+  <button class="abtn ol" style="--k:3" data-act="atmQR">${ic("qr","s")}No card? Use QR</button></div>`;
+A.card=()=>art()+`<div class="scr-c"><h2>Tap or insert your card</h2><button class="abtn sm" style="--k:1" data-act="atmQR">No card? Use QR</button><button class="abtn" style="--k:2" data-act="atmHome">Back</button></div>`;
+A.scan=()=>art()+`<div class="scr-c"><h2>Show your QR to the scanner</h2><p style="--k:1">Open Plata → Cash. Hold the phone 10–15 cm from the scanner below the screen.</p><div class="arrows" style="--k:2">${ic("down","l")}</div><button class="abtn" style="--k:3" data-act="atmHome">Back</button></div>`;
+A.noqr=()=>art()+`<div class="scr-c"><h2>We can't see a QR code</h2><p style="--k:1">Open Plata → Cash, open your QR and hold it up again.</p><button class="abtn" style="--k:2" data-act="atmQR">Try again</button></div>`;
+A.checking=()=>art()+`<div class="scr-c"><div class="spin"></div><h2 style="--k:1">Checking your QR…</h2></div>`;
+A.invalid=()=>art()+`<div class="scr-c"><h2>This QR can't be used</h2><p style="--k:1">Create a new one in Plata — it takes a few seconds.</p><button class="abtn" style="--k:2" data-act="atmHome">Done</button></div>`;
+/* A7: unreachable with one ATM on the table, kept so the rule lives in code */
+A.inuse=()=>art()+`<div class="scr-c"><h2>This QR is already in use</h2><p style="--k:1">It's being used at another Plata ATM right now</p><p class="sm2" style="--k:2">Open your Plata app to see where</p><button class="abtn" style="--k:3" data-act="atmHome">Back</button></div>`;
+A.cant=()=>art()+`<div class="scr-c"><h2 style="font-size:22px">This ATM can't dispense ${money(S.atmQ.amount)} right now</h2><p class="sm2" style="--k:1">Your QR is still active — nothing was charged</p>${(k=>k?`<div class="alt" style="--k:2"><span class="ai">${ic("bill","s")}</span><span><b>${ATMS[k].full}</b><small>${ATMS[k].dist} · Route sent to your Plata app</small></span></div>`:`<p class="sm2" style="--k:2">No Plata ATM nearby can give this amount right now. Try a smaller amount.</p>`)(altAtm(S.atmQ.amount))}<button class="abtn" style="--k:4" data-act="atmHome">Exit</button></div>`;
+A.awaiting=()=>art()+`<div class="scr-c" style="gap:8px"><h2>Confirm on your phone</h2><div class="am" style="--k:1">${money(S.atmQ.amount)}</div><p class="sm2" style="--k:2">${PL.full} · ${PL.id}</p><span class="wait" style="--k:3">${ic("clock","s")}Waiting · <span data-t="sess">${mss(S.session.deadline-now())}</span></span><p class="sm2" style="--k:4">Phone offline? Connect to the internet and scan again</p><button class="abtn" style="--k:5" data-act="atmCancel">Cancel</button></div>`;
+A.counting=()=>art()+`<div class="scr-c"><div class="count">${[0,1,2,3,4].map(i=>`<i style="--i:${i}"></i>`).join("")}</div><h2 style="--k:1">Counting your cash…</h2><p style="--k:2">${bills(S.atmQ.amount)}</p></div>`;
+A.take=()=>art()+`<div class="scr-c" style="gap:8px"><h2>Take your cash</h2><div class="am" style="--k:1">${money(S.atmQ.amount)}</div><p style="--k:2">${bills(S.atmQ.amount)}</p><span class="wait" style="--k:3">Bills go back in <span data-t="take">${S.take?Math.ceil((S.take.deadline-now())/1000):30}</span> s</span><div class="arrows" style="--k:4">${ic("down","l")}</div></div>`;
+A.thanks=()=>art()+`<div class="scr-c"><h2>Enjoy your cash</h2><p style="--k:1">Your receipt is in the Plata app.</p></div>`;
+A.timeout=()=>art()+`<div class="scr-c"><h2>Time's up</h2><p style="--k:1">Nothing was charged. Your QR is still active — show it again when you're ready.</p><button class="abtn" style="--k:2" data-act="atmQR">Scan again</button><button class="lnk" style="--k:3" data-act="atmHome">Done</button></div>`;
+A.cancelledApp=()=>art()+`<div class="scr-c"><h2>Withdrawal cancelled in the Plata app</h2><p style="--k:1">No cash was dispensed</p><button class="abtn" style="--k:2" data-act="atmHome">Exit</button></div>`;
+A.blocked=()=>art()+`<div class="scr-c"><h2>Withdrawal cancelled</h2><p style="--k:1">${S.atmWhy==="stopped"?"The account owner stopped this request.":"Too many unconfirmed requests. This QR is blocked."}</p><button class="abtn" style="--k:2" data-act="atmHome">Done</button></div>`;
+/* A8: pairs with M23 — the ATM never promises an outcome it hasn't confirmed */
+A.atmCheck=()=>art()+`<div class="scr-c"><div class="spin"></div><h2 style="--k:1">We're checking your withdrawal</h2><p style="--k:2">See the Plata app for updates</p>${S.partial?`<span class="wait" style="--k:3">Take any cash from the slot</span>`:""}<button class="abtn" style="--k:4" data-act="atmHome">Exit</button></div>`;
+A.atmRefund=()=>{const r=S.atmQ.result;return art()+`<div class="scr-c"><h2>${r.given?`We gave out ${money(r.given)}`:"We took the cash back"}</h2><p style="--k:1">${r.given?"See the Plata app for the rest.":"See the Plata app for updates."}</p>${S.partial?`<span class="wait" style="--k:2">Take your ${money(r.given)} from the slot</span>`:""}<button class="abtn" style="--k:3" data-act="atmHome">Done</button></div>`;};
+
+/* ---------- render: only what changed, with screen transitions ---------- */
+const last={sheet:null,atmKey:"",atm:null,locked:false,opener:null};
+/* time-driven text and ring geometry change every tick, they must not force a re-render */
+const norm=h=>h.replace(/(data-t="[^"]*"[^>]*>)[^<]*/g,"$1").replace(/<svg class="ring"[^>]*>.*?<\/svg>/g,"<ring>").replace(/(class="[^"]*?)\bhot\b/g,"$1");
+/* R18: the request reaches the open ticket first, push is only the extra channel */
+function ensureRequest(){
+  if(!S.session||!S.net||S.atmQ.state!=="awaiting"){clearReq();return;}
+  if(S.sheet==="confirm")return;
+  if(S.phone==="ticket"&&S.qr===S.atmQ&&!S.locked&&!S.busy){if(!S.reqShown){S.reqShown=true;clearReq();if(!S.sheet)S.sheet="confirm";}return;}
+  if(!$("#phov .push.req"))push(`Confirm ${money(S.atmQ.amount)} at ${PL.nm}`,"",openRequest,true);
+}
+const SIGNAL='<svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>';
+const PLANE='<svg width="16" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+function ccHtml(){
+  return `<div class="scrim" data-act="closeCC"></div><div class="cc-p" role="dialog" aria-label="Control Center">
+    <button data-act="toggleNet" aria-pressed="${!S.net}" aria-label="Airplane mode">${PLANE}</button>
+    <span class="t ${S.net?"on":""}" aria-hidden="true">${ic("cell")}</span>
+    <span class="t wf ${S.net?"on":""}" aria-hidden="true">${ic("wifi")}</span>
+    <span class="t" aria-hidden="true">${ic("flash")}</span>
+    <small>${S.net?"Airplane mode off":"Airplane mode on · no internet"}</small></div>`;
+}
+function layerHtml(){
+  const bg=S.phone==="home"?'<div class="bg-home"></div>':DARK.has(S.phone)?'<div class="tk-bg"></div>':"";
+  return bg+`<div class="ph-scroll">${P[S.phone]()}</div>`+(TABS[S.phone]?tabbar(TABS[S.phone]):"");
+}
+function liftCta(layer){const sc=layer.querySelector(".ph-scroll"),cta=sc&&sc.querySelector(".cta-bar");if(cta)sc.after(cta);}
+function swap(old,nw,tr){
+  if(!old||reduced||tr==="none"){if(old)old.remove();return;}
+  const o={duration:440,easing:EASE};
+  let b;
+  if(tr==="push"){nw.style.boxShadow="-12px 0 30px rgba(0,0,0,.12)";nw.animate([{transform:"translateX(100%)"},{transform:"none"}],o);b=old.animate([{transform:"none",filter:"brightness(1)"},{transform:"translateX(-28%)",filter:"brightness(.85)"}],{...o,fill:"forwards"});}
+  else if(tr==="pop"){old.style.zIndex=2;old.style.boxShadow="-12px 0 30px rgba(0,0,0,.12)";nw.animate([{transform:"translateX(-28%)",filter:"brightness(.85)"},{transform:"none",filter:"brightness(1)"}],o);b=old.animate([{transform:"none"},{transform:"translateX(100%)"}],{...o,fill:"forwards"});}
+  else if(tr==="up"){old.style.zIndex=0;nw.animate([{transform:"translateY(14%)",opacity:0},{transform:"none",opacity:1}],{duration:460,easing:EASE});b=old.animate([{opacity:1},{opacity:.6}],{duration:460,fill:"forwards"});}
+  else if(tr==="down"){old.style.zIndex=2;nw.animate([{opacity:.6},{opacity:1}],{duration:380});b=old.animate([{transform:"none",opacity:1},{transform:"translateY(14%)",opacity:0}],{duration:380,easing:EASE,fill:"forwards"});}
+  else{nw.animate([{opacity:0,transform:"scale(.98)"},{opacity:1,transform:"none"}],{duration:320,easing:EASE});b=old.animate([{opacity:1},{opacity:0}],{duration:320,fill:"forwards"});}
+  b.finished.then(()=>old.remove(),()=>old.remove());
+}
+function render(){
+  ensureRequest();
+  const lay=$("#lay"),dark=DARK.has(S.phone);let cur=lay.lastElementChild,changed=false;
+  [...lay.children].forEach(c=>{if(c!==cur)c.remove();});
+  const html=layerHtml(),key=norm(html);
+  if(!cur||cur.dataset.screen!==S.phone){
+    const nw=document.createElement("div");nw.className="layer"+(dark?" dark":"")+(S.tr==="none"?"":" enter");nw.dataset.screen=S.phone;
+    nw.innerHTML=html;nw._k=key;liftCta(nw);lay.appendChild(nw);
+    swap(cur,nw,S.tr||"push");cur=nw;changed=true;
+  } else if(cur._k!==key){
+    const sc=cur.querySelector(".ph-scroll"),top=sc?sc.scrollTop:0;
+    cur.className="layer"+(dark?" dark":"");cur.innerHTML=html;cur._k=key;liftCta(cur);
+    const ns=cur.querySelector(".ph-scroll");if(ns)ns.scrollTop=top;
+  }
+  S.tr=null;
+  const sb=$("#sb");sb.className="sb"+(dark||S.locked?" dk":"");
+  sb.innerHTML=`<span data-t="clock">${hhmm(clockOf(now()))}</span><span class="island"></span><span class="sb-r">${S.net?SIGNAL:PLANE}<svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></span>`;
+  const sh=$("#sheetEl");let opened=false,closed=false;
+  if(S.sheet!==last.sheet){
+    if(S.sheet&&!last.sheet){const a=document.activeElement,o=a&&a.closest&&a.closest("#lay [data-act]");last.opener=o?`[data-act="${o.dataset.act}"]`+(o.dataset.arg!=null?`[data-arg="${o.dataset.arg}"]`:""):null;}
+    closed=!S.sheet;
+    if(!S.sheet&&last.sheet&&!reduced){sh.className="sheet-host out";later(()=>{if(!S.sheet){sh.className="sheet-host";sh.innerHTML="";}},300);}
+    else{const h=sheetHtml();sh.className="sheet-host "+(last.sheet&&S.sheet?"swap":"in");sh.innerHTML=h;sh._k=norm(h);opened=!!S.sheet;}
+  } else if(S.sheet){const h=sheetHtml(),k=norm(h);if(sh._k!==k){sh.className="sheet-host";sh.innerHTML=h;sh._k=k;}}
+  last.sheet=S.sheet;
+  const lk=$("#lockEl");
+  if(S.locked!==last.locked){
+    if(S.locked){lk.className="lock-host in";lk.innerHTML=lockHtml();}
+    else if(!reduced){lk.className="lock-host out";later(()=>{if(!S.locked){lk.className="lock-host";lk.innerHTML="";}},460);}
+    else lk.innerHTML="";
+  } else if(S.locked){lk.className="lock-host";lk.innerHTML=lockHtml();}
+  last.locked=S.locked;
+  const cc=$("#cc");if(cc.hidden===S.cc||cc._k!==S.net){cc.hidden=!S.cc;cc.innerHTML=S.cc?ccHtml():"";cc._k=S.net;}
+  if(S.birthEl)S.birthEl.querySelector(".sb").innerHTML=sb.innerHTML;
+  lay.inert=!!S.sheet||S.locked||S.busy||S.cc;sh.inert=S.locked||!S.sheet||S.cc;$("#lockEl").inert=S.cc;
+  const toField=changed&&S.phone==="paySearch";if(toField){const f=cur.querySelector("#pq");if(f)f.focus({preventScroll:true});}
+  if(kbd&&!toField){const f=opened?sh.querySelector("button:not(:disabled)"):closed&&last.opener?lay.querySelector(last.opener):changed?cur.querySelector("button:not(:disabled),[tabindex]"):null;if(f)f.focus({preventScroll:true});}
+  const akey=[S.atm,S.partial,S.atmWhy].join("|");
+  if(akey!==last.atmKey){const scr=$("#scr");scr.className="scr"+(last.atm!==S.atm?" enter":"");scr.innerHTML=A[S.atm]();last.atmKey=akey;last.atm=S.atm;}
+  $("#scanner").classList.toggle("on",S.atm==="scan");
+  $("#slot").classList.toggle("cash",S.atm==="take"||S.partial);
+}
+
+/* ---------- navigation ---------- */
+function go(screen,tr){if(S.phone!==screen){S.stack.push(S.phone);S.phone=screen;S.tr=tr||"push";}}
+function goRoot(screen,tr){S.stack=[];if(S.phone!==screen)S.tr=tr||"fade";S.phone=screen;S.sheet=null;}
+function lockTicket(){S.unlocked=false;}
+/* one QR process per account: its active QR or unresolved one opens instead of a new draft */
+function openExisting(k){if(k)S.cur=k;if(held()){toast("You have an active cash QR");go("ticket","up");S.unlocked=false;}else{toast(PENDING[S.qr.state]);ACT.openStatus();}}
+function startDraft(flow,atm,askAccount,acc){
+  S.draft={acc:acc||freeAcc(),amount:"",atm:atm||null,flow};go("amount");
+  if(askAccount)later(()=>{if(S.phone==="amount"&&!S.sheet&&!S.busy&&!S.locked){S.sheet="account";render();}},reduced?0:380);
+}
+
+/* ---------- flow ---------- */
+/* server side of the prototype: one hold per idempotency key, however often the app retries */
+const SRV={};
+function serverCreate(q=S.qr){if(SRV[q.key])return;SRV[q.key]=true;S.acc[q.acc].res+=holdOf(q);}
+function createQR(){
+  const d=S.draft;
+  S.qr={key:(Math.random()*1e9)|0,acc:d.acc,amount:amt(),created:now(),seed:(Math.random()*1e9)|0,state:"creating",timeouts:0,atm:d.atm,flow:d.flow,la:false};
+  S.unlocked=true;if(S.net)serverCreate();birth();
+}
+/* offline, the request has reached the server but the answer is lost */
+function createReply(){
+  const q=S.qr;if(!q||q.state!=="creating"||!S.birthEl)return;
+  if(!S.net){waitCreate("",true);return;}
+  q.state="active";printTicket();
+}
+/* M19: after leaving the wait, the app asks the server by the same key once it is online */
+function queryCreate(q=S.qr){
+  if(!q||q.state!=="creating"||!S.net)return;
+  if(SRV[q.key]){q.state="active";push("Your withdrawal QR is ready",`${money(q.amount)} · ${validUntil(q)}`,()=>{S.locked=false;ACT.openTicket(q.acc);render();});}
+  else{delete S.qrs[q.acc];push("QR wasn't created","Nothing was held. You can try again.");}
+  render();
+}
+function release(q){S.acc[q.acc].res=Math.max(0,S.acc[q.acc].res-holdOf(q));}
+function scan(){
+  if(S.atm!=="scan")return;
+  const sc=$("#scanner");sc.classList.remove("hit");void sc.offsetWidth;sc.classList.add("hit");
+  const q=S.qr,showing=S.phone==="ticket"&&!S.locked&&q&&held()&&S.unlocked&&!S.busy;
+  if(!showing){S.atm="noqr";render();return;}
+  if(q.pinned&&q.pinned!==PL.id){S.atm="inuse";render();return;}
+  if(q.state!=="active"||q.srvBlocked){S.atm="invalid";render();return;}
+  q.state="scanned";q.pinned=PL.id;q.scanAt=now();S.atmQ=q;S.atm="checking";if(S.net)S.anim="dim";render();
+  /* a cancel that hasn't reached the server yet doesn't stop the ATM session */
+  later(()=>{if(S.atmQ!==q||(q.state!=="scanned"&&q.state!=="cancelling"))return;
+    if(q.amount>PL.max){if(q.state==="cancelling"){q.pinned=null;S.atm="cant";render();return;}q.state="active";q.pinned=null;S.atm="cant";S.anim="unblur";render();
+      if(!S.net)return;
+      const k=altAtm(q.amount),why=`${PL.full} can't give ${money(q.amount)} right now. Your QR is still active.`;
+      if(k)push(`Route to ${ATMS[k].full}`,why,()=>toast(`Opening Maps · ${ATMS[k].walk} to ${ATMS[k].name}`));
+      else push(`No ATM nearby for ${money(q.amount)}`,why,()=>{if(live()&&S.phone!=="atmsFor"){go("atmsFor");render();}});
+      return;}
+    if(q.state==="scanned")q.state="awaiting";S.session={deadline:now()+60000};S.reqShown=false;S.atm="awaiting";render();},900);
+}
+function openRequest(){if(!S.session||!S.net)return;clearReq();S.locked=false;S.reqShown=true;S.sheet="confirm";render();}
+function endSession(){S.session=null;if(S.sheet==="confirm")S.sheet=null;clearReq();if(S.atmQ)S.atmQ.pinned=null;}
+/* screens after the ATM session are about the scanned QR */
+function show(q,screen,tr){S.cur=q.acc;goRoot(screen,tr);}
+function dispense(){
+  const q=S.atmQ;if(!q||q.state!=="awaiting"||!S.session)return;
+  endSession();q.state="dispensing";q.disp=now();q.result=null;q.known=false;
+  const acc=S.acc[q.acc],h=holdOf(q);acc.res-=h;acc.bal-=h;S.limit-=q.amount;
+  S.atm="counting";S.cur=q.acc;S.stack=["home"];if(S.phone!=="collect"){S.phone="collect";S.tr="up";}render();
+  later(()=>{if(S.atm!=="counting")return;S.atm="take";S.take={deadline:now()+30000};render();},1600);
+}
+function toChecking(q){q.state="checking";tell("Checking your withdrawal",`${money(q.amount)} · ${PL.nm}`);if(S.phone!=="checking"||S.qr!==q)show(q,"checking","up");}
+/* CASH tapped while the ATM counts = dispenser fault: part of the cash comes out, the rest is known only after reconciliation */
+function jam(){
+  const q=S.atmQ,given=Math.min(q.amount-100,Math.round(q.amount*.6/100)*100);
+  S.atm="atmCheck";S.partial=given>0;
+  if(q.state==="dispensing")toChecking(q);
+  render();
+  later(()=>{if(S.atmQ!==q)return;q.result={given,refund:q.amount-given};q.known=true;S.atm="atmRefund";render();resolve(q);},reduced?600:4000);
+}
+function slotTaken(){const slot=$("#slot");slot.classList.add("taken");later(()=>slot.classList.remove("taken"),700);}
+function takeCash(){
+  if(S.partial){S.partial=false;slotTaken();render();return;}
+  if(S.atm==="counting"){jam();return;}
+  if(S.atm!=="take")return;const q=S.atmQ;S.take=null;
+  q.result={given:q.amount,refund:0};q.known=true;slotTaken();
+  S.atm="thanks";later(()=>{if(S.atm==="thanks"){S.atm="idle";render();}},3500);
+  if(q.state==="dispensing")complete(q);else{render();resolve(q);}
+}
+function notTaken(){
+  const q=S.atmQ;S.take=null;q.result={given:0,refund:q.amount};q.known=true;S.atm="atmRefund";
+  if(q.state==="dispensing")toChecking(q);
+  render();later(()=>resolve(q),reduced?600:2500);
+}
+function complete(q){
+  q.state="completed";q.done=now();S.stars=0;
+  S.hist.unshift({acc:q.acc,t:"Cash withdrawal · "+PL.name,v:money(-q.amount,2),s:dateTime(q.done)+" · "+bills(q.amount)});
+  if(fee(q.acc))S.hist.unshift({acc:q.acc,t:"Cash advance fee",v:money(-ADV_FEE,2),s:dateTime(q.done)});
+  tell(`${money(q.amount)} withdrawn`,"Your receipt is ready");show(q,"success");render();
+}
+/* Checking → Completed or Refund pending, only once the server knows the ATM's result */
+function resolve(q){
+  if(!q||q.state!=="checking"||!q.known||!S.net)return;
+  if(!q.result.refund){complete(q);return;}
+  q.state="refundPending";
+  S.hist.unshift({acc:q.acc,t:"Cash withdrawal · "+PL.name,v:money(-q.amount,2),s:`${dateTime(q.disp)} · ${money(q.result.given)} given out`});
+  if(fee(q.acc))S.hist.unshift({acc:q.acc,t:"Cash advance fee",v:money(-ADV_FEE,2),s:dateTime(q.disp)});
+  const here=S.phone==="checking"&&S.qr===q;
+  if(here&&!S.locked){S.phone="refund";S.tr="fade";}
+  else{if(here)S.phone="refund";push("Refund in progress",`${cents(refundSum(q))} is on its way back to ${S.acc[q.acc].name}`,()=>{S.locked=false;show(q,"refund");render();});}
+  render();later(()=>refunded(q),reduced?1500:7000);
+}
+function refunded(q){
+  if(!q||q.state!=="refundPending")return;
+  if(!S.net){q.refundDue=true;return;}
+  q.refundDue=false;
+  const r=q.result,acc=S.acc[q.acc],back=refundSum(q);
+  acc.bal+=back;S.limit+=r.refund;q.state="refunded";
+  S.hist.unshift({acc:q.acc,t:"Refund · ATM "+PL.name,v:"+"+money(back,2),s:dateTime(now()),c:"gr",i:"refund"});
+  if(S.phone!=="refund"||S.qr!==q||S.locked)push(`Refunded to ${acc.name}`,`${cents(back)} is back in ${acc.name}`,()=>{S.locked=false;show(q,"refund");render();});
+  render();
+}
+function tell(title,body){if(S.locked)push(title,body,()=>{S.locked=false;render();});}
+function block(why){
+  const q=S.atmQ,had=!!S.session;endSession();S.take=null;
+  if(had){S.atm="blocked";S.atmWhy=why;}
+  q.outcome=why==="stopped"?"stopped":"blocked";
+  /* offline, only the server knows: the app keeps the QR active until it reconnects */
+  if(!S.net){if(q.state==="awaiting")q.state="active";q.srvBlocked=true;render();return;}
+  showBlocked(q);
+}
+function showBlocked(q){q.srvBlocked=false;q.state="blocked";release(q);tell(q.outcome==="stopped"?"We stopped it":"QR blocked",released(q));show(q,"outcome");render();}
+function sessionTimeout(){
+  if(!S.session)return;const q=S.atmQ;
+  if(q.state==="cancelling"){endSession();S.atm="timeout";render();return;}
+  q.timeouts++;
+  if(q.timeouts>=3){block("timeouts");return;}
+  endSession();q.state="active";S.atm="timeout";
+  if(S.net)toast("Request expired. Your QR is still active.");render();
+}
+/* the QR is not called cancelled until the server confirms; offline the app keeps retrying */
+function sendCancel(q){
+  if(!q||q.state!=="cancelling"||!S.net)return;
+  later(()=>{if(S.qrs[q.acc]!==q||q.state!=="cancelling"||!S.net)return;
+    if(S.atmQ===q){if(S.session){endSession();S.atm="cancelledApp";}else if(S.atm==="checking")S.atm="cancelledApp";else if(S.atm==="timeout")S.atm="idle";}
+    q.state="cancelled";release(q);q.outcome="cancelled";tell("QR cancelled",released(q));show(q,"outcome");render();},reduced?300:1200);
+}
+function setNet(on){
+  S.net=on;
+  if(!on){clearReq();if(S.atmQ&&S.atmQ.state==="dispensing")toChecking(S.atmQ);return;}
+  Object.values(S.qrs).forEach(q=>{
+    if(q.srvBlocked)showBlocked(q);
+    if(q.state==="creating"&&!(S.birthEl&&S.qr===q))queryCreate(q);
+    if(q.state==="cancelling")sendCancel(q);
+    if(q.state==="checking")resolve(q);
+    if(q.refundDue)refunded(q);
+  });
+}
+
+/* ---------- actions ---------- */
+const ACT={
+  nope(a,el){wiggle(el);return "async";},
+  closeSheet(){if(S.sheet==="onboard")S.first=false;S.sheet=null;},
+  back(){if(S.phone==="ticket")lockTicket();S.phone=S.stack.pop()||"home";S.tr="pop";S.sheet=null;},
+  home(){if(S.phone==="ticket"){lockTicket();S.stack=[];S.phone="home";S.tr="down";S.sheet=null;}else goRoot("home");},
+  openHub(){go("hub");if(S.first)S.sheet="onboard";},
+  onboarded(){S.sheet=null;S.first=false;},
+  filter(id){S.filters.has(id)?S.filters.delete(id):S.filters.add(id);},
+  openAtm(k){S.viewAtm=k;go("atm");},
+  route(k){const a=ATMS[k||S.viewAtm];if(live())S.qr.la=true;toast(`Opening Maps · ${a.walk} to ${a.name}`);},
+  atmsFor(){go("atmsFor");},
+  getHere(){if(!freeAcc())return openExisting(firstBusy());startDraft("A",S.viewAtm,true);},
+  startB(){if(!freeAcc())return openExisting(firstBusy());startDraft("B",null,true);},
+  openCuenta(){S.viewAcc="cuenta";go("account");},
+  openCredito(){S.viewAcc="credito";go("account");},
+  tabHome(){goRoot("home");},
+  tabPay(){goRoot("payments");},
+  openSearch(){S.q="";go("paySearch","fade");},
+  closeSearch(){S.q="";S.phone=S.stack.pop()||"payments";S.tr="fade";},
+  openQR(k){if(k){if(!inFlight(S.qrs[k]))return;S.cur=k;}const st=S.qr&&S.qr.state;if(st==="creating"||st==="cancelling")return ACT.openStatus();if(held())return ACT.openTicket();},
+  cashAtm(){const k=S.viewAcc;if(inFlight(S.qrs[k]))return holdsPlace(S.qrs[k])?ACT.openQR(k):openExisting(k);startDraft("B",null,false,k);if(S.first)S.sheet="onboard";},
+  openAcc(){S.sheet="account";},
+  /* M38: an account with a QR opens that QR, not a new one */
+  pickAcc(k){S.sheet=null;const q=S.qrs[k];if(inFlight(q))return holdsPlace(q)?ACT.openQR(k):openExisting(k);S.draft.acc=k;},
+  useCuenta(){ACT.pickAcc("cuenta");},
+  contCredito(){S.sheet=null;render();createdCheck(createQR);return "async";},
+  key(k){const d=S.draft;d.missed=false;if(k==="del")d.amount=d.amount.slice(0,-1);else if(d.amount.length<6&&!(d.amount===""&&k[0]==="0"))d.amount+=k;},
+  setAmt(n){S.draft.missed=false;S.draft.amount=String(n);},
+  create(){const v=vAmount();if(v.typing)S.draft.missed=true;if(S.busy||!v.ok)return;if(inFlight(S.qrs[S.draft.acc]))return openExisting(S.draft.acc);
+    if(S.acc[S.draft.acc].adv){S.sheet="advance";return;}
+    createdCheck(createQR);return "async";},
+  openTicket(k){if(k){if(!held(S.qrs[k]))return;S.cur=k;}if(!held())return;go("ticket","up");S.unlocked=false;},
+  openStatus(k){if(k){if(!inFlight(S.qrs[k]))return;S.cur=k;}const st=S.qr&&S.qr.state;if(st==="cancelling")return ACT.openTicket();
+    if(st==="creating"){if(S.net)queryCreate();else toast("No internet. We'll check when you're back online.");return;}
+    if(PENDING[st])go(st==="checking"?"checking":"refund","up");},
+  openRequest(){openRequest();return "async";},
+  unlockQR(){faceId(()=>{S.unlocked=true;S.anim="unblur";render();});return "async";},
+  cancelQR(){if(live())S.sheet="cancel";},
+  confirmCancel(){S.sheet=null;if(!live())return;S.qr.state="cancelling";lockTicket();clearReq();sendCancel(S.qr);},
+  again(){const q=S.qr;S.draft={acc:q.acc,amount:String(q.amount),atm:q.atm,flow:q.flow};S.qr=null;S.stack=["home"];S.phone="amount";S.tr="fade";},
+  confirmFace(){if(!S.net){toast("No internet. Connect to confirm this withdrawal.");return "async";}
+    faceId(()=>{if(S.session&&S.net)dispense();else render();});return "async";},
+  notMe(){if(!S.session)return;if(!S.net){toast("No internet. Connect to stop this request.");return "async";}block("stopped");return "async";},
+  star(n){S.stars=+n;},
+  unlock(){S.locked=false;if(S.phone==="ticket")lockTicket();},
+  hwLock(){S.locked=!S.locked;if(S.locked){S.sheet=null;S.cc=false;$("#phov").querySelectorAll(".toast").forEach(e=>e.remove());if(S.phone==="ticket")lockTicket();}},
+  hwShot(){
+    ov('<div class="shot-flash"></div>',400);
+    if(S.locked){ov('<div class="shot-thumb lk"></div>',3200);return "async";}
+    const onQR=S.phone==="ticket"&&live()&&S.unlocked&&S.qr.state==="active";
+    ov(`<div class="shot-thumb ${DARK.has(S.phone)?"":"lt"}">${onQR?`<div class="amt">${money(S.qr.amount)}</div><div class="plq qr">${qrSvg(S.qr.seed)}</div>`:""}</div>`,3200);
+    return "async";
+  },
+  atmHome(){S.atm="idle";S.atmWhy="";S.partial=false;},
+  atmCard(){S.atm="card";},
+  atmQR(){S.atm="scan";},
+  scan(){scan();return "async";},
+  takeCash(){takeCash();return "async";},
+  atmCancel(){if(!S.session)return;endSession();if(S.atmQ.state==="awaiting")S.atmQ.state="active";S.atm="idle";if(S.net)toast("Request cancelled at the ATM");},
+  openCC(){S.cc=true;},
+  closeCC(){S.cc=false;},
+  toggleNet(){setNet(!S.net);},
+  leaveCreate(){const el=S.birthEl;if(!el)return "async";S.birthEl=null;S.busy=false;el.remove();goRoot("home","none");render();return "async";},
+  retryCreate(){if(S.qr&&S.qr.state==="creating"){if(S.net)serverCreate();waitCreate("Creating your QR…");}return "async";}
+};
+/* the network switch and the retry stay reachable while an overlay holds the phone */
+const FREE=new Set(["openCC","closeCC","toggleNet","retryCreate","leaveCreate"]);
+document.addEventListener("pointerdown",()=>{kbd=false;},true);
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");if(!el||el.disabled)return;
+  const act=el.dataset.act,arg=el.dataset.arg;
+  if(S.busy&&el.closest("#phone")&&!FREE.has(act))return;
+  const fn=ACT[act];if(!fn)return;
+  const r=fn(arg,el);
+  if(r==="async")return;
+  render();
+  if(kbd&&document.activeElement===document.body){const t=[...document.querySelectorAll(`[data-act="${act}"]${arg!=null?`[data-arg="${arg}"]`:""}`)].pop();if(t)t.focus({preventScroll:true});}
+});
+document.addEventListener("scroll",e=>{const c=e.target;if(!c.classList||!c.classList.contains("qcar"))return;
+  const i=Math.round(c.scrollLeft/(c.firstElementChild.offsetWidth+10));c.nextElementSibling.querySelectorAll("i").forEach((d,j)=>d.classList.toggle("on",j===i));},true);
+/* M26: results follow each typed character; the field itself is not re-rendered, so the caret stays */
+document.addEventListener("input",e=>{
+  if(e.target.id!=="pq")return;S.q=e.target.value;$("#psr").innerHTML=payResults();
+  const cur=$("#lay").lastElementChild;if(cur)cur._k=norm(layerHtml());
+});
+document.addEventListener("keydown",e=>{
+  kbd=true;
+  if(e.key==="Escape"&&S.cc){S.cc=false;render();return;}
+  if(e.key==="Escape"&&S.sheet&&!S.busy){ACT.closeSheet();render();return;}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}
+});
+
+/* ---------- clock ---------- */
+function tick(){
+  if(S.session&&now()>S.session.deadline){sessionTimeout();return;}
+  if(S.take&&now()>S.take.deadline){notTaken();return;}
+  document.querySelectorAll("[data-t]").forEach(el=>{const t=el.dataset.t;
+    const q=qOf(el);
+    if(t==="qr")el.textContent=hms(left(q));
+    else if(t==="ring")ringSet(el);
+    else if(t==="hleft"){el.textContent=hLeft(q);el.classList.toggle("hot",lastHour(q));}
+    else if(t==="hot")el.classList.toggle("hot",lastHour(q));
+    else if(t==="vlabel")el.textContent=lastHour(q)?"Expires in":"Valid for";
+    else if(t==="sess"&&S.session)el.textContent=mss(S.session.deadline-now());
+    else if(t==="take"&&S.take)el.textContent=Math.max(0,Math.ceil((S.take.deadline-now())/1000));
+    else if(t==="clock")el.textContent=hhmm(clockOf(now()));
+  });
+}
+setInterval(tick,500);
+
+function fit(){document.querySelectorAll(".fit").forEach(f=>{const w=+f.dataset.w,h=+f.dataset.h,s=Math.min(1,f.clientWidth/w);f.firstElementChild.style.transform=`translateX(-50%) scale(${s})`;f.style.height=h*s+"px";});}
+new ResizeObserver(fit).observe(document.body);
+fit();render();
+})();
+</script>

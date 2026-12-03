@@ -5,11 +5,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A single-page personal portfolio for **Анна Белова (Anna Belova), product designer** — a
-bio header followed by 7 case studies. Built from a Figma design as **vanilla HTML/CSS/JS
-(ES modules), no build step, no framework, no dependencies**. ~600 LOC total.
+bio header followed by case studies. Built from a Figma design as **vanilla HTML/CSS/JS
+(ES modules), no build step, no framework, no dependencies**.
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
-Figma is the source of truth for layout, colors, and copy.
+Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
+page (https://belovaaanya.github.io/itogi-2026/): 1080px column, pill eyebrows, two-tone headings,
+monochrome palette with orange used once, in the hero.
 
 ## Commands
 
@@ -30,11 +32,31 @@ There is no build, lint, or test step — it's static files served as-is.
 **All copy, images, tags, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
 array. Per case: `tags[]`, `title` (wrap the highlighted fragment in `**double asterisks**`),
-`accent` (color of that fragment, or `null`), `client` (italic line, or `null`), `img` (image
-box), and `summary[]` (array of paragraph strings shown beside the image — one `<p>` each). The
+`client` (pill above the title; `null` = the first tag takes its place), `img` (image box, optional
+`alt` and `note`), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
+summary (the first one also opens on a click on the image). The
 `bio` object has `credentials[]` (plain-text pills, e.g. "6 лет в UX") and `actions[]` (the
-contact buttons: `{ label, href, variant: "ghost" | "tg", inHeader? }`) plus `contactTitle`. The
+contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
 header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
+
+**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
+its English version (keys must match the Russian text exactly — edit both together; a missing key
+silently stays Russian). `main.js` deep-copies the content through `tr()` and re-renders `#app` when
+an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
+is stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
+CV's language), and in English the CV button points to `cv.html?lang=en`.
+
+**CV page.** The «Смотреть CV» header button links to `cv.html`, rendered by `js/cv.js` from the
+`cv` object in `data.js` — `cv.ru` and `cv.en`, switched by `?lang=en` (styles in `css/cv.css`, incl.
+`@media print`). Write each language natively (RU: perfective feminine verb of the result, metric at
+the end; EN: past-tense action verb, effect via "…, raising/reducing …"), never a 1:1 translation.
+«Скачать PDF» downloads the **static** `assets/cv/anna-belova-cv-{ru,en}.pdf` — whenever `cv` or the
+print styles change, regenerate both
+with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit
+the PDF in the same change, or the download goes stale.
+
+**Cash QR prototype.** `cash-qr/` is a hosted copy from the private `plata-qr-withdrawal` repo — never
+edit it here; see README for what was copied.
 
 **Keep the docs in sync:** when you change the content model, fonts, theming, deploy, or file
 layout, update `README.md` (and this file) in the **same change** — don't let them go stale.
@@ -44,7 +66,8 @@ layout, update `README.md` (and this file) in the **same change** — don't let 
 **Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio`,
 `renderCase`, and `renderFooter` create `<section/footer class="block …">` nodes and append them
 to `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
-built with the shared `makeLink()` helper): the top-right header row shows only the ones flagged
+built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions` and `initTheme` live in
+`js/shared.js`, used by both `main.js` and `cv.js`): the top-right header row shows only the ones flagged
 `inHeader`, and `renderFooter` shows all of them as a button row under the `bio.contactTitle`
 heading. There is no templating engine and no HTML for content in `index.html` (just `#app` + the
 theme toggle).
@@ -67,7 +90,9 @@ don't set that transform elsewhere. Spans `data.js` (model) → `main.js` (build
 scroll; every block stays visible. Animatable elements get `class="reveal"` + `style="--i:<n>"`
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
-them in with a per-element delay from `--i`. `document.documentElement.classList.add("js")` gates
+them in with a per-element delay from `--i`. Hover micro-interactions live in a
+`prefers-reduced-motion: no-preference` block in `styles.css`; the lift of clickable
+images is on `.case__open` (not `.case__media`, whose transition belongs to the reveal). `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
@@ -77,22 +102,13 @@ follows the OS by default, and the toggle button (`#theme-toggle`, wired in `mai
 explicit `data-theme` persisted in `localStorage`. An **inline script in `index.html <head>`**
 applies the saved theme before first paint (avoids a flash) — keep it there. `index.html` also
 declares `<meta name="color-scheme">` and `<meta name="darkreader-lock">` so the Dark Reader
-extension leaves the site's own colors alone. Per-case title accents are darkened on light
-backgrounds via `--accent-ink` (`color-mix`) so light hues (e.g. the green) stay readable; brand
-accents are used as-is on dark.
+extension leaves the site's own colors alone.
 
 ## Fonts (and the Cyrillic rule)
 
-- **`Rubik`** (`--font-rubik`, self-hosted, split latin + cyrillic per weight with
-  `unicode-range`) is the **only** typeface — it covers the whole site: **500** for the bio
-  name/role, case titles, and the CV/TG action buttons; **400** for tags/pills and the body copy
-  (the **bio paragraph** and **case summaries**, at **14px**); **500 italic** for client names. The
-  system stack (`--font-sans`) is now only the fallback inside `--font-rubik` (SF Pro is no longer
-  used directly).
-- The body copy used to be **JetBrains Mono** (before that, **Intel One Mono** — which has **no
-  Cyrillic glyphs** and couldn't render the Russian text); both are gone now. The Cyrillic rule
-  still stands: never put Russian copy in a font that lacks Cyrillic glyphs. Rubik's 400 latin +
-  cyrillic subsets cover it.
+- **Unbounded** 600 (`--font-display`) for headings and **Manrope** (`--font-body`) for the rest, loaded
+  from Google Fonts in `index.html` and `cv.html` — change both pages together.
+- Never put Russian copy in a font that lacks Cyrillic glyphs.
 
 ## Assets
 

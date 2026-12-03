@@ -1,0 +1,13 @@
+<svg width="802" height="1025" viewBox="-200 -200 802 1025" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- The wide white ray of Atoms/Backdrop Type=Shimmer at full strength; its rest opacity is set by the component. Figma blurs it progressively, 0 at the tip to 30 at the tail: a sharp copy fades into a blurred one. -->
+<defs>
+<linearGradient id="wide-fill" x1="-26.9966" y1="-27.5328" x2="610.504" y2="215.771" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="wide-fade" x1="489.373" y1="-107.462" x2="-7.49375" y2="594.424" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+<linearGradient id="wide-rise" x1="489.373" y1="-107.462" x2="-7.49375" y2="594.424" gradientUnits="userSpaceOnUse"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="wide-sharp" maskUnits="userSpaceOnUse" x="-200" y="-200" width="802" height="1025"><rect x="-200" y="-200" width="802" height="1025" fill="url(#wide-fade)"/></mask>
+<mask id="wide-soft" maskUnits="userSpaceOnUse" x="-200" y="-200" width="802" height="1025"><rect x="-200" y="-200" width="802" height="1025" fill="url(#wide-rise)"/></mask>
+<filter id="wide-blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="802" height="1025" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<path mask="url(#wide-sharp)" d="M251.47 214.806L489.373 -107.462L303.095 166.488L-7.49375 594.424L251.47 214.806Z" fill="url(#wide-fill)" fill-opacity="0.5"/>
+<g mask="url(#wide-soft)"><path filter="url(#wide-blur)" d="M251.47 214.806L489.373 -107.462L303.095 166.488L-7.49375 594.424L251.47 214.806Z" fill="url(#wide-fill)" fill-opacity="0.5"/></g>
+</svg>

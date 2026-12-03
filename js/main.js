@@ -1,4 +1,5 @@
-import { bio, cases } from "./data.js";
+import { bio, cases, en as EN } from "./data.js";
+import { nbsp, makeLink, buildActions, initTheme } from "./shared.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -7,32 +8,48 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.scrollTo(0, 0);
 const app = document.getElementById("app");
 
-/* ── helpers ─────────────────────────────────────────────────────────── */
+/* ── language (RU / EN) ──────────────────────────────────────────────── */
+// The page is written in Russian; `en` in data.js maps each Russian string to its
+// English version. The choice is saved in localStorage ("lang") and shared with cv.html.
+const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
+let LANG = "ru";
+try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 
-function pill(label, href) {
-  const el = href ? document.createElement("a") : document.createElement("span");
-  if (href) el.href = href;
-  el.className = "pill";
-  el.textContent = label;
-  return el;
+// Deep-copy content, swapping every Russian string that has an English version.
+function tr(v) {
+  if (typeof v === "string") return LANG === "en" && EN[v] ? EN[v] : v;
+  if (Array.isArray(v)) return v.map(tr);
+  if (v && typeof v === "object") { const o = {}; for (const k in v) o[k] = tr(v[k]); return o; }
+  return v;
 }
 
-// Bind short Russian prepositions/conjunctions to the next word with a non-breaking
-// space so they never hang at the end of a line (борьба с висячими предлогами).
-// Targets only genuine function words — a plain space elsewhere still wraps normally.
-const SHORT_WORDS = new Set([
-  "в", "во", "и", "а", "к", "ко", "с", "со", "о", "об", "у", "я", "на", "за", "из",
-  "от", "до", "по", "но", "не", "для", "при", "над", "под", "без", "про", "что", "как", "или",
-]);
-function nbsp(text) {
-  // For each word + trailing whitespace: if the word (ignoring surrounding
-  // punctuation / **accent** markers) is a short function word, glue it to the
-  // next word with a non-breaking space. Token-based, so every gap is handled
-  // exactly once — no boundary-consumption gaps, works next to punctuation.
-  return text.replace(/(\S+)(\s+)/g, (m, word) => {
-    const bare = word.replace(/^[^A-Za-zА-Яа-яЁё]+|[^A-Za-zА-Яа-яЁё]+$/g, "").toLowerCase();
-    return SHORT_WORDS.has(bare) ? word + "\u00A0" : m;
-  });
+// RU | EN segmented switch — the same control as on cv.html; the current language is highlighted.
+const langBtn = document.createElement("div");
+langBtn.className = "lang-switch";
+langBtn.setAttribute("role", "group");
+["ru", "en"].forEach((l) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "lang-switch__opt";
+  b.dataset.lang = l;
+  b.lang = l;
+  b.textContent = l.toUpperCase();
+  langBtn.appendChild(b);
+});
+function renderLangBtn() {
+  langBtn.setAttribute("aria-label", LANG === "en" ? "Language" : "Язык");
+  langBtn.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  document.documentElement.lang = LANG;
+  document.title = TITLES[LANG];
+}
+
+/* ── helpers ─────────────────────────────────────────────────────────── */
+
+function pill(label, className = "pill") {
+  const el = document.createElement("span");
+  el.className = className;
+  el.textContent = label;
+  return el;
 }
 
 // Wrap **fragment** of the title in an accent span (after binding hanging prepositions).
@@ -45,30 +62,6 @@ function reveal(el, i) {
   el.classList.add("reveal");
   el.style.setProperty("--i", i);
   return el;
-}
-
-// Anchor from an action ({label, href}); opens real (non-"#") links in a new tab.
-function makeLink(a, className) {
-  const el = document.createElement("a");
-  el.href = a.href;
-  el.className = className;
-  el.textContent = a.label;
-  if (/^https?:/i.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; } // new tab for real links only
-  // Feed the cursor position to the CSS hover glow (see .action::before in styles.css).
-  el.addEventListener("pointermove", (e) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-  return el;
-}
-
-// CV / TG as styled buttons (bio header).
-function buildActions(actions, contextClass) {
-  const wrap = document.createElement("div");
-  wrap.className = contextClass ? `actions ${contextClass}` : "actions";
-  actions.forEach((a) => wrap.appendChild(makeLink(a, `action action--${a.variant}`)));
-  return wrap;
 }
 
 function buildLayer(layer) {
@@ -93,7 +86,8 @@ function buildLayer(layer) {
 
 function buildMedia(img) {
   const wrap = document.createElement("div");
-  wrap.className = "showcase-wrap";
+  wrap.className = img.radius ? "showcase-wrap showcase-wrap--framed" : "showcase-wrap"; // radius 0 = free-floating layers, no frame
+  if (img.layers.length > 1) wrap.classList.add("showcase-wrap--layered");
   wrap.style.aspectRatio = `${img.w} / ${img.h}`;
   const sc = document.createElement("div");
   sc.className = "showcase";
@@ -101,7 +95,12 @@ function buildMedia(img) {
   sc.style.cssText =
     `width:${img.w}px; height:${img.h}px; border-radius:${img.radius}px;` +
     (img.bg ? `background:${img.bg};` : "");
-  img.layers.forEach((l) => sc.appendChild(buildLayer(l)));
+  img.layers.forEach((l, i) => {
+    const layer = buildLayer(l);
+    layer.style.setProperty("--layer", i);
+    if (i === 0) layer.firstChild.alt = img.alt || "";
+    sc.appendChild(layer);
+  });
   wrap.appendChild(sc);
   return wrap;
 }
@@ -115,9 +114,10 @@ function renderBio(b) {
   // top-right action bar: header buttons (CV / TG) + the theme toggle to their right
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
   const toggle = document.getElementById("theme-toggle");
+  actions.appendChild(langBtn);
   if (toggle) actions.appendChild(toggle);
 
-  const headline = document.createElement("div");
+  const headline = document.createElement("h1");
   headline.className = "bio__headline";
   headline.innerHTML =
     `<span class="bio__name">${b.name}</span>` +
@@ -128,7 +128,7 @@ function renderBio(b) {
   meta.className = "bio__meta";
 
   const pills = document.createElement("div");
-  pills.className = "bio__pills";
+  pills.className = "pills";
   b.credentials.forEach((c) => pills.appendChild(pill(c)));
 
   const text = document.createElement("p");
@@ -151,33 +151,14 @@ function renderCase(c) {
   s.className = "block case";
   let i = 0;
 
-  if (c.tags && c.tags.length) {
-    const tags = document.createElement("div");
-    tags.className = "case__tags";
-    c.tags.forEach((t) => tags.appendChild(pill(t)));
-    s.appendChild(reveal(tags, i++));
-  }
+  // Eyebrow = client; concept cases have none, so their first tag takes the slot.
+  const [eyebrow, ...tags] = c.client ? [c.client, ...c.tags] : c.tags;
+  if (eyebrow) s.appendChild(reveal(pill(eyebrow, "eyebrow"), i++));
 
   const title = document.createElement("h2");
   title.className = "case__title";
-  if (c.accent) title.style.setProperty("--accent", c.accent);
   title.innerHTML = titleHTML(c.title);
   s.appendChild(reveal(title, i++));
-
-  if (c.client) {
-    const client = document.createElement("p");
-    client.className = "case__client";
-    client.textContent = c.client;
-    s.appendChild(reveal(client, i++));
-  }
-
-  const row = document.createElement("div");
-  row.className = "case__row";
-
-  const media = document.createElement("div");
-  media.className = "case__media";
-  media.appendChild(buildMedia(c.img));
-  reveal(media, i++);
 
   const body = document.createElement("div");
   body.className = "case__summary";
@@ -186,10 +167,40 @@ function renderCase(c) {
     p.textContent = nbsp(t);
     body.appendChild(p);
   });
-  reveal(body, i++);
+  s.appendChild(reveal(body, i++));
 
-  row.append(media, body);
-  s.appendChild(row);
+  if (tags.length) {
+    const row = document.createElement("div");
+    row.className = "pills";
+    tags.forEach((t) => row.appendChild(pill(t)));
+    s.appendChild(reveal(row, i++));
+  }
+
+  if (c.links) {
+    const links = document.createElement("div");
+    links.className = "case__links";
+    c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
+    s.appendChild(reveal(links, i++));
+  }
+
+  const figure = document.createElement("figure");
+  figure.className = "case__media";
+  const media = buildMedia(c.img);
+  if (c.links) {
+    const open = makeLink({ ...c.links[0], label: "" }, "case__open");
+    open.setAttribute("aria-label", c.links[0].label);
+    open.appendChild(media);
+    figure.appendChild(open);
+  } else {
+    figure.appendChild(media);
+  }
+  if (c.img.note) {
+    const note = document.createElement("figcaption");
+    note.className = "case__note";
+    note.textContent = nbsp(c.img.note);
+    figure.appendChild(note);
+  }
+  s.appendChild(reveal(figure, i++));
   return s;
 }
 
@@ -214,9 +225,17 @@ function sizeShowcases() {
 
 /* ── boot ────────────────────────────────────────────────────────────── */
 
-app.appendChild(renderBio(bio));
-cases.forEach((c) => app.appendChild(renderCase(c)));
-app.appendChild(renderFooter(bio));
+function renderAll() {
+  const b = tr(bio), cs = tr(cases);
+  // the CV opens in the same language as the page
+  if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
+  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/") l.href += "?lang=en"; }));
+  app.appendChild(renderBio(b));
+  cs.forEach((c) => app.appendChild(renderCase(c)));
+  app.appendChild(renderFooter(b));
+}
+renderLangBtn();
+renderAll();
 
 sizeShowcases();
 window.addEventListener("resize", sizeShowcases);
@@ -240,31 +259,26 @@ if (reduce) {
   document.querySelectorAll(".block").forEach((b) => io.observe(b));
 }
 
-/* ── theme toggle (light / dark) ─────────────────────────────────────── */
-(function initTheme() {
-  const root = document.documentElement;
-  const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  const SUN =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const MOON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const effective = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
-  const render = () => {
-    const t = effective();
-    btn.innerHTML = t === "dark" ? SUN : MOON; // icon = theme you switch to
-    btn.setAttribute("aria-label", t === "dark" ? "Включить светлую тему" : "Включить тёмную тему");
-  };
-  render();
-  btn.addEventListener("click", () => {
-    const next = effective() === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    render();
-  });
-  // follow the system while the user hasn't made an explicit choice
-  systemDark.addEventListener("change", () => { if (!root.dataset.theme) render(); });
-})();
+initTheme();
+
+langBtn.addEventListener("click", async (e) => {
+  const opt = e.target.closest("button");
+  if (!opt || opt.dataset.lang === LANG) return;
+  LANG = opt.dataset.lang;
+  try { localStorage.setItem("lang", LANG); } catch (e) {}
+  renderLangBtn(); // the thumb slides first, while the old copy fades out
+  const fade = (from, to) => app.querySelectorAll(".bio__inner, .case, .footer, .bio__actions .action").forEach(
+    (n) => n.animate([{ opacity: from }, { opacity: to }], { duration: 180, easing: "ease-out", fill: to ? "none" : "forwards" }));
+  if (!reduce) { fade(1, 0); await new Promise((r) => setTimeout(r, 180)); }
+  const theme = document.getElementById("theme-toggle");
+  document.body.insertBefore(theme, app); // rescue the toggle before clearing #app
+  app.innerHTML = "";
+  renderAll();
+  document.querySelectorAll(".block").forEach((b) => b.classList.add("is-in", "is-instant")); // no re-reveal on switch
+  sizeShowcases();
+  if (!reduce) fade(0, 1);
+  theme.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
+  langBtn.querySelector(`[data-lang="${LANG}"]`).focus({ preventScroll: true });
+});
 
 console.log("[portfolio] rendered", cases.length, "cases (vertical scroll)");

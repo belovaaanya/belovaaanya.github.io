@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Снятие по QR: user flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка — заголовок, легенда, схема на две дорожки: телефон слева, банкомат справа */
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --ink: #15171C; --muted: #5E6573; --line: #D9DCE3;
+  --lane-phone: #EAF0FA; --lane-atm: #E9F4EF; --lane-srv: #F3EFE6;
+  --accent: #F0561D; --branch: #8A92A2; --net: #5B4FC4;
+  --dec-bg: #FFF6DC; --dec-bd: #D9A400; --err-bg: #FDECEC; --err-bd: #D44848;
+  --end-bg: #15171C; --end-fg: #FFFFFF;
+  --chip-fg: #FFFFFF;
+  --sel-bg: #EFEDFF;
+  --font: "Onest", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #1B1E25; --ink: #ECEEF2; --muted: #9AA1AE; --line: #2E333D;
+  --lane-phone: #16202E; --lane-atm: #15231D; --lane-srv: #24211A; --accent: #FF7A45; --branch: #8D95A5; --net: #9C93F2;
+  --dec-bg: #2E2710; --dec-bd: #C99A1A; --err-bg: #331A1C; --err-bd: #E36A6A; --end-bg: #ECEEF2; --end-fg: #111318; --chip-fg: #111318; --sel-bg: #25213F;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #1B1E25; --ink: #ECEEF2; --muted: #9AA1AE; --line: #2E333D;
+  --lane-phone: #16202E; --lane-atm: #15231D; --lane-srv: #24211A; --accent: #FF7A45; --branch: #8D95A5; --net: #9C93F2;
+  --dec-bg: #2E2710; --dec-bd: #C99A1A; --err-bg: #331A1C; --err-bd: #E36A6A; --end-bg: #ECEEF2; --end-fg: #111318; --chip-fg: #111318; --sel-bg: #25213F;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); }
+.page { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 48px; display: grid; gap: 20px; }
+h1 { font-size: 28px; margin: 0 0 6px; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 64ch; line-height: 1.45; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 20px; height: 13px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--surface); }
+.sw.dec { background: var(--dec-bg); border-color: var(--dec-bd); transform: rotate(45deg) scale(.7); }
+.sw.err { background: var(--err-bg); border-color: var(--err-bd); }
+.sw.end { background: var(--end-bg); border-color: var(--end-bg); border-radius: 7px; }
+.ln { width: 26px; border-top: 2.4px solid var(--accent); }
+.ln.net { border-top: 1.6px dashed var(--net); }
+.wrap { overflow-x: auto; }
+section.lens { display: grid; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+section.lens h2 { font-size: 22px; margin: 0; text-wrap: balance; }
+section.lens .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+section.lens p { margin: 0; color: var(--muted); max-width: 70ch; line-height: 1.5; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.toc a { font-size: 13px; color: var(--ink); text-decoration: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); }
+svg.flow { display: block; width: 100%; min-width: 760px; height: auto; }
+.lane.phone { fill: var(--lane-phone); } .lane.atm { fill: var(--lane-atm); } .lane.srv { fill: var(--lane-srv); }
+.lh { fill: var(--ink); font: 700 16px var(--font); }
+.b { stroke-width: 1.5; }
+.b.step { fill: var(--surface); stroke: var(--accent); }
+.b.start { fill: var(--surface); stroke: var(--ink); }
+.b.end { fill: var(--end-bg); stroke: var(--end-bg); }
+.b.err { fill: var(--err-bg); stroke: var(--err-bd); }
+.b.dec { fill: var(--dec-bg); stroke: var(--dec-bd); }
+.t { fill: var(--ink); font: 500 13.5px var(--font); }
+.t tspan:first-child { font-weight: 600; }
+.t.end { fill: var(--end-fg); }
+.t.err tspan, .t.end tspan { font-weight: 500; }
+.t.err tspan:first-child, .t.end tspan:first-child { font-weight: 600; }
+.e { fill: none; stroke-linejoin: round; }
+.e.main { stroke: var(--accent); stroke-width: 2.4; }
+.e.br { stroke: var(--branch); stroke-width: 1.5; }
+.e.net { stroke: var(--net); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.ah.main { fill: var(--accent); } .ah.br { fill: var(--branch); } .ah.net { fill: var(--net); }
+.lbl { font: 500 12px var(--font); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lbl.net { fill: var(--net); }
+figcaption, .note { color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 72ch; }
+
+.page { max-width: 1480px; }
+[hidden] { display: none !important; }
+.lede { color: var(--muted); font-size: 13px; margin: 0; max-width: 90ch; line-height: 1.5; }
+.layout { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 1180px) { .layout { grid-template-columns: minmax(420px, 5fr) minmax(600px, 8fr); } .ov-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); } }
+.col-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; flex-wrap: wrap; }
+.col-h h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 600; }
+.ov-col svg.ov { min-width: 0; max-width: 600px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { font: 500 13px var(--font); color: var(--ink); padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tabs button .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--surface); border: 1.5px solid var(--net); color: var(--net); }
+.tabs button[aria-selected="true"] { border-color: var(--net); background: var(--surface); }
+.tabs button[aria-selected="true"] .n { background: var(--net); color: var(--chip-fg); }
+.tabs button:focus-visible { outline: 2px solid var(--net); outline-offset: 2px; }
+.detail h3 { margin: 0; font-size: 21px; text-wrap: balance; }
+.detail p { margin: 0; color: var(--muted); max-width: 72ch; line-height: 1.5; font-size: 13.5px; }
+.detail { display: grid; gap: 10px; }
+.detail code { font: 500 12.5px var(--font); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+.io { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); }
+.io b { color: var(--ink); font-weight: 600; }
+.link { cursor: pointer; outline: none; }
+.link:hover .b { stroke-width: 2.6; }
+.link:focus-visible .b { stroke: var(--net); stroke-width: 3; }
+.b.sp { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.b.sp-in { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .35; }
+.sp:hover .b.sp, .sp.sel .b.sp { stroke: var(--net); stroke-width: 2.4; }
+.sp.sel .b.sp { fill: var(--sel-bg); }
+.sp.sel .b.sp-in { stroke: var(--net); opacity: .5; }
+.t.sp-t { font-weight: 600; font-size: 14.5px; }
+.t.sp-s { fill: var(--muted); font-size: 12px; }
+.spn { fill: var(--net); font-weight: 700; }
+.plus rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.plus path { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.conn circle { fill: var(--net); stroke: var(--surface); stroke-width: 2; }
+.conn text { fill: var(--chip-fg); font: 700 12px var(--font); }
+.pulse .b { animation: pulse 1.6s ease-out 1; stroke: var(--net) !important; stroke-width: 3.5 !important; }
+@keyframes pulse { 0%,40% { stroke-width: 7; } 100% { stroke-width: 3.5; } }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.k-sp { width: 26px; height: 16px; border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3px var(--line); }
+.k-c { width: 18px; height: 18px; border-radius: 50%; background: var(--net); color: var(--chip-fg); font: 700 11px var(--font); display: grid; place-items: center; }
+@media (prefers-reduced-motion: reduce) { .pulse .b { animation: none; } }
+</style>
+<div class="page">
+  <header>
+    <h1>Снятие наличных по QR</h1>
+    <p>Клиент создаёт QR в приложении, несёт его к банкомату Plata и снимает деньги без карты. До банкомата — два подпроцесса на телефоне, у банкомата телефон и банкомат встречаются ещё в трёх: скан, подтверждение и выдача.</p>
+  </header>
+  <div class="legend">
+    <span><i class="ln"></i>основной путь</span>
+    <span><i class="ln net"></i>обмен с банкоматом или сервером</span>
+    <span><i class="sw dec"></i>развилка</span>
+    <span><i class="sw err"></i>ошибка, можно продолжить</span>
+    <span><i class="sw end"></i>конец</span>
+    <span><i class="k-sp"></i>подпроцесс: нажмите, чтобы открыть детали</span>
+    <span><i class="k-c">A</i>соединитель: A — сумма, Q — готовый QR, B — банкомат ждёт, цифра — подпроцесс</span>
+  </div>
+  <div class="layout">
+    <section class="ov-col" aria-labelledby="ov-h">
+      <div class="col-h"><h2 id="ov-h">Обзор end-to-end</h2></div>
+<svg class="flow ov" viewBox="0 0 600 1020" role="img" aria-label="Обзор: телефон создаёт QR и несёт его к банкомату, банкомат ждёт клиента. Пять подпроцессов: создать QR, до банкомата, скан и проверка, подтверждение, выдача и сверка. В конце чек на телефоне, банкомат снова ждёт.">
+<defs>
+<marker id="ov-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ov-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ov-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="294" height="1020" rx="16"/>
+<rect class="lane atm" x="306" y="0" width="294" height="1020" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="326" y="34">Банкомат Plata</text>
+<rect class="b start" x="37" y="60" width="220" height="54" rx="27"/>
+<text x="147" y="83" text-anchor="middle" class="t start"><tspan x="147" dy="0">Открывает Cash</tspan><tspan x="147" dy="16">Home, счёт, Payments</tspan></text>
+<g id="n-B" class="target">
+<rect class="b start" x="339" y="60" width="220" height="54" rx="27"/>
+<text x="449" y="83" text-anchor="middle" class="t start"><tspan x="449" dy="0">Ждёт клиента</tspan><tspan x="449" dy="16">другие операции</tspan></text>
+<g class="conn"><circle cx="555" cy="64" r="12"/><text x="555" y="68" text-anchor="middle">B</text></g>
+</g>
+<g class="link sp" id="ov-1" data-go="sp-1" tabindex="0" role="button" aria-label="Подпроцесс 1 Создать QR">
+<rect class="b sp" x="18" y="150" width="258" height="106" rx="12"/>
+<rect class="b sp-in" x="22" y="154" width="250" height="98" rx="9"/>
+<text class="t sp-t" x="147" y="178" text-anchor="middle"><tspan class="spn">1</tspan>  Создать QR</text>
+<text class="t sp-s" x="147" y="197" text-anchor="middle">блок Create QR → сумма,</text>
+<text class="t sp-s" x="147" y="213" text-anchor="middle">карта — запасной вход, проверки,</text>
+<text class="t sp-s" x="147" y="229" text-anchor="middle">есть QR по счёту — откроет его</text>
+<g class="plus"><rect x="140" y="240" width="14" height="14" rx="2"/><path d="M143 247H151M147 243V251"/></g>
+</g>
+<g id="n-Q" class="target">
+<rect class="b step" x="37" y="296" width="220" height="54" rx="10"/>
+<text x="147" y="319" text-anchor="middle" class="t step"><tspan x="147" dy="0">QR готов</tspan><tspan x="147" dy="16">24 ч, сумма в резерве</tspan></text>
+<g class="conn"><circle cx="253" cy="300" r="12"/><text x="253" y="304" text-anchor="middle">Q</text></g>
+</g>
+<g class="link sp" id="ov-2" data-go="sp-2" tabindex="0" role="button" aria-label="Подпроцесс 2 До банкомата">
+<rect class="b sp" x="18" y="390" width="258" height="90" rx="12"/>
+<rect class="b sp-in" x="22" y="394" width="250" height="82" rx="9"/>
+<text class="t sp-t" x="147" y="418" text-anchor="middle"><tspan class="spn">2</tspan>  До банкомата</text>
+<text class="t sp-s" x="147" y="437" text-anchor="middle">окно банкомата, отмена,</text>
+<text class="t sp-s" x="147" y="453" text-anchor="middle">срок, новое устройство</text>
+<g class="plus"><rect x="140" y="464" width="14" height="14" rx="2"/><path d="M143 471H151M147 467V475"/></g>
+</g>
+<rect class="b step" x="37" y="520" width="220" height="54" rx="10"/>
+<text x="147" y="543" text-anchor="middle" class="t step"><tspan x="147" dy="0">Приходит к банкомату</tspan><tspan x="147" dy="16">и показывает QR</tspan></text>
+<rect class="b step" x="339" y="520" width="220" height="54" rx="10"/>
+<text x="449" y="543" text-anchor="middle" class="t step"><tspan x="449" dy="0">Нажимает No card? Use QR</tspan><tspan x="449" dy="16">главный экран или Withdraw</tspan></text>
+<g class="link sp" id="ov-3" data-go="sp-3" tabindex="0" role="button" aria-label="Подпроцесс 3 Скан и проверка QR">
+<rect class="b sp" x="318" y="610" width="258" height="74" rx="12"/>
+<rect class="b sp-in" x="322" y="614" width="250" height="66" rx="9"/>
+<text class="t sp-t" x="447" y="638" text-anchor="middle"><tspan class="spn">3</tspan>  Скан и проверка QR</text>
+<text class="t sp-s" x="447" y="657" text-anchor="middle">при ошибке QR не тронут</text>
+<g class="plus"><rect x="440" y="668" width="14" height="14" rx="2"/><path d="M443 675H451M447 671V679"/></g>
+</g>
+<g class="link sp" id="ov-4" data-go="sp-4" tabindex="0" role="button" aria-label="Подпроцесс 4 Подтверждение снятия">
+<rect class="b sp" x="24" y="720" width="552" height="74" rx="12"/>
+<rect class="b sp-in" x="28" y="724" width="544" height="66" rx="9"/>
+<text class="t sp-t" x="300" y="748" text-anchor="middle"><tspan class="spn">4</tspan>  Подтверждение снятия</text>
+<text class="t sp-s" x="300" y="767" text-anchor="middle">биометрия, код от банка или SMS-код на банкомате</text>
+<g class="plus"><rect x="293" y="778" width="14" height="14" rx="2"/><path d="M296 785H304M300 781V789"/></g>
+</g>
+<g class="link sp" id="ov-5" data-go="sp-5" tabindex="0" role="button" aria-label="Подпроцесс 5 Выдача и сверка">
+<rect class="b sp" x="24" y="830" width="552" height="74" rx="12"/>
+<rect class="b sp-in" x="28" y="834" width="544" height="66" rx="9"/>
+<text class="t sp-t" x="300" y="858" text-anchor="middle"><tspan class="spn">5</tspan>  Выдача и сверка</text>
+<text class="t sp-s" x="300" y="877" text-anchor="middle">списание, выдача, при сбое — проверка и возврат</text>
+<g class="plus"><rect x="293" y="888" width="14" height="14" rx="2"/><path d="M296 895H304M300 891V899"/></g>
+</g>
+<rect class="b end" x="37" y="940" width="220" height="54" rx="27"/>
+<text x="147" y="963" text-anchor="middle" class="t end"><tspan x="147" dy="0">Успех и чек</tspan><tspan x="147" dy="16">How was it?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="Снова ждёт клиента">
+<rect class="b end" x="339" y="940" width="220" height="54" rx="27"/>
+<text x="449" y="971" text-anchor="middle" class="t end"><tspan x="449" dy="0">Снова ждёт клиента</tspan></text>
+<g class="conn"><circle cx="555" cy="944" r="12"/><text x="555" y="948" text-anchor="middle">B</text></g>
+</g>
+<path class="e main" d="M147 114 L147 150" marker-end="url(#ov-main)"/>
+<path class="e main" d="M147 256 L147 296" marker-end="url(#ov-main)"/>
+<path class="e main" d="M147 350 L147 390" marker-end="url(#ov-main)"/>
+<path class="e br" d="M18 435 L14 435 L14 203 L18 203" marker-end="url(#ov-br)"/>
+<text class="lbl br" x="10" y="323" text-anchor="middle" transform="rotate(-90 10 323)">отмена или срок</text>
+<path class="e main" d="M147 480 L147 520" marker-end="url(#ov-main)"/>
+<path class="e main" d="M449 114 L449 520" marker-end="url(#ov-main)"/>
+<text class="lbl main" x="457" y="320" text-anchor="start">параллельно телефону</text>
+<path class="e net" d="M257 547 L339 547" marker-end="url(#ov-net)"/>
+<text class="lbl net" x="298" y="540" text-anchor="middle">QR</text>
+<path class="e main" d="M449 574 L449 610" marker-end="url(#ov-main)"/>
+<path class="e main" d="M147 574 L147 720" marker-end="url(#ov-main)"/>
+<path class="e main" d="M449 684 L449 720" marker-end="url(#ov-main)"/>
+<path class="e main" d="M147 794 L147 830" marker-end="url(#ov-main)"/>
+<path class="e main" d="M147 904 L147 940" marker-end="url(#ov-main)"/>
+<path class="e main" d="M449 794 L449 830" marker-end="url(#ov-main)"/>
+<path class="e main" d="M449 904 L449 940" marker-end="url(#ov-main)"/>
+</svg>
+    </section>
+    <section class="panel" id="detail" aria-labelledby="d-h">
+      <div class="col-h"><h2 id="d-h">Детали подпроцесса</h2></div>
+      <div class="tabs" role="tablist" aria-label="Подпроцессы">
+        <button type="button" role="tab" id="tab-1" aria-controls="sp-1" aria-selected="true" data-go="sp-1"><span class="n">1</span>Создать QR</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="sp-2" aria-selected="false" data-go="sp-2"><span class="n">2</span>До банкомата</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="sp-3" aria-selected="false" data-go="sp-3"><span class="n">3</span>Скан</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="sp-4" aria-selected="false" data-go="sp-4"><span class="n">4</span>Подтверждение</button>
+        <button type="button" role="tab" id="tab-5" aria-controls="sp-5" aria-selected="false" data-go="sp-5"><span class="n">5</span>Выдача и сверка</button>
+      </div>
+      <div class="detail" role="tabpanel" id="sp-1" aria-labelledby="tab-1">
+        <h3>1 · Создать QR</h3>
+        <p>Блок Create QR открывает сумму с Cuenta, карта банкоматов — запасной вход для клиента, который уже на ней. Счёт и сумму клиент выбирает до сервера: до <code>Creating</code> QR нет и деньги не тронуты.</p>
+        <div class="io"><span>Вход: <b>клиент открыл Cash</b></span><span>Выход: <b>QR готов · 2 · До банкомата</b></span></div>
+        <div class="wrap"><svg class="flow" viewBox="0 0 960 1770" role="img" aria-label="Подпроцесс 1, создать QR: блок Create QR ведёт сразу к сумме, карта банкоматов — запасной вход, существующий QR по счёту открывается вместо нового, затем проверки суммы и ответ сервера.">
+<defs>
+<marker id="sp1-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp1-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp1-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="700" height="1770" rx="16"/>
+<rect class="lane srv" x="712" y="0" width="248" height="1770" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="732" y="34">Сервер Plata</text>
+<rect class="b start" x="65" y="74" width="250" height="54" rx="27"/>
+<text x="190" y="97" text-anchor="middle" class="t start"><tspan x="190" dy="0">Открывает Cash</tspan><tspan x="190" dy="16">Home, Payments, счёт, карта</tspan></text>
+<polygon class="b dec" points="190,292 290,330 190,368 90,330"/>
+<text x="190" y="326" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Откуда</tspan><tspan x="190" dy="16">вход?</tspan></text>
+<rect class="b step" x="370" y="285" width="260" height="54" rx="10"/>
+<text x="500" y="308" text-anchor="middle" class="t step"><tspan x="500" dy="0">Блок Create QR</tspan><tspan x="500" dy="16">Home, Payments, поиск</tspan></text>
+<rect class="b step" x="370" y="353" width="260" height="54" rx="10"/>
+<text x="500" y="376" text-anchor="middle" class="t step"><tspan x="500" dy="0">Счёт и Get cash</tspan><tspan x="500" dy="16">вход на счёте и строка в списке</tspan></text>
+<rect class="b step" x="65" y="404" width="250" height="54" rx="10"/>
+<text x="190" y="427" text-anchor="middle" class="t step"><tspan x="190" dy="0">Карта банкоматов</tspan><tspan x="190" dy="16">запасной вход</tspan></text>
+<polygon class="b dec" points="190,496 290,534 190,572 90,534"/>
+<text x="190" y="530" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Как</tspan><tspan x="190" dy="16">начинает?</tspan></text>
+<rect class="b step" x="65" y="608" width="250" height="54" rx="10"/>
+<text x="190" y="631" text-anchor="middle" class="t step"><tspan x="190" dy="0">Карточка банкомата</tspan><tspan x="190" dy="16">наличность, Get cash here</tspan></text>
+<polygon class="b dec" points="190,714 295,752 190,790 85,752"/>
+<text x="190" y="748" text-anchor="middle" class="t dec"><tspan x="190" dy="0">По этому счёту</tspan><tspan x="190" dy="16">уже есть QR?</tspan></text>
+<g class="link" data-go="n-Q" tabindex="0" role="button" aria-label="Открывает этот QR использовать или отменить">
+<rect class="b end" x="370" y="725" width="260" height="54" rx="27"/>
+<text x="500" y="748" text-anchor="middle" class="t end"><tspan x="500" dy="0">Открывает этот QR</tspan><tspan x="500" dy="16">использовать или отменить</tspan></text>
+<g class="conn"><circle cx="626" cy="729" r="12"/><text x="626" y="733" text-anchor="middle">Q</text></g>
+</g>
+<g id="n-A" class="target">
+<rect class="b step" x="65" y="826" width="250" height="54" rx="10"/>
+<text x="190" y="849" text-anchor="middle" class="t step"><tspan x="190" dy="0">Сумма</tspan><tspan x="190" dy="16">Cuenta; пилюля From Cuenta</tspan></text>
+<g class="conn"><circle cx="311" cy="830" r="12"/><text x="311" y="834" text-anchor="middle">A</text></g>
+</g>
+<rect class="b step" x="65" y="916" width="250" height="54" rx="10"/>
+<text x="190" y="939" text-anchor="middle" class="t step"><tspan x="190" dy="0">Нажимает Create QR</tspan><tspan x="190" dy="16">без подтверждения</tspan></text>
+<polygon class="b dec" points="190,1008 290,1046 190,1084 90,1046"/>
+<text x="190" y="1042" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Кратна</tspan><tspan x="190" dy="16">$100?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="Подсказка краснеет, рядом ближайшие суммы">
+<rect class="b err" x="370" y="1019" width="260" height="54" rx="10"/>
+<text x="500" y="1042" text-anchor="middle" class="t err"><tspan x="500" dy="0">Подсказка краснеет,</tspan><tspan x="500" dy="16">рядом ближайшие суммы</tspan></text>
+<g class="conn"><circle cx="626" cy="1023" r="12"/><text x="626" y="1027" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="190,1122 290,1160 190,1198 90,1160"/>
+<text x="190" y="1156" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Хватает денег</tspan><tspan x="190" dy="16">с комиссией?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="More than you have Use $5,000">
+<rect class="b err" x="370" y="1133" width="260" height="54" rx="10"/>
+<text x="500" y="1156" text-anchor="middle" class="t err"><tspan x="500" dy="0">More than you have</tspan><tspan x="500" dy="16">Use $5,000</tspan></text>
+<g class="conn"><circle cx="626" cy="1137" r="12"/><text x="626" y="1141" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="190,1236 300,1274 190,1312 80,1274"/>
+<text x="190" y="1270" text-anchor="middle" class="t dec"><tspan x="190" dy="0">В остатке</tspan><tspan x="190" dy="16">дневного лимита?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="Остаток лимита в лимите и суммы активных QR">
+<rect class="b err" x="370" y="1239" width="260" height="70" rx="10"/>
+<text x="500" y="1262" text-anchor="middle" class="t err"><tspan x="500" dy="0">Остаток лимита</tspan><tspan x="500" dy="16">в лимите и суммы</tspan><tspan x="500" dy="16">активных QR</tspan></text>
+<g class="conn"><circle cx="626" cy="1243" r="12"/><text x="626" y="1247" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="190,1350 290,1388 190,1426 90,1388"/>
+<text x="190" y="1384" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Счёт —</tspan><tspan x="190" dy="16">Crédito?</tspan></text>
+<rect class="b step" x="370" y="1361" width="260" height="54" rx="10"/>
+<text x="500" y="1384" text-anchor="middle" class="t step"><tspan x="500" dy="0">Cash advance</tspan><tspan x="500" dy="16">согласие или Use Cuenta instead</tspan></text>
+<rect class="b step" x="65" y="1480" width="250" height="54" rx="10"/>
+<text x="190" y="1503" text-anchor="middle" class="t step"><tspan x="190" dy="0">Лоадер в Create QR</tspan><tspan x="190" dy="16">задержка — экран Creating</tspan></text>
+<rect class="b step" x="726" y="1480" width="220" height="54" rx="10"/>
+<text x="836" y="1503" text-anchor="middle" class="t step"><tspan x="836" dy="0">Резерв и токен</tspan><tspan x="836" dy="16">ключ идемпотентности</tspan></text>
+<polygon class="b dec" points="836,1568 936,1606 836,1644 736,1606"/>
+<text x="836" y="1602" text-anchor="middle" class="t dec"><tspan x="836" dy="0">Сервер</tspan><tspan x="836" dy="16">создал QR?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="Отказ: назад к сумме, резерва нет">
+<rect class="b err" x="726" y="1680" width="220" height="54" rx="10"/>
+<text x="836" y="1703" text-anchor="middle" class="t err"><tspan x="836" dy="0">Отказ: назад к сумме,</tspan><tspan x="836" dy="16">резерва нет</tspan></text>
+<g class="conn"><circle cx="942" cy="1684" r="12"/><text x="942" y="1688" text-anchor="middle">A</text></g>
+</g>
+<g class="link" data-go="sp-2" tabindex="0" role="button" aria-label="QR готов 24 ч, сумма в резерве">
+<rect class="b end" x="65" y="1579" width="250" height="54" rx="27"/>
+<text x="190" y="1602" text-anchor="middle" class="t end"><tspan x="190" dy="0">QR готов</tspan><tspan x="190" dy="16">24 ч, сумма в резерве</tspan></text>
+<g class="conn"><circle cx="311" cy="1583" r="12"/><text x="311" y="1587" text-anchor="middle">2</text></g>
+</g>
+<path class="e main" d="M190 128 L190 292" marker-end="url(#sp1-main)"/>
+<path class="e br" d="M290 330 L330 330 L330 312 L370 312" marker-end="url(#sp1-br)"/>
+<path class="e br" d="M290 330 L330 330 L330 380 L370 380" marker-end="url(#sp1-br)"/>
+<path class="e main" d="M190 368 L190 404" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="390" text-anchor="start">клиент на карте</text>
+<path class="e main" d="M190 458 L190 496" marker-end="url(#sp1-main)"/>
+<path class="e main" d="M190 572 L190 608" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="594" text-anchor="start">пин Plata</text>
+<path class="e br" d="M290 534 L644 534"/>
+<text class="lbl br" x="473" y="527" text-anchor="middle">Create cash QR</text>
+<path class="e br" d="M630 312 L644 312 L644 690 L190 690"/>
+<path class="e br" d="M630 380 L644 380"/>
+<path class="e main" d="M190 662 L190 714" marker-end="url(#sp1-main)"/>
+<path class="e br" d="M295 752 L370 752" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="332.5" y="745" text-anchor="middle">да</text>
+<path class="e main" d="M190 790 L190 826" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="812" text-anchor="start">нет</text>
+<path class="e main" d="M190 880 L190 916" marker-end="url(#sp1-main)"/>
+<path class="e main" d="M190 970 L190 1008" marker-end="url(#sp1-main)"/>
+<path class="e br" d="M290 1046 L370 1046" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="330" y="1039" text-anchor="middle">нет</text>
+<path class="e main" d="M190 1084 L190 1122" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="1107" text-anchor="start">да</text>
+<path class="e br" d="M290 1160 L370 1160" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="330" y="1153" text-anchor="middle">нет</text>
+<path class="e main" d="M190 1198 L190 1236" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="1221" text-anchor="start">да</text>
+<path class="e br" d="M300 1274 L370 1274" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="335" y="1267" text-anchor="middle">нет</text>
+<path class="e main" d="M190 1312 L190 1350" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="1335" text-anchor="start">да</text>
+<path class="e br" d="M290 1388 L370 1388" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="330" y="1381" text-anchor="middle">да</text>
+<path class="e br" d="M500 1415 L500 1452 L190 1452"/>
+<path class="e main" d="M190 1426 L190 1480" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="1446" text-anchor="start">нет</text>
+<path class="e net" d="M315 1507 L726 1507" marker-end="url(#sp1-net)"/>
+<text class="lbl net" x="520.5" y="1500" text-anchor="middle">запрос с ключом</text>
+<path class="e main" d="M836 1534 L836 1568" marker-end="url(#sp1-main)"/>
+<path class="e br" d="M836 1644 L836 1680" marker-end="url(#sp1-br)"/>
+<text class="lbl br" x="844" y="1662" text-anchor="start">нет</text>
+<path class="e main" d="M190 1534 L190 1579" marker-end="url(#sp1-main)"/>
+<text class="lbl main" x="198" y="1560" text-anchor="start">ответ сервера</text>
+<path class="e net" d="M736 1606 L315 1606" marker-end="url(#sp1-net)"/>
+<text class="lbl net" x="525.5" y="1599" text-anchor="middle">да: QR и резерв</text>
+</svg></div>
+        <p>Один QR на счёт, несколько по разным счетам. Вход Cash на счёте, Get cash на Home, Get cash here и выбор счёта открывают существующий QR этого счёта, а не создание. QR на другом счёте создаётся без отмены.</p>
+        <p>Основной порядок — сначала сумма: блок Create QR → сумма → QR, банкоматы для суммы — после создания, на экране Find a Plata ATM. Запасной — сначала банкомат, с карты: карта → карточка банкомата, Get cash here → сумма с чипом банкомата; на сумме со входа блока чипа нет. Выбор счёта открывается только из пилюли From Cuenta. QR в обоих работает в любом банкомате Plata.</p>
+        <p>Ожидание — лоадер в кнопке Create QR на экране суммы, без экрана и галочки. Ответ задержался или приложение открыли с запросом в работе — экран <code>Creating your QR…</code>; после обрыва приложение спрашивает результат по тому же ключу, второго QR и второго резерва нет. Займы и заблокированные счета в выборе неактивны.</p>
+      </div>
+      <div class="detail" role="tabpanel" id="sp-2" aria-labelledby="tab-2" hidden>
+        <h3>2 · До банкомата</h3>
+        <p>QR живёт 24 ч. Вернуться к нему можно с Home, экрана счёта и Payments: там карточка QR «окно банкомата» (без мини-билета), несколько QR — стопка и карусель в Cash hub.</p>
+        <div class="io"><span>Вход: <b>QR готов</b></span><span>Выход: <b>клиент у банкомата · 3 · Скан</b></span></div>
+        <div class="wrap"><svg class="flow" viewBox="0 0 960 1340" role="img" aria-label="Подпроцесс 2, до банкомата: QR возвращается с Home, счёта и Payments, клиент идёт к выбранному банкомату или ищет банкомат для суммы. По дороге QR можно отменить, он может истечь или аннулироваться на новом устройстве. Скриншот и пересылку не блокируем.">
+<defs>
+<marker id="sp2-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp2-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp2-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="700" height="1340" rx="16"/>
+<rect class="lane srv" x="712" y="0" width="248" height="1340" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="732" y="34">Сервер Plata</text>
+<rect class="b start" x="65" y="74" width="250" height="54" rx="27"/>
+<text x="190" y="97" text-anchor="middle" class="t start"><tspan x="190" dy="0">QR готов</tspan><tspan x="190" dy="16">Plain Words: сумма, счёт, срок</tspan></text>
+<rect class="b step" x="65" y="164" width="250" height="70" rx="10"/>
+<text x="190" y="187" text-anchor="middle" class="t step"><tspan x="190" dy="0">Карточка «окно банкомата»</tspan><tspan x="190" dy="16">Home, счёт, Payments</tspan><tspan x="190" dy="16">тап — QR после биометрии</tspan></text>
+<polygon class="b dec" points="190,272 290,310 190,348 90,310"/>
+<text x="190" y="306" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Банкомат</tspan><tspan x="190" dy="16">уже выбран?</tspan></text>
+<rect class="b step" x="370" y="283" width="260" height="54" rx="10"/>
+<text x="500" y="306" text-anchor="middle" class="t step"><tspan x="500" dy="0">Find a Plata ATM</tspan><tspan x="500" dy="16">банкоматы для этой суммы</tspan></text>
+<rect class="b step" x="65" y="386" width="250" height="54" rx="10"/>
+<text x="190" y="409" text-anchor="middle" class="t step"><tspan x="190" dy="0">Route к банкомату</tspan><tspan x="190" dy="16">Live Activity</tspan></text>
+<rect class="b step" x="65" y="490" width="250" height="70" rx="10"/>
+<text x="190" y="513" text-anchor="middle" class="t step"><tspan x="190" dy="0">Скриншот, запись, Share — можно</tspan><tspan x="190" dy="16">копия без подтверждения</tspan><tspan x="190" dy="16">денег не выдаст</tspan></text>
+<polygon class="b dec" points="190,598 290,636 190,674 90,636"/>
+<text x="190" y="632" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Отменяет</tspan><tspan x="190" dy="16">QR?</tspan></text>
+<rect class="b step" x="370" y="609" width="260" height="54" rx="10"/>
+<text x="500" y="632" text-anchor="middle" class="t step"><tspan x="500" dy="0">Cancel this QR?</tspan><tspan x="500" dy="16">отмену не отменить</tspan></text>
+<rect class="b step" x="370" y="700" width="260" height="54" rx="10"/>
+<text x="500" y="723" text-anchor="middle" class="t step"><tspan x="500" dy="0">Cancelling…</tspan><tspan x="500" dy="16">QR в помехах, ждём сервер</tspan></text>
+<polygon class="b dec" points="836,689 936,727 836,765 736,727"/>
+<text x="836" y="723" text-anchor="middle" class="t dec"><tspan x="836" dy="0">Сервер принял</tspan><tspan x="836" dy="16">отмену?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="QR cancelled Hold released, Create a new QR">
+<rect class="b end" x="370" y="793" width="260" height="54" rx="27"/>
+<text x="500" y="816" text-anchor="middle" class="t end"><tspan x="500" dy="0">QR cancelled</tspan><tspan x="500" dy="16">Hold released, Create a new QR</tspan></text>
+<g class="conn"><circle cx="626" cy="797" r="12"/><text x="626" y="801" text-anchor="middle">A</text></g>
+</g>
+<rect class="b step" x="65" y="790" width="250" height="54" rx="10"/>
+<text x="190" y="813" text-anchor="middle" class="t step"><tspan x="190" dy="0">Push за час до истечения</tspan><tspan x="190" dy="16">несколько QR — один push</tspan></text>
+<polygon class="b dec" points="190,882 290,920 190,958 90,920"/>
+<text x="190" y="916" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Прошли</tspan><tspan x="190" dy="16">24 часа?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="QR expired Hold released, Create a new QR">
+<rect class="b end" x="370" y="893" width="260" height="54" rx="27"/>
+<text x="500" y="916" text-anchor="middle" class="t end"><tspan x="500" dy="0">QR expired</tspan><tspan x="500" dy="16">Hold released, Create a new QR</tspan></text>
+<g class="conn"><circle cx="626" cy="897" r="12"/><text x="626" y="901" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="190,1004 300,1050 190,1096 80,1050"/>
+<text x="190" y="1038" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Новое устройство,</tspan><tspan x="190" dy="16">номер или</tspan><tspan x="190" dy="16">биометрия?</tspan></text>
+<rect class="b end" x="370" y="1015" width="260" height="70" rx="27"/>
+<text x="500" y="1038" text-anchor="middle" class="t end"><tspan x="500" dy="0">QR аннулирован, резерв снят</tspan><tspan x="500" dy="16">новый QR через 24 ч</tspan><tspan x="500" dy="16">экран или push</tspan></text>
+<polygon class="b dec" points="190,1142 290,1180 190,1218 90,1180"/>
+<text x="190" y="1176" text-anchor="middle" class="t dec"><tspan x="190" dy="0">Телефон</tspan><tspan x="190" dy="16">работает?</tspan></text>
+<rect class="b end" x="370" y="1145" width="260" height="70" rx="27"/>
+<text x="500" y="1168" text-anchor="middle" class="t end"><tspan x="500" dy="0">Снять нельзя</tspan><tspan x="500" dy="16">резерв — по сроку</tspan><tspan x="500" dy="16">или через поддержку</tspan></text>
+<g class="link" data-go="sp-3" tabindex="0" role="button" aria-label="Приходит к банкомату Plata и открывает QR">
+<rect class="b end" x="65" y="1260" width="250" height="54" rx="27"/>
+<text x="190" y="1283" text-anchor="middle" class="t end"><tspan x="190" dy="0">Приходит к банкомату</tspan><tspan x="190" dy="16">Plata и открывает QR</tspan></text>
+<g class="conn"><circle cx="311" cy="1264" r="12"/><text x="311" y="1268" text-anchor="middle">3</text></g>
+</g>
+<rect class="b err" x="726" y="880" width="220" height="86" rx="10"/>
+<text x="836" y="903" text-anchor="middle" class="t err"><tspan x="836" dy="0">Отмена не прошла:</tspan><tspan x="836" dy="16">нет связи — повтор,</tspan><tspan x="836" dy="16">выдача уже идёт — 5,</tspan><tspan x="836" dy="16">срок вышел — QR истёк</tspan></text>
+<path class="e main" d="M190 128 L190 164" marker-end="url(#sp2-main)"/>
+<path class="e main" d="M190 234 L190 272" marker-end="url(#sp2-main)"/>
+<path class="e br" d="M290 310 L370 310" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="330" y="303" text-anchor="middle">нет</text>
+<path class="e main" d="M190 348 L190 386" marker-end="url(#sp2-main)"/>
+<text class="lbl main" x="198" y="364" text-anchor="start">да</text>
+<path class="e br" d="M500 337 L500 376 L190 376"/>
+<path class="e main" d="M190 440 L190 490" marker-end="url(#sp2-main)"/>
+<path class="e main" d="M190 560 L190 598" marker-end="url(#sp2-main)"/>
+<path class="e br" d="M290 636 L370 636" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="330" y="629" text-anchor="middle">да</text>
+<path class="e br" d="M500 663 L500 700" marker-end="url(#sp2-br)"/>
+<path class="e net" d="M630 727 L736 727" marker-end="url(#sp2-net)"/>
+<text class="lbl net" x="683" y="720" text-anchor="middle">отмена</text>
+<path class="e net" d="M836 765 L836 820 L630 820" marker-end="url(#sp2-net)"/>
+<text class="lbl net" x="844" y="787" text-anchor="start">да</text>
+<path class="e br" d="M936 727 L950 727 L950 860 L836 860 L836 880" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="944" y="720" text-anchor="end">нет</text>
+<path class="e main" d="M190 674 L190 790" marker-end="url(#sp2-main)"/>
+<text class="lbl main" x="198" y="732" text-anchor="start">нет</text>
+<path class="e main" d="M190 844 L190 882" marker-end="url(#sp2-main)"/>
+<path class="e br" d="M290 920 L370 920" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="330" y="913" text-anchor="middle">да</text>
+<path class="e main" d="M190 958 L190 1004" marker-end="url(#sp2-main)"/>
+<text class="lbl main" x="198" y="985" text-anchor="start">нет</text>
+<path class="e br" d="M300 1050 L370 1050" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="335" y="1043" text-anchor="middle">да</text>
+<path class="e main" d="M190 1096 L190 1142" marker-end="url(#sp2-main)"/>
+<text class="lbl main" x="198" y="1123" text-anchor="start">нет</text>
+<path class="e br" d="M290 1180 L370 1180" marker-end="url(#sp2-br)"/>
+<text class="lbl br" x="330" y="1173" text-anchor="middle">нет</text>
+<path class="e main" d="M190 1218 L190 1260" marker-end="url(#sp2-main)"/>
+<text class="lbl main" x="198" y="1243" text-anchor="start">да</text>
+</svg></div>
+        <p>Скриншот, запись экрана и пересылка QR разрешены везде: экран не прячем и не блокируем, деньги держит подтверждение при снятии (решение владельца 26.10.2026). Где платформа сообщает о скриншоте, тост ничего не запрещает.</p>
+        <p>Отмена: сначала <code>Cancel this QR?</code>, потом <code>Cancelling…</code> — QR в помехах, сканер его не читает, а на сервере QR действует, пока тот не принял отмену. Без связи приложение повторяет запрос. Сервер уже разрешил выдачу — отмена не проходит; срок вышел раньше, чем дошла отмена, — QR истёк.</p>
+        <p>Новое устройство — вход с другого телефона, переустановка, смена номера, смена биометрии; признаки смены SIM видны только перед отправкой кода. Низкий заряд — ниже 15% предупреждаем. Телефон разрядился — снять нельзя, резерв снимет срок или поддержка.</p>
+      </div>
+      <div class="detail" role="tabpanel" id="sp-3" aria-labelledby="tab-3" hidden>
+        <h3>3 · Скан и проверка QR</h3>
+        <p>Банкомат проверяет QR по очереди. Любое «нет» показывает ошибку на экране банкомата и возвращает его в ожидание (B). QR остаётся активным, кроме случаев, когда он истёк, отменён, использован или аннулирован: тогда клиент создаёт новый (A).</p>
+        <div class="io"><span>Вход: <b>клиент у банкомата с QR</b></span><span>Выход: <b>4 · Подтверждение</b></span></div>
+        <div class="wrap"><svg class="flow" viewBox="0 0 960 1160" role="img" aria-label="Подпроцесс 3, скан у банкомата: банкомат по очереди проверяет, прочитан ли QR, действует ли он, не занят ли другим банкоматом, нет ли у клиента другой сессии, нет ли признаков смены SIM и хватит ли купюр. Затем QR на телефоне гаснет и приходит запрос.">
+<defs>
+<marker id="sp3-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp3-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp3-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="300" height="1160" rx="16"/>
+<rect class="lane atm" x="312" y="0" width="648" height="1160" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="332" y="34">Банкомат Plata</text>
+<rect class="b start" x="30" y="74" width="240" height="54" rx="27"/>
+<text x="150" y="97" text-anchor="middle" class="t start"><tspan x="150" dy="0">Открывает QR</tspan><tspan x="150" dy="16">у банкомата</tspan></text>
+<rect class="b step" x="30" y="168" width="240" height="54" rx="10"/>
+<text x="150" y="191" text-anchor="middle" class="t step"><tspan x="150" dy="0">Показывает QR</tspan><tspan x="150" dy="16">сканеру</tspan></text>
+<rect class="b start" x="355" y="74" width="230" height="54" rx="27"/>
+<text x="470" y="97" text-anchor="middle" class="t start"><tspan x="470" dy="0">Нажал No card? Use QR</tspan><tspan x="470" dy="16">главный экран или Withdraw</tspan></text>
+<rect class="b step" x="355" y="168" width="230" height="54" rx="10"/>
+<text x="470" y="199" text-anchor="middle" class="t step"><tspan x="470" dy="0">Сканер ждёт QR</tspan></text>
+<polygon class="b dec" points="470,256 590,294 470,332 350,294"/>
+<text x="470" y="290" text-anchor="middle" class="t dec"><tspan x="470" dy="0">Сканер</tspan><tspan x="470" dy="16">прочитал QR?</tspan></text>
+<rect class="b err" x="659" y="259" width="262" height="70" rx="10"/>
+<text x="790" y="282" text-anchor="middle" class="t err"><tspan x="790" dy="0">Подсказка на экране:</tspan><tspan x="790" dy="16">ярче экран, 10–15 см</tspan><tspan x="790" dy="16">от сканера</tspan></text>
+<polygon class="b dec" points="470,376 590,414 470,452 350,414"/>
+<text x="470" y="410" text-anchor="middle" class="t dec"><tspan x="470" dy="0">QR действует?</tspan><tspan x="470" dy="16">не истёк, не отменён</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="QR expired, cancelled или used. В приложении — Create a new QR">
+<rect class="b end" x="659" y="379" width="262" height="70" rx="27"/>
+<text x="790" y="402" text-anchor="middle" class="t end"><tspan x="790" dy="0">QR expired, cancelled</tspan><tspan x="790" dy="16">или used. В приложении —</tspan><tspan x="790" dy="16">Create a new QR</tspan></text>
+<g class="conn"><circle cx="917" cy="383" r="12"/><text x="917" y="387" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="470,496 590,534 470,572 350,534"/>
+<text x="470" y="530" text-anchor="middle" class="t dec"><tspan x="470" dy="0">QR не занят</tspan><tspan x="470" dy="16">другим банкоматом?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="This QR is already in use Владелец видит запрос первого банкомата: чужой — It wasn't me">
+<rect class="b err" x="659" y="491" width="262" height="86" rx="10"/>
+<text x="790" y="514" text-anchor="middle" class="t err"><tspan x="790" dy="0">This QR is already in use</tspan><tspan x="790" dy="16">Владелец видит запрос</tspan><tspan x="790" dy="16">первого банкомата:</tspan><tspan x="790" dy="16">чужой — It wasn't me</tspan></text>
+<g class="conn"><circle cx="917" cy="495" r="12"/><text x="917" y="499" text-anchor="middle">B</text></g>
+</g>
+<polygon class="b dec" points="470,616 590,654 470,692 350,654"/>
+<text x="470" y="650" text-anchor="middle" class="t dec"><tspan x="470" dy="0">Нет другой</tspan><tspan x="470" dy="16">сессии клиента?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="Finish at the other ATM first. Этот QR остаётся активным">
+<rect class="b err" x="659" y="619" width="262" height="70" rx="10"/>
+<text x="790" y="642" text-anchor="middle" class="t err"><tspan x="790" dy="0">Finish at the other ATM</tspan><tspan x="790" dy="16">first. Этот QR</tspan><tspan x="790" dy="16">остаётся активным</tspan></text>
+<g class="conn"><circle cx="917" cy="623" r="12"/><text x="917" y="627" text-anchor="middle">B</text></g>
+</g>
+<polygon class="b dec" points="470,728 590,774 470,820 350,774"/>
+<text x="470" y="762" text-anchor="middle" class="t dec"><tspan x="470" dy="0">Без биометрии:</tspan><tspan x="470" dy="16">признаков смены</tspan><tspan x="470" dy="16">SIM нет?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="We couldn't confirm it QR аннулирован: как новое устройство">
+<rect class="b end" x="659" y="739" width="262" height="70" rx="27"/>
+<text x="790" y="762" text-anchor="middle" class="t end"><tspan x="790" dy="0">We couldn't confirm it</tspan><tspan x="790" dy="16">QR аннулирован:</tspan><tspan x="790" dy="16">как новое устройство</tspan></text>
+<g class="conn"><circle cx="917" cy="743" r="12"/><text x="917" y="747" text-anchor="middle">B</text></g>
+</g>
+<polygon class="b dec" points="470,856 590,894 470,932 350,894"/>
+<text x="470" y="890" text-anchor="middle" class="t dec"><tspan x="470" dy="0">Хватит купюр</tspan><tspan x="470" dy="16">на сумму?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="This ATM can't dispense $1,000. Push: банкоматы для суммы, QR активен">
+<rect class="b err" x="659" y="859" width="262" height="70" rx="10"/>
+<text x="790" y="882" text-anchor="middle" class="t err"><tspan x="790" dy="0">This ATM can't dispense</tspan><tspan x="790" dy="16">$1,000. Push: банкоматы</tspan><tspan x="790" dy="16">для суммы, QR активен</tspan></text>
+<g class="conn"><circle cx="917" cy="863" r="12"/><text x="917" y="867" text-anchor="middle">B</text></g>
+</g>
+<rect class="b step" x="355" y="980" width="230" height="54" rx="10"/>
+<text x="470" y="1003" text-anchor="middle" class="t step"><tspan x="470" dy="0">QR закреплён</tspan><tspan x="470" dy="16">за этим банкоматом</tspan></text>
+<rect class="b step" x="30" y="980" width="240" height="54" rx="10"/>
+<text x="150" y="1003" text-anchor="middle" class="t step"><tspan x="150" dy="0">QR гаснет после скана</tspan><tspan x="150" dy="16">плита в помехах, не читается</tspan></text>
+<g class="link" data-go="sp-4" tabindex="0" role="button" aria-label="Confirm on your phone без биометрии — ввод кода">
+<rect class="b end" x="355" y="1080" width="230" height="54" rx="27"/>
+<text x="470" y="1103" text-anchor="middle" class="t end"><tspan x="470" dy="0">Confirm on your phone</tspan><tspan x="470" dy="16">без биометрии — ввод кода</tspan></text>
+<g class="conn"><circle cx="581" cy="1084" r="12"/><text x="581" y="1088" text-anchor="middle">4</text></g>
+</g>
+<g class="link" data-go="sp-4" tabindex="0" role="button" aria-label="Запрос на экране QR Fee · Total">
+<rect class="b end" x="30" y="1080" width="240" height="54" rx="27"/>
+<text x="150" y="1103" text-anchor="middle" class="t end"><tspan x="150" dy="0">Запрос на экране QR</tspan><tspan x="150" dy="16">Fee · Total</tspan></text>
+<g class="conn"><circle cx="266" cy="1084" r="12"/><text x="266" y="1088" text-anchor="middle">4</text></g>
+</g>
+<path class="e main" d="M150 128 L150 168" marker-end="url(#sp3-main)"/>
+<path class="e net" d="M270 195 L355 195" marker-end="url(#sp3-net)"/>
+<text class="lbl net" x="312" y="188" text-anchor="middle">QR</text>
+<path class="e main" d="M470 128 L470 168" marker-end="url(#sp3-main)"/>
+<path class="e main" d="M470 222 L470 256" marker-end="url(#sp3-main)"/>
+<path class="e br" d="M590 294 L659 294" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="287" text-anchor="middle">нет</text>
+<path class="e br" d="M590 414 L659 414" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="407" text-anchor="middle">нет</text>
+<path class="e br" d="M590 534 L659 534" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="527" text-anchor="middle">нет</text>
+<path class="e br" d="M590 654 L659 654" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="647" text-anchor="middle">нет</text>
+<path class="e br" d="M590 774 L659 774" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="767" text-anchor="middle">нет</text>
+<path class="e br" d="M590 894 L659 894" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="624.5" y="887" text-anchor="middle">нет</text>
+<path class="e br" d="M790 259 L790 195 L585 195" marker-end="url(#sp3-br)"/>
+<text class="lbl br" x="798" y="235" text-anchor="start">ещё раз</text>
+<path class="e main" d="M470 332 L470 376" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="358" text-anchor="start">да</text>
+<path class="e main" d="M470 452 L470 496" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="478" text-anchor="start">да</text>
+<path class="e main" d="M470 572 L470 616" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="598" text-anchor="start">да</text>
+<path class="e main" d="M470 692 L470 728" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="714" text-anchor="start">да</text>
+<path class="e main" d="M470 820 L470 856" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="842" text-anchor="start">да</text>
+<path class="e main" d="M470 932 L470 980" marker-end="url(#sp3-main)"/>
+<text class="lbl main" x="478" y="960" text-anchor="start">да</text>
+<path class="e main" d="M150 222 L150 980" marker-end="url(#sp3-main)"/>
+<path class="e net" d="M355 1007 L270 1007" marker-end="url(#sp3-net)"/>
+<text class="lbl net" x="312" y="1000" text-anchor="middle">скан принят</text>
+<path class="e main" d="M470 1034 L470 1080" marker-end="url(#sp3-main)"/>
+<path class="e main" d="M150 1034 L150 1080" marker-end="url(#sp3-main)"/>
+<path class="e net" d="M355 1107 L270 1107" marker-end="url(#sp3-net)"/>
+<text class="lbl net" x="312" y="1123" text-anchor="middle">запрос + push</text>
+</svg></div>
+        <p>Сервер при скане проверяет ещё счёт, сумму и лимиты; какой экран, если они не прошли, — открытый вопрос. Признаки смены SIM проверяем перед каждой отправкой кода: телефону без биометрии код уходит сразу после скана, с биометрией — по <code>Text me a code</code> (подпроцесс 4). Скриншот или пересланный QR сканер примет: деньги держит подтверждение на шаге 4. Запасного ввода кода, если сканер не читает, нет: другой банкомат или поддержка.</p>
+        <p>Первый скан закрепляет QR за сессией этого банкомата. После скана QR на телефоне гаснет: плита в помехах и сканером не читается — подглядеть и отсканировать его второй раз нельзя.</p>
+      </div>
+      <div class="detail" role="tabpanel" id="sp-4" aria-labelledby="tab-4" hidden>
+        <h3>4 · Подтверждение снятия</h3>
+        <p>Способ задаёт телефон: биометрия, если ей можно доверять, иначе код от банка по SMS или в WhatsApp, его вводят в приложении. PIN приложения снятие не подтверждает. Пока клиент решает, банкомат держит окно и ждёт ответа сервера.</p>
+        <div class="io"><span>Вход: <b>QR закреплён за банкоматом</b></span><span>Выход: <b>5 · Выдача или банкомат снова ждёт (B)</b></span></div>
+        <div class="wrap"><svg class="flow" viewBox="0 0 960 1020" role="img" aria-label="Подпроцесс 4, подтверждение: на телефоне — есть ли сеть, это вы, есть ли биометрия; с биометрией окно 60 секунд, без неё код от банка и окно 2 минуты. Без сети последний способ — код по SMS на банкомате. Банкомат ждёт ответа, отмены или конца окна.">
+<defs>
+<marker id="sp4-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp4-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp4-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="474" height="1020" rx="16"/>
+<rect class="lane atm" x="486" y="0" width="474" height="1020" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="506" y="34">Банкомат Plata</text>
+<rect class="b start" x="60" y="74" width="230" height="54" rx="27"/>
+<text x="175" y="97" text-anchor="middle" class="t start"><tspan x="175" dy="0">Экран QR</tspan><tspan x="175" dy="16">QR погас после скана</tspan></text>
+<polygon class="b dec" points="175,166 270,204 175,242 80,204"/>
+<text x="175" y="200" text-anchor="middle" class="t dec"><tspan x="175" dy="0">Телефон</tspan><tspan x="175" dy="16">в сети?</tspan></text>
+<rect class="b err" x="300" y="169" width="170" height="70" rx="10"/>
+<text x="385" y="192" text-anchor="middle" class="t err"><tspan x="385" dy="0">В приложении</tspan><tspan x="385" dy="16">не подтвердить:</tspan><tspan x="385" dy="16">код на банкомате</tspan></text>
+<rect class="b step" x="60" y="290" width="230" height="54" rx="10"/>
+<text x="175" y="313" text-anchor="middle" class="t step"><tspan x="175" dy="0">Запрос на экране QR</tspan><tspan x="175" dy="16">сумма, банкомат, Fee · Total</tspan></text>
+<polygon class="b dec" points="175,382 270,420 175,458 80,420"/>
+<text x="175" y="424" text-anchor="middle" class="t dec"><tspan x="175" dy="0">Это вы?</tspan></text>
+<g class="link" data-go="n-A" tabindex="0" role="button" aria-label="It wasn't me сессия отменена, QR заблокирован, резерв снят">
+<rect class="b end" x="300" y="377" width="170" height="86" rx="27"/>
+<text x="385" y="400" text-anchor="middle" class="t end"><tspan x="385" dy="0">It wasn't me</tspan><tspan x="385" dy="16">сессия отменена,</tspan><tspan x="385" dy="16">QR заблокирован,</tspan><tspan x="385" dy="16">резерв снят</tspan></text>
+<g class="conn"><circle cx="466" cy="381" r="12"/><text x="466" y="385" text-anchor="middle">A</text></g>
+</g>
+<polygon class="b dec" points="175,502 270,540 175,578 80,540"/>
+<text x="175" y="536" text-anchor="middle" class="t dec"><tspan x="175" dy="0">Есть</tspan><tspan x="175" dy="16">биометрия?</tspan></text>
+<rect class="b step" x="60" y="602" width="230" height="70" rx="10"/>
+<text x="175" y="625" text-anchor="middle" class="t step"><tspan x="175" dy="0">Face ID, Touch ID</tspan><tspan x="175" dy="16">или отпечаток</tspan><tspan x="175" dy="16">окно 60 с</tspan></text>
+<polygon class="b dec" points="175,706 260,744 175,782 90,744"/>
+<text x="175" y="748" text-anchor="middle" class="t dec"><tspan x="175" dy="0">Распознал?</tspan></text>
+<rect class="b step" x="300" y="580" width="170" height="70" rx="10"/>
+<text x="385" y="603" text-anchor="middle" class="t step"><tspan x="385" dy="0">Код от банка</tspan><tspan x="385" dy="16">SMS или WhatsApp</tspan><tspan x="385" dy="16">окно 2 мин</tspan></text>
+<polygon class="b dec" points="385,689 465,724 385,759 305,724"/>
+<text x="385" y="720" text-anchor="middle" class="t dec"><tspan x="385" dy="0">Код</tspan><tspan x="385" dy="16">верный?</tspan></text>
+<rect class="b step" x="100" y="823" width="320" height="54" rx="10"/>
+<text x="260" y="846" text-anchor="middle" class="t step"><tspan x="260" dy="0">Подтверждено</tspan><tspan x="260" dy="16">подпись ключом устройства</tspan></text>
+<rect class="b start" x="500" y="74" width="220" height="54" rx="27"/>
+<text x="610" y="97" text-anchor="middle" class="t start"><tspan x="610" dy="0">Скан принят</tspan><tspan x="610" dy="16">QR закреплён</tspan></text>
+<rect class="b step" x="500" y="290" width="220" height="54" rx="10"/>
+<text x="610" y="313" text-anchor="middle" class="t step"><tspan x="610" dy="0">Confirm on your phone</tspan><tspan x="610" dy="16">окно 0:52, с кодом 1:52</tspan></text>
+<polygon class="b dec" points="610,382 705,420 610,458 515,420"/>
+<text x="610" y="416" text-anchor="middle" class="t dec"><tspan x="610" dy="0">Нажал</tspan><tspan x="610" dy="16">Phone offline?</tspan></text>
+<rect class="b step" x="745" y="385" width="200" height="70" rx="10"/>
+<text x="845" y="408" text-anchor="middle" class="t step"><tspan x="845" dy="0">Text me a code</tspan><tspan x="845" dy="16">Enter code on ATM</tspan><tspan x="845" dy="16">смена SIM — отказ</tspan></text>
+<rect class="b step" x="745" y="490" width="200" height="54" rx="10"/>
+<text x="845" y="513" text-anchor="middle" class="t step"><tspan x="845" dy="0">Ввод кода</tspan><tspan x="845" dy="16">окно 2 мин с отправки</tspan></text>
+<polygon class="b dec" points="845,572 935,610 845,648 755,610"/>
+<text x="845" y="606" text-anchor="middle" class="t dec"><tspan x="845" dy="0">Код</tspan><tspan x="845" dy="16">верный?</tspan></text>
+<rect class="b step" x="500" y="496" width="220" height="54" rx="10"/>
+<text x="610" y="527" text-anchor="middle" class="t step"><tspan x="610" dy="0">Ждёт ответа сервера</tspan></text>
+<polygon class="b dec" points="610,682 720,720 610,758 500,720"/>
+<text x="610" y="716" text-anchor="middle" class="t dec"><tspan x="610" dy="0">QR отменили</tspan><tspan x="610" dy="16">или заблокировали?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="Отменён в app или It wasn't me; смена биометрии или SIM">
+<rect class="b err" x="745" y="677" width="200" height="86" rx="10"/>
+<text x="845" y="700" text-anchor="middle" class="t err"><tspan x="845" dy="0">Отменён в app</tspan><tspan x="845" dy="16">или It wasn't me;</tspan><tspan x="845" dy="16">смена биометрии</tspan><tspan x="845" dy="16">или SIM</tspan></text>
+<g class="conn"><circle cx="941" cy="681" r="12"/><text x="941" y="685" text-anchor="middle">B</text></g>
+</g>
+<polygon class="b dec" points="610,812 720,850 610,888 500,850"/>
+<text x="610" y="846" text-anchor="middle" class="t dec"><tspan x="610" dy="0">Подтвердили</tspan><tspan x="610" dy="16">в окне?</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="Окно кончилось, 3 неверных кода, Cancel на банкомате: QR активен">
+<rect class="b err" x="745" y="807" width="200" height="86" rx="10"/>
+<text x="845" y="830" text-anchor="middle" class="t err"><tspan x="845" dy="0">Окно кончилось,</tspan><tspan x="845" dy="16">3 неверных кода,</tspan><tspan x="845" dy="16">Cancel на банкомате:</tspan><tspan x="845" dy="16">QR активен</tspan></text>
+<g class="conn"><circle cx="941" cy="811" r="12"/><text x="941" y="815" text-anchor="middle">B</text></g>
+</g>
+<g class="link" data-go="sp-5" tabindex="0" role="button" aria-label="Выдаёт наличные">
+<rect class="b end" x="500" y="940" width="220" height="54" rx="27"/>
+<text x="610" y="971" text-anchor="middle" class="t end"><tspan x="610" dy="0">Выдаёт наличные</tspan></text>
+<g class="conn"><circle cx="716" cy="944" r="12"/><text x="716" y="948" text-anchor="middle">5</text></g>
+</g>
+<path class="e main" d="M175 128 L175 166" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M270 204 L300 204" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="285" y="197" text-anchor="middle">нет</text>
+<path class="e main" d="M175 242 L175 290" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="183" y="266" text-anchor="start">да</text>
+<path class="e net" d="M470 204 L494 204 L494 420 L515 420" marker-end="url(#sp4-net)"/>
+<text class="lbl net" x="488" y="380" text-anchor="middle" transform="rotate(-90 488 380)">без сети</text>
+<path class="e main" d="M175 344 L175 382" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M270 420 L300 420" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="285" y="413" text-anchor="middle">нет</text>
+<path class="e main" d="M175 458 L175 502" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="183" y="484" text-anchor="start">да</text>
+<path class="e main" d="M175 578 L175 602" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="183" y="590" text-anchor="start">да</text>
+<path class="e br" d="M270 540 L385 540 L385 580" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="320" y="533" text-anchor="middle">нет</text>
+<path class="e main" d="M175 672 L175 706" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M90 744 L38 744 L38 637 L60 637" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="44" y="704" text-anchor="start">нет: повтор</text>
+<path class="e main" d="M385 650 L385 689" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M465 724 L478 724 L478 615 L470 615" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="470" y="684" text-anchor="end">нет, 3-й — стоп</text>
+<path class="e main" d="M175 782 L175 823" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="183" y="806" text-anchor="start">да</text>
+<path class="e br" d="M385 759 L385 823" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="393" y="798" text-anchor="start">да</text>
+<path class="e net" d="M420 850 L500 850" marker-end="url(#sp4-net)"/>
+<text class="lbl net" x="460" y="841" text-anchor="middle">подтверждение</text>
+<path class="e main" d="M610 128 L610 290" marker-end="url(#sp4-main)"/>
+<path class="e net" d="M500 317 L290 317" marker-end="url(#sp4-net)"/>
+<text class="lbl net" x="395" y="310" text-anchor="middle">запрос + push</text>
+<path class="e main" d="M610 344 L610 382" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M705 420 L745 420" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="725" y="413" text-anchor="middle">да</text>
+<path class="e main" d="M610 458 L610 496" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="618" y="480" text-anchor="start">нет</text>
+<path class="e br" d="M845 455 L845 490" marker-end="url(#sp4-br)"/>
+<path class="e br" d="M845 544 L845 572" marker-end="url(#sp4-br)"/>
+<path class="e br" d="M935 610 L953 610 L953 517 L945 517" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="948" y="654" text-anchor="end">нет: повтор</text>
+<path class="e br" d="M755 610 L610 610"/>
+<text class="lbl br" x="682.5" y="603" text-anchor="middle">да</text>
+<path class="e main" d="M610 550 L610 682" marker-end="url(#sp4-main)"/>
+<path class="e br" d="M720 720 L745 720" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="732.5" y="713" text-anchor="middle">да</text>
+<path class="e main" d="M610 758 L610 812" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="618" y="789" text-anchor="start">нет</text>
+<path class="e br" d="M720 850 L745 850" marker-end="url(#sp4-br)"/>
+<text class="lbl br" x="732.5" y="843" text-anchor="middle">нет</text>
+<path class="e main" d="M610 888 L610 940" marker-end="url(#sp4-main)"/>
+<text class="lbl main" x="618" y="918" text-anchor="start">да</text>
+</svg></div>
+        <p>Последний способ — код по SMS на банкомате. <code>Phone offline?</code> стоит на экране с первой секунды. С биометрией <code>Text me a code</code> шлёт одно SMS и переводит окно на 2 мин с отправки; без биометрии <code>Enter code on ATM</code> — ввод уже пришедшего кода, нового SMS нет. Запрос на телефоне не гаснет: подтверждает то, что придёт первым. Нет и сотовой связи — окно кончится, QR активен.</p>
+        <p>Биометрия заблокирована — на iOS код-пароль телефона, затем снова биометрия, на Android — 30 с. Код не пришёл — Resend через 30 с, не больше двух раз. Три неверных кода закрывают сессию, QR активен. Смена биометрии или признаки смены SIM — сессия закрыта, QR аннулирован.</p>
+        <p>× на запросе только сворачивает его к экрану QR; отказаться — Cancel на банкомате. Отмена QR в приложении закрывает сессию, банкомат показывает отмену. QR истёк во время подтверждения — сессия, начатая до 24 ч, подтверждается в своём окне.</p>
+      </div>
+      <div class="detail" role="tabpanel" id="sp-5" aria-labelledby="tab-5" hidden>
+        <h3>5 · Выдача и сверка</h3>
+        <p>Деньги списываются в момент, когда сервер разрешил выдачу. Пока итог неизвестен, клиент видит «Проверяем операцию», а возврат обещаем только после сверки.</p>
+        <div class="io"><span>Вход: <b>владелец подтвердил</b></span><span>Выход: <b>чек или возврат на счёт, банкомат снова ждёт (B)</b></span></div>
+        <div class="wrap"><svg class="flow" viewBox="0 0 960 950" role="img" aria-label="Подпроцесс 5, выдача и сверка: если банкомат выдал всё и клиент забрал деньги, в приложении чек. При сбое, частичной выдаче или если купюры втянулись, операция проверяется, а невыданная часть возвращается на счёт. Телефон без сети узнаёт итог, когда выйдет в сеть.">
+<defs>
+<marker id="sp5-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah main" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp5-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah br" d="M0 0L10 5L0 10z"/></marker>
+<marker id="sp5-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah net" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="lane phone" x="0" y="0" width="474" height="950" rx="16"/>
+<rect class="lane atm" x="486" y="0" width="474" height="950" rx="16"/>
+<text class="lh" x="20" y="34">Телефон · приложение</text>
+<text class="lh" x="506" y="34">Банкомат Plata</text>
+<rect class="b start" x="540" y="74" width="230" height="54" rx="27"/>
+<text x="655" y="97" text-anchor="middle" class="t start"><tspan x="655" dy="0">Сервер разрешил выдачу</tspan><tspan x="655" dy="16">резерв стал списанием</tspan></text>
+<rect class="b step" x="540" y="168" width="230" height="54" rx="10"/>
+<text x="655" y="191" text-anchor="middle" class="t step"><tspan x="655" dy="0">Take your cash</tspan><tspan x="655" dy="16">забрать за 30 с</tspan></text>
+<polygon class="b dec" points="655,256 760,294 655,332 550,294"/>
+<text x="655" y="298" text-anchor="middle" class="t dec"><tspan x="655" dy="0">Выдано всё?</tspan></text>
+<rect class="b err" x="795" y="259" width="150" height="70" rx="10"/>
+<text x="870" y="282" text-anchor="middle" class="t err"><tspan x="870" dy="0">Сбой, обрыв связи</tspan><tspan x="870" dy="16">или выдано</tspan><tspan x="870" dy="16">не всё</tspan></text>
+<polygon class="b dec" points="655,376 760,414 655,452 550,414"/>
+<text x="655" y="410" text-anchor="middle" class="t dec"><tspan x="655" dy="0">Забрали</tspan><tspan x="655" dy="16">за 30 с?</tspan></text>
+<rect class="b err" x="795" y="387" width="150" height="54" rx="10"/>
+<text x="870" y="410" text-anchor="middle" class="t err"><tspan x="870" dy="0">Купюры</tspan><tspan x="870" dy="16">втягиваются</tspan></text>
+<rect class="b step" x="540" y="506" width="230" height="54" rx="10"/>
+<text x="655" y="529" text-anchor="middle" class="t step"><tspan x="655" dy="0">Банкомат подтвердил</tspan><tspan x="655" dy="16">выдачу серверу</tspan></text>
+<g class="link" data-go="n-B" tabindex="0" role="button" aria-label="Снова ждёт клиента">
+<rect class="b end" x="540" y="590" width="230" height="54" rx="27"/>
+<text x="655" y="621" text-anchor="middle" class="t end"><tspan x="655" dy="0">Снова ждёт клиента</tspan></text>
+<g class="conn"><circle cx="766" cy="594" r="12"/><text x="766" y="598" text-anchor="middle">B</text></g>
+</g>
+<rect class="b err" x="795" y="506" width="150" height="70" rx="10"/>
+<text x="870" y="529" text-anchor="middle" class="t err"><tspan x="870" dy="0">We're checking</tspan><tspan x="870" dy="16">your withdrawal</tspan><tspan x="870" dy="16">экран проверки</tspan></text>
+<rect class="b start" x="60" y="74" width="230" height="54" rx="27"/>
+<text x="175" y="97" text-anchor="middle" class="t start"><tspan x="175" dy="0">Экран QR ждёт итога</tspan><tspan x="175" dy="16">плита в помехах</tspan></text>
+<polygon class="b dec" points="175,166 270,204 175,242 80,204"/>
+<text x="175" y="200" text-anchor="middle" class="t dec"><tspan x="175" dy="0">Телефон</tspan><tspan x="175" dy="16">в сети?</tspan></text>
+<rect class="b err" x="300" y="177" width="170" height="54" rx="10"/>
+<text x="385" y="200" text-anchor="middle" class="t err"><tspan x="385" dy="0">Экран QR ждёт</tspan><tspan x="385" dy="16">выхода в сеть</tspan></text>
+<rect class="b end" x="55" y="490" width="240" height="86" rx="27"/>
+<text x="175" y="513" text-anchor="middle" class="t end"><tspan x="175" dy="0">Успех и чек</tspan><tspan x="175" dy="16">Fee · Total · How was it?</tspan><tspan x="175" dy="16">Problem with this withdrawal?</tspan><tspan x="175" dy="16">другой QR — ссылка</tspan></text>
+<rect class="b err" x="300" y="640" width="170" height="70" rx="10"/>
+<text x="385" y="663" text-anchor="middle" class="t err"><tspan x="385" dy="0">Checking your</tspan><tspan x="385" dy="16">withdrawal</tspan><tspan x="385" dy="16">повтор недоступен</tspan></text>
+<polygon class="b dec" points="385,752 470,790 385,828 300,790"/>
+<text x="385" y="786" text-anchor="middle" class="t dec"><tspan x="385" dy="0">Сверка:</tspan><tspan x="385" dy="16">выдано всё?</tspan></text>
+<rect class="b end" x="50" y="763" width="210" height="54" rx="27"/>
+<text x="155" y="786" text-anchor="middle" class="t end"><tspan x="155" dy="0">Чек</tspan><tspan x="155" dy="16">как при успехе</tspan></text>
+<rect class="b end" x="300" y="852" width="170" height="70" rx="27"/>
+<text x="385" y="875" text-anchor="middle" class="t end"><tspan x="385" dy="0">Refund in progress</tspan><tspan x="385" dy="16">затем Refunded</tspan><tspan x="385" dy="16">to Cuenta</tspan></text>
+<path class="e main" d="M655 128 L655 168" marker-end="url(#sp5-main)"/>
+<path class="e main" d="M655 222 L655 256" marker-end="url(#sp5-main)"/>
+<path class="e br" d="M760 294 L795 294" marker-end="url(#sp5-br)"/>
+<text class="lbl br" x="777.5" y="287" text-anchor="middle">нет</text>
+<path class="e main" d="M655 332 L655 376" marker-end="url(#sp5-main)"/>
+<text class="lbl main" x="663" y="358" text-anchor="start">да</text>
+<path class="e br" d="M760 414 L795 414" marker-end="url(#sp5-br)"/>
+<text class="lbl br" x="777.5" y="407" text-anchor="middle">нет</text>
+<path class="e main" d="M655 452 L655 506" marker-end="url(#sp5-main)"/>
+<text class="lbl main" x="663" y="483" text-anchor="start">да</text>
+<path class="e main" d="M655 560 L655 590" marker-end="url(#sp5-main)"/>
+<path class="e br" d="M945 294 L953 294 L953 541 L945 541" marker-end="url(#sp5-br)"/>
+<path class="e br" d="M870 441 L870 506" marker-end="url(#sp5-br)"/>
+<path class="e main" d="M175 128 L175 166" marker-end="url(#sp5-main)"/>
+<path class="e br" d="M270 204 L300 204" marker-end="url(#sp5-br)"/>
+<text class="lbl br" x="285" y="197" text-anchor="middle">нет</text>
+<path class="e br" d="M385 231 L385 280 L175 280"/>
+<text class="lbl br" x="393" y="262" text-anchor="start">сеть есть</text>
+<path class="e main" d="M175 242 L175 490" marker-end="url(#sp5-main)"/>
+<text class="lbl main" x="183" y="360" text-anchor="start">да</text>
+<path class="e net" d="M540 533 L295 533" marker-end="url(#sp5-net)"/>
+<text class="lbl net" x="417.5" y="526" text-anchor="middle">чек</text>
+<path class="e net" d="M870 576 L870 675 L470 675" marker-end="url(#sp5-net)"/>
+<text class="lbl net" x="700" y="668" text-anchor="middle">итог неизвестен</text>
+<path class="e main" d="M385 710 L385 752" marker-end="url(#sp5-main)"/>
+<path class="e br" d="M300 790 L260 790" marker-end="url(#sp5-br)"/>
+<text class="lbl br" x="280" y="783" text-anchor="middle">да</text>
+<path class="e br" d="M385 828 L385 852" marker-end="url(#sp5-br)"/>
+<text class="lbl br" x="393" y="844" text-anchor="start">нет</text>
+</svg></div>
+        <p>Чек: <code>Fee</code>, <code>Total</code>, <code>Problem with this withdrawal?</code> и необязательная оценка <code>How was it?</code>. Есть другой активный QR — строка <code>You have another QR</code> ведёт к нему.</p>
+        <p>Сколько длится проверка, срок возврата и что происходит с комиссией при частичной выдаче — открытые вопросы к бизнесу.</p>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var N = 5;
+  var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function flash(el) {
+    el.classList.remove("pulse"); void el.getBoundingClientRect(); el.classList.add("pulse");
+    setTimeout(function () { el.classList.remove("pulse"); }, 1800);
+  }
+  function inView(el) { var r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }
+  function select(n, scroll) {
+    for (var i = 1; i <= N; i++) {
+      var on = i === n;
+      document.getElementById("sp-" + i).hidden = !on;
+      document.getElementById("tab-" + i).setAttribute("aria-selected", on ? "true" : "false");
+      var o = document.getElementById("ov-" + i); if (o) o.classList.toggle("sel", on);
+    }
+    var top = document.getElementById("detail").getBoundingClientRect().top;
+    if (scroll && (top < 0 || top > window.innerHeight * 0.6)) document.getElementById("detail").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    flash(document.getElementById("ov-" + n));
+  }
+  function go(t, fromTab) {
+    var m = /^sp-(\d)$/.exec(t);
+    if (m) { select(+m[1], !fromTab); return; }
+    var el = document.getElementById(t); if (!el) return;
+    var panel = el.closest(".detail");
+    if (panel && panel.hidden) select(+panel.id.slice(3), false);
+    if (!inView(el)) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+    flash(el);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go]"); if (!t) return;
+    e.preventDefault(); go(t.getAttribute("data-go"), t.getAttribute("role") === "tab");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target.closest && e.target.closest("g[data-go]"); if (!t) return;
+    e.preventDefault(); go(t.getAttribute("data-go"));
+  });
+  document.getElementById("ov-1").classList.add("sel");
+  var h = location.hash.slice(1); if (new RegExp("^sp-[1-" + N + "]$").test(h)) go(h, true);
+})();
+</script>

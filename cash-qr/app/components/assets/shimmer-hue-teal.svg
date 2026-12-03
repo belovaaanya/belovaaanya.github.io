@@ -1,0 +1,16 @@
+<svg width="1038" height="766" viewBox="0 0 1038 766" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="teal streak glow" filter="url(#filter0_f_0_97)">
+<path d="M100 100H610.087L493.592 295.417L938 637.143L368.946 414.894L314.294 666L100 100Z" fill="url(#paint0_linear_0_97)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_97" x="0" y="0" width="1038" height="766" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_0_97"/>
+</filter>
+<linearGradient id="paint0_linear_0_97" x1="244.301" y1="73.1681" x2="850.134" y2="608.235" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1498C4"/>
+<stop offset="1" stop-color="#FEC320" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
