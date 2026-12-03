@@ -1,6 +1,6 @@
 /* Same visual system as the "Итоги 2026" page: 1080px column, pill eyebrow + two-tone
    Unbounded headings, Manrope 300 body, 24px-radius surfaces, monochrome palette, soft
-   breathing glows. Orange is the only accent and appears once — in the bio headline. */
+   breathing glows. Green is the only accent and appears once — in the bio headline. */
 
 :root {
   color-scheme: dark;
@@ -16,7 +16,7 @@
   --eyebrow-bg: rgba(118, 145, 247, 0.07);
   --eyebrow-line: rgba(154, 168, 255, 0.22);
   --shine: linear-gradient(180deg, #ffffff 25%, #8a8a94 135%);
-  --shine-accent: linear-gradient(180deg, #ff9466 15%, #ee5219 110%);
+  --shine-accent: linear-gradient(180deg, #7df0bc 25%, #2fa872 135%);
   --media-line: rgba(255, 255, 255, 0.1);
   --media-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -41,7 +41,7 @@
   --eyebrow-bg: rgba(83, 84, 245, 0.05);
   --eyebrow-line: rgba(83, 84, 245, 0.22);
   --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
-  --shine-accent: linear-gradient(180deg, #ee5219 30%, #cc4410 120%);
+  --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
   --media-line: rgba(255, 255, 255, 0.9);
   --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
 }
@@ -60,7 +60,7 @@
     --eyebrow-bg: rgba(83, 84, 245, 0.05);
     --eyebrow-line: rgba(83, 84, 245, 0.22);
     --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
-    --shine-accent: linear-gradient(180deg, #ee5219 30%, #cc4410 120%);
+    --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
     --media-line: rgba(255, 255, 255, 0.9);
     --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
   }
@@ -185,7 +185,7 @@ html.js .reveal {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
   font-size: clamp(32px, 5.6vw, 64px); line-height: 1.12; letter-spacing: -0.035em;
 }
-.bio__role, .case__title .accent {
+.bio__role {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
@@ -195,7 +195,8 @@ html.js .reveal {
 
 /* ── case block ──────────────────────────────────────────────────────── */
 .case { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: var(--text-2); }
+.case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
+.case__title .accent { color: var(--fg); }
 .case__summary { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; color: var(--text-2); }
 .case__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 4px; }
 .case__note { margin-top: 16px; font-size: 14px; color: var(--text-2); }

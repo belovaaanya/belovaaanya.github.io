@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
 page (https://belovaaanya.github.io/itogi-2026/): 1080px column, pill eyebrows, two-tone headings,
-monochrome palette with orange used once, in the hero.
+monochrome palette with green used once, in the hero.
 
 ## Commands
 
