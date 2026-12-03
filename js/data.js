@@ -54,7 +54,7 @@ export const cases = [
     },
     links: [
       { label: "Открыть живое демо", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" },
-      { label: "Журнал проекта: от макета до продукта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/" },
+      { label: "Итоги 2026: от интервью до релиза", href: "https://belovaaanya.github.io/itogi-2026/" },
     ],
     summary: [
       "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов",
@@ -198,7 +198,7 @@ export const en = {
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по дням и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, daily trend and event calendar",
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
-  "Журнал проекта: от макета до продукта": "Project journal: from mockup to product (in Russian)",
+  "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
   "Анна Белова": "Anna Belova",
   "Продуктовый дизайнер": "Product Designer",
   "6 лет в UX": "6 years in UX",
