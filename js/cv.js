@@ -66,15 +66,6 @@ cv.contacts.forEach((c) => contacts.append(makeLink(c, "text-link")));
 who.append(contacts, el("p", "cv-head__loc", cv.location));
 head.append(who, photo);
 
-/* results */
-const highlights = el("ul", "cv-results");
-cv.highlights.forEach((h, i) => {
-  const li = el("li");
-  li.style.setProperty("--i", i);
-  li.append(el("b", null, h.value), el("span", null, h.text));
-  highlights.append(li);
-});
-
 /* summary */
 const summary = el("div", "cv-summary");
 cv.summary.forEach((t) => summary.append(el("p", null, t)));
@@ -126,7 +117,6 @@ cv.courses.forEach((c) => courses.append(el("li", null, c)));
 root.append(
   bar,
   head,
-  highlights,
   section(t.about, summary),
   section(t.experience, ...jobs),
   section(t.artifacts, arts),

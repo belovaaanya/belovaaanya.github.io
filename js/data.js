@@ -231,7 +231,6 @@ export const en = {
 //  pdf:          the downloadable file behind «Скачать PDF». It is a static file
 //                generated from this page — rebuild both after editing:
 //                `node tools/build-cv-pdf.mjs` (see README).
-//  highlights:   { value, text } — the result strip under the header.
 //  experience[].points: { title, text } — title is the bold lead-in (may be null).
 //  Two languages: cv.ru and cv.en (cv.html?lang=en). Write each natively — not a
 //  literal translation (RU: perfective verb + result; EN: past-tense verb, "…, raising X").
@@ -250,12 +249,6 @@ const cvRu = {
     { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
-  ],
-  highlights: [
-    { value: "14 → 2 дня", text: "занимает обработка обратной связи после автоматизации" },
-    { value: "2M+ ₽", text: "экономит эта автоматизация за год" },
-    { value: "8 недель", text: "ушло на возврат VoC к прежним значениям после миграции" },
-    { value: "+40%", text: "успешно пройденных сценариев в IonTrack" },
   ],
   summary: [
     "6 лет в UX, из них больше 4 лет в B2B-финтехе Альфа-Банка: 2M+ бизнес-клиентов, платежи, выписки, авторизация, навигация, визуализация данных.",
@@ -377,12 +370,6 @@ const cvEn = {
     { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
-  ],
-  highlights: [
-    { value: "14 → 2 days", text: "to process customer feedback after automation" },
-    { value: "₽2M+", text: "saved every year by that automation" },
-    { value: "8 weeks", text: "to bring satisfaction back to benchmark after a migration" },
-    { value: "+40%", text: "task completion in the IonTrack app" },
   ],
   summary: [
     "Product designer with 6 years in UX, including 4+ years in B2B fintech at Alfa-Bank, a banking ecosystem serving 2M+ business customers. Focused on enterprise products: payments, statements, authentication, navigation and data visualization.",
