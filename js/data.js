@@ -55,6 +55,7 @@ export const cases = [
     links: [
       { label: "Открыть живое демо", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" },
       { label: "Итоги 2026: от интервью до релиза", href: "https://belovaaanya.github.io/itogi-2026/" },
+      { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/" },
     ],
     summary: [
       "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов",
@@ -75,6 +76,7 @@ export const cases = [
     },
     links: [
       { label: "Смотреть кейс и прототип", href: "cash-qr/" },
+      { label: "Макеты в Figma", href: "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27" },
     ],
     summary: [
       "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги",
@@ -192,6 +194,7 @@ export const en = {
   "Спроектировала снятие наличных **без карты**": "Designed cash withdrawal **without a card**",
   "Экраны приложения и банкомата: QR на $1,000, подтверждение, карта банкоматов, возврат и чек": "App and ATM screens: a QR for $1,000, confirmation, ATM map, refund and receipt",
   "Смотреть кейс и прототип": "View the case and prototype",
+  "Макеты в Figma": "Mockups in Figma",
   "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги": "The app creates a QR for the amount, the ATM scans it, and the owner confirms on the phone. A copy of the QR isn't enough to get cash",
   "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью": "Built a clickable prototype of the phone and the ATM with failure branches: no connection, someone else's request, partial cash-out",
   "Открыть живое демо": "Open the live demo (in Russian)",
@@ -199,6 +202,7 @@ export const en = {
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
+  "Журнал проекта": "Project journal (in Russian)",
   "Анна Белова": "Anna Belova",
   "Продуктовый дизайнер": "Product Designer",
   "6 лет в UX": "6 years in UX",
