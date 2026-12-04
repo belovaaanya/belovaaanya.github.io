@@ -87,7 +87,7 @@ export const cases = [
       { label: "Макеты в Figma", href: "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27" },
     ],
     steps: {
-      title: "6 дней от брифа до прототипа, вместе с ИИ-агентами",
+      title: "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами",
       items: [
         { value: "Ресёрч", text: "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit" },
         { value: "Флоу", text: "Путь клиента и 62 крайних случая" },
@@ -226,7 +226,7 @@ export const en = {
   "8 слоёв": "8 layers",
   "в архитектуре кода, их порядок проверяет отдельный тест": "in the code architecture, with a test that guards their order",
   "записей со встреч, из них собран бэклог на 252 задачи": "meeting notes turned into a backlog of 252 tasks",
-  "6 дней от брифа до прототипа, вместе с ИИ-агентами": "6 days from brief to prototype, together with AI agents",
+  "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами": "2 working days in total, from brief to prototype, together with AI agents",
   "Ресёрч": "Research",
   "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit": "Reviewed 7 products: Mexican and Russian banks, Revolut, Drinkit",
   "Флоу": "Flows",
