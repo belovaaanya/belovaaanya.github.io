@@ -336,7 +336,7 @@ const cvRu = {
         { title: "Продукт с нуля", text: "Спроектировала мобильное приложение от информационной архитектуры до high-fidelity интерфейсов и прототипов." },
         { title: "Рост метрики", text: "Провела 3 раунда юзабилити-тестов в Maze и внедрила 20+ улучшений — доля успешно пройденных сценариев выросла на 40%." },
         { title: "Дизайн-система", text: "Собрала библиотеку из 50+ компонентов Figma с токенами, чтобы дизайн и разработка шли параллельно." },
-        { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду (unit-экономика, TAM/SAM/SOM), с которым стартап получил партнёрство с YEDI University и 4M ₽ инвестиций." },
+        { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду (unit-экономика, TAM/SAM/SOM), с которым стартап получил партнёрство с институтом YEDI и 4M ₽ инвестиций." },
       ],
     },
     {
@@ -456,7 +456,7 @@ const cvEn = {
         { title: "0 to 1", text: "Designed a mobile product from scratch, from information architecture and core flows to high-fidelity UI and prototypes." },
         { title: "Iterative testing", text: "Ran 3 rounds of usability testing in Maze and shipped 20+ improvements, raising task completion by 40%." },
         { title: "Design system", text: "Built and documented 50+ Figma components with design tokens, letting design and development run in parallel." },
-        { title: "Go-to-market", text: "Prepared the Canada market-entry plan (unit economics, TAM/SAM/SOM) that helped secure a partnership with YEDI University and ₽4M in funding." },
+        { title: "Go-to-market", text: "Prepared the Canada market-entry plan (unit economics, TAM/SAM/SOM) that helped secure a partnership with the YEDI institute and ₽4M in funding." },
       ],
     },
     {
