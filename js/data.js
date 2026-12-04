@@ -7,6 +7,8 @@
 //  summary:     array of paragraph strings shown under the title (one <p> each).
 //  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
 //               they open in a new tab. The first one also opens on a click on the image.
+//  facts:       optional [{ value, text }] — cards under the links.
+//  steps:       optional { title, items: [{ value, text }] } — the process, cards joined by arrows.
 //  img.note:    optional caption under the image.
 //
 //  bio.credentials:  plain-text pills (e.g. "6 лет в UX").
@@ -61,6 +63,12 @@ export const cases = [
       "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов",
       "Довела его от макета до рабочего приложения в паре с ИИ-агентами",
     ],
+    facts: [
+      { value: "End-to-end", text: "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты" },
+      { value: "1 600+", text: "автотестов проходят перед каждым обновлением" },
+      { value: "8 слоёв", text: "в архитектуре кода, их порядок проверяет отдельный тест" },
+      { value: "565", text: "записей со встреч, из них собран бэклог на 252 задачи" },
+    ],
   },
   {
     id: "cash-qr",
@@ -78,6 +86,15 @@ export const cases = [
       { label: "Смотреть кейс и прототип", href: "cash-qr/" },
       { label: "Макеты в Figma", href: "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27" },
     ],
+    steps: {
+      title: "6 дней от брифа до прототипа, вместе с ИИ-агентами",
+      items: [
+        { value: "Ресёрч", text: "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit" },
+        { value: "Флоу", text: "Путь клиента и 62 крайних случая" },
+        { value: "Прототип", text: "Макеты и кликабельный прототип телефона и банкомата" },
+        { value: "Figma", text: "50 компонентов с описанием состояний" },
+      ],
+    },
     summary: [
       "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги",
       "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью",
@@ -203,6 +220,20 @@ export const en = {
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
   "Журнал проекта": "Project journal (in Russian)",
+  "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты": "Interviews, design, code and release by one designer with AI agents",
+  "1 600+": "1,600+",
+  "автотестов проходят перед каждым обновлением": "automated tests run before every update",
+  "8 слоёв": "8 layers",
+  "в архитектуре кода, их порядок проверяет отдельный тест": "in the code architecture, with a test that guards their order",
+  "записей со встреч, из них собран бэклог на 252 задачи": "meeting notes turned into a backlog of 252 tasks",
+  "6 дней от брифа до прототипа, вместе с ИИ-агентами": "6 days from brief to prototype, together with AI agents",
+  "Ресёрч": "Research",
+  "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit": "Reviewed 7 products: Mexican and Russian banks, Revolut, Drinkit",
+  "Флоу": "Flows",
+  "Путь клиента и 62 крайних случая": "The customer journey and 62 corner cases",
+  "Прототип": "Prototype",
+  "Макеты и кликабельный прототип телефона и банкомата": "Mockups and a clickable phone and ATM prototype",
+  "50 компонентов с описанием состояний": "50 components with documented states",
   "Анна Белова": "Anna Belova",
   "Продуктовый дизайнер": "Product Designer",
   "6 лет в UX": "6 years in UX",

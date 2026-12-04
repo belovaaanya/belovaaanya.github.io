@@ -146,6 +146,21 @@ function renderBio(b) {
   return s;
 }
 
+function buildFacts(items, tag) {
+  const list = document.createElement(tag);
+  list.className = "facts";
+  items.forEach(({ value, text }) => {
+    const li = document.createElement("li");
+    const b = document.createElement("b");
+    b.textContent = nbsp(value);
+    const span = document.createElement("span");
+    span.textContent = nbsp(text);
+    li.append(b, span);
+    list.appendChild(li);
+  });
+  return list;
+}
+
 function renderCase(c) {
   const s = document.createElement("section");
   s.className = "block case";
@@ -181,6 +196,14 @@ function renderCase(c) {
     links.className = "case__links";
     c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
     s.appendChild(reveal(links, i++));
+  }
+
+  if (c.facts) s.appendChild(reveal(buildFacts(c.facts, "ul"), i++));
+  if (c.steps) {
+    const title = document.createElement("p");
+    title.className = "facts__title";
+    title.textContent = nbsp(c.steps.title);
+    s.append(reveal(title, i++), reveal(buildFacts(c.steps.items, "ol"), i++));
   }
 
   const figure = document.createElement("figure");
