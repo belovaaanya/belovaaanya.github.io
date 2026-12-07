@@ -19,16 +19,6 @@
 .voc-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 20px; }
 .voc-links span { color: var(--text-2); font-size: 14px; }
 
-/* hero facts: label on top, big number below, staggered like «Итоги» */
-.vstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; align-items: start; }
-.vstat { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 196px; padding: 20px 22px 22px; border-radius: 24px; background: var(--surface); box-shadow: var(--card-line); overflow: hidden; }
-.vstat:nth-child(even) { margin-top: 48px; }
-.vstat span { max-width: 17ch; color: var(--text-2); font-size: 14px; line-height: 1.35; }
-.vstat b { font: 600 clamp(40px, 4.6vw, 64px)/0.9 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; }
-.vstat small { margin-left: 0.12em; color: var(--text-2); font-size: 0.32em; font-weight: 600; letter-spacing: -0.01em; }
-.vstat.hot { background: radial-gradient(90% 80% at 0% 100%, var(--halo), transparent 70%), var(--surface); box-shadow: inset 0 0 0 1px var(--halo); }
-.vstat.hot b { text-shadow: 0 0 28px var(--halo); }
-
 /* metric card states: the glow sits in the top-right corner, density follows severity */
 .states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .state { margin: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -128,8 +118,7 @@
 @media (prefers-reduced-motion: reduce) { .voc-shot::before { animation: none; } .voc-shot { transition: none; } }
 
 @media (max-width: 860px) {
-  .vstats, .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vstat { min-height: 160px; }
+  .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter, .calc { grid-template-columns: minmax(0, 1fr); }
   .reuse { grid-template-columns: minmax(0, 1fr); }
   .rarrow { justify-self: center; width: 2px; height: 32px; }
@@ -138,9 +127,6 @@
 @media (max-width: 560px) {
   .voc-bar { margin-bottom: 32px; }
   .voc-shot, .voc-shot img { border-radius: 16px; }
-  .vstats { gap: 12px; }
-  .vstat { padding: 16px; gap: 20px; }
-  .vstat:nth-child(even) { margin-top: 24px; }
   .states { grid-template-columns: minmax(0, 1fr); }
   .chapter { padding: 18px; }
   .mock-pair { flex-direction: column; align-items: stretch; }

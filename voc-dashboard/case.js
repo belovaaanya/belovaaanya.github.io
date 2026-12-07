@@ -106,9 +106,7 @@ const tr = (s) => (lang === "en" && EN[s]) || s;
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const rv = (i) => `reveal" style="--i:${i}`;
 
-const stats = t.stats.map(([label, num, unit, hot], i) =>
-  `<div class="vstat${hot ? " hot" : ""} ${rv(i)}"><span>${nbsp(label)}</span><b>${num}${unit ? `<small>${unit}</small>` : ""}</b></div>`).join("");
-
+// t.stats waits for the shared stat-card component of the portfolio main page
 const metric = ([kind, name, value, delta], label = t.card) => `<div class="mcard mcard--${kind}">
   <div class="mcard__top"><span>${label}</span>${kind === "crit" ? `<i class="badge">${t.m.crit}</i>` : `<i class="tag">${name}</i>`}</div>
   <b class="mcard__value">${value}</b><span class="mcard__plan">${t.plan} ${lang === "en" ? "4.76" : "4,76"} · <em>${delta}</em></span></div>`;
@@ -134,7 +132,7 @@ app.innerHTML = `
     <p class="bio__text">${nbsp(t.lead)}</p>
     <a class="voc-shot ${rv(1)}" href="${DEMO}" target="_blank" rel="noopener"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"></a>
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
-    <div class="vstats">${stats}</div>
+    <div class="stats-slot"></div>
   </header>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="chapters">${chapters}</ol></section>
