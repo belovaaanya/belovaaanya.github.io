@@ -59,6 +59,9 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     client pills or tags: the title, then the product, then the story
   - `links` — optional `[{ label, href }]` under the summary (live demo, journal, Figma); they open
     in a new tab, and the first one also opens on a click on the image. Add the labels to `en` too.
+  - `facts` — optional `[{ value, unit?, text }]`, rendered as stat cards like the «Итоги 2026» hero
+    (`.stats` / `.stat` in `styles.css`): caption on top, big number with a smaller unit, even cards step
+    down; 2×2 without the step on narrow screens. Add `text` and `unit` to `en`.
 
 ### CV page
 

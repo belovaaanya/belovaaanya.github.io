@@ -16,6 +16,10 @@
   --shine-accent: linear-gradient(180deg, #7df0bc 25%, #2fa872 135%);
   --media-line: rgba(255, 255, 255, 0.1);
   --media-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --surface: radial-gradient(62% 72% at 55% 46%, rgba(11, 11, 13, 0.88), rgba(17, 18, 20, 0.88));
+  --surface-line: 0.5px solid rgba(61, 63, 67, 0.5);
+  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 16px 40px -24px rgba(0, 0, 0, 0.72);
+  --num-glow: rgba(255, 255, 255, 0.32);
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -38,6 +42,10 @@
   --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
   --media-line: rgba(255, 255, 255, 0.9);
   --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+  --surface-line: 1px solid rgba(255, 255, 255, 0.9);
+  --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
+  --num-glow: rgba(30, 32, 51, 0.16);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -54,6 +62,10 @@
     --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
     --media-line: rgba(255, 255, 255, 0.9);
     --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
+    --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+    --surface-line: 1px solid rgba(255, 255, 255, 0.9);
+    --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
+    --num-glow: rgba(30, 32, 51, 0.16);
   }
 }
 
@@ -269,17 +281,29 @@ html.js .reveal {
   .action, #theme-toggle, .lang-switch::before, .lang-switch__opt, .text-link, .text-link::after, .case__open { transition: none; }
 }
 
-/* Case facts (ul) and process steps (ol, joined by arrows) */
-.facts { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+/* Stat cards, as in the «Итоги 2026» hero: caption on top, number below, even cards step down */
+.stats { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; margin: 16px 0 0; padding: 0; list-style: none; }
+.stat { box-sizing: border-box; min-width: 0; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 20px 22px 22px; border-radius: 24px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); overflow: hidden; }
+.stat:nth-child(even) { margin-top: 48px; }
+.stat span { font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.stat b { font: 600 clamp(40px, 4.6vw, 68px)/0.9 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; color: var(--fg); text-shadow: 0 0 28px var(--num-glow); }
+.stat b.stat__word { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.03em; }
+.stat b small { margin-left: 0.4em; font-size: 0.32em; font-weight: 500; letter-spacing: -0.01em; color: var(--text-2); text-shadow: none; }
+@media (max-width: 860px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { min-height: 150px; padding: 16px; }
+  .stat:nth-child(even) { margin-top: 0; }
+  .stat b { font-size: clamp(30px, 9vw, 44px); }
+  .stat b.stat__word { font-size: clamp(22px, 6.4vw, 30px); }
+}
+/* Process steps (ol, joined by arrows) */
+.facts { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
 .facts li { position: relative; padding: 20px; border-radius: 24px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
 .facts b { display: block; margin-bottom: 8px; font: 600 22px/1.2 "Unbounded", var(--font-body); letter-spacing: -0.03em; }
 .facts span { display: block; font-size: 15px; line-height: 1.4; color: var(--text-2); }
 .facts__title { margin: 16px 0 0; font-weight: 600; }
-.facts__title + .facts { margin-top: 0; }
-ol.facts { gap: 32px; }
 ol.facts li + li::before { content: "→"; position: absolute; left: -32px; top: 50%; width: 32px; translate: 0 -50%; text-align: center; color: var(--text-2); }
 @media (max-width: 860px) {
-  .facts { grid-template-columns: 1fr 1fr; }
   .facts li { padding: 16px; }
   .facts b { font-size: 17px; }
   ol.facts { grid-template-columns: 1fr; }

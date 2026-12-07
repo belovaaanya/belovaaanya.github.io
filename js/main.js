@@ -129,16 +129,20 @@ function renderBio(b) {
   return s;
 }
 
+// Stat cards, as in the «Итоги 2026» hero: caption on top, big number below with a smaller unit.
 function buildFacts(items, tag) {
   const list = document.createElement(tag);
-  list.className = "facts";
-  items.forEach(({ value, text }) => {
+  list.className = tag === "ul" ? "stats" : "facts";
+  items.forEach(({ value, unit, text }) => {
     const li = document.createElement("li");
-    const b = document.createElement("b");
-    b.textContent = nbsp(value);
+    li.className = tag === "ul" ? "stat" : "";
     const span = document.createElement("span");
     span.textContent = nbsp(text);
-    li.append(b, span);
+    const b = document.createElement("b");
+    b.textContent = value;
+    if (tag === "ul" && value.length > 4) b.className = "stat__word";
+    if (unit) { const u = document.createElement("small"); u.textContent = unit; b.appendChild(u); }
+    if (tag === "ul") li.append(span, b); else li.append(b, span);
     list.appendChild(li);
   });
   return list;

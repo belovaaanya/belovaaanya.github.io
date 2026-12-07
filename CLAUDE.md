@@ -35,7 +35,8 @@ to touch to change content.** `main.js` renders everything from the `bio` object
 array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`; the first
 case's title is the page `h1`), `img` (image box, optional `alt` and `note`, rendered right under
 the title), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
-summary (the first one also opens on a click on the image). The
+summary (the first one also opens on a click on the image), then optional `facts: [{ value, unit?, text }]` — stat cards
+as in the «Итоги 2026» hero (`.stats` / `.stat`: caption on top, big number, even cards step down). The
 `bio` object (a compact identity row: photo, name, role, text) has `actions[]` (the
 contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
 header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.

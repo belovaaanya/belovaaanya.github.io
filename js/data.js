@@ -5,7 +5,7 @@
 //  summary:     array of paragraph strings shown under the image (one <p> each).
 //  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
 //               they open in a new tab. The first one also opens on a click on the image.
-//  facts:       optional [{ value, text }] — cards under the links.
+//  facts:       optional [{ value, unit?, text }] — stat cards under the links: caption on top, big number, unit beside it.
 //  steps:       optional { title, items: [{ value, text }] } — the process, cards joined by arrows.
 //  img.note:    optional caption under the image.
 //
@@ -58,10 +58,10 @@ export const cases = [
       "Довела его от макета до рабочего приложения в паре с ИИ-агентами",
     ],
     facts: [
-      { value: "End-to-end", text: "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты" },
-      { value: "1 600+", text: "автотестов проходят перед каждым обновлением" },
-      { value: "8 слоёв", text: "в архитектуре кода, их порядок проверяет отдельный тест" },
-      { value: "565", text: "записей со встреч, из них собран бэклог на 252 задачи" },
+      { value: "7", unit: "нед", text: "от реальных данных до релиза" },
+      { value: "1", unit: "день", text: "вместо недели ожидания ответа о VOC" },
+      { value: "1635", text: "автотестов на каждое слияние" },
+      { value: "19", text: "продактов в исследовании, плюс 5 интервью" },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const cases = [
       "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона",
     ],
     facts: [
-      { value: "4 млн ₽", text: "инвестиций на разработку пластин и реагентов после подтверждённого ROI" },
+      { value: "4", unit: "млн ₽", text: "инвестиций на разработку пластин и реагентов после подтверждённого ROI" },
       { value: "Канада", text: "Защитили бизнес-план выхода на рынок в институте YEDI и получили письмо поддержки" },
       { value: "+40%", text: "успешно пройденных сценариев за 3 раунда юзабилити-тестов" },
       { value: "50+", text: "компонентов в дизайн-системе, собранной с нуля" },
@@ -154,12 +154,12 @@ export const en = {
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
   "Журнал проекта": "Project journal (in Russian)",
-  "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты": "Interviews, design, code and release by one designer with AI agents",
-  "1 600+": "1,600+",
-  "автотестов проходят перед каждым обновлением": "automated tests run before every update",
-  "8 слоёв": "8 layers",
-  "в архитектуре кода, их порядок проверяет отдельный тест": "in the code architecture, with a test that guards their order",
-  "записей со встреч, из них собран бэклог на 252 задачи": "meeting notes turned into a backlog of 252 tasks",
+  "нед": "wks",
+  "день": "day",
+  "от реальных данных до релиза": "from real data to release",
+  "вместо недели ожидания ответа о VOC": "instead of a week's wait for a VOC answer",
+  "автотестов на каждое слияние": "automated tests on every merge",
+  "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
   "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами": "2 working days in total, from brief to prototype, together with AI agents",
   "Ресёрч": "Research",
   "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit": "Reviewed 7 products: Mexican and Russian banks, Revolut, Drinkit",
@@ -179,7 +179,7 @@ export const en = {
   "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов": "Designed a VoC dashboard for product teams and C-level: customer feedback, product and UX metrics in one view instead of 8+ scattered reports",
   "Превратила **медицинскую технологию** в цифровой продукт": "Turned **medical technology** into a digital product",
   "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона": "Designed a mobile app from scratch for a startup with a patented health test, from the saliva sample to the report and diet plan",
-  "4 млн ₽": "₽4M",
+  "млн ₽": "M ₽",
   "инвестиций на разработку пластин и реагентов после подтверждённого ROI": "in funding to develop test plates and reagents, backed by a confirmed ROI",
   "Канада": "Canada",
   "Защитили бизнес-план выхода на рынок в институте YEDI и получили письмо поддержки": "Defended the market-entry plan at YEDI and received a letter of support",
