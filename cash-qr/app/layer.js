@@ -6,7 +6,7 @@ const embed = new URLSearchParams(location.search).has("embed");
 const narrow = matchMedia("(max-width: 700px)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const SIZE = { phone: [402, 874], atm: [540, 960] };
-const GAP = 56, SIDE = 24, TOP = 28, BELOW = 62;
+const GAP = embed ? 120 : 56, SIDE = 24, TOP = embed ? 48 : 28, BELOW = embed ? 120 : 62;
 const model = createModel(manifest);
 const root = document.documentElement;
 const stage = document.querySelector(".stage");
@@ -26,6 +26,29 @@ for (const [device, label] of [["phone", "Phone"], ["atm", "ATM"]]) {
   bar.append(b);
 }
 document.querySelector(".topbar__title").after(bar);
+
+// On the case page the devices are named, the ATM gets a body with a scanner and a cash slot, and a dashed QR link joins them.
+function decorate() {
+  const devices = document.querySelector(".devices");
+  if (!embed || !devices?.querySelector(".device--atm") || devices.querySelector(".qr-link")) return;
+  const ru = new URLSearchParams(location.search).get("lang") === "ru";
+  for (const [device, label] of [["phone", ru ? "Телефон клиента" : "Customer’s phone"], ["atm", ru ? "Банкомат Plata" : "Plata ATM"]]) {
+    const p = document.createElement("p");
+    p.className = "device-label";
+    p.textContent = label;
+    devices.querySelector(`.device--${device}`)?.append(p);
+  }
+  const body = document.createElement("div");
+  body.className = "atm-body";
+  body.setAttribute("aria-hidden", "true");
+  body.innerHTML = '<i class="atm-body__scanner"></i><i class="atm-body__slot"></i>';
+  devices.querySelector(".device--atm")?.append(body);
+  const link = document.createElement("div");
+  link.className = "qr-link";
+  link.setAttribute("aria-hidden", "true");
+  link.textContent = "QR";
+  devices.append(link);
+}
 
 function mark(device) {
   current = device;
@@ -48,6 +71,7 @@ function size() {
 
 // The acting device comes into view on every step.
 function follow() {
+  decorate();
   const { scenario, step } = document.body.dataset;
   const device = step && model.actor(scenario, step);
   if (device && device !== current) show(device);

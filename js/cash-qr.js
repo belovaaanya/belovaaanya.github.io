@@ -97,7 +97,7 @@ app.innerHTML = `
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <h1>${t.title} <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    <iframe class="qr-proto" src="app/?embed" title="${t.title} ${t.accent}"></iframe>
+    <iframe class="qr-proto" src="app/?embed&lang=${lang}" title="${t.title} ${t.accent}"></iframe>
     <p class="qr-note">${nbsp(t.note)} <a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a> <a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></p>
   </header>
   <section class="case">${head(t.chaptersTitle)}
