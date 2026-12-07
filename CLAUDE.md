@@ -60,7 +60,9 @@ edit it here; see README for what was copied.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
-All its numbers are synthetic, and red / green mean only bad / good.
+All its numbers are synthetic, and red / green mean only bad / good. The metric-card states are
+screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each),
+never a redrawn card.
 
 **Keep the docs in sync:** when you change the content model, fonts, theming, deploy, or file
 layout, update `README.md` (and this file) in the **same change** — don't let them go stale.

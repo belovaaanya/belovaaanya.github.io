@@ -18,17 +18,17 @@ const T = {
     demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     stats: [["продактов в исследовании, плюс 5 интервью", "19", "", true], ["от реальных данных до релиза", "7", "нед"], ["вместо недели ожидания ответа о VOC", "1", "день", true], ["автотестов на каждое слияние", "1635", ""]],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
-    plan: "план", card: "VOC сегмента",
     stateList: [
-      ["in", "В плане", "4,77", "+0,01", "Нейтральное стекло: вмешиваться не нужно, взгляд идёт дальше"],
-      ["up", "Выше плана", "4,84", "+0,08", "Зелёный угол: видно, что сработало и что стоит повторить"],
-      ["down", "Ниже плана", "4,71", "−0,05", "Мягкий красный: отклонение в пределах обычных колебаний, наблюдать"],
-      ["crit", "Критическое снижение", "4,62", "−0,14", "Плотный красный и бейдж: падение не похоже на шум, начинать с этой карточки"],
+      ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ: 4,92, в плане"],
+      ["above", "Выше плана", "зелёный угол", "Карточка VOC СБ: 4,90, выше плана, зелёное свечение в углу"],
+      ["below", "Ниже плана", "красный угол", "Карточка VOC СБ: 4,87, ниже плана, красное свечение в углу"],
+      ["few", "Мало оценок", "без свечения", "Карточка VOC КИБ: 4,83 по 12 оценкам, статус ниже плана без свечения"],
     ],
+    statesNote: "Есть и «Сильно ниже плана» с плотным свечением, в демо-данных такого случая нет",
     flow: ["Увидел просадку, ", "что дальше"], flowLead: "Путь продакта от горящей карточки до причины в одном окне. Пример на синтетических данных",
     sections: ["Главная, карточки метрик", "Главная, главный вывод", "Антидрайверы", "Топ проблем", "Прямая речь", "Календарь событий"],
     chapters: [
-      ["Карточка канала горит", "VOC АБМ ниже плана, бейдж «Критично»"],
+      ["Карточка краснеет", "VOC СБ ниже плана: красный угол и стрелка вниз"],
       ["Главный вывод", "Одна фраза сверху: что случилось и где искать"],
       ["Антидрайвер или триггер", "Какая тема тянет оценку вниз сильнее обычного"],
       ["Категория проблемы", "Внутри темы видно, что именно сломалось"],
@@ -36,8 +36,7 @@ const T = {
       ["Версия или раскатка", "Календарь событий показывает, с чем совпало"],
     ],
     m: {
-      channel: "VOC АБМ", crit: "Критично", week: "2-я неделя подряд",
-      summary: "VOC АБМ ниже плана вторую неделю: клиенты чаще жалуются на вход в приложение",
+      summary: "VOC СБ ниже плана: клиенты чаще жалуются на вход в приложение",
       trigger: "Вход в приложение", share: "доля в оценках 1–2", was: "обычно",
       cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
       quotes: ["Третий раз запрашиваю код, а его всё нет", "Код пришёл через десять минут, когда уже не действовал"],
@@ -63,17 +62,17 @@ const T = {
     demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic",
     stats: [["product managers surveyed, plus 5 interviews", "19", "", true], ["from real data to release", "7", "wks"], ["instead of a week’s wait for a VOC answer", "1", "day", true], ["automated tests on every merge", "1635", ""]],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
-    plan: "plan", card: "Segment VOC",
     stateList: [
-      ["in", "On plan", "4.77", "+0.01", "Neutral glass: nothing to do, the eye moves on"],
-      ["up", "Above plan", "4.84", "+0.08", "Green corner: something worked and is worth repeating"],
-      ["down", "Below plan", "4.71", "−0.05", "Soft red: within normal swings, keep watching"],
-      ["crit", "Critical drop", "4.62", "−0.14", "Dense red and a badge: this isn’t noise, start here"],
+      ["in", "On plan", "neutral glass", "Small business VOC card: 4.92, on plan"],
+      ["above", "Above plan", "green corner", "Mid-sized business VOC card: 4.90, above plan, green glow in the corner"],
+      ["below", "Below plan", "red corner", "Mid-sized business VOC card: 4.87, below plan, red glow in the corner"],
+      ["few", "Few ratings", "no glow", "Corporate VOC card: 4.83 from 12 ratings, below plan without a glow"],
     ],
+    statesNote: "There is also “Far below plan” with a denser glow; the demo data has no such case",
     flow: ["Saw a drop, ", "now what"], flowLead: "A product manager’s path from a red card to the cause, in one window. Synthetic example",
     sections: ["Home, metric cards", "Home, key finding", "Antidrivers", "Top problems", "Verbatim", "Events calendar"],
     chapters: [
-      ["The channel card turns red", "Mobile VOC below plan, “Critical” badge"],
+      ["The card turns red", "Mid-sized business VOC below plan: red corner, arrow down"],
       ["Key finding", "One sentence on top: what happened and where to look"],
       ["Antidriver or trigger", "Which topic pulls the score down more than usual"],
       ["Problem category", "Inside the topic: what exactly broke"],
@@ -81,8 +80,7 @@ const T = {
       ["Release or rollout", "The events calendar shows what it coincided with"],
     ],
     m: {
-      channel: "Mobile VOC", crit: "Critical", week: "2nd week in a row",
-      summary: "Mobile VOC is below plan for the second week: more complaints about signing in",
+      summary: "Mid-sized business VOC is below plan: more complaints about signing in",
       trigger: "Signing in", share: "share of 1–2 scores", was: "usually",
       cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
       quotes: ["Third time I’m asking for the code and it’s still not here", "The code came ten minutes later, when it had already expired"],
@@ -109,14 +107,13 @@ const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="a
 const rv = (i) => `reveal" style="--i:${i}`;
 
 // t.stats waits for the shared stat-card component of the portfolio main page
-const metric = ([kind, name, value, delta], label = t.card) => `<div class="mcard mcard--${kind}">
-  <div class="mcard__top"><span>${label}</span>${kind === "crit" ? `<i class="mcard__badge">${t.m.crit}</i>` : `<i class="mcard__tag">${name}</i>`}</div>
-  <b class="mcard__value">${value}</b><span class="mcard__plan">${t.plan} ${lang === "en" ? "4.76" : "4,76"} · <em>${delta}</em></span></div>`;
-const states = t.stateList.map((s, i) => `<figure class="state ${rv(i)}">${metric(s)}<figcaption><b>${s[1]}</b>${nbsp(s[4])}</figcaption></figure>`).join("");
+const SHOTS = "../assets/alfa/states/";
+const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="593" height="392" alt="${alt}" loading="lazy" decoding="async">`).join("");
+const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
 
 const m = t.m;
 const mocks = [
-  `<div class="mock-pair">${metric(["crit", "", ...t.stateList[3].slice(2, 4)], m.channel)}<span class="mock-note">${m.week}</span></div>`,
+  `<div class="mock-shot">${shot("below", t.stateList[2][3])}</div>`,
   `<div class="mock summary"><p>${nbsp(m.summary)}</p></div>`,
   `<div class="mock"><div class="mrow"><b>${m.trigger}</b><span class="bad">14 %</span></div><div class="bar"><i class="bar__now" style="width:70%"></i><i class="bar__mark" style="left:30%"></i></div><span class="mock-note">${m.share} · ${m.was} 6 %</span></div>`,
   `<div class="mock">${m.cats.map(([n, v], i) => `<div class="mrow"><span>${n}</span><b class="${i ? "" : "bad"}">${v} %</b></div><div class="bar"><i class="${i ? "bar__was" : "bar__now"}" style="width:${v * 2}%"></i></div>`).join("")}</div>`,
@@ -136,7 +133,7 @@ app.innerHTML = `
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
     <div class="stats-slot"></div>
   </header>
-  <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div></section>
+  <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="chapters">${chapters}</ol></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" aria-label="${t.chart.aria}"></svg>

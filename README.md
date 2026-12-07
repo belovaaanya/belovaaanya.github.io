@@ -91,7 +91,8 @@ from the PDF. Edit the prototype in the source repo and copy it again.
 `voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
 synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
-screenshot is the shared `assets/alfa/dashboard.webp`. Every number on the page is synthetic.
+screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
+synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected).
