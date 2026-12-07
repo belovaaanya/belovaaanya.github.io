@@ -309,8 +309,8 @@ const cvRu = {
       about: "B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ пользовательских сценариев, четыре цифровых канала",
       points: [
         { title: "VoC-дашборд", text: "Собрала метрики к плану, причины падения, события и отзывы в одно окно вместо 8+ разрозненных отчётов. Вывела сценарии и информационную архитектуру из опросов и интервью с 20+ стейкхолдерами и защитила концепт перед C-level." },
-        { title: "От макета до продукта", text: "Довела дашборд до рабочего приложения в контуре банка: одна, при загрузке 30%, в паре с ИИ-агентами. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала его команде." },
-        { title: "Объяснимые цифры", text: "Вынесла методику в интерфейс («Как считается») и спроектировала «Главный вывод» — причину роста или падения VoC одной фразой, с поддержкой внутренней LLM банка." },
+        { title: "От макета до продукта", text: "Довела дашборд до рабочего приложения, которое разворачивают в контуре банка: одна, при загрузке 30%, в паре с ИИ-агентами. Стек: Python для данных, JS (ES-модули, свои SVG-графики) для расчётов и интерфейса, десктоп на pywebview + PyInstaller. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала его команде." },
+        { title: "Объяснимые цифры", text: "Вынесла методику в интерфейс («Как считается») и спроектировала «Главный вывод» — причину роста или падения VoC одной фразой. Сейчас вывод считается математически, следующий шаг — подключить внутреннюю LLM банка." },
         { title: "UX-аудит и приоритизация", text: "Свела конкурентный анализ, 3 500+ обращений и 170+ находок экспертного аудита мобильного приложения в один бэклог. Построила модель «тяжесть × охват × уверенность» и сузила 117 проблем до 18 приоритетных." },
         { title: "Работа с руководством", text: "Превратила VoC, продуктовые метрики и UX-находки в материалы для эскалаций уровня CEO-1. Презентацию, подготовленную в соавторстве, руководитель департамента назвал одной из лучших за время своей работы." },
       ],
@@ -321,7 +321,7 @@ const cvRu = {
       period: "май 2022 — дек 2025",
       about: null,
       points: [
-        { title: "Автоматизация аналитики", text: "Запустила анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней — экономия 2M+ ₽ в год." },
+        { title: "Автоматизация аналитики", text: "Доработала анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней — экономия 2M+ ₽ в год. В августе 2025 передала его команде." },
         { title: "Миграция с легаси", text: "Выявила 50+ доработок нового интернет-банка для МСБ и корпоративных клиентов и довела их до бэклогов команд — VoC вернулся к прежним значениям за 8 недель." },
         { title: "Единая приоритизация", text: "Свела 300+ проблем из колл-центра, чата, бизнес-поддержки и VoC в общий фреймворк для 100+ продуктовых команд." },
         { title: "Data storytelling", text: "Связала релизы с динамикой удовлетворённости клиентов и защитила выводы перед C-level." },
@@ -386,7 +386,7 @@ const cvRu = {
   skills: [
     { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, high-fidelity UI, iOS HIG, Material Design, дизайн-системы и токены, дизайн-ревью, handoff" },
     { group: "Исследования", items: "Юзабилити-тесты, CustDev, интервью, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты (p-value, sample size), VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты (p-value, sample size), доверительные интервалы, статистические критерии для связанных и независимых выборок, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
     { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, ИИ-прототипы, LLM-классификация и саммари, промптинг" },
     { group: "Инструменты", items: "Figma (Auto Layout, Variants, Variables, прототипы), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
@@ -429,8 +429,8 @@ const cvEn = {
       about: "B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
       points: [
         { title: "Voice of Customer dashboard", text: "Led discovery and UX/UI for a single dashboard replacing 8+ disconnected reports, bringing targets, root causes, incidents and customer comments into one view. Interviewed and surveyed 20+ stakeholders to define use cases and information architecture, and successfully defended the concept before C-level." },
-        { title: "From mockup to product", text: "Shipped the dashboard as a working app inside the bank's environment as a solo designer at ~30% capacity, pairing with AI agents. Resolved all 52 leadership review comments, covered the code with 1,600+ automated tests and handed it over to the team." },
-        { title: "Explainable numbers", text: "Exposed the methodology in the UI and designed a one-line key takeaway that names the reason behind each rise or drop, supported by the bank's internal LLM." },
+        { title: "From mockup to product", text: "Took the dashboard from mockup to a working app deployed inside the bank's environment, as a solo designer at ~30% capacity pairing with AI agents. Python handles the data, JavaScript (ES modules, custom SVG charts) the calculations and UI, pywebview + PyInstaller the desktop build. Resolved all 52 leadership review comments, covered the code with 1,600+ automated tests and handed it over to the team." },
+        { title: "Explainable numbers", text: "Exposed the methodology in the UI and designed a one-line key takeaway that names the reason behind each rise or drop. Today it is calculated statistically; connecting the bank's internal LLM is the next step." },
         { title: "UX audit & prioritization", text: "Combined competitor analysis, 3,500+ feedback items and 170+ expert audit findings on the B2B mobile app into one backlog, then built a severity × reach × confidence model, narrowing 117 issues down to 18 priorities." },
         { title: "Executive communication", text: "Turned VoC, product metrics and UX findings into briefs for CEO-1 escalations. The department head called a presentation I co-authored one of the best of their tenure." },
       ],
@@ -441,7 +441,7 @@ const cvEn = {
       period: "May 2022 — Dec 2025",
       about: null,
       points: [
-        { title: "Feedback automation", text: "Led a Python + LLM pilot analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year." },
+        { title: "Feedback automation", text: "Refined a Python + LLM pipeline analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year. Handed it over to the team in August 2025." },
         { title: "Legacy migration", text: "Identified 50+ fixes for the new SME and corporate internet bank and got them into product backlogs, helping customer satisfaction return to benchmark within 8 weeks." },
         { title: "Shared prioritization", text: "Consolidated 300+ friction points from the call center, chat, business support and VoC into one framework for 100+ product teams." },
         { title: "Data storytelling", text: "Linked releases to changes in customer satisfaction and presented the findings to C-level." },
@@ -506,7 +506,7 @@ const cvEn = {
   skills: [
     { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, high-fidelity UI, iOS HIG, Material Design, design systems & tokens, design reviews, developer handoff" },
     { group: "Research", items: "Usability testing, customer interviews, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing (p-value, sample size), VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing (p-value, sample size), confidence intervals, paired and independent-sample tests, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
     { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, AI prototyping, LLM classification & summaries, prompting" },
     { group: "Tools", items: "Figma (Auto Layout, Variants, Variables, prototyping), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
