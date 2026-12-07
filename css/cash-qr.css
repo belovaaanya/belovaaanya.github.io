@@ -70,7 +70,16 @@
 .chapter h3 i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 600 14px/1 var(--font-body); }
 .chapter .shots { justify-content: flex-start; }
 .chapter .shot { flex: none; width: calc(var(--ratio) * 470px); }
+.behind { width: 100%; display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.analogs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.analogs li, .figma-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 20px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
+.analogs b, .figma-card b { font-weight: 600; }
+.analogs span, .figma-card span { color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.figma-card { text-decoration: none; justify-content: flex-end; }
+.figma-card b { font: 600 28px/1.15 var(--font-display); letter-spacing: -0.03em; }
+.figma-card em { margin-top: 12px; font-style: normal; font-weight: 600; }
 @media (max-width: 860px) {
+  .behind, .analogs { grid-template-columns: 1fr; }
   .shots { width: max-content; }
   .shot { flex: none; width: calc(var(--ratio) * 380px); }
   .chapter .shot { width: calc(var(--ratio) * 380px); }

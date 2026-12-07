@@ -31,6 +31,9 @@ const T = {
       ["Если что-то пошло не так", "Каждый сбой заканчивается понятным шагом, а деньги не зависают", [["no-internet", "Нет интернета: код по SMS"], ["not-me", "«Это не я»: QR заблокирован"], ["atm-checking", "Деньги не забрали: проверка"], ["refunded", "Деньги вернулись"]]],
     ],
     figma: "Открыть макеты в Figma",
+    behind: ["Что было ", "за кадром"], behindLead: "Перед макетами разобрала 7 аналогов, после собрала макеты на 50 компонентах в Figma, у каждого описаны состояния",
+    analogs: [["Т-Банк", "Снятие по QR: вход спрятан в платежах. У нас вход рядом с деньгами, а сумма, счёт и срок сказаны одной фразой"], ["BBVA México", "Снятие без карты по коду из приложения привычно в Мексике. У нас код по SMS остаётся запасным путём без интернета"], ["Revolut", "Банкоматы ищут на тёмной карте со шторкой списка. Взяли шторку «рядом» под картой"], ["Альфа-Банк", "Фильтры «Снять» и «Работает сейчас», статус у каждой точки. Взяли статус наличных"], ["Сбер", "У банкомата видно, какие есть валюты. У нас видно, есть ли наличные и какие купюры"], ["ВТБ", "Список точек в радиусе под картой. У нас в списке сразу видно, что QR принимают только банкоматы Plata"], ["Drinkit", "Три состояния точки на карте. У нас пин банкомата показывает, есть ли в нём наличные"]],
+    figmaCard: ["50 компонентов", "Кнопки, плашки QR, карточки банкоматов, поля кода. У каждого описаны варианты и состояния: у плашки QR их шесть, от загрузки до истёкшего"],
     ai: ["Как работала ", "с ИИ-агентами"], aiLead: "Несколько чатов Claude Code вели работу параллельно. Человек ставил задачи, смотрел результат и решал, что оставить",
     team: [["Человек", "ставит задачу"], ["Координатор", "делит работу"], [["Логика", "отдельный чат"], ["Прототип", "отдельный чат"], ["Figma", "по очереди"]], ["Ревьюер", "проверяет и возвращает вердикт"], ["Человек", "правки, выбор, «да»"]],
     folder: "Общая папка: бриф · правила · решения · статус · журнал. Её читают и пополняют все чаты",
@@ -59,6 +62,9 @@ const T = {
       ["When something goes wrong", "Every failure ends in a clear next step, and the money never gets stuck", [["no-internet", "No internet: a code by SMS"], ["not-me", "“It wasn’t me”: QR blocked"], ["atm-checking", "Cash not taken: checking"], ["refunded", "Money is back"]]],
     ],
     figma: "Open the mockups in Figma",
+    behind: ["Behind ", "the scenes"], behindLead: "Before the mockups I reviewed 7 products; after them I built the screens from 50 Figma components, each with its states described",
+    analogs: [["T-Bank", "Cash by QR, with the entry buried in Payments. Ours sits next to the money and says the amount, account and time in one sentence"], ["BBVA México", "Cardless withdrawal by an in-app code is familiar in Mexico. Ours keeps an SMS code as the fallback without internet"], ["Revolut", "ATMs on a dark map with a list sheet. We kept the “nearby” sheet under the map"], ["Alfa-Bank", "“Withdraw” and “Open now” filters and a status on every point. We kept the cash status"], ["Sber", "Each ATM shows which currencies it has. Ours shows whether there is cash and which bills"], ["VTB", "A list of points within a radius under the map. Ours says right in the list that only Plata ATMs accept the QR"], ["Drinkit", "Three states of a point on the map. Our ATM pin shows whether there is cash inside"]],
+    figmaCard: ["50 components", "Buttons, QR plates, ATM cards, code fields. Each has its variants and states described: the QR plate alone has six, from loading to expired"],
     ai: ["How I worked ", "with AI agents"], aiLead: "Several Claude Code chats worked in parallel. The human set tasks, reviewed results and decided what to keep",
     team: [["Human", "sets the task"], ["Coordinator", "splits the work"], [["Logic", "own chat"], ["Prototype", "own chat"], ["Figma", "one at a time"]], ["Reviewer", "checks and returns a verdict"], ["Human", "edits, choices, “yes”"]],
     folder: "Shared folder: brief · rules · decisions · status · log. Every chat reads it and adds to it",
@@ -109,6 +115,9 @@ app.innerHTML = `
     <ul class="legend">${t.legend.map((x, i) => `<li><i class="key key--${["main", "back", "qr", "ask", "step", "end"][i]}"></i>${x}</li>`).join("")}</ul></section>
   <section class="case">${head(t.checks)}
     <div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h3><i>${i + 1}</i>${n}</h3>${checkFlow(rows, t.no, n)}</div>`).join("")}</div></section>
+  <section class="case">${head(t.behind, t.behindLead)}
+    <div class="behind"><ol class="analogs">${t.analogs.map(([n, x]) => `<li><b>${n}</b><span>${nbsp(x)}</span></li>`).join("")}</ol>
+      <a class="card figma-card" href="${FIGMA}" target="_blank" rel="noopener"><b>${t.figmaCard[0]}</b><span>${nbsp(t.figmaCard[1])}</span><em>${t.figma} ↗</em></a></div></section>
   <section class="case">${head(t.ai, t.aiLead)}
     <div class="team">${t.team.map((x) => (Array.isArray(x[0]) ? `<div class="node-stack">${x.map(node).join("")}</div>` : node(x))).join('<span class="arrow" aria-hidden="true">→</span>')}</div>
     <p class="folder">${nbsp(t.folder)}</p></section>
