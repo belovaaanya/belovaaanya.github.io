@@ -130,19 +130,19 @@ function renderBio(b) {
 }
 
 // Stat cards, as in the «Итоги 2026» hero: caption on top, big number below with a smaller unit.
-function buildFacts(items, tag) {
-  const list = document.createElement(tag);
-  list.className = tag === "ul" ? "stats" : "facts";
+function buildFacts(items) {
+  const list = document.createElement("ul");
+  list.className = "stats";
   items.forEach(({ value, unit, text }) => {
     const li = document.createElement("li");
-    li.className = tag === "ul" ? "stat" : "";
+    li.className = "stat";
     const span = document.createElement("span");
     span.textContent = nbsp(text);
     const b = document.createElement("b");
     b.textContent = value;
-    if (tag === "ul" && value.length > 4) b.className = "stat__word";
+    if (value.length > 4) b.className = "stat__word";
     if (unit) { const u = document.createElement("small"); u.textContent = unit; b.appendChild(u); }
-    if (tag === "ul") li.append(span, b); else li.append(b, span);
+    li.append(span, b);
     list.appendChild(li);
   });
   return list;
@@ -195,13 +195,7 @@ function renderCase(c, lead) {
     s.appendChild(reveal(links, i++));
   }
 
-  if (c.facts) s.appendChild(reveal(buildFacts(c.facts, "ul"), i++));
-  if (c.steps) {
-    const title = document.createElement("p");
-    title.className = "facts__title";
-    title.textContent = nbsp(c.steps.title);
-    s.append(reveal(title, i++), reveal(buildFacts(c.steps.items, "ol"), i++));
-  }
+  if (c.facts) s.appendChild(reveal(buildFacts(c.facts), i++));
   return s;
 }
 

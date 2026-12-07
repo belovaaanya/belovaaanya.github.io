@@ -6,7 +6,6 @@
 //  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
 //               they open in a new tab. The first one also opens on a click on the image.
 //  facts:       optional [{ value, unit?, text }] — stat cards under the links: caption on top, big number, unit beside it.
-//  steps:       optional { title, items: [{ value, text }] } — the process, cards joined by arrows.
 //  img.note:    optional caption under the image.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
@@ -68,28 +67,27 @@ export const cases = [
     id: "cash-qr",
     title: "Спроектировала снятие наличных **без карты**",
     img: {
-      w: 970, h: 716, bg: "#0d0d0e", radius: 32,
-      alt: "Экраны приложения и банкомата: QR на $1,000, подтверждение, карта банкоматов, возврат и чек",
+      w: 970, h: 667, bg: "#0d0d0e", radius: 32,
+      note: "Тестовое задание, 2 рабочих дня вместе с ИИ-агентами",
+      alt: "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне",
       layers: [
-        { src: "assets/cash-qr/cover.webp", box: [0, 0, 970, 716], radius: 0, crop: null },
+        { src: "assets/cash-qr/qr.webp", box: [32, 40, 270, 587], radius: 40, crop: null },
+        { src: "assets/cash-qr/atm-scan.webp", box: [332, 220, 306, 227], radius: 24, crop: [0, -139.97, 100, 240] },
+        { src: "assets/cash-qr/confirm.webp", box: [668, 40, 270, 587], radius: 40, crop: null },
       ],
     },
     links: [
       { label: "Смотреть кейс и прототип", href: "cash-qr/" },
       { label: "Макеты в Figma", href: "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27" },
     ],
-    steps: {
-      title: "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами",
-      items: [
-        { value: "Ресёрч", text: "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit" },
-        { value: "Сценарии", text: "25 путей клиента, 5 точек входа в приложении и 62 крайних случая" },
-        { value: "Прототип", text: "Макеты и кликабельный прототип телефона и банкомата" },
-        { value: "Figma", text: "50 компонентов с описанием состояний" },
-      ],
-    },
     summary: [
-      "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги",
-      "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью",
+      "QR на сумму → банкомат сканирует → подтверждение на телефоне",
+    ],
+    facts: [
+      { value: "7", text: "аналогов в ресёрче" },
+      { value: "25", text: "путей клиента" },
+      { value: "62", text: "крайних случая" },
+      { value: "50", text: "компонентов в Figma" },
     ],
   },
   {
@@ -143,11 +141,15 @@ export const cases = [
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
   "Спроектировала снятие наличных **без карты**": "Designed cash withdrawal **without a card**",
-  "Экраны приложения и банкомата: QR на $1,000, подтверждение, карта банкоматов, возврат и чек": "App and ATM screens: a QR for $1,000, confirmation, ATM map, refund and receipt",
   "Смотреть кейс и прототип": "View the case and prototype",
+  "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне": "Cash QR screens: a $1,000 QR in the app, the ATM asking to show it to the scanner, Face ID confirmation on the phone",
+  "QR на сумму → банкомат сканирует → подтверждение на телефоне": "A QR for the amount → the ATM scans it → the owner confirms on the phone",
+  "Тестовое задание, 2 рабочих дня вместе с ИИ-агентами": "A test task, 2 working days with AI agents",
+  "аналогов в ресёрче": "products reviewed",
+  "путей клиента": "customer paths",
+  "крайних случая": "corner cases",
+  "компонентов в Figma": "components in Figma",
   "Макеты в Figma": "Mockups in Figma",
-  "Приложение создаёт QR на нужную сумму, банкомат его сканирует, а владелец подтверждает выдачу на телефоне. Одной копии QR мало, чтобы получить деньги": "The app creates a QR for the amount, the ATM scans it, and the owner confirms on the phone. A copy of the QR isn't enough to get cash",
-  "Собрала кликабельный прототип телефона и банкомата с ветками сбоев: нет связи, чужой запрос, деньги выданы не полностью": "Built a clickable prototype of the phone and the ATM with failure branches: no connection, someone else's request, partial cash-out",
   "Открыть живое демо": "Open the live demo (in Russian)",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, weekly trend and event calendar",
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
@@ -161,14 +163,6 @@ export const en = {
   "вместо недели ожидания ответа о VOC": "instead of a week's wait for a VOC answer",
   "автотестов на каждое слияние": "automated tests on every merge",
   "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
-  "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами": "2 working days in total, from brief to prototype, together with AI agents",
-  "Ресёрч": "Research",
-  "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit": "Reviewed 7 products: Mexican and Russian banks, Revolut, Drinkit",
-  "Сценарии": "Scenarios",
-  "25 путей клиента, 5 точек входа в приложении и 62 крайних случая": "25 customer paths, 5 entry points in the app and 62 corner cases",
-  "Прототип": "Prototype",
-  "Макеты и кликабельный прототип телефона и банкомата": "Mockups and a clickable phone and ATM prototype",
-  "50 компонентов с описанием состояний": "50 components with documented states",
   "Анна Белова": "Anna Belova",
   "Продуктовый дизайнер": "Product Designer",
   "Связаться со мной": "Get in touch",
