@@ -2,7 +2,7 @@
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
 //  title:       plain string; wrap the accent fragment in **double asterisks**.
-//  summary:     array of paragraph strings shown under the title (one <p> each).
+//  summary:     array of paragraph strings shown under the image (one <p> each).
 //  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
 //               they open in a new tab. The first one also opens on a click on the image.
 //  facts:       optional [{ value, text }] — cards under the links.
