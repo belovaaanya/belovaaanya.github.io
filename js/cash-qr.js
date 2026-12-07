@@ -81,15 +81,19 @@ const ATM = new Set(["atm-home", "atm-scan", "atm-cash", "atm-checking"]);
 // The part of a screen to keep sharp, in design px [x, y, w, h, radius]: the rest goes to blur and shade.
 const FOCUS = {
   "home": [20, 306, 362, 86, 24], "payments": [20, 670, 362, 86, 24], "home-qr": [20, 306, 362, 111, 24],
-  "lock-screen": [20, 270, 362, 111, 24], "qr-list": [10, 370, 392, 112, 20], "map": [20, 764, 362, 56, 28],
+  "lock-screen": [20, 270, 362, 111, 24], "qr-list": [10, 371, 300, 111, 28], "map": [20, 764, 362, 56, 28],
   "atm-card": [152, 728, 230, 56, 28], "atm-home": [344, 894, 166, 48, 24], "confirm": [20, 674, 362, 56, 28],
   "no-internet": [56, 384, 290, 58, 12],
 };
+// The sharp part fades into the blur over FEATHER design px instead of a hard edge.
+const FEATHER = 14;
 const focus = (name, w, h) => {
   const f = FOCUS[name];
   if (!f) return "";
-  const [x, y, fw, fh, r] = f, pc = (v, of) => `${((v / of) * 100).toFixed(2)}%`;
-  return `<img class="shot__focus" src="../assets/cash-qr/${name}.webp" alt="" aria-hidden="true" style="clip-path:inset(${pc(y, h)} ${pc(w - x - fw, w)} ${pc(h - y - fh, h)} ${pc(x, w)} round ${pc(r, w)})">`;
+  const [x, y, fw, fh, r] = f, o = FEATHER;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><filter id='f' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='${o}'/></filter><rect x='${x - o}' y='${y - o}' width='${fw + 2 * o}' height='${fh + 2 * o}' rx='${r + o}' filter='url(#f)'/></svg>`;
+  const mask = `url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;)`;
+  return `<img class="shot__focus" src="../assets/cash-qr/${name}.webp" alt="" aria-hidden="true" style="-webkit-mask-image:${mask};mask-image:${mask}">`;
 };
 const shot = ([name, title], n) => {
   const [w, h] = ATM.has(name) ? [540, 960] : [402, 874];
