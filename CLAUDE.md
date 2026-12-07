@@ -10,8 +10,9 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
-page (https://belovaaanya.github.io/itogi-2026/): 1080px column, pill eyebrows, two-tone headings,
-monochrome palette with green used once, in the hero.
+page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
+monochrome palette with green used once, in the lead case title. The first screen is a thesis with the
+product right under it; cases carry no client pills or tags.
 
 ## Commands
 
@@ -29,13 +30,13 @@ There is no build, lint, or test step — it's static files served as-is.
 
 ## Editing content
 
-**All copy, images, tags, links, and per-case config live in `js/data.js` — it's the only file
+**All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
-array. Per case: `tags[]`, `title` (wrap the highlighted fragment in `**double asterisks**`),
-`client` (pill above the title; `null` = the first tag takes its place), `img` (image box, optional
-`alt` and `note`), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
+array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`; the first
+case's title is the page `h1`), `img` (image box, optional `alt` and `note`, rendered right under
+the title), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
 summary (the first one also opens on a click on the image). The
-`bio` object has `credentials[]` (plain-text pills, e.g. "6 лет в UX") and `actions[]` (the
+`bio` object (a compact identity row: photo, name, role, text) has `actions[]` (the
 contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
 header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
 
