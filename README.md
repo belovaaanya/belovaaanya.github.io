@@ -86,6 +86,13 @@ copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer
 ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
 from the PDF. Edit the prototype in the source repo and copy it again.
 
+### VOC dashboard case (`voc-dashboard/`)
+
+`voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it
+keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
+synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
+screenshot is the shared `assets/alfa/dashboard.webp`. Every number on the page is synthetic.
+
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected).
 
@@ -123,6 +130,7 @@ js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
 cash-qr/            hosted copy of the cash QR prototype (see above)
+voc-dashboard/      VOC dashboard case page with its own case.js / case.css (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server
 .github/workflows/  GitHub Pages deploy (Actions workflow; retries the deploy step)
