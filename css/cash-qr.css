@@ -59,8 +59,9 @@
 .shot img { display: block; width: 100%; height: auto; }
 /* Focus: the key part of the screen stays sharp, the rest goes to blur and shade */
 .shot__frame--focus { background: #000; }
-.shot__frame--focus > img:first-child { filter: blur(3px) brightness(0.5) saturate(0.7); }
-.shot__focus { position: absolute; inset: 0; height: 100%; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
+.shot__frame--focus > img:first-child { filter: blur(3px) saturate(0.7); }
+.shot__focus, .shot__shade { position: absolute; inset: 0; height: 100%; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
+.shot__shade { background: rgb(0 0 0 / 0.5); mask-composite: exclude; }
 .shot figcaption { min-height: 40px; margin-bottom: 8px; font-size: 14px; line-height: 1.35; }
 .shot b { display: block; font-weight: 600; }
 .shot span { color: var(--text-2); }

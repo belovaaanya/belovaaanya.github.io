@@ -85,15 +85,18 @@ const FOCUS = {
   "atm-card": [152, 728, 230, 56, 28], "atm-home": [344, 894, 166, 48, 24], "confirm": [20, 674, 362, 56, 28],
   "no-internet": [56, 384, 290, 58, 12],
 };
-// The sharp part fades into the blur over FEATHER design px instead of a hard edge.
-const FEATHER = 14;
+// The sharp part fades into the blur over FEATHER design px; the shade fades out wider, so the edge doesn't glow.
+const FEATHER = 14, SHADE_FEATHER = 40;
+const softRect = ([x, y, fw, fh, r], o, w, h) => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><filter id='f' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='${o}'/></filter><rect x='${x - o}' y='${y - o}' width='${fw + 2 * o}' height='${fh + 2 * o}' rx='${r + o}' filter='url(#f)'/></svg>`;
+  return `url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;)`;
+};
 const focus = (name, w, h) => {
   const f = FOCUS[name];
   if (!f) return "";
-  const [x, y, fw, fh, r] = f, o = FEATHER;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><filter id='f' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='${o}'/></filter><rect x='${x - o}' y='${y - o}' width='${fw + 2 * o}' height='${fh + 2 * o}' rx='${r + o}' filter='url(#f)'/></svg>`;
-  const mask = `url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;)`;
-  return `<img class="shot__focus" src="../assets/cash-qr/${name}.webp" alt="" aria-hidden="true" style="-webkit-mask-image:${mask};mask-image:${mask}">`;
+  const sharp = softRect(f, FEATHER, w, h), shade = `linear-gradient(#000, #000), ${softRect(f, SHADE_FEATHER, w, h)}`;
+  return `<img class="shot__focus" src="../assets/cash-qr/${name}.webp" alt="" aria-hidden="true" style="-webkit-mask-image:${sharp};mask-image:${sharp}">` +
+    `<i class="shot__shade" aria-hidden="true" style="-webkit-mask-image:${shade};mask-image:${shade}"></i>`;
 };
 const shot = ([name, title], n) => {
   const [w, h] = ATM.has(name) ? [540, 960] : [402, 874];
