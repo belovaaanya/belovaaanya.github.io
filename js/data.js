@@ -288,7 +288,7 @@ const cvRu = {
   ui: { back: "Портфолио", download: "Скачать PDF", about: "О себе", experience: "Опыт", artifacts: "Проекты онлайн", skills: "Навыки", education: "Образование", courses: "Курсы", languages: "Языки" },
   name: "Анна Белова",
   role: "Продуктовый дизайнер",
-  focus: "B2B-финтех · Mobile & Web · Аналитика и ИИ",
+  focus: "Design engineer · исследование, дизайн и код с ИИ-агентами",
   location: "Санкт-Петербург · удалённо, гибрид, командировки, релокация",
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
   pdfName: "Anna_Belova_CV_RU.pdf",
@@ -298,7 +298,7 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "6 лет в UX, из них больше 4 лет в B2B-финтехе Альфа-Банка: 2M+ бизнес-клиентов, платежи, выписки, авторизация, навигация, визуализация данных.",
+    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке. 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов): платежи, выписки, авторизация, навигация, визуализация данных.",
     "Перевожу обратную связь и данные в решения для бэклога, а после релиза проверяю эффект сравнением до и после. Бэкграунд в прикладной математике и системном анализе помогает проектировать логику продукта вместе с интерфейсом.",
   ],
   experience: [
@@ -408,7 +408,7 @@ const cvEn = {
   ui: { back: "Portfolio", download: "Download PDF", about: "Summary", experience: "Experience", artifacts: "Live projects", skills: "Skills", education: "Education", courses: "Courses", languages: "Languages" },
   name: "Anna Belova",
   role: "Product Designer",
-  focus: "B2B Fintech · Mobile & Web · Analytics & AI",
+  focus: "Design engineer · Research, design and code with AI agents",
   location: "Saint Petersburg, Russia · open to remote, hybrid, travel and relocation",
   pdf: "assets/cv/anna-belova-cv-en.pdf",
   pdfName: "Anna_Belova_CV_EN.pdf",
@@ -418,7 +418,7 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer with 6 years in UX, including 4+ years in B2B fintech at Alfa-Bank, a banking ecosystem serving 2M+ business customers. Focused on enterprise products: payments, statements, authentication, navigation and data visualization.",
+    "Product designer who researches, designs and ships working features with AI agents, with no hand-offs down a chain. 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers): payments, statements, authentication, navigation and data visualization.",
     "Turns customer feedback and product data into backlog-ready decisions, then checks their impact with pre/post analysis. A background in applied mathematics and systems analysis helps design product logic along with the interface.",
   ],
   experience: [
