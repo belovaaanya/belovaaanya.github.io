@@ -49,6 +49,7 @@ export const cases = [
       ],
     },
     links: [
+      { label: "Читать кейс", href: "voc-dashboard/" },
       { label: "Открыть живое демо", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" },
       { label: "Итоги 2026: от интервью до релиза", href: "https://belovaaanya.github.io/itogi-2026/" },
       { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/" },
@@ -152,6 +153,7 @@ export const en = {
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, weekly trend and event calendar",
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
+  "Читать кейс": "Read the case study",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
   "Журнал проекта": "Project journal (in Russian)",
   "нед": "wks",

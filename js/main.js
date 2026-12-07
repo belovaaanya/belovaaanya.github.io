@@ -230,7 +230,7 @@ function renderAll() {
   const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/") l.href += "?lang=en"; }));
+  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/" || l.href === "voc-dashboard/") l.href += "?lang=en"; }));
   app.appendChild(renderBio(b));
   cs.forEach((c, n) => app.appendChild(renderCase(c, n === 0)));
   app.appendChild(renderFooter(b));
