@@ -5,7 +5,7 @@ header, **case studies**, and a contact footer. Vanilla HTML/CSS/JS (ES modules)
 step, no framework, no dependencies**.
 
 - **Vertical scroll with reveal-on-enter:** every block stays on the page; each fades in + slides
-  up once (small stagger across its tags, title, image and text) as it scrolls into view.
+  up once (small stagger across its title, image and text) as it scrolls into view.
 - **Light / dark theme** (dark by default), following the OS or an explicit toggle.
 - Content is **Russian and English** (RU | EN switch); the whole page is rendered from data at load — there is no
   content HTML in `index.html`.
@@ -34,32 +34,34 @@ You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 
 ## Edit the content
 
-All copy, tags, links and images live in **`js/data.js`** — the only file to touch to change
+All copy, links and images live in **`js/data.js`** — the only file to touch to change
 content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` renders the CV page.
 
 - `bio`:
   - `name`, `role`, `photo`
-  - `credentials` — plain-text pills (e.g. `"6 лет в UX"`)
   - `actions` — contact buttons `{ label, href, variant: "ghost" | "primary", inHeader? }`. All appear
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
-  - `text` — the bio paragraph
+  - `text` — the bio paragraph. The header is a compact identity row (photo, name, role, text); the
+    first case is the lead: its title is the page `h1` with the green accent, as on «Итоги 2026»
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
 - `cases[]` — per case:
-  - `tags` — array of short labels (`[]` to omit the row)
   - `title` — wrap the highlighted fragment in `**double asterisks**`
-  - `client` — pill above the title (`null` = the first tag takes its place)
   - `img` — the image box: `w`, `h`, `bg`, `radius`, and positioned `layers` (raw Figma design px;
     `crop` = inner `[left%,top%,width%,height%]` or `null` for `object-fit:cover`). Rendered at
     design size and scaled to fit its column. Optional `alt` and `note` (caption under the image).
-  - `summary` — array of paragraph strings shown under the title (one `<p>` each)
+  - `summary` — array of paragraph strings shown under the image (one `<p>` each). Cases have no
+    client pills or tags: the title, then the product, then the story
   - `links` — optional `[{ label, href }]` under the summary (live demo, journal, Figma); they open
     in a new tab, and the first one also opens on a click on the image. Add the labels to `en` too.
+  - `facts` — optional `[{ value, unit?, text }]`, rendered as stat cards like the «Итоги 2026» hero
+    (`.stats` / `.stat` in `styles.css`): caption on top, big number with a smaller unit, even cards step
+    down; 2×2 without the step on narrow screens. Add `text` and `unit` to `en`.
 
 ### CV page
 
@@ -122,7 +124,7 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 ```
 index.html          theme toggle + #app + inline pre-paint theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
-css/styles.css      all styles: fonts, pills/buttons, showcase, reveal, theming, responsive
+css/styles.css      all styles: fonts, buttons, showcase, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/main.js          renders bio/cases/footer from data.js, scales showcase images,

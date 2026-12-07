@@ -1,6 +1,6 @@
-/* Same visual system as the "Итоги 2026" page: 1080px column, pill eyebrow + two-tone
-   Unbounded headings, Manrope 300 body, 24px-radius surfaces, monochrome palette, soft
-   breathing glows. Green is the only accent and appears once — in the bio headline. */
+/* Same visual system as the "Итоги 2026" page: 1080px column, two-tone Unbounded headings,
+   Manrope 300 body, 24px-radius surfaces, monochrome palette, soft breathing glows.
+   Green is the only accent and appears once — in the lead case's thesis. */
 
 :root {
   color-scheme: dark;
@@ -12,13 +12,14 @@
   --glow-strong: rgba(255, 255, 255, 0.42);
   --pill-bg: rgba(255, 255, 255, 0.045);
   --pill-line: rgba(255, 255, 255, 0.16);
-  --eyebrow: #a3a9d9;
-  --eyebrow-bg: rgba(118, 145, 247, 0.07);
-  --eyebrow-line: rgba(154, 168, 255, 0.22);
   --shine: linear-gradient(180deg, #ffffff 25%, #8a8a94 135%);
   --shine-accent: linear-gradient(180deg, #7df0bc 25%, #2fa872 135%);
   --media-line: rgba(255, 255, 255, 0.1);
   --media-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --surface: radial-gradient(62% 72% at 55% 46%, rgba(11, 11, 13, 0.88), rgba(17, 18, 20, 0.88));
+  --surface-line: 0.5px solid rgba(61, 63, 67, 0.5);
+  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 16px 40px -24px rgba(0, 0, 0, 0.72);
+  --num-glow: rgba(255, 255, 255, 0.32);
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -37,13 +38,14 @@
   --glow-strong: rgba(11, 11, 15, 0.38);
   --pill-bg: rgba(11, 11, 15, 0.035);
   --pill-line: rgba(11, 11, 15, 0.14);
-  --eyebrow: #5f61b4;
-  --eyebrow-bg: rgba(83, 84, 245, 0.05);
-  --eyebrow-line: rgba(83, 84, 245, 0.22);
   --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
   --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
   --media-line: rgba(255, 255, 255, 0.9);
   --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
+  --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+  --surface-line: 1px solid rgba(255, 255, 255, 0.9);
+  --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
+  --num-glow: rgba(30, 32, 51, 0.16);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -56,13 +58,14 @@
     --glow-strong: rgba(11, 11, 15, 0.38);
     --pill-bg: rgba(11, 11, 15, 0.035);
     --pill-line: rgba(11, 11, 15, 0.14);
-    --eyebrow: #5f61b4;
-    --eyebrow-bg: rgba(83, 84, 245, 0.05);
-    --eyebrow-line: rgba(83, 84, 245, 0.22);
     --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
     --shine-accent: linear-gradient(180deg, #1eb574 30%, #12845a 130%);
     --media-line: rgba(255, 255, 255, 0.9);
     --media-shadow: 0 24px 60px -24px rgba(30, 32, 51, 0.3);
+    --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62));
+    --surface-line: 1px solid rgba(255, 255, 255, 0.9);
+    --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
+    --num-glow: rgba(30, 32, 51, 0.16);
   }
 }
 
@@ -116,13 +119,6 @@ html.js .reveal {
   font-size: 14px; font-weight: 400; line-height: 1.4; white-space: nowrap;
   background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line);
 }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px 6px 12px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--eyebrow); background: var(--eyebrow-bg); box-shadow: inset 0 0 0 1px var(--eyebrow-line);
-}
-.eyebrow::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
 /* ── action buttons + theme toggle ───────────────────────────────────── */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -178,25 +174,28 @@ html.js .reveal {
 }
 
 /* ── bio ─────────────────────────────────────────────────────────────── */
-.bio { display: flex; flex-direction: column; gap: 72px; }
+.bio { display: flex; flex-direction: column; gap: 56px; }
 .bio__actions { justify-content: flex-end; }
-.bio__inner { display: flex; flex-direction: column; gap: 32px; }
-.bio__headline {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
-  font-size: clamp(32px, 5.6vw, 64px); line-height: 1.12; letter-spacing: -0.035em;
-}
+.bio__inner { display: flex; flex-direction: column; gap: 16px; }
+.bio__who { display: flex; align-items: center; gap: 14px; }
+.bio__photo { width: 52px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--line); }
+.bio__id { display: flex; flex-direction: column; gap: 2px; }
+.bio__name { font: 600 18px/1.25 var(--font-display); letter-spacing: -0.02em; }
 .bio__role {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
-.bio__photo { width: clamp(64px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--line); }
-.bio__meta { display: flex; flex-direction: column; gap: 24px; }
 .bio__text { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 54ch; }
+.bio__id .bio__role { font-size: 15px; line-height: 1.35; background: none; color: var(--text-2); }
+.bio .bio__text { font-size: 16px; max-width: 60ch; }
 
 /* ── case block ──────────────────────────────────────────────────────── */
 .case { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
 .case__title .accent { color: var(--fg); }
+.case--lead { margin-top: -64px; }
+.case--lead .case__title { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.035em; max-width: none; color: var(--fg); }
+.case--lead .case__title .accent { background: var(--shine-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .case__summary { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; color: var(--text-2); }
 .case__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 4px; }
 .case__note { margin-top: 16px; font-size: 14px; color: var(--text-2); }
@@ -235,7 +234,8 @@ html.js .reveal {
 /* ── mobile / narrow ─────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   #app { gap: 80px; }
-  .bio { gap: 48px; }
+  .bio { gap: 40px; }
+  .case--lead { margin-top: -40px; }
 }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
@@ -260,8 +260,6 @@ html.js .reveal {
   .bio.is-in .bio__photo { opacity: 1; transform: none; }
   .bio.is-in .bio__photo:hover { transform: rotate(-5deg) scale(1.06); transition-delay: 0s; }
 
-  .eyebrow::before { animation: dot-pulse 2.8s ease-out infinite; }
-
   /* the case image settles into place; collages assemble piece by piece */
   html.js .case__media.reveal { transform: translateY(40px) scale(0.965); transition-duration: 1s; }
   .block.is-in .case__media.reveal { transform: none; }
@@ -272,7 +270,6 @@ html.js .reveal {
 
   @media (hover: hover) { .case__open:hover { transform: translateY(-3px); } }
 }
-@keyframes dot-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 60%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
 /* theme switch: circular reveal from the toggle (View Transitions API, see initTheme) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -284,17 +281,29 @@ html.js .reveal {
   .action, #theme-toggle, .lang-switch::before, .lang-switch__opt, .text-link, .text-link::after, .case__open { transition: none; }
 }
 
-/* Case facts (ul) and process steps (ol, joined by arrows) */
-.facts { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+/* Stat cards, as in the «Итоги 2026» hero: caption on top, number below, even cards step down */
+.stats { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; margin: 16px 0 0; padding: 0; list-style: none; }
+.stat { box-sizing: border-box; min-width: 0; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 20px 22px 22px; border-radius: 24px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); overflow: hidden; }
+.stat:nth-child(even) { margin-top: 48px; }
+.stat span { font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.stat b { font: 600 clamp(40px, 4.6vw, 68px)/0.9 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; color: var(--fg); text-shadow: 0 0 28px var(--num-glow); }
+.stat b.stat__word { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.03em; }
+.stat b small { margin-left: 0.4em; font-size: max(12px, 0.32em); font-weight: 500; letter-spacing: -0.01em; color: var(--text-2); text-shadow: none; }
+@media (max-width: 860px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { min-height: 150px; padding: 16px; }
+  .stat:nth-child(even) { margin-top: 0; }
+  .stat b { font-size: clamp(30px, 9vw, 44px); }
+  .stat b.stat__word { font-size: clamp(22px, 6.4vw, 30px); }
+}
+/* Process steps (ol, joined by arrows) */
+.facts { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
 .facts li { position: relative; padding: 20px; border-radius: 24px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
 .facts b { display: block; margin-bottom: 8px; font: 600 22px/1.2 "Unbounded", var(--font-body); letter-spacing: -0.03em; }
 .facts span { display: block; font-size: 15px; line-height: 1.4; color: var(--text-2); }
 .facts__title { margin: 16px 0 0; font-weight: 600; }
-.facts__title + .facts { margin-top: 0; }
-ol.facts { gap: 32px; }
 ol.facts li + li::before { content: "→"; position: absolute; left: -32px; top: 50%; width: 32px; translate: 0 -50%; text-align: center; color: var(--text-2); }
 @media (max-width: 860px) {
-  .facts { grid-template-columns: 1fr 1fr; }
   .facts li { padding: 16px; }
   .facts b { font-size: 17px; }
   ol.facts { grid-template-columns: 1fr; }

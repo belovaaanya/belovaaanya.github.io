@@ -1,17 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────
-//  Portfolio content — EDIT HERE to swap copy, tags, links, images.
+//  Portfolio content — EDIT HERE to swap copy, links, images.
 //
 //  title:       plain string; wrap the accent fragment in **double asterisks**.
-//  client:      pill above the title; null = the first tag takes its place.
-//  tags:        array of short labels under the summary; [] to omit the row.
-//  summary:     array of paragraph strings shown under the title (one <p> each).
+//  summary:     array of paragraph strings shown under the image (one <p> each).
 //  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
 //               they open in a new tab. The first one also opens on a click on the image.
-//  facts:       optional [{ value, text }] — cards under the links.
+//  facts:       optional [{ value, unit?, text }] — stat cards under the links: caption on top, big number, unit beside it.
 //  steps:       optional { title, items: [{ value, text }] } — the process, cards joined by arrows.
 //  img.note:    optional caption under the image.
 //
-//  bio.credentials:  plain-text pills (e.g. "6 лет в UX").
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
 //                    the footer shows all of them under bio.contactTitle.
@@ -28,7 +25,6 @@ export const bio = {
   name: "Анна Белова",
   role: "Продуктовый дизайнер",
   photo: "assets/bio/photo.webp",
-  credentials: ["6 лет в UX", "4 года в Enterprise Fintech"],
   contactTitle: "Связаться со мной",
   actions: [
     { label: "Смотреть CV", href: "cv.html", variant: "ghost", inHeader: true },
@@ -36,16 +32,13 @@ export const bio = {
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
   text:
-    "Продуктовый дизайнер, 6 лет в UX. Проектирую B2B-продукты на основе исследований " +
-    "и данных: перевожу обратную связь клиентов в решения для бэклога",
+    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке",
 };
 
 export const cases = [
   {
     id: "alfa",
-    tags: ["Enterprise B2B", "Data Visualization"],
-    title: "Сократила путь от клиентской обратной связи до **продуктового решения**",
-    client: "Альфа-Банк",
+    title: "Сократила путь от обратной связи **до продуктового решения**",
     img: {
       w: 970, h: 788, bg: "#050506", radius: 32,
       alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
@@ -55,6 +48,7 @@ export const cases = [
       ],
     },
     links: [
+      { label: "Читать кейс", href: "voc-dashboard/" },
       { label: "Открыть живое демо", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" },
       { label: "Итоги 2026: от интервью до релиза", href: "https://belovaaanya.github.io/itogi-2026/" },
       { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/" },
@@ -64,17 +58,15 @@ export const cases = [
       "Довела его от макета до рабочего приложения в паре с ИИ-агентами",
     ],
     facts: [
-      { value: "End-to-end", text: "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты" },
-      { value: "1 600+", text: "автотестов проходят перед каждым обновлением" },
-      { value: "8 слоёв", text: "в архитектуре кода, их порядок проверяет отдельный тест" },
-      { value: "565", text: "записей со встреч, из них собран бэклог на 252 задачи" },
+      { value: "7", unit: "нед", text: "от реальных данных до релиза" },
+      { value: "1", unit: "день", text: "вместо недели ожидания ответа о VOC" },
+      { value: "1635", text: "автотестов на каждое слияние" },
+      { value: "19", text: "продактов в исследовании, плюс 5 интервью" },
     ],
   },
   {
     id: "cash-qr",
-    tags: ["Fintech", "Mobile & ATM", "Test Task"],
     title: "Спроектировала снятие наличных **без карты**",
-    client: "Banco Plata",
     img: {
       w: 970, h: 716, bg: "#0d0d0e", radius: 32,
       alt: "Экраны приложения и банкомата: QR на $1,000, подтверждение, карта банкоматов, возврат и чек",
@@ -102,9 +94,7 @@ export const cases = [
   },
   {
     id: "iontrack",
-    tags: ["Health-Tech", "Built from Scratch", "Design System"],
     title: "Превратила **медицинскую технологию** в цифровой продукт",
-    client: "IonTrack",
     img: {
       w: 970, h: 539, bg: null, radius: 0,
       layers: [
@@ -117,77 +107,15 @@ export const cases = [
       "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона",
     ],
     facts: [
-      { value: "4 млн ₽", text: "инвестиций на разработку пластин и реагентов после подтверждённого ROI" },
+      { value: "4", unit: "млн ₽", text: "инвестиций на разработку пластин и реагентов после подтверждённого ROI" },
       { value: "Канада", text: "Защитили бизнес-план выхода на рынок в институте YEDI и получили письмо поддержки" },
       { value: "+40%", text: "успешно пройденных сценариев за 3 раунда юзабилити-тестов" },
       { value: "50+", text: "компонентов в дизайн-системе, собранной с нуля" },
     ],
   },
   {
-    id: "corgi",
-    tags: ["InsurTech", "B2B SaaS", "Redesign"],
-    title: "Разделила страховые процессы **по ролям**",
-    client: "Corgi Insurance Services",
-    img: {
-      w: 970, h: 539, bg: "#ff6b48", radius: 32,
-      layers: [
-        { src: "assets/corgi/main.webp", box: [0, 8, 955, 523], radius: 0, crop: null },
-      ],
-    },
-    summary: [
-      "Перестроила информационную архитектуру платформы для брокеров и андеррайтеров: каждая роль видит только свои сценарии — новичкам проще разобраться, опытным быстрее работать",
-    ],
-  },
-  {
-    id: "drinkit",
-    tags: ["FoodTech", "UX Research", "UI Concept"],
-    title: "**Снизила барьер входа** без потери данных для персонализации",
-    client: "Drinkit",
-    img: {
-      w: 970, h: 539, bg: "#ff6b48", radius: 32,
-      layers: [
-        { src: "assets/drinkit/main.webp", box: [0, 0, 970, 656], radius: 0, crop: [0, -4.14, 100, 109.2] },
-      ],
-    },
-    summary: [
-      "Исследовала, как выбирают первый напиток, и спроектировала онбординг, который ускоряет этот выбор и заодно собирает данные для персональных рекомендаций",
-    ],
-  },
-  {
-    id: "streaming",
-    tags: ["UI Concept", "Entertainment"],
-    title: "Ускорила **старт просмотра**",
-    client: null,
-    img: {
-      w: 970, h: 539, bg: null, radius: 32,
-      layers: [
-        { src: "assets/streaming/main.webp", box: [-13, -3, 997, 546], radius: 0, crop: null },
-      ],
-    },
-    summary: [
-      "Изучила стриминговые сервисы и спроектировала интерфейс, который сокращает путь от выбора до начала просмотра",
-    ],
-  },
-  {
-    id: "ecommerce",
-    tags: ["UI Concept", "Retail"],
-    title: "Сократила путь **от поиска до покупки**",
-    client: null,
-    img: {
-      w: 970, h: 539, bg: "#171719", radius: 32,
-      layers: [
-        { src: "assets/ecommerce/main.webp", box: [122, -2, 726, 541], radius: 32, crop: [-19.54, -0.04, 135.47, 100.08] },
-      ],
-    },
-    summary: [
-      "Спроектировала визуальный поиск и поиск по штрихкоду, которые ускоряют выбор товара и оформление заказа",
-    ],
-  },
-  {
     id: "illustrations",
-    tags: [],
     title: "Некоммерческие **иллюстрации**",
-    client: null,
     img: {
       w: 970, h: 657, bg: null, radius: 0,
       layers: [
@@ -224,14 +152,15 @@ export const en = {
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, weekly trend and event calendar",
   "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
   "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
+  "Читать кейс": "Read the case study",
   "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
   "Журнал проекта": "Project journal (in Russian)",
-  "Интервью, макет, код и релиз: один дизайнер и ИИ-агенты": "Interviews, design, code and release by one designer with AI agents",
-  "1 600+": "1,600+",
-  "автотестов проходят перед каждым обновлением": "automated tests run before every update",
-  "8 слоёв": "8 layers",
-  "в архитектуре кода, их порядок проверяет отдельный тест": "in the code architecture, with a test that guards their order",
-  "записей со встреч, из них собран бэклог на 252 задачи": "meeting notes turned into a backlog of 252 tasks",
+  "нед": "wks",
+  "день": "day",
+  "от реальных данных до релиза": "from real data to release",
+  "вместо недели ожидания ответа о VOC": "instead of a week's wait for a VOC answer",
+  "автотестов на каждое слияние": "automated tests on every merge",
+  "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
   "2 рабочих дня суммарно: от брифа до прототипа, вместе с ИИ-агентами": "2 working days in total, from brief to prototype, together with AI agents",
   "Ресёрч": "Research",
   "Разобрала 7 аналогов: банки Мексики и России, Revolut, Drinkit": "Reviewed 7 products: Mexican and Russian banks, Revolut, Drinkit",
@@ -242,32 +171,21 @@ export const en = {
   "50 компонентов с описанием состояний": "50 components with documented states",
   "Анна Белова": "Anna Belova",
   "Продуктовый дизайнер": "Product Designer",
-  "6 лет в UX": "6 years in UX",
-  "4 года в Enterprise Fintech": "4 years in Enterprise Fintech",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
-  [bio.text]: "Product designer with 6 years in UX. I design B2B products grounded in research and data, turning customer feedback into backlog decisions",
-  "Сократила путь от клиентской обратной связи до **продуктового решения**": "Shortened the path from customer feedback to **product decisions**",
-  "Альфа-Банк": "Alfa-Bank",
+  [bio.text]: "I research, design and ship working features with AI agents, with no hand-offs down a chain",
+  "Сократила путь от обратной связи **до продуктового решения**": "Shortened the path from feedback **to product decisions**",
   "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов": "Designed a VoC dashboard for product teams and C-level: customer feedback, product and UX metrics in one view instead of 8+ scattered reports",
   "Превратила **медицинскую технологию** в цифровой продукт": "Turned **medical technology** into a digital product",
   "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона": "Designed a mobile app from scratch for a startup with a patented health test, from the saliva sample to the report and diet plan",
-  "4 млн ₽": "₽4M",
+  "млн ₽": "M ₽",
   "инвестиций на разработку пластин и реагентов после подтверждённого ROI": "in funding to develop test plates and reagents, backed by a confirmed ROI",
   "Канада": "Canada",
   "Защитили бизнес-план выхода на рынок в институте YEDI и получили письмо поддержки": "Defended the market-entry plan at YEDI and received a letter of support",
   "успешно пройденных сценариев за 3 раунда юзабилити-тестов": "completed scenarios over 3 rounds of usability testing",
   "компонентов в дизайн-системе, собранной с нуля": "components in a design system built from scratch",
-  "Разделила страховые процессы **по ролям**": "Split insurance workflows **by role**",
-  "Перестроила информационную архитектуру платформы для брокеров и андеррайтеров: каждая роль видит только свои сценарии — новичкам проще разобраться, опытным быстрее работать": "Rebuilt the information architecture of a platform for brokers and underwriters so each role sees only its own workflows, making it easier for newcomers and faster for experienced users",
-  "**Снизила барьер входа** без потери данных для персонализации": "**Lowered the entry barrier** without losing personalization data",
-  "Исследовала, как выбирают первый напиток, и спроектировала онбординг, который ускоряет этот выбор и заодно собирает данные для персональных рекомендаций": "Studied how people choose their first drink and designed an onboarding flow that speeds up that choice while collecting data for personal recommendations",
-  "Ускорила **старт просмотра**": "Got viewers **watching sooner**",
-  "Изучила стриминговые сервисы и спроектировала интерфейс, который сокращает путь от выбора до начала просмотра": "Studied streaming services and designed an interface that shortens the path from choosing to watching",
-  "Сократила путь **от поиска до покупки**": "Shortened the path **from search to purchase**",
-  "Спроектировала визуальный поиск и поиск по штрихкоду, которые ускоряют выбор товара и оформление заказа": "Designed visual and barcode search that speeds up product selection and checkout",
   "Некоммерческие **иллюстрации**": "Non-commercial **illustrations**",
   "Помимо продуктового дизайна рисую иллюстрации и стикерпаки": "Alongside product design, I draw illustrations and sticker packs",
   "Выпустила работы вместе с No Kids Stickers (NKS) — у бренда 400 000+ подписчиков": "Released work with No Kids Stickers (NKS), a brand with 400,000+ followers",

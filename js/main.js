@@ -45,13 +45,6 @@ function renderLangBtn() {
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 
-function pill(label, className = "pill") {
-  const el = document.createElement("span");
-  el.className = className;
-  el.textContent = label;
-  return el;
-}
-
 // Wrap **fragment** of the title in an accent span (after binding hanging prepositions).
 function titleHTML(title) {
   return nbsp(title).replace(/\*\*(.+?)\*\*/g, '<span class="accent">$1</span>');
@@ -117,95 +110,56 @@ function renderBio(b) {
   actions.appendChild(langBtn);
   if (toggle) actions.appendChild(toggle);
 
-  const headline = document.createElement("h1");
-  headline.className = "bio__headline";
-  headline.innerHTML =
-    `<span class="bio__name">${b.name}</span>` +
-    `<img class="bio__photo" src="${b.photo}" alt="${b.name}" />` +
-    `<span class="bio__role">${b.role}</span>`;
-
-  const meta = document.createElement("div");
-  meta.className = "bio__meta";
-
-  const pills = document.createElement("div");
-  pills.className = "pills";
-  b.credentials.forEach((c) => pills.appendChild(pill(c)));
+  // Compact identity row: the first screen belongs to the lead case, as on the «Итоги 2026» page.
+  const who = document.createElement("div");
+  who.className = "bio__who";
+  who.innerHTML =
+    `<img class="bio__photo" src="${b.photo}" alt="" />` +
+    `<div class="bio__id"><p class="bio__name">${b.name}</p><p class="bio__role">${b.role}</p></div>`;
 
   const text = document.createElement("p");
   text.className = "bio__text";
   text.textContent = nbsp(b.text);
 
-  meta.append(pills, text);
-
-  // headline + meta share a narrower column; the action bar spans full width
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(reveal(headline, 1), reveal(meta, 2));
+  inner.append(reveal(who, 1), reveal(text, 2));
 
   s.append(reveal(actions, 0), inner);
   return s;
 }
 
+// Stat cards, as in the «Итоги 2026» hero: caption on top, big number below with a smaller unit.
 function buildFacts(items, tag) {
   const list = document.createElement(tag);
-  list.className = "facts";
-  items.forEach(({ value, text }) => {
+  list.className = tag === "ul" ? "stats" : "facts";
+  items.forEach(({ value, unit, text }) => {
     const li = document.createElement("li");
-    const b = document.createElement("b");
-    b.textContent = nbsp(value);
+    li.className = tag === "ul" ? "stat" : "";
     const span = document.createElement("span");
     span.textContent = nbsp(text);
-    li.append(b, span);
+    const b = document.createElement("b");
+    b.textContent = value;
+    if (tag === "ul" && value.length > 4) b.className = "stat__word";
+    if (unit) { const u = document.createElement("small"); u.textContent = unit; b.appendChild(u); }
+    if (tag === "ul") li.append(span, b); else li.append(b, span);
     list.appendChild(li);
   });
   return list;
 }
 
-function renderCase(c) {
+function renderCase(c, lead) {
   const s = document.createElement("section");
-  s.className = "block case";
+  s.className = lead ? "block case case--lead" : "block case";
   let i = 0;
 
-  // Eyebrow = client; concept cases have none, so their first tag takes the slot.
-  const [eyebrow, ...tags] = c.client ? [c.client, ...c.tags] : c.tags;
-  if (eyebrow) s.appendChild(reveal(pill(eyebrow, "eyebrow"), i++));
-
-  const title = document.createElement("h2");
+  // The case title is the page's h1 on the lead case, so the thesis opens the page.
+  const title = document.createElement(lead ? "h1" : "h2");
   title.className = "case__title";
   title.innerHTML = titleHTML(c.title);
   s.appendChild(reveal(title, i++));
 
-  const body = document.createElement("div");
-  body.className = "case__summary";
-  c.summary.forEach((t) => {
-    const p = document.createElement("p");
-    p.textContent = nbsp(t);
-    body.appendChild(p);
-  });
-  s.appendChild(reveal(body, i++));
-
-  if (tags.length) {
-    const row = document.createElement("div");
-    row.className = "pills";
-    tags.forEach((t) => row.appendChild(pill(t)));
-    s.appendChild(reveal(row, i++));
-  }
-
-  if (c.links) {
-    const links = document.createElement("div");
-    links.className = "case__links";
-    c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
-    s.appendChild(reveal(links, i++));
-  }
-
-  if (c.facts) s.appendChild(reveal(buildFacts(c.facts, "ul"), i++));
-  if (c.steps) {
-    const title = document.createElement("p");
-    title.className = "facts__title";
-    title.textContent = nbsp(c.steps.title);
-    s.append(reveal(title, i++), reveal(buildFacts(c.steps.items, "ol"), i++));
-  }
-
+  // Product first: the image goes right under the title, the story below it.
   const figure = document.createElement("figure");
   figure.className = "case__media";
   const media = buildMedia(c.img);
@@ -224,6 +178,30 @@ function renderCase(c) {
     figure.appendChild(note);
   }
   s.appendChild(reveal(figure, i++));
+
+  const body = document.createElement("div");
+  body.className = "case__summary";
+  c.summary.forEach((t) => {
+    const p = document.createElement("p");
+    p.textContent = nbsp(t);
+    body.appendChild(p);
+  });
+  s.appendChild(reveal(body, i++));
+
+  if (c.links) {
+    const links = document.createElement("div");
+    links.className = "case__links";
+    c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
+    s.appendChild(reveal(links, i++));
+  }
+
+  if (c.facts) s.appendChild(reveal(buildFacts(c.facts, "ul"), i++));
+  if (c.steps) {
+    const title = document.createElement("p");
+    title.className = "facts__title";
+    title.textContent = nbsp(c.steps.title);
+    s.append(reveal(title, i++), reveal(buildFacts(c.steps.items, "ol"), i++));
+  }
   return s;
 }
 
@@ -252,9 +230,9 @@ function renderAll() {
   const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/") l.href += "?lang=en"; }));
+  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/" || l.href === "voc-dashboard/") l.href += "?lang=en"; }));
   app.appendChild(renderBio(b));
-  cs.forEach((c) => app.appendChild(renderCase(c)));
+  cs.forEach((c, n) => app.appendChild(renderCase(c, n === 0)));
   app.appendChild(renderFooter(b));
 }
 renderLangBtn();
