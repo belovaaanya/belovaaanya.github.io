@@ -83,7 +83,7 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 ### Cash QR prototype (`cash-qr/`)
 
-`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in `assets/cash-qr/`). `cash-qr/app/` is a static
+`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in `assets/cash-qr/`). The page tells the flow in chapters (entry → create → find the QR → find an ATM → at the ATM → done → failures), each a line plus screens; `FOCUS` in `cash-qr.js` keeps one part of a screen sharp and blurs the rest. The screens are shot from the hosted prototype: `node tools/capture-qr-shots.mjs` (server on 5555 running; the list of shots is `SHOTS` in the script) — rerun it after copying a new prototype build. `cash-qr/app/` is a static
 copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer.css` / `layer.js` are
 ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
 from the PDF. Edit the prototype in the source repo and copy it again.

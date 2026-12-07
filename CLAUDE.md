@@ -58,7 +58,8 @@ with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed C
 the PDF in the same change, or the download goes stale.
 
 **Cash QR prototype.** `cash-qr/` is a hosted copy from the private `plata-qr-withdrawal` repo — never
-edit it here; see README for what was copied.
+edit it here; see README for what was copied. The case page's screens in `assets/cash-qr/` are shot from that
+copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
