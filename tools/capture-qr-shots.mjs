@@ -10,8 +10,6 @@ import { fileURLToPath } from "node:url";
 export const SHOTS = {
   // entry points
   "home": ["happy/S1", "phone"],
-  "home-launch": ["home-after-launch/E2", "phone"],
-  "account": ["from-account/E1", "phone"],
   "payments": ["payments-card/E3", "phone"],
   // creating the QR
   "amount": ["happy/S5", "phone"],
@@ -32,7 +30,6 @@ export const SHOTS = {
   "receipt": ["happy/S13", "phone"],
   // when something goes wrong
   "no-internet": ["bank-code/K1", "phone"],
-  "atm-code": ["bank-code/K1", "atm"],
   "not-me": ["not-me/W1", "phone"],
   "atm-checking": ["not-taken/T1", "atm"],
   "refunded": ["not-taken/T3", "phone"],
