@@ -19,26 +19,31 @@
 .voc-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 20px; }
 .voc-links span { color: var(--text-2); font-size: 14px; }
 
-/* metric card states: the glow sits in the top-right corner, density follows severity */
+/* metric-card states — one block, identical in voc-dashboard/case.css and the «Итоги 2026» page; each page sets the --st-* tokens */
 .states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .state { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.state figcaption { color: var(--text-2); font-size: 14px; line-height: 1.4; }
-.state figcaption b { display: block; margin-bottom: 4px; color: var(--fg); font-weight: 600; }
-.mcard { --tone: transparent; --glow-at: 0%; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-radius: 24px; overflow: hidden;
-  background: radial-gradient(ellipse 60% 70% at 100% 0, color-mix(in srgb, var(--tone) var(--glow-at), transparent), transparent), var(--surface);
-  box-shadow: var(--card-line); }
-.mcard--in { background: linear-gradient(160deg, light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.06)), transparent 70%), var(--surface); }
-.mcard--up { --tone: var(--good); --glow-at: 34%; }
-.mcard--down { --tone: var(--red); --glow-at: 30%; }
-.mcard--crit { --tone: var(--red); --glow-at: 56%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 55%, transparent); }
-.mcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-2); font-size: 13px; }
-.mcard__value { font: 600 40px/1 var(--font-display); letter-spacing: -0.04em; }
-.mcard__plan { color: var(--text-2); font-size: 13px; }
-.mcard__plan em { font-style: normal; font-weight: 600; color: var(--fg); }
-.mcard--up .mcard__plan em { color: var(--good); }
-.mcard--down .mcard__plan em, .mcard--crit .mcard__plan em, .mcard--crit .mcard__value { color: var(--red); }
-.tag, .badge { padding: 3px 9px; border-radius: 999px; font: 600 11px/1.3 var(--font-body); font-style: normal; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--pill-line); }
-.badge { background: var(--red); color: #fff; box-shadow: none; }
+.state figcaption { color: var(--st-text-2); font-size: 14px; line-height: 1.4; }
+.state figcaption b { display: block; margin-bottom: 4px; color: var(--st-fg); font-weight: 600; }
+.mcard { --tone: transparent; --glow-at: 0%; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-radius: 24px; overflow: hidden; color: var(--st-fg);
+  background: radial-gradient(ellipse 60% 70% at 100% 0, color-mix(in srgb, var(--tone) var(--glow-at), transparent), transparent), var(--st-surface); box-shadow: var(--st-edge); }
+.mcard--in { background: linear-gradient(160deg, var(--st-glass), transparent 70%), var(--st-surface); }
+.mcard--up { --tone: var(--st-good); --glow-at: 34%; }
+.mcard--down { --tone: var(--st-bad); --glow-at: 30%; }
+.mcard--crit { --tone: var(--st-bad); --glow-at: 56%; box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 55%, transparent); }
+.mcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--st-text-2); font-size: 13px; }
+.mcard__value { font: 600 40px/1 var(--st-font-num); letter-spacing: -0.04em; }
+.mcard__plan { color: var(--st-text-2); font-size: 13px; }
+.mcard__plan em { font-style: normal; font-weight: 600; color: var(--st-fg); }
+.mcard--up .mcard__plan em { color: var(--st-good); }
+.mcard--down .mcard__plan em, .mcard--crit .mcard__plan em, .mcard--crit .mcard__value { color: var(--st-bad); }
+.mcard__tag, .mcard__badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.3; font-style: normal; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--st-line); }
+.mcard__badge { background: var(--st-bad); color: #fff; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) { .mcard--crit { animation: st-crit-pulse 3.2s ease-in-out infinite; } }
+@keyframes st-crit-pulse { 50% { box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 80%, transparent), 0 0 32px -10px var(--st-bad); } }
+@media (max-width: 860px) { .states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .states { grid-template-columns: minmax(0, 1fr); } }
+/* end of metric-card states */
+.states, .mock-pair { --st-surface: var(--surface); --st-edge: var(--card-line); --st-line: var(--pill-line); --st-fg: var(--fg); --st-text-2: var(--text-2); --st-bad: var(--red); --st-good: var(--good); --st-font-num: var(--font-display); --st-glass: light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.06)); }
 
 /* product manager flow, chapter by chapter */
 .chapters { width: 100%; display: grid; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: ch; }
@@ -110,15 +115,10 @@
 .rarrow { height: 2px; background: var(--pill-line); position: relative; }
 .rarrow::after { content: ""; position: absolute; right: -1px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--pill-line); border-right: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  @media (hover: hover) { .voc-shot:hover { transform: translateY(-3px); } }
-  .mcard--crit { animation: crit-pulse 3.2s ease-in-out infinite; }
-}
-@keyframes crit-pulse { 50% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 80%, transparent), 0 0 32px -10px var(--red); } }
+@media (prefers-reduced-motion: no-preference) { @media (hover: hover) { .voc-shot:hover { transform: translateY(-3px); } } }
 @media (prefers-reduced-motion: reduce) { .voc-shot::before { animation: none; } .voc-shot { transition: none; } }
 
 @media (max-width: 860px) {
-  .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter, .calc { grid-template-columns: minmax(0, 1fr); }
   .reuse { grid-template-columns: minmax(0, 1fr); }
   .rarrow { justify-self: center; width: 2px; height: 32px; }
@@ -127,7 +127,6 @@
 @media (max-width: 560px) {
   .voc-bar { margin-bottom: 32px; }
   .voc-shot, .voc-shot img { border-radius: 16px; }
-  .states { grid-template-columns: minmax(0, 1fr); }
   .chapter { padding: 18px; }
   .mock-pair { flex-direction: column; align-items: stretch; }
   .mock-pair .mcard { max-width: none; }

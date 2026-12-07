@@ -26,6 +26,7 @@ const T = {
       ["crit", "Критическое снижение", "4,62", "−0,14", "Плотный красный и бейдж: падение не похоже на шум, начинать с этой карточки"],
     ],
     flow: ["Увидел просадку, ", "что дальше"], flowLead: "Путь продакта от горящей карточки до причины в одном окне. Пример на синтетических данных",
+    sections: ["Главная, карточки метрик", "Главная, главный вывод", "Антидрайверы", "Топ проблем", "Прямая речь", "Календарь событий"],
     chapters: [
       ["Карточка канала горит", "VOC АБМ ниже плана, бейдж «Критично»"],
       ["Главный вывод", "Одна фраза сверху: что случилось и где искать"],
@@ -70,6 +71,7 @@ const T = {
       ["crit", "Critical drop", "4.62", "−0.14", "Dense red and a badge: this isn’t noise, start here"],
     ],
     flow: ["Saw a drop, ", "now what"], flowLead: "A product manager’s path from a red card to the cause, in one window. Synthetic example",
+    sections: ["Home, metric cards", "Home, key finding", "Antidrivers", "Top problems", "Verbatim", "Events calendar"],
     chapters: [
       ["The channel card turns red", "Mobile VOC below plan, “Critical” badge"],
       ["Key finding", "One sentence on top: what happened and where to look"],
@@ -108,7 +110,7 @@ const rv = (i) => `reveal" style="--i:${i}`;
 
 // t.stats waits for the shared stat-card component of the portfolio main page
 const metric = ([kind, name, value, delta], label = t.card) => `<div class="mcard mcard--${kind}">
-  <div class="mcard__top"><span>${label}</span>${kind === "crit" ? `<i class="badge">${t.m.crit}</i>` : `<i class="tag">${name}</i>`}</div>
+  <div class="mcard__top"><span>${label}</span>${kind === "crit" ? `<i class="mcard__badge">${t.m.crit}</i>` : `<i class="mcard__tag">${name}</i>`}</div>
   <b class="mcard__value">${value}</b><span class="mcard__plan">${t.plan} ${lang === "en" ? "4.76" : "4,76"} · <em>${delta}</em></span></div>`;
 const states = t.stateList.map((s, i) => `<figure class="state ${rv(i)}">${metric(s)}<figcaption><b>${s[1]}</b>${nbsp(s[4])}</figcaption></figure>`).join("");
 
@@ -121,7 +123,7 @@ const mocks = [
   `<div class="mock quotes">${m.quotes.map((q) => `<p><em>«${nbsp(q)}»</em></p>`).join("")}</div>`,
   `<ol class="mock events">${m.events.map(([d, e], i) => `<li class="${i === 2 ? "is-crit" : i === 1 ? "is-hit" : ""}"><span>${d}</span>${nbsp(e)}</li>`).join("")}</ol>`,
 ];
-const chapters = t.chapters.map(([h, s], i) => `<li class="chapter ${rv(i % 2)}"><div class="chapter__text"><i>${String(i + 1).padStart(2, "0")}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
+const chapters = t.chapters.map(([h, s], i) => `<li class="chapter ${rv(i % 2)}"><div class="chapter__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
 
 const app = document.getElementById("app");
 app.innerHTML = `
