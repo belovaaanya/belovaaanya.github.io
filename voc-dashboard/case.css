@@ -20,14 +20,17 @@
 .voc-links span { color: var(--text-2); font-size: 14px; }
 
 /* metric-card states — one block, identical in voc-dashboard/case.css and the «Итоги 2026» page; each page sets the --st-* tokens and which theme's shots show */
-.states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 12px 16px; border-radius: 24px; background: light-dark(#f5f5f7, #141416); box-shadow: var(--st-edge); }
+.states { --st-gap: 12px; --st-cols: 4; --st-r: calc((100cqw - (var(--st-cols) - 1) * var(--st-gap)) / var(--st-cols) * 24 / 296);
+  container-type: inline-size; position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: repeat(var(--st-cols), minmax(0, 1fr)); gap: 16px var(--st-gap); padding: var(--st-gap) var(--st-gap) 16px; }
+/* frame radius = card radius + gap, so the gap stays even in the corners; the card radius scales with the column (24px at the card's real 296px) */
+.states::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--st-r) + var(--st-gap)); background: light-dark(#f5f5f7, #141416); box-shadow: var(--st-edge); }
 .state { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.state img { display: block; width: 100%; height: auto; border-radius: 8.1% / 12.2%; }
+.state img { display: block; width: 100%; height: auto; border-radius: var(--st-r); }
 .state figcaption { padding: 0 4px; color: var(--st-text-2); font-size: 14px; line-height: 1.4; }
 .state figcaption b { color: var(--st-fg); font-weight: 600; }
 .states-note { margin: 0; color: var(--st-text-2); font-size: 13px; line-height: 1.4; }
-@media (max-width: 860px) { .states { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; } }
-@media (max-width: 560px) { .states { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .states { --st-cols: 2; } }
+@media (max-width: 560px) { .states { --st-cols: 1; } }
 /* end of metric-card states */
 .states, .states-note { --st-edge: var(--card-line); --st-fg: var(--fg); --st-text-2: var(--text-2); }
 .voc-page .shot--light { display: none; }

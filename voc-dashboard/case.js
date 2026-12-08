@@ -108,7 +108,7 @@ const rv = (i) => `reveal" style="--i:${i}`;
 
 // t.stats waits for the shared stat-card component of the portfolio main page
 const SHOTS = "../assets/alfa/states/";
-const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="593" height="392" alt="${alt}" loading="lazy" decoding="async">`).join("");
+const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
 
 const m = t.m;
