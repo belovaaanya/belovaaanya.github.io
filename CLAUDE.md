@@ -65,7 +65,8 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
 All its numbers are synthetic, and red / green mean only bad / good. The metric-card states are
 screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each),
-never a redrawn card.
+never a redrawn card; reshoot them with `node tools/shoot-metric-states.mjs` (demo served locally).
+The CX-Suggest swipe deck is its own module, `voc-dashboard/suggest.js` (`mountSuggest`), with its own synthetic cards.
 
 **Keep the docs in sync:** when you change the content model, fonts, theming, deploy, or file
 layout, update `README.md` (and this file) in the **same change** — don't let them go stale.
