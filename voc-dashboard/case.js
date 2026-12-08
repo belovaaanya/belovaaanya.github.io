@@ -1,5 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, buildActions, initTheme } from "../js/shared.js";
+import { mountSuggest } from "./suggest.js";
 
 const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 try { localStorage.setItem("lang", lang); } catch (e) {}
@@ -62,6 +63,8 @@ const T = {
     quality: ["Качество ", "без ручного чтения кода"], qualityLead: "Код пишут ИИ-агенты, а я задаю исследование, методику расчётов, ТЗ и принимаю каждую правку. Ошибку ловят проверки, а не глаза",
     qualityFacts: [["8 слоёв", "в коде, тест их порядка роняет сборку при нарушении"], ["Одно ядро", "все цифры считает одно место, экраны только показывают"], ["Синтетика", "агенты работают на выдуманных данных, реальные выгрузки в Claude не уходят"], ["Проверка", "каждое слияние убеждается, что реальных данных в репозитории нет"]],
     stack: "Стек: расчёты и сборка данных на Python, интерфейс на JavaScript без фреймворка, графики своим SVG, десктоп на pywebview",
+    sg: ["Совет продакту приходит ", "до просадки VOC"], sgLead: "CX-Suggest вырос из расчётов дашборда. Просадку, антидрайверы и потерю VOC он превращает в карточку-совет, а продакт за секунду решает: в бэклог или мимо",
+    sgFacts: [["Карточка вместо отчёта", "проблема, охват, потеря VOC и что сделать"], ["Решение за секунду", "в бэклог или мимо, как в тиндере"], ["Ушло в продукт", "интерфейс и расчёты прототипа живут в саджесте в почте"]],
     reuse: ["Движок расчётов стал ", "основой для других инструментов"], reuseLead: "Расчёты и графики дашборда оказались полезны не только ему",
     reuseNodes: [["Дашборд VOC", "расчёты и визуализация"], ["CX-Suggest", "прототип: подсказывает продакту, что поправить, до просадки VOC"], ["Инцидент-менеджмент", "коллеги переиспользовали расчёты и графики в виджетах и алертах. Это их проект"]],
   },
@@ -116,6 +119,8 @@ const T = {
     quality: ["Quality ", "without reading the code by hand"], qualityLead: "AI agents write the code. I own the research, the calculation method, the specs and the review of every change. Checks catch mistakes, not eyes",
     qualityFacts: [["8 layers", "in the code; a test of their order fails the build"], ["One core", "every number is computed in one place, screens only show it"], ["Synthetic", "agents work on made-up data, real exports never reach Claude"], ["Check", "every merge verifies there is no real data in the repo"]],
     stack: "Stack: calculations and data build in Python, UI in framework-free JavaScript, hand-made SVG charts, desktop app on pywebview",
+    sg: ["A tip reaches the PM ", "before VOC drops"], sgLead: "CX-Suggest grew out of the dashboard’s calculations. It turns a drop, its antidrivers and the VOC at stake into a tip card, and the PM decides in a second: backlog or pass",
+    sgFacts: [["A card, not a report", "the problem, its reach, the VOC at stake and what to do"], ["A decision in a second", "backlog or pass, like a dating app"], ["Shipped", "the prototype’s UI and calculations live in the email digest"]],
     reuse: ["The calculation engine became ", "a base for other tools"], reuseLead: "The dashboard’s calculations and charts turned out useful beyond it",
     reuseNodes: [["VOC dashboard", "calculations and charts"], ["CX-Suggest", "prototype: tells a product manager what to fix before VOC drops"], ["Incident management", "colleagues reused the calculations and charts in widgets and alerts. Their project"]],
   },
@@ -170,6 +175,8 @@ app.innerHTML = `
   <section class="block case">${head(t.quality, t.qualityLead)}
     <ul class="facts">${t.qualityFacts.map(([v, s], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul>
     <p class="stack">${nbsp(t.stack)}</p></section>
+  <section class="block case">${head(t.sg, t.sgLead)}
+    <div class="sg"><div class="sg-app ${rv(0)}"></div><ul class="facts sg-facts">${t.sgFacts.map(([v, s], i) => `<li class="${rv(i + 1)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul></div></section>
   <section class="block case">${head(t.reuse, t.reuseLead)}
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
       <div class="rnodes">${t.reuseNodes.slice(1).map(([h, s], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(s)}</span></div>`).join("")}</div></div></section>
@@ -177,6 +184,7 @@ app.innerHTML = `
 app.querySelector(".voc-bar").append(document.getElementById("theme-toggle"));
 app.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
 initTheme();
+mountSuggest(app.querySelector(".sg-app"), lang);
 
 // Daily VOC and number of scores; day 8 is a quiet day, days 22–23 the real drop
 const DAYS = [[4.81, 140], [4.78, 150], [4.80, 130], [4.77, 160], [4.82, 120], [4.79, 145], [4.76, 150], [4.80, 135], [4.58, 12], [4.79, 140],
