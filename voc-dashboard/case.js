@@ -17,7 +17,7 @@ const T = {
     alt: "Дашборд VOC: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
     demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     stats: [["продактов в исследовании, плюс 5 интервью", "19", "", true], ["от реальных данных до релиза", "7", "нед"], ["вместо недели ожидания ответа о VOC", "1", "день", true], ["автотестов на каждое слияние", "1635", ""]],
-    ctx: ["Для тех, кто не в теме: ", "что такое VOC"], ctxLead: "Голос клиента в одной цифре. По ней продакт понимает, нравится ли клиентам канал банка",
+    ctx: ["VOC ", "в двух словах"], ctxLead: "Голос клиента в одной цифре. По ней продакт понимает, нравится ли клиентам канал банка",
     ctxFacts: [
       ["Метрика", "1–5", "Клиент оценивает канал банка от 1 до 5. VOC считается как средняя оценка, у каждого канала и сегмента свой план"],
       ["Кто смотрит", "Продакты", "Отвечают за B2B‑продукты мобильного и интернет-банка для бизнеса, отдельно по малому, среднему и крупному бизнесу"],
@@ -68,7 +68,7 @@ const T = {
     alt: "VOC dashboard: channel and segment scores against plan, the key finding, weekly trends and an events calendar",
     demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic",
     stats: [["product managers surveyed, plus 5 interviews", "19", "", true], ["from real data to release", "7", "wks"], ["instead of a week’s wait for a VOC answer", "1", "day", true], ["automated tests on every merge", "1635", ""]],
-    ctx: ["If you’re new to this: ", "what VOC is"], ctxLead: "The customer’s voice in one number. It tells a product manager whether customers like a bank channel",
+    ctx: ["VOC ", "in a nutshell"], ctxLead: "The customer’s voice in one number. It tells a product manager whether customers like a bank channel",
     ctxFacts: [
       ["Metric", "1–5", "Customers rate a bank channel from 1 to 5. VOC is the average score, and every channel and segment has its own plan"],
       ["Who reads it", "PMs", "Of the B2B mobile and internet bank, split by small, mid-sized and corporate clients"],
