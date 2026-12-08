@@ -44,6 +44,33 @@
 /* for newcomers: what VOC is */
 .facts__k { display: block; margin-bottom: 12px; color: var(--text-2); font-size: 13px; font-style: normal; }
 
+/* before and after: a tangle of sources against one path through the dashboard */
+.cmp { width: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin: 8px 0 0; }
+.scheme { margin: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px; border-radius: 24px; background: var(--surface); box-shadow: var(--card-line); }
+.scheme figcaption { color: var(--text-2); font-size: 15px; }
+.scheme figcaption b { color: var(--fg); font-weight: 600; }
+.scheme--asis { background: radial-gradient(ellipse 70% 60% at 100% 100%, color-mix(in srgb, var(--red) 14%, transparent), transparent), var(--surface); }
+.mess { position: relative; flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a . b" "c p d" ". e ."; gap: 48px 16px; align-content: center; }
+.mess svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mess .edge { fill: none; stroke: var(--red); stroke-width: 1.5; }
+.mess marker path { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.node { position: relative; z-index: 1; justify-self: center; padding: 8px 14px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--pill-line); color: var(--text-2); font-size: 14px; line-height: 1.3; text-align: center; }
+.node--pm { color: var(--fg); font-weight: 600; }
+.path { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.path li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 22px 28px; }
+.path li:last-child { padding-bottom: 0; }
+.path li::before { content: ""; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--fg); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 4.5px; top: 22px; bottom: 6px; width: 1px; background: var(--fg); }
+.path li:last-child::before { background: var(--good); }
+.path b { font-weight: 600; }
+.path span { color: var(--text-2); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mess .edge { stroke-dasharray: 1; transition: stroke-dashoffset 1.1s var(--ease-out, ease-out) calc(var(--i) * 60ms); }
+  html.js .block:not(.is-in) .mess .edge { stroke-dashoffset: 1; }
+  .mess marker path { transition: opacity .4s ease 1s; }
+  html.js .block:not(.is-in) .mess marker path { opacity: 0; }
+}
+
 /* product manager flow as a masonry of tiles; the visual sits 8px inside the tile, so tile radius = visual radius + 8px */
 .tiles { --t-gap: 12px; --t-cols: 3; --t-r: calc((100cqw - (var(--t-cols) - 1) * var(--t-gap)) / var(--t-cols) * 24 / 296 - 16px * 24 / 296);
   container-type: inline-size; width: 100%; display: grid; grid-template-columns: repeat(var(--t-cols), minmax(0, 1fr)); grid-auto-rows: 4px; grid-auto-flow: row dense; column-gap: var(--t-gap); margin: 8px 0 0; padding: 0; list-style: none; }
@@ -119,7 +146,7 @@
 @media (prefers-reduced-motion: reduce) { .voc-shot::before { animation: none; } .voc-shot { transition: none; } }
 
 @media (max-width: 860px) {
-  .calc { grid-template-columns: minmax(0, 1fr); }
+  .calc, .cmp { grid-template-columns: minmax(0, 1fr); }
   .tiles { --t-cols: 2; }
   .reuse { grid-template-columns: minmax(0, 1fr); }
   .rarrow { justify-self: center; width: 2px; height: 32px; }
@@ -129,5 +156,7 @@
   .voc-bar { margin-bottom: 32px; }
   .voc-shot, .voc-shot img { border-radius: 16px; }
   .tiles { --t-cols: 1; }
+  .mess { gap: 36px 8px; }
+  .node { padding: 7px 10px; border-radius: 16px; font-size: 13px; }
   .fig svg { min-height: 240px; }
 }

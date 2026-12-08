@@ -24,6 +24,9 @@ const T = {
       ["Как было", "Неделя", "Почему VOC упал, продакт узнавал из недельного апдейта, а данные лежали в разных инструментах"],
       ["Как стало", "1 экран", "Метрики, динамика, причины и отзывы вместе. Ответ в день вопроса"],
     ],
+    cmp: ["Как продакт ищет причину: ", "было и стало"], cmpLead: "Раньше ответ собирался из таблиц, своих дашбордов и запросов к аналитикам. Теперь продакт идёт по одному экрану сверху вниз",
+    asis: ["Как было", "ответ через неделю"], asisNodes: { p: "Продакт", a: "Таблички", b: "Свои дашборды", c: "Запрос аналитику", d: "Выгрузки отзывов", e: "Недельный апдейт" },
+    tobe: ["Как стало", "ответ в день вопроса"], tobeSteps: [["Общая метрика", "VOC канала и сегментов к плану"], ["Динамика", "когда началось и не шум ли это"], ["Антидрайверы и события", "что тянет оценку вниз и с чем совпало"], ["Обратная связь", "топ проблем и слова клиентов"]],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ: 4,92, в плане"],
@@ -75,6 +78,9 @@ const T = {
       ["Before", "A week", "PMs learned why VOC fell from a weekly update, with the data spread across different tools"],
       ["After", "1 screen", "Metrics, trends, causes and reviews together. An answer on the day you ask"],
     ],
+    cmp: ["How a PM finds the cause: ", "before and after"], cmpLead: "The answer used to be pieced together from spreadsheets, home-made dashboards and requests to analysts. Now the PM reads one screen top to bottom",
+    asis: ["Before", "an answer in a week"], asisNodes: { p: "PM", a: "Spreadsheets", b: "Own dashboards", c: "Ask an analyst", d: "Review exports", e: "Weekly update" },
+    tobe: ["After", "an answer the same day"], tobeSteps: [["Overall metric", "channel and segment VOC against plan"], ["Trend", "when it started and whether it’s noise"], ["Antidrivers and events", "what drags the score down and what it coincided with"], ["Feedback", "top problems and customers’ words"]],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card: 4.92, on plan"],
@@ -135,6 +141,11 @@ const mocks = [
   `<ol class="mock events">${m.events.map(([d, e], i) => `<li class="${i === 2 ? "is-crit" : i === 1 ? "is-hit" : ""}"><span>${d}</span>${nbsp(e)}</li>`).join("")}</ol>`,
 ];
 const chapters = t.chapters.map(([h, s], i) => `<li class="tile ${rv(i % 3)}"><div class="tile__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
+const cmp = `<div class="cmp">
+  <figure class="scheme scheme--asis ${rv(0)}"><figcaption><b>${t.asis[0]}</b> · ${t.asis[1]}</figcaption>
+    <div class="mess"><svg aria-hidden="true"><defs><marker id="mess-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L8 5L1 9"/></marker></defs></svg>${Object.entries(t.asisNodes).map(([k, v]) => `<span class="node${k === "p" ? " node--pm" : ""}" data-k="${k}" style="grid-area:${k}">${v}</span>`).join("")}</div></figure>
+  <figure class="scheme ${rv(1)}"><figcaption><b>${t.tobe[0]}</b> · ${t.tobe[1]}</figcaption>
+    <ol class="path">${t.tobeSteps.map(([h, s]) => `<li><b>${h}</b><span>${nbsp(s)}</span></li>`).join("")}</ol></figure></div>`;
 const ctxFacts = t.ctxFacts.map(([k, v, s], i) => `<li class="${rv(i)}"><i class="facts__k">${k}</i><b>${v}</b><span>${nbsp(s)}</span></li>`).join("");
 
 const app = document.getElementById("app");
@@ -149,6 +160,7 @@ app.innerHTML = `
     <div class="stats-slot"></div>
   </header>
   <section class="block case">${head(t.ctx, t.ctxLead)}<ul class="facts ctx">${ctxFacts}</ul></section>
+  <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}</section>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="tiles">${chapters}</ol></section>
   <section class="block case">${head(t.calc, t.calcLead)}
@@ -191,6 +203,26 @@ const fmt = (v) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","
   };
   const ro = new ResizeObserver(draw);
   ro.observe(svg);
+}
+
+// the "before" tangle: curved arrows between the real positions of the nodes, redrawn on resize
+{
+  const mess = app.querySelector(".mess"), svg = mess.querySelector("svg");
+  const EDGES = [["p", "a", 0.3], ["a", "p", 0.3], ["p", "b", -0.25], ["b", "d", 0.3], ["c", "p", 0.3], ["c", "a", -0.35], ["p", "d", 0.25], ["d", "e", 0.3], ["e", "p", 0.35], ["c", "e", -0.3], ["a", "b", 0.2], ["b", "c", 0.12]];
+  const draw = () => {
+    const box = mess.getBoundingClientRect();
+    const rect = (k) => { const r = mess.querySelector(`[data-k="${k}"]`).getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, hw: r.width / 2 + 4, hh: r.height / 2 + 4 }; };
+    const exit = (r, dx, dy) => { const t = Math.min(dx ? r.hw / Math.abs(dx) : Infinity, dy ? r.hh / Math.abs(dy) : Infinity); return [r.x + dx * t, r.y + dy * t]; };
+    const paths = EDGES.map(([from, to, bend], i) => {
+      const a = rect(from), b = rect(to), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+      const cx = (a.x + b.x) / 2 - (dy / len) * len * bend, cy = (a.y + b.y) / 2 + (dx / len) * len * bend;
+      const [x1, y1] = exit(a, cx - a.x, cy - a.y), [x2, y2] = exit(b, cx - b.x, cy - b.y);
+      return `<path class="edge" style="--i:${i}" pathLength="1" marker-end="url(#mess-head)" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+    });
+    svg.querySelectorAll(".edge").forEach((p) => p.remove());
+    svg.insertAdjacentHTML("beforeend", paths.join(""));
+  };
+  new ResizeObserver(draw).observe(mess);
 }
 
 // masonry: each tile spans as many 4px rows as its content needs, in reading order
