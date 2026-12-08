@@ -220,3 +220,12 @@
   .sgc__kpis b { font-size: 28px; }
   .sg-bars { gap: 6px; height: 100px; }
 }
+
+/* product managers' feedback after the release: italic quotes, the key words in green */
+.fb { width: 100%; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.fb figure { margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: 24px; background: var(--surface); }
+.fb blockquote { margin: 0; font-size: 19px; font-style: italic; line-height: 1.4; }
+.fb blockquote em { color: var(--good); font-weight: 600; }
+.fb figure:first-child blockquote { font-size: 22px; }
+.fb figcaption { margin-top: auto; color: var(--text-2); font-size: 14px; }
+@media (max-width: 860px) { .fb { grid-template-columns: minmax(0, 1fr); } .fb figure:first-child blockquote { font-size: 19px; } }

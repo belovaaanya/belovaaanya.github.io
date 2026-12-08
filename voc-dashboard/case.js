@@ -37,6 +37,8 @@ const T = {
       ["Интервью · 4 из 5", "Чужие отзывы тянут оценку вниз", "Опрос собирает жалобы на соседние продукты и тарифы", "Отзывы размечены по справочнику проблем"],
       ["Интервью · 3 из 5", "По малой выборке делают выводы", "В крупном бизнесе бывают месяцы почти без оценок", "Статус без тревожного свечения, пока оценок мало"],
     ],
+    fb: ["Продакты: ", "красиво, удобно и лучше прошлого инструмента"], fbLead: "Что сказали продакты после релиза", fbWho: "Продакт B2B",
+    fbQuotes: [["Ты очень жёсткую штуку протащила. ", "9999999 полезности и комфорта", " относительно прошлого инструмента"], ["Это улучшение процесса работы с VOC ", "для всех команд", ""], ["Ссылка сразу открылась, без кучи авторизаций. ", "Буду пользоваться", ""]],
     proc: ["От исследования ", "до релизов"], procLead: "Семь недель от реальных данных до релиза. Скорость дали ИИ-агенты, надёжность дали правила, тесты и документация, которые растут вместе с кодом",
     procSteps: [["Исследование", "опрос, пять интервью, 12\u00a0инсайтов, роли и сценарии продакта"], ["Макеты", "состав и порядок блоков по сценариям, методика просадки"], ["Разработка", "ТЗ и методика мои, код пишут ИИ-агенты, каждую правку принимаю я"], ["Релизы", "журнал релизов, встречи с продактами и правки по их обратной связи"]],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
@@ -104,6 +106,8 @@ const T = {
       ["Interviews · 4 of 5", "Other teams’ reviews drag the score down", "The survey collects complaints about neighbouring products and fees", "Reviews are tagged with a problem catalogue"],
       ["Interviews · 3 of 5", "Conclusions from tiny samples", "Large business can go months with almost no scores", "A status without the alarm glow while scores are few"],
     ],
+    fb: ["Product managers: ", "good-looking, handy and better than the old tool"], fbLead: "What product managers said after the release", fbWho: "B2B product manager",
+    fbQuotes: [["You pushed through a seriously tough thing. ", "9999999 times more useful and comfortable", " than the old tool"], ["This improves how ", "every team", " works with VOC"], ["The link just opened, no pile of logins. ", "I’ll use it", ""]],
     proc: ["From research ", "to releases"], procLead: "Seven weeks from real data to release. AI agents brought the speed; rules, tests and docs that grow with the code brought the reliability",
     procSteps: [["Research", "a survey, five interviews, 12\u00a0insights, PM roles and scenarios"], ["Mockups", "which blocks and in what order, by scenario; the drop method"], ["Build", "I own the specs and the method, AI agents write the code, I accept every change"], ["Releases", "a release log, meetings with PMs and fixes from their feedback"]],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
@@ -191,6 +195,7 @@ app.innerHTML = `
   <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}</section>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="tiles">${chapters}</ol></section>
+  <section class="block case">${head(t.fb, t.fbLead)}<div class="fb">${t.fbQuotes.map(([a, em, z], i) => `<figure class="${rv(i)}"><blockquote>«${nbsp(a)}<em>${nbsp(em)}</em>${nbsp(z)}»</blockquote><figcaption>${t.fbWho}</figcaption></figure>`).join("")}</div></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" aria-label="${t.chart.aria}"></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
