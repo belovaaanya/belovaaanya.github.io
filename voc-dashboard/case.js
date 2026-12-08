@@ -28,6 +28,17 @@ const T = {
     cmp: ["Как продакт ищет причину: ", "было и стало"], cmpLead: "Раньше ответ собирался из таблиц, своих дашбордов и запросов к аналитикам. Теперь продакт идёт по одному экрану сверху вниз",
     asis: ["Как было", "ответ через неделю"], asisNodes: { p: "Продакт", a: "Таблички", b: "Свои дашборды", c: "Запрос аналитику", d: "Выгрузки отзывов", e: "Недельный апдейт" },
     tobe: ["Как стало", "ответ в день вопроса"], tobeSteps: [["Общая метрика", "VOC канала и сегментов к плану"], ["Динамика", "когда началось и не шум ли это"], ["Антидрайверы и события", "что тянет оценку вниз и с чем совпало"], ["Обратная связь", "топ проблем и слова клиентов"]],
+    res: ["Исследование ", "стало блоками дашборда"], resLead: "Опросила 19 продактов и поговорила с пятью вглубую. У каждой боли теперь есть свой блок на экране", resAns: "В дашборде",
+    resCards: [
+      ["Опрос · 10 из 19", "Superset грузится долго", "Продакты скачивали таблицы и фильтровали их в Excel", "Лёгкая страница на готовых расчётах, все каналы на одном экране"],
+      ["Опрос · 13 из 19", "Свой срез означает очередь", "Нестандартный вопрос превращался в запрос аналитику и ожидание", "Фильтры по продукту, сегменту, каналу и периоду, срез по ссылке"],
+      ["Опрос · 18 из 19", "Общие темы ничего не объясняют", "Конкретику искали вручную, читая сотни отзывов", "Антидрайверы и топ конкретных проблем со словами клиентов"],
+      ["Интервью · 4 из 5", "VOC двигает не только продукт", "Оценку сдвигают релизы каналов, смена точки опроса и сбои", "Календарь событий рядом с графиком"],
+      ["Интервью · 4 из 5", "Чужие отзывы тянут оценку вниз", "Опрос собирает жалобы на соседние продукты и тарифы", "Отзывы размечены по справочнику проблем"],
+      ["Интервью · 3 из 5", "По малой выборке делают выводы", "В крупном бизнесе бывают месяцы почти без оценок", "Статус без тревожного свечения, пока оценок мало"],
+    ],
+    proc: ["От исследования ", "до релизов"], procLead: "Семь недель от реальных данных до релиза. Скорость дали ИИ-агенты, надёжность дали правила, тесты и документация, которые растут вместе с кодом",
+    procSteps: [["Исследование", "опрос, пять интервью, 12\u00a0инсайтов, роли и сценарии продакта"], ["Макеты", "состав и порядок блоков по сценариям, методика просадки"], ["Разработка", "ТЗ и методика мои, код пишут ИИ-агенты, каждую правку принимаю я"], ["Релизы", "журнал релизов, встречи с продактами и правки по их обратной связи"]],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ: 4,92, в плане"],
@@ -61,7 +72,7 @@ const T = {
     ],
     chart: { avg: "привычный уровень", band: "обычные колебания", small: "мало оценок: в коридоре", crit: "критическое снижение", aria: "Дневной VOC, скользящее среднее и коридор обычных колебаний" },
     quality: ["Качество ", "без ручного чтения кода"], qualityLead: "Код пишут ИИ-агенты, а я задаю исследование, методику расчётов, ТЗ и принимаю каждую правку. Ошибку ловят проверки, а не глаза",
-    qualityFacts: [["8 слоёв", "в коде, тест их порядка роняет сборку при нарушении"], ["Одно ядро", "все цифры считает одно место, экраны только показывают"], ["Синтетика", "агенты работают на выдуманных данных, реальные выгрузки в Claude не уходят"], ["Проверка", "каждое слияние убеждается, что реальных данных в репозитории нет"]],
+    qualityFacts: [["8 слоёв", "в коде, тест их порядка роняет сборку при нарушении"], ["Одно ядро", "все цифры считает одно место, экраны только показывают"], ["Синтетика", "агенты работают на выдуманных данных, реальные выгрузки в Claude не уходят"], ["Проверка", "каждое слияние убеждается, что реальных данных в репозитории нет"], ["Правила", "агенты работают по записанным правилам, найденная на ревью ошибка становится новым правилом или тестом"], ["Документация", "README, журнал релизов и описание коммита обновляются в том же изменении, что и код"]],
     stack: "Стек: расчёты и сборка данных на Python, интерфейс на JavaScript без фреймворка, графики своим SVG, десктоп на pywebview",
     sg: ["Совет продакту приходит ", "до просадки VOC"], sgLead: "CX-Suggest вырос из расчётов дашборда. Просадку, антидрайверы и потерю VOC он превращает в карточку-совет, а продакт за секунду решает: в бэклог или мимо",
     sgFacts: [["Карточка вместо отчёта", "проблема, охват, потеря VOC и что сделать"], ["Решение за секунду", "в бэклог или мимо, как в тиндере"], ["Ушло в продукт", "интерфейс и расчёты прототипа живут в саджесте в почте"]],
@@ -84,6 +95,17 @@ const T = {
     cmp: ["How a PM finds the cause: ", "before and after"], cmpLead: "The answer used to be pieced together from spreadsheets, home-made dashboards and requests to analysts. Now the PM reads one screen top to bottom",
     asis: ["Before", "an answer in a week"], asisNodes: { p: "PM", a: "Spreadsheets", b: "Own dashboards", c: "Ask an analyst", d: "Review exports", e: "Weekly update" },
     tobe: ["After", "an answer the same day"], tobeSteps: [["Overall metric", "channel and segment VOC against plan"], ["Trend", "when it started and whether it’s noise"], ["Antidrivers and events", "what drags the score down and what it coincided with"], ["Feedback", "top problems and customers’ words"]],
+    res: ["The research ", "became dashboard blocks"], resLead: "I surveyed 19 product managers and interviewed five in depth. Every pain now has its own block on the screen", resAns: "In the dashboard",
+    resCards: [
+      ["Survey · 10 of 19", "Superset is slow", "PMs downloaded tables and filtered them in Excel", "A light page on precomputed data, every channel on one screen"],
+      ["Survey · 13 of 19", "A custom slice means a queue", "Any unusual question became a request to an analyst and a wait", "Filters by product, segment, channel and period, a slice by link"],
+      ["Survey · 18 of 19", "Broad topics explain nothing", "Specifics were found by reading hundreds of reviews by hand", "Antidrivers and the top concrete problems in customers’ words"],
+      ["Interviews · 4 of 5", "It isn’t only the product that moves VOC", "Channel releases, a new survey trigger and outages shift the score", "An events calendar next to the chart"],
+      ["Interviews · 4 of 5", "Other teams’ reviews drag the score down", "The survey collects complaints about neighbouring products and fees", "Reviews are tagged with a problem catalogue"],
+      ["Interviews · 3 of 5", "Conclusions from tiny samples", "Large business can go months with almost no scores", "A status without the alarm glow while scores are few"],
+    ],
+    proc: ["From research ", "to releases"], procLead: "Seven weeks from real data to release. AI agents brought the speed; rules, tests and docs that grow with the code brought the reliability",
+    procSteps: [["Research", "a survey, five interviews, 12\u00a0insights, PM roles and scenarios"], ["Mockups", "which blocks and in what order, by scenario; the drop method"], ["Build", "I own the specs and the method, AI agents write the code, I accept every change"], ["Releases", "a release log, meetings with PMs and fixes from their feedback"]],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card: 4.92, on plan"],
@@ -117,7 +139,7 @@ const T = {
     ],
     chart: { avg: "usual level", band: "normal swings", small: "few scores: inside the band", crit: "critical drop", aria: "Daily VOC, rolling average and the band of normal swings" },
     quality: ["Quality ", "without reading the code by hand"], qualityLead: "AI agents write the code. I own the research, the calculation method, the specs and the review of every change. Checks catch mistakes, not eyes",
-    qualityFacts: [["8 layers", "in the code; a test of their order fails the build"], ["One core", "every number is computed in one place, screens only show it"], ["Synthetic", "agents work on made-up data, real exports never reach Claude"], ["Check", "every merge verifies there is no real data in the repo"]],
+    qualityFacts: [["8 layers", "in the code; a test of their order fails the build"], ["One core", "every number is computed in one place, screens only show it"], ["Synthetic", "agents work on made-up data, real exports never reach Claude"], ["Check", "every merge verifies there is no real data in the repo"], ["Rules", "agents follow written rules; a mistake caught in review becomes a new rule or test"], ["Docs", "the README, the release log and the commit message change in the same change as the code"]],
     stack: "Stack: calculations and data build in Python, UI in framework-free JavaScript, hand-made SVG charts, desktop app on pywebview",
     sg: ["A tip reaches the PM ", "before VOC drops"], sgLead: "CX-Suggest grew out of the dashboard’s calculations. It turns a drop, its antidrivers and the VOC at stake into a tip card, and the PM decides in a second: backlog or pass",
     sgFacts: [["A card, not a report", "the problem, its reach, the VOC at stake and what to do"], ["A decision in a second", "backlog or pass, like a dating app"], ["Shipped", "the prototype’s UI and calculations live in the email digest"]],
@@ -165,6 +187,7 @@ app.innerHTML = `
     <div class="stats-slot"></div>
   </header>
   <section class="block case">${head(t.ctx, t.ctxLead)}<ul class="facts ctx">${ctxFacts}</ul></section>
+  <section class="block case">${head(t.res, t.resLead)}<ul class="facts res">${t.resCards.map(([k, h, s, a], i) => `<li class="${rv(i % 3)}"><i class="facts__k">${k}</i><b>${nbsp(h)}</b><span>${nbsp(s)}</span><p class="res__ans"><i>${t.resAns}</i>${nbsp(a)}</p></li>`).join("")}</ul></section>
   <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}</section>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="tiles">${chapters}</ol></section>
@@ -172,8 +195,9 @@ app.innerHTML = `
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" aria-label="${t.chart.aria}"></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div></section>
+  <section class="block case">${head(t.proc, t.procLead)}<ol class="facts proc">${t.procSteps.map(([h, s], i) => `<li class="${rv(i)}"><i class="facts__k">${String(i + 1).padStart(2, "0")}</i><b>${h}</b><span>${nbsp(s)}</span></li>`).join("")}</ol></section>
   <section class="block case">${head(t.quality, t.qualityLead)}
-    <ul class="facts">${t.qualityFacts.map(([v, s], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul>
+    <ul class="facts quality">${t.qualityFacts.map(([v, s], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul>
     <p class="stack">${nbsp(t.stack)}</p></section>
   <section class="block case">${head(t.sg, t.sgLead)}
     <div class="sg"><div class="sg-app ${rv(0)}"></div><ul class="facts sg-facts">${t.sgFacts.map(([v, s], i) => `<li class="${rv(i + 1)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul></div></section>

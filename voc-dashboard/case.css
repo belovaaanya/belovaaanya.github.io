@@ -132,6 +132,12 @@
 
 /* quality and reuse */
 .voc-page .facts li { background: var(--surface); box-shadow: none; }
+.res, .quality { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.res li { display: flex; flex-direction: column; }
+.res__ans { margin: auto 0 0; padding-top: 16px; font-size: 15px; line-height: 1.4; }
+.res__ans i { display: block; margin-bottom: 4px; color: var(--text-2); font-size: 13px; font-style: normal; }
+@media (max-width: 860px) { .res, .quality { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 560px) { .res, .quality { grid-template-columns: minmax(0, 1fr); } }
 .stack { color: var(--text-2); max-width: 70ch; }
 .reuse { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 2fr); align-items: center; gap: 12px; }
 .rnodes { display: grid; gap: 12px; }
