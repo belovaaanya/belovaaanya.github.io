@@ -43,7 +43,7 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
-  - `text` — the bio paragraph. The header is a compact identity row (photo, name, role, text); the
+  - `text` — the positioning line; `proof` — a smaller second line under it. The header is a compact identity row (photo, name, role, text); the
     first case is the lead: its title is the page `h1` with the green accent, as on «Итоги 2026»
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
