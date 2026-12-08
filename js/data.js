@@ -32,6 +32,7 @@ export const bio = {
   ],
   text:
     "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке",
+  proof: "Умею проверить, что агент сделал правильно: прикладная математика в базе, автотесты и правила для агентов",
 };
 
 export const cases = [
@@ -170,6 +171,7 @@ export const en = {
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
   [bio.text]: "I research, design and ship working features with AI agents, with no hand-offs down a chain",
+  [bio.proof]: "I can verify what the agent built: an applied-maths background, automated tests and written rules for agents",
   "Сократила путь от обратной связи **до продуктового решения**": "Shortened the path from feedback **to product decisions**",
   "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов": "Designed a VoC dashboard for product teams and C-level: customer feedback, product and UX metrics in one view instead of 8+ scattered reports",
   "Превратила **медицинскую технологию** в цифровой продукт": "Turned **medical technology** into a digital product",
@@ -210,8 +212,8 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке. 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов): платежи, выписки, авторизация, навигация, визуализация данных.",
-    "Перевожу обратную связь и данные в решения для бэклога, а после релиза проверяю эффект сравнением до и после. Бэкграунд в прикладной математике и системном анализе помогает проектировать логику продукта вместе с интерфейсом.",
+    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке. Умею проверить, что агент сделал правильно: прикладная математика в базе, автотесты и правила для агентов. 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов): платежи, выписки, авторизация, навигация, визуализация данных.",
+    "Перевожу обратную связь и данные в решения для бэклога, а после релиза проверяю эффект сравнением до и после. Бэкграунд в системном анализе помогает проектировать логику продукта вместе с интерфейсом.",
   ],
   experience: [
     {
@@ -330,8 +332,8 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who researches, designs and ships working features with AI agents, with no hand-offs down a chain. 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers): payments, statements, authentication, navigation and data visualization.",
-    "Turns customer feedback and product data into backlog-ready decisions, then checks their impact with pre/post analysis. A background in applied mathematics and systems analysis helps design product logic along with the interface.",
+    "Product designer who researches, designs and ships working features with AI agents, with no hand-offs down a chain. I can verify what the agent built: an applied-maths background, automated tests and written rules for agents. 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers): payments, statements, authentication, navigation and data visualization.",
+    "Turns customer feedback and product data into backlog-ready decisions, then checks their impact with pre/post analysis. A systems-analysis background helps design product logic along with the interface.",
   ],
   experience: [
     {

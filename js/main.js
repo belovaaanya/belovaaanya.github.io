@@ -123,7 +123,11 @@ function renderBio(b) {
 
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(reveal(who, 1), reveal(text, 2));
+  const proof = document.createElement("p");
+  proof.className = "bio__proof";
+  proof.textContent = nbsp(b.proof);
+
+  inner.append(reveal(who, 1), reveal(text, 2), reveal(proof, 3));
 
   s.append(reveal(actions, 0), inner);
   return s;
