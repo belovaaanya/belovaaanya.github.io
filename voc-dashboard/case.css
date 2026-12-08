@@ -41,15 +41,19 @@
   :root:not([data-theme="dark"]) .shot--light { display: block; }
 }
 
-/* product manager flow, chapter by chapter */
-.chapters { width: 100%; display: grid; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: ch; }
-.chapter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px 40px; padding: 24px; border-radius: 24px; background: var(--surface); box-shadow: var(--card-line); }
-.chapter__text { display: flex; flex-direction: column; gap: 6px; }
-.chapter__text i { color: var(--text-2); font: 600 13px/1 var(--font-display); font-style: normal; }
-.chapter__text p { color: var(--text-2); }
-.mock { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: var(--bg); box-shadow: var(--card-line); }
-.mock-shot { width: 100%; max-width: 296px; }
-.mock-shot img { display: block; width: 100%; height: auto; border-radius: 8.1% / 12.2%; box-shadow: var(--card-line); }
+/* for newcomers: what VOC is */
+.facts__k { display: block; margin-bottom: 12px; color: var(--text-2); font-size: 13px; font-style: normal; }
+
+/* product manager flow as a masonry of tiles; the visual sits 8px inside the tile, so tile radius = visual radius + 8px */
+.tiles { --t-gap: 12px; --t-cols: 3; --t-r: calc((100cqw - (var(--t-cols) - 1) * var(--t-gap)) / var(--t-cols) * 24 / 296 - 16px * 24 / 296);
+  container-type: inline-size; width: 100%; display: grid; grid-template-columns: repeat(var(--t-cols), minmax(0, 1fr)); grid-auto-rows: 4px; grid-auto-flow: row dense; column-gap: var(--t-gap); margin: 8px 0 0; padding: 0; list-style: none; }
+.tile { align-self: start; display: flex; flex-direction: column; padding: 8px; border-radius: calc(var(--t-r) + 8px); background: var(--surface); box-shadow: var(--card-line); }
+.tile__text { display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 18px; }
+.tile__text i { color: var(--text-2); font-size: 13px; font-style: normal; }
+.tile__text h3 { font-size: 20px; }
+.tile__text p { color: var(--text-2); font-size: 15px; line-height: 1.45; }
+.mock { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-radius: var(--t-r); background: var(--bg); box-shadow: var(--card-line); }
+.mock-shot img { display: block; width: 100%; height: auto; border-radius: var(--t-r); box-shadow: var(--card-line); }
 .mock-note { color: var(--text-2); font-size: 13px; }
 .summary { background: radial-gradient(ellipse 62% 89% at 50% 114%, color-mix(in srgb, var(--red) 30%, transparent), transparent), var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 35%, var(--pill-line)); }
 .summary p { font-size: 16px; font-weight: 500; line-height: 1.4; }
@@ -115,7 +119,8 @@
 @media (prefers-reduced-motion: reduce) { .voc-shot::before { animation: none; } .voc-shot { transition: none; } }
 
 @media (max-width: 860px) {
-  .chapter, .calc { grid-template-columns: minmax(0, 1fr); }
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  .tiles { --t-cols: 2; }
   .reuse { grid-template-columns: minmax(0, 1fr); }
   .rarrow { justify-self: center; width: 2px; height: 32px; }
   .rarrow::after { right: -5px; top: auto; bottom: -1px; border: 6px solid transparent; border-top: 9px solid var(--pill-line); border-bottom: 0; }
@@ -123,6 +128,6 @@
 @media (max-width: 560px) {
   .voc-bar { margin-bottom: 32px; }
   .voc-shot, .voc-shot img { border-radius: 16px; }
-  .chapter { padding: 18px; }
+  .tiles { --t-cols: 1; }
   .fig svg { min-height: 240px; }
 }

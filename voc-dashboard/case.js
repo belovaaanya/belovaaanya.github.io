@@ -17,6 +17,13 @@ const T = {
     alt: "Дашборд VOC: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
     demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     stats: [["продактов в исследовании, плюс 5 интервью", "19", "", true], ["от реальных данных до релиза", "7", "нед"], ["вместо недели ожидания ответа о VOC", "1", "день", true], ["автотестов на каждое слияние", "1635", ""]],
+    ctx: ["Для тех, кто не в теме: ", "что такое VOC"], ctxLead: "Голос клиента в одной цифре. По ней продакт понимает, нравится ли клиентам канал банка",
+    ctxFacts: [
+      ["Метрика", "1–5", "Клиент оценивает канал банка от 1 до 5. VOC считается как средняя оценка, у каждого канала и сегмента свой план"],
+      ["Кто смотрит", "Продакты", "Отвечают за B2B‑продукты мобильного и интернет-банка для бизнеса, отдельно по малому, среднему и крупному бизнесу"],
+      ["Как было", "Неделя", "Почему VOC упал, продакт узнавал из недельного апдейта, а данные лежали в разных инструментах"],
+      ["Как стало", "1 экран", "Метрики, динамика, причины и отзывы вместе. Ответ в день вопроса"],
+    ],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ: 4,92, в плане"],
@@ -28,19 +35,19 @@ const T = {
     flow: ["Увидел просадку, ", "что дальше"], flowLead: "Путь продакта от горящей карточки до причины в одном окне. Пример на синтетических данных",
     sections: ["Главная, карточки метрик", "Главная, главный вывод", "Антидрайверы", "Топ проблем", "Прямая речь", "Календарь событий"],
     chapters: [
-      ["Карточка краснеет", "VOC СБ ниже плана: красный угол и стрелка вниз"],
-      ["Главный вывод", "Одна фраза сверху: что случилось и где искать"],
-      ["Антидрайвер или триггер", "Какая тема тянет оценку вниз сильнее обычного"],
-      ["Категория проблемы", "Внутри темы видно, что именно сломалось"],
-      ["Цитаты клиентов", "Слова клиентов подтверждают категорию"],
-      ["Версия или раскатка", "Календарь событий показывает, с чем совпало"],
+      ["Карточка краснеет", "Угол краснеет, когда VOC ниже плана и оценок хватает, чтобы этому верить. На малой выборке статус есть, а свечения нет"],
+      ["Главный вывод", "Одна фраза сверху: что случилось и где искать. Её собирает расчёт, сводить цифры вручную не нужно"],
+      ["Антидрайвер", "Тема отзывов, которая тянет оценку вниз сильнее обычного. Здесь вход в приложение: 14 % плохих оценок вместо обычных 6 %"],
+      ["Что сломалось", "Отзывы размечены по справочнику проблем, поэтому внутри темы видно конкретную поломку"],
+      ["Слова клиентов", "Цитаты из отзывов этой категории: продакт слышит проблему так, как её описывает клиент"],
+      ["С чем совпало", "Релизы, раскатки, сбои и критические снижения VOC на одной ленте с датами"],
     ],
     m: {
       summary: "VOC СБ ниже плана: клиенты чаще жалуются на вход в приложение",
       trigger: "Вход в приложение", share: "доля в оценках 1–2", was: "обычно",
       cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
       quotes: ["Третий раз запрашиваю код, а его всё нет", "Код пришёл через десять минут, когда уже не действовал"],
-      events: [["14 мая", "Сбой у SMS-провайдера, 2 часа"], ["18 мая", "Раскатка Android 12.4 на 50 %"], ["19 мая", "Критическое снижение VOC"]],
+      events: [["14 мая", "Сбой у SMS-провайдера, 2 часа"], ["18 мая", "Раскатка Android 12.4 на 50 %"], ["19 мая", "Критическое снижение VOC"]],
     },
     calc: ["Как отличить просадку ", "от шума"], calcLead: "Тревога должна означать проблему. Иначе продакт перестанет смотреть на красный",
     calcSteps: [
@@ -61,6 +68,13 @@ const T = {
     alt: "VOC dashboard: channel and segment scores against plan, the key finding, weekly trends and an events calendar",
     demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic",
     stats: [["product managers surveyed, plus 5 interviews", "19", "", true], ["from real data to release", "7", "wks"], ["instead of a week’s wait for a VOC answer", "1", "day", true], ["automated tests on every merge", "1635", ""]],
+    ctx: ["If you’re new to this: ", "what VOC is"], ctxLead: "The customer’s voice in one number. It tells a product manager whether customers like a bank channel",
+    ctxFacts: [
+      ["Metric", "1–5", "Customers rate a bank channel from 1 to 5. VOC is the average score, and every channel and segment has its own plan"],
+      ["Who reads it", "PMs", "Of the B2B mobile and internet bank, split by small, mid-sized and corporate clients"],
+      ["Before", "A week", "PMs learned why VOC fell from a weekly update, with the data spread across different tools"],
+      ["After", "1 screen", "Metrics, trends, causes and reviews together. An answer on the day you ask"],
+    ],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card: 4.92, on plan"],
@@ -72,19 +86,19 @@ const T = {
     flow: ["Saw a drop, ", "now what"], flowLead: "A product manager’s path from a red card to the cause, in one window. Synthetic example",
     sections: ["Home, metric cards", "Home, key finding", "Antidrivers", "Top problems", "Verbatim", "Events calendar"],
     chapters: [
-      ["The card turns red", "Mid-sized business VOC below plan: red corner, arrow down"],
-      ["Key finding", "One sentence on top: what happened and where to look"],
-      ["Antidriver or trigger", "Which topic pulls the score down more than usual"],
-      ["Problem category", "Inside the topic: what exactly broke"],
-      ["Customer quotes", "Customers’ words confirm the category"],
-      ["Release or rollout", "The events calendar shows what it coincided with"],
+      ["The card turns red", "The corner turns red when VOC is below plan and there are enough ratings to trust it. On a small sample the status shows without a glow"],
+      ["Key finding", "One sentence on top: what happened and where to look. The calculation writes it, no manual number crunching"],
+      ["Antidriver", "A review topic that drags the score down more than usual. Here it’s signing in: 14 % of low ratings instead of the usual 6 %"],
+      ["What broke", "Reviews are tagged against a catalogue of problems, so inside the topic you see the exact failure"],
+      ["Customers’ words", "Quotes from reviews in this category: the PM hears the problem the way the customer puts it"],
+      ["What it coincided with", "Releases, rollouts, outages and critical VOC drops on one dated timeline"],
     ],
     m: {
       summary: "Mid-sized business VOC is below plan: more complaints about signing in",
       trigger: "Signing in", share: "share of 1–2 scores", was: "usually",
       cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
       quotes: ["Third time I’m asking for the code and it’s still not here", "The code came ten minutes later, when it had already expired"],
-      events: [["May 14", "SMS provider outage, 2 hours"], ["May 18", "Android 12.4 rollout to 50%"], ["May 19", "Critical VOC drop"]],
+      events: [["May 14", "SMS provider outage, 2 hours"], ["May 18", "Android 12.4 rollout to 50%"], ["May 19", "Critical VOC drop"]],
     },
     calc: ["Telling a drop ", "from noise"], calcLead: "An alarm has to mean a problem. Otherwise people stop looking at red",
     calcSteps: [
@@ -120,7 +134,8 @@ const mocks = [
   `<div class="mock quotes">${m.quotes.map((q) => `<p><em>«${nbsp(q)}»</em></p>`).join("")}</div>`,
   `<ol class="mock events">${m.events.map(([d, e], i) => `<li class="${i === 2 ? "is-crit" : i === 1 ? "is-hit" : ""}"><span>${d}</span>${nbsp(e)}</li>`).join("")}</ol>`,
 ];
-const chapters = t.chapters.map(([h, s], i) => `<li class="chapter ${rv(i % 2)}"><div class="chapter__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
+const chapters = t.chapters.map(([h, s], i) => `<li class="tile ${rv(i % 3)}"><div class="tile__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
+const ctxFacts = t.ctxFacts.map(([k, v, s], i) => `<li class="${rv(i)}"><i class="facts__k">${k}</i><b>${v}</b><span>${nbsp(s)}</span></li>`).join("");
 
 const app = document.getElementById("app");
 app.innerHTML = `
@@ -133,8 +148,9 @@ app.innerHTML = `
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
     <div class="stats-slot"></div>
   </header>
+  <section class="block case">${head(t.ctx, t.ctxLead)}<ul class="facts ctx">${ctxFacts}</ul></section>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
-  <section class="block case">${head(t.flow, t.flowLead)}<ol class="chapters">${chapters}</ol></section>
+  <section class="block case">${head(t.flow, t.flowLead)}<ol class="tiles">${chapters}</ol></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" aria-label="${t.chart.aria}"></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
@@ -175,6 +191,14 @@ const fmt = (v) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","
   };
   const ro = new ResizeObserver(draw);
   ro.observe(svg);
+}
+
+// masonry: each tile spans as many 4px rows as its content needs, in reading order
+{
+  const grid = app.querySelector(".tiles");
+  const fit = (tile) => { tile.style.gridRowEnd = `span ${Math.ceil((tile.getBoundingClientRect().height + 12) / 4)}`; };
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
+  grid.querySelectorAll(".tile").forEach((tile) => ro.observe(tile));
 }
 
 document.documentElement.classList.add("js");
