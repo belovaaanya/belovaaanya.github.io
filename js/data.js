@@ -269,6 +269,7 @@ const cvRu = {
       about: "Агентство UX-исследований и дизайна: Philip Morris, М.Видео, МегаФон, Yota, Касперский",
       points: [
         { title: null, text: "Провела 20+ исследований и выявила 100+ UX-проблем, обновила CJM для 15M клиентов Philip Morris." },
+        { title: null, text: "Спроектировала лендинг для партнёров-инвесторов и будущих тестировщиков: провела кастдев-интервью, выявила их ключевые вопросы и сомнения и построила контент вокруг ответов на них." },
         { title: null, text: "Собрала 20+ интерактивных прототипов в Figma с состояниями и edge-кейсами." },
         { title: null, text: "Обучила junior-дизайнеров и исследователей." },
       ],
@@ -389,6 +390,7 @@ const cvEn = {
       about: "UX research and design agency: Philip Morris, M.Video, MegaFon, Yota, Kaspersky",
       points: [
         { title: null, text: "Ran 20+ studies uncovering 100+ UX issues and updated the journey map for Philip Morris's 15M customers." },
+        { title: null, text: "Designed a landing page for investor-partners and prospective testers, running customer development interviews to surface their key questions and doubts and building the content around the answers." },
         { title: null, text: "Built 20+ interactive Figma prototypes with full states and edge cases." },
         { title: null, text: "Trained junior designers and researchers." },
       ],
