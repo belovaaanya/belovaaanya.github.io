@@ -232,11 +232,11 @@ const cvRu = {
       about: "B2B-экосистема банка: 2M+ бизнес-клиентов, четыре цифровых канала. Работала с продактами, аналитиками и руководителями: опросила 19 продактов, провела 5 интервью",
       points: [
         { title: null, text: "Спроектировала VoC-дашборд: метрики к плану, причины падения, события и отзывы в одном окне вместо 8+ отчётов. Концепт защитила перед C-level." },
-        { title: null, text: "Сама довела дашборд от макета до рабочего приложения с ИИ-агентами, параллельно с основными задачами: Python, JS со своими SVG-графиками, pywebview + PyInstaller. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала команде; работает в контуре банка." },
+        { title: null, text: "Как дизайнер и разработчик в одном лице довела дашборд до рабочего приложения с ИИ-агентами: Python, JS со своими SVG-графиками, pywebview + PyInstaller. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала команде; работает в контуре банка." },
         { title: null, text: "Спроектировала «Главный вывод» (причина роста или падения VoC одной фразой) и вынесла методику в интерфейс. Сейчас вывод считается математически, следующий шаг: внутренняя LLM банка." },
         { title: null, text: "Собрала на расчётах дашборда прототип CX-Suggest: карточку-совет продакту с проблемой, охватом и потерей VOC. UI и расчёты ушли в саджест в почте." },
         { title: null, text: "Провела UX-аудит мобильного приложения: свела 3 500+ обращений и 170+ находок в один бэклог и по модели «тяжесть × охват × уверенность» сузила 117 проблем до 18." },
-        { title: null, text: "Подготовила материалы для эскалаций уровня CEO-1. Презентацию, сделанную в соавторстве, руководитель департамента назвал одной из лучших за время своей работы." },
+        { title: null, text: "Подготовила материалы для эскалаций уровня CEO-1. После эскалации на директора по стратегическому развитию департамент юрлиц поменял подход к расчёту KPI и работе с VoC. Презентацию, сделанную в соавторстве, руководитель департамента назвал одной из лучших за время своей работы." },
       ],
     },
     {
@@ -353,11 +353,11 @@ const cvEn = {
       about: "B2B banking ecosystem: 2M+ business customers, four digital channels. Worked with product managers, analysts and leadership: surveyed 19 product managers and ran 5 interviews",
       points: [
         { title: null, text: "Designed a VoC dashboard that brings targets, root causes, incidents and customer comments into one view, replacing 8+ reports. Defended the concept before C-level." },
-        { title: null, text: "Took the dashboard from mockup to a working app on my own with AI agents, alongside my main work: Python, JavaScript with custom SVG charts, pywebview + PyInstaller. Resolved all 52 leadership comments, covered the code with 1,600+ automated tests and handed it over to the team; deployed inside the bank." },
+        { title: null, text: "As both designer and developer, took the dashboard to a working app with AI agents: Python, JavaScript with custom SVG charts, pywebview + PyInstaller. Resolved all 52 leadership comments, covered the code with 1,600+ automated tests and handed it over to the team; deployed inside the bank." },
         { title: null, text: "Designed a one-line key takeaway naming the reason behind each rise or drop, and exposed the methodology in the UI. It is calculated statistically today; the bank's internal LLM is next." },
         { title: null, text: "Built a CX-Suggest prototype on the dashboard's calculations: an advice card for product managers with the problem, its reach and the VOC loss. Its UI and calculations went into the email digest." },
         { title: null, text: "Ran a UX audit of the B2B mobile app: combined 3,500+ feedback items and 170+ findings into one backlog and narrowed 117 issues to 18 with a severity × reach × confidence model." },
-        { title: null, text: "Prepared briefs for CEO-1 escalations. The department head called a presentation I co-authored one of the best of their tenure." },
+        { title: null, text: "Prepared briefs for CEO-1 escalations. After an escalation to the Director of Strategic Development, the corporate clients department changed how it calculates KPIs and works with VoC. The department head called a presentation I co-authored one of the best of their tenure." },
       ],
     },
     {
