@@ -192,7 +192,13 @@ export const en = {
 //  pdf:          the downloadable file behind «Скачать PDF». It is a static file
 //                generated from this page — rebuild both after editing:
 //                `node tools/build-cv-pdf.mjs` (see README).
-//  experience[].points: { title, text } — title is the bold lead-in (may be null).
+//  role / focus: header lines 1–2 (role, then domains · city); contacts follow.
+//  summary: paragraphs; proofs: the best results, one line each with a number.
+//  experience[].about: one context line (team, scale, who she worked with).
+//  experience[].points: { title, text } — past-tense verb + object + detail,
+//                ending with the status (deployed, handed over). title may be null.
+//  skills: [{ group, items }] with bold labels; keywords: the ATS line under them.
+//  education[].text: the programme and what it is the base for.
 //  Two languages: cv.ru and cv.en (cv.html?lang=en). Write each natively — not a
 //  literal translation (RU: perfective verb + result; EN: past-tense verb, "…, raising X").
 // ─────────────────────────────────────────────────────────────────────────
@@ -201,9 +207,8 @@ const cvRu = {
   lang: "ru",
   ui: { back: "Портфолио", download: "Скачать PDF", about: "О себе", experience: "Опыт", artifacts: "Проекты онлайн", skills: "Навыки", education: "Образование", courses: "Курсы", languages: "Языки" },
   name: "Анна Белова",
-  role: "Продуктовый дизайнер",
-  focus: "Design engineer · исследование, дизайн и код с ИИ-агентами",
-  location: "Санкт-Петербург · удалённо, гибрид, командировки, релокация",
+  role: "Продуктовый дизайнер\u00a0· design engineer",
+  focus: "Финтех, enterprise-аналитика, ИИ-агенты · Санкт-Петербург",
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
   pdfName: "Anna_Belova_CV_RU.pdf",
   contacts: [
@@ -212,33 +217,38 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке. Умею проверить, что агент сделал правильно: прикладная математика в базе, автотесты и правила для агентов. 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов): платежи, выписки, авторизация, навигация, визуализация данных.",
-    "Перевожу обратную связь и данные в решения для бэклога, а после релиза проверяю эффект сравнением до и после. Бэкграунд в системном анализе помогает проектировать логику продукта вместе с интерфейсом.",
+    "6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке: работаю и в Figma, и в коде, с Claude Code и Figma MCP. Умею проверить, что агент сделал правильно: прикладная математика в базе, автотесты и правила для агентов.",
+  ],
+  proofs: [
+    "VoC-дашборд: заменила 8+ разрозненных отчётов одним окном и собрала рабочее приложение с 1 600+ автотестами, его разворачивают в контуре банка",
+    "CX-Suggest: на расчётах дашборда собрала прототип карточек-советов продакту к страт-сессии VOC 2027, сайт сессии сделали с руководителем за 2 дня",
+    "Снятие наличных по QR: за 2 рабочих дня с ИИ-агентами прошла от брифа до кликабельного прототипа телефона и банкомата, 25 путей клиента и 62 крайних случая",
   ],
   experience: [
     {
       role: "Product Designer & Senior UX Analyst",
       company: "Альфа-Банк",
       period: "янв 2026 — сейчас",
-      about: "B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ пользовательских сценариев, четыре цифровых канала",
+      about: "B2B-экосистема банка: 2M+ бизнес-клиентов, четыре цифровых канала. Работала с продактами, аналитиками и руководителями: опросила 19 продактов, провела 5 интервью",
       points: [
-        { title: "VoC-дашборд", text: "Собрала метрики к плану, причины падения, события и отзывы в одно окно вместо 8+ разрозненных отчётов. Вывела сценарии и информационную архитектуру из опросов и интервью с 20+ стейкхолдерами и защитила концепт перед C-level." },
-        { title: "От макета до продукта", text: "Довела дашборд до рабочего приложения, которое разворачивают в контуре банка: одна, при загрузке 30%, в паре с ИИ-агентами. Стек: Python для данных, JS (ES-модули, свои SVG-графики) для расчётов и интерфейса, десктоп на pywebview + PyInstaller. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала его команде." },
-        { title: "Объяснимые цифры", text: "Вынесла методику в интерфейс («Как считается») и спроектировала «Главный вывод» — причину роста или падения VoC одной фразой. Сейчас вывод считается математически, следующий шаг — подключить внутреннюю LLM банка." },
-        { title: "UX-аудит и приоритизация", text: "Свела конкурентный анализ, 3 500+ обращений и 170+ находок экспертного аудита мобильного приложения в один бэклог. Построила модель «тяжесть × охват × уверенность» и сузила 117 проблем до 18 приоритетных." },
-        { title: "Работа с руководством", text: "Превратила VoC, продуктовые метрики и UX-находки в материалы для эскалаций уровня CEO-1. Презентацию, подготовленную в соавторстве, руководитель департамента назвал одной из лучших за время своей работы." },
+        { title: null, text: "Спроектировала VoC-дашборд: метрики к плану, причины падения, события и отзывы в одном окне вместо 8+ отчётов. Концепт защитила перед C-level." },
+        { title: null, text: "Собрала дашборд в рабочее приложение одна, при загрузке 30%, с ИИ-агентами: Python, JS со своими SVG-графиками, pywebview + PyInstaller. Закрыла 52 замечания руководителей, покрыла код 1 600+ автотестами и передала команде; работает в контуре банка." },
+        { title: null, text: "Спроектировала «Главный вывод» (причина роста или падения VoC одной фразой) и вынесла методику в интерфейс. Сейчас вывод считается математически, следующий шаг: внутренняя LLM банка." },
+        { title: null, text: "Собрала на расчётах дашборда прототип CX-Suggest: карточку-совет продакту с проблемой, охватом и потерей VOC. UI и расчёты ушли в саджест в почте." },
+        { title: null, text: "Провела UX-аудит мобильного приложения: свела 3 500+ обращений и 170+ находок в один бэклог и по модели «тяжесть × охват × уверенность» сузила 117 проблем до 18." },
+        { title: null, text: "Подготовила материалы для эскалаций уровня CEO-1. Презентацию, сделанную в соавторстве, руководитель департамента назвал одной из лучших за время своей работы." },
       ],
     },
     {
       role: "Senior UX Analyst",
       company: "Альфа-Банк",
       period: "май 2022 — дек 2025",
-      about: null,
+      about: "Аналитика клиентского опыта B2B: колл-центр, чат, бизнес-поддержка и VoC для 100+ продуктовых команд",
       points: [
-        { title: "Автоматизация аналитики", text: "Доработала анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней — экономия 2M+ ₽ в год. В августе 2025 передала его команде." },
-        { title: "Миграция с легаси", text: "Выявила 50+ доработок нового интернет-банка для МСБ и корпоративных клиентов и довела их до бэклогов команд — VoC вернулся к прежним значениям за 8 недель." },
-        { title: "Единая приоритизация", text: "Свела 300+ проблем из колл-центра, чата, бизнес-поддержки и VoC в общий фреймворк для 100+ продуктовых команд." },
-        { title: "Data storytelling", text: "Связала релизы с динамикой удовлетворённости клиентов и защитила выводы перед C-level." },
+        { title: null, text: "Доработала анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней, экономия 2M+ ₽ в год. В августе 2025 передала команде." },
+        { title: null, text: "Выявила 50+ доработок нового интернет-банка для МСБ и корпоративных клиентов и довела их до бэклогов команд: VoC вернулся к прежним значениям за 8 недель." },
+        { title: null, text: "Свела 300+ проблем из всех каналов поддержки и VoC в общий фреймворк приоритизации для 100+ продуктовых команд." },
+        { title: null, text: "Связала релизы с динамикой удовлетворённости клиентов и защитила выводы перед C-level." },
       ],
     },
     {
@@ -247,10 +257,10 @@ const cvRu = {
       period: "апр 2021 — дек 2023 · частичная занятость",
       about: "Стартап с собственными патентами: железо и софт для анализа макро- и микроэлементов",
       points: [
-        { title: "Продукт с нуля", text: "Спроектировала мобильное приложение от информационной архитектуры до high-fidelity интерфейсов и прототипов." },
-        { title: "Рост метрики", text: "Провела 3 раунда юзабилити-тестов в Maze и внедрила 20+ улучшений — доля успешно пройденных сценариев выросла на 40%." },
-        { title: "Дизайн-система", text: "Собрала библиотеку из 50+ компонентов Figma с токенами, чтобы дизайн и разработка шли параллельно." },
-        { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду (unit-экономика, TAM/SAM/SOM), с которым стартап получил партнёрство с институтом YEDI и 4M ₽ инвестиций." },
+        { title: null, text: "Спроектировала мобильное приложение с нуля: от информационной архитектуры до high-fidelity интерфейсов и прототипов." },
+        { title: null, text: "Провела 3 раунда юзабилити-тестов в Maze и внедрила 20+ улучшений: доля успешно пройденных сценариев выросла на 40%." },
+        { title: null, text: "Собрала библиотеку из 50+ компонентов Figma с токенами, чтобы дизайн и разработка шли параллельно." },
+        { title: null, text: "Подготовила бизнес-план выхода в Канаду (unit-экономика, TAM/SAM/SOM), с которым стартап получил партнёрство с институтом YEDI и 4M ₽ инвестиций." },
       ],
     },
     {
@@ -259,36 +269,36 @@ const cvRu = {
       period: "авг 2021 — май 2022",
       about: "Агентство UX-исследований и дизайна: Philip Morris, М.Видео, МегаФон, Yota, Касперский",
       points: [
-        { title: "Исследования", text: "Провела 20+ исследований и выявила 100+ UX-проблем. Разобрала 50+ сценариев B2B-кабинетов телеком-операторов и нашла 10+ продуктовых возможностей. Обновила CJM для 15M клиентов Philip Morris." },
-        { title: "Прототипы", text: "Собрала 20+ интерактивных прототипов в Figma с состояниями и edge-кейсами." },
-        { title: "Менторство", text: "Ввела в работу junior-дизайнеров и исследователей." },
+        { title: null, text: "Провела 20+ исследований и выявила 100+ UX-проблем, обновила CJM для 15M клиентов Philip Morris." },
+        { title: null, text: "Собрала 20+ интерактивных прототипов в Figma с состояниями и edge-кейсами." },
+        { title: null, text: "Обучила junior-дизайнеров и исследователей." },
       ],
     },
     {
       role: "Product Designer, проектно",
       company: "ModumLab",
       period: "мар 2022 — апр 2022",
-      about: null,
+      about: "Платформа для обучения на iOS",
       points: [
-        { title: null, text: "Пересобрала интерфейсы и сценарии iOS-платформы для обучения: от user stories и CJM до макетов и прототипов для тестов и разработки." },
+        { title: null, text: "Переделала интерфейсы и сценарии платформы: от user stories и CJM до макетов и прототипов для тестов и разработки." },
       ],
     },
     {
       role: "UX/UI Designer, фриланс",
       company: "EvilUnion",
       period: "окт 2020 — авг 2021",
-      about: null,
+      about: "Заказы в e-commerce, доставке еды и образовании",
       points: [
-        { title: null, text: "Спроектировала web- и mobile-интерфейсы для e-commerce, доставки еды и образовательной платформы, собрала 30+ компонентов Figma и нашла 40+ инсайтов на юзабилити-тестах." },
+        { title: null, text: "Спроектировала web- и mobile-интерфейсы, собрала 30+ компонентов Figma и нашла 40+ инсайтов на юзабилити-тестах." },
       ],
     },
     {
       role: "Системный аналитик",
       company: "TaskData",
       period: "окт 2019 — апр 2021",
-      about: null,
+      about: "Госзаказчики: РусГидро и Рослесхоз",
       points: [
-        { title: null, text: "Перевела бизнес-требования РусГидро и Рослесхоза в user stories, use cases, UML/BPMN-модели и спецификации для разработки, спроектировала часть интерфейсов." },
+        { title: null, text: "Перевела бизнес-требования в user stories, use cases, UML/BPMN-модели и спецификации для разработки, спроектировала часть интерфейсов." },
       ],
     },
   ],
@@ -298,15 +308,16 @@ const cvRu = {
     { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
   ],
   skills: [
-    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, high-fidelity UI, iOS HIG, Material Design, дизайн-системы и токены, дизайн-ревью, handoff" },
-    { group: "Исследования", items: "Юзабилити-тесты, CustDev, интервью, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты (p-value, sample size), доверительные интервалы, статистические критерии для связанных и независимых выборок, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
-    { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, ИИ-прототипы, LLM-классификация и саммари, промптинг" },
-    { group: "Инструменты", items: "Figma (Auto Layout, Variants, Variables, прототипы), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
+    { group: "Исследование", items: "Интервью, опросы, юзабилити-тесты, CustDev, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
+    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, iOS HIG, Material Design, дизайн-системы и токены, Figma (Auto Layout, Variants, Variables)" },
+    { group: "Аналитика и статистика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, доверительные интервалы, критерии для связанных и независимых выборок, VoC, NPS, CES, Python, R" },
+    { group: "Дизайн в коде", items: "JS (ES-модули, свои SVG-графики), Python, pywebview + PyInstaller, автотесты" },
+    { group: "ИИ-процесс", items: "Claude Code, Figma MCP, собственные скиллы для Claude с правилами UX/UI и редактуры, правила для агентов, LLM-классификация и саммари" },
   ],
+  keywords: "Ключевые слова: Product Designer, Design Engineer, AI-native, Fintech, Data-dense UI, Dashboards, UX Research",
   education: [
-    { title: "Университет ИТМО, магистратура", text: "Мультимедиа-технологии, дизайн и юзабилити · Дизайн человеко-компьютерных систем", period: "2020 — 2022" },
-    { title: "СПбГУ, бакалавриат", text: "Матмех · Прикладная математика и информатика", period: "2016 — 2020" },
+    { title: "Университет ИТМО, магистратура", text: "Дизайн человеко-компьютерных систем (HCI): база для исследований и юзабилити-тестов", period: "2020 — 2022" },
+    { title: "СПбГУ, бакалавриат", text: "Матмех, прикладная математика и информатика: база для методики расчётов и проверки статистики", period: "2016 — 2020" },
   ],
   courses: [
     "UPROCK: Product Researcher & Designer",
@@ -321,9 +332,8 @@ const cvEn = {
   lang: "en",
   ui: { back: "Portfolio", download: "Download PDF", about: "Summary", experience: "Experience", artifacts: "Live projects", skills: "Skills", education: "Education", courses: "Courses", languages: "Languages" },
   name: "Anna Belova",
-  role: "Product Designer",
-  focus: "Design engineer · Research, design and code with AI agents",
-  location: "Saint Petersburg, Russia · open to remote, hybrid, travel and relocation",
+  role: "Product Designer\u00a0· Design Engineer",
+  focus: "Fintech, enterprise analytics, AI agents · Saint Petersburg, Russia",
   pdf: "assets/cv/anna-belova-cv-en.pdf",
   pdfName: "Anna_Belova_CV_EN.pdf",
   contacts: [
@@ -332,33 +342,38 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who researches, designs and ships working features with AI agents, with no hand-offs down a chain. I can verify what the agent built: an applied-maths background, automated tests and written rules for agents. 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers): payments, statements, authentication, navigation and data visualization.",
-    "Turns customer feedback and product data into backlog-ready decisions, then checks their impact with pre/post analysis. A systems-analysis background helps design product logic along with the interface.",
+    "6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I research, design and ship working features with AI agents, with no hand-offs down a chain, working in both Figma and code with Claude Code and Figma MCP. I can verify what the agent built: an applied-maths background, automated tests and written rules for agents.",
+  ],
+  proofs: [
+    "VoC dashboard: replaced 8+ disconnected reports with one view and built a working app with 1,600+ automated tests, now deployed inside the bank's environment",
+    "CX-Suggest: built a prototype of advice cards for product managers on top of the dashboard's calculations for the VOC 2027 strategy session; the session site was built with my manager in 2 days",
+    "Cardless cash withdrawal: went from brief to a clickable phone and ATM prototype in 2 working days with AI agents, covering 25 customer paths and 62 edge cases",
   ],
   experience: [
     {
       role: "Product Designer & Senior UX Analyst",
       company: "Alfa-Bank",
       period: "Jan 2026 — present",
-      about: "B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
+      about: "B2B banking ecosystem: 2M+ business customers, four digital channels. Worked with product managers, analysts and leadership: surveyed 19 product managers and ran 5 interviews",
       points: [
-        { title: "Voice of Customer dashboard", text: "Led discovery and UX/UI for a single dashboard replacing 8+ disconnected reports, bringing targets, root causes, incidents and customer comments into one view. Interviewed and surveyed 20+ stakeholders to define use cases and information architecture, and successfully defended the concept before C-level." },
-        { title: "From mockup to product", text: "Took the dashboard from mockup to a working app deployed inside the bank's environment, as a solo designer at ~30% capacity pairing with AI agents. Python handles the data, JavaScript (ES modules, custom SVG charts) the calculations and UI, pywebview + PyInstaller the desktop build. Resolved all 52 leadership review comments, covered the code with 1,600+ automated tests and handed it over to the team." },
-        { title: "Explainable numbers", text: "Exposed the methodology in the UI and designed a one-line key takeaway that names the reason behind each rise or drop. Today it is calculated statistically; connecting the bank's internal LLM is the next step." },
-        { title: "UX audit & prioritization", text: "Combined competitor analysis, 3,500+ feedback items and 170+ expert audit findings on the B2B mobile app into one backlog, then built a severity × reach × confidence model, narrowing 117 issues down to 18 priorities." },
-        { title: "Executive communication", text: "Turned VoC, product metrics and UX findings into briefs for CEO-1 escalations. The department head called a presentation I co-authored one of the best of their tenure." },
+        { title: null, text: "Designed a VoC dashboard that brings targets, root causes, incidents and customer comments into one view, replacing 8+ reports. Defended the concept before C-level." },
+        { title: null, text: "Built the dashboard into a working app solo at ~30% capacity with AI agents: Python, JavaScript with custom SVG charts, pywebview + PyInstaller. Resolved all 52 leadership comments, covered the code with 1,600+ automated tests and handed it over to the team; deployed inside the bank." },
+        { title: null, text: "Designed a one-line key takeaway naming the reason behind each rise or drop, and exposed the methodology in the UI. It is calculated statistically today; the bank's internal LLM is next." },
+        { title: null, text: "Built a CX-Suggest prototype on the dashboard's calculations: an advice card for product managers with the problem, its reach and the VOC loss. Its UI and calculations went into the email digest." },
+        { title: null, text: "Ran a UX audit of the B2B mobile app: combined 3,500+ feedback items and 170+ findings into one backlog and narrowed 117 issues to 18 with a severity × reach × confidence model." },
+        { title: null, text: "Prepared briefs for CEO-1 escalations. The department head called a presentation I co-authored one of the best of their tenure." },
       ],
     },
     {
       role: "Senior UX Analyst",
       company: "Alfa-Bank",
       period: "May 2022 — Dec 2025",
-      about: null,
+      about: "B2B customer experience analytics: call center, chat, business support and VoC for 100+ product teams",
       points: [
-        { title: "Feedback automation", text: "Refined a Python + LLM pipeline analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year. Handed it over to the team in August 2025." },
-        { title: "Legacy migration", text: "Identified 50+ fixes for the new SME and corporate internet bank and got them into product backlogs, helping customer satisfaction return to benchmark within 8 weeks." },
-        { title: "Shared prioritization", text: "Consolidated 300+ friction points from the call center, chat, business support and VoC into one framework for 100+ product teams." },
-        { title: "Data storytelling", text: "Linked releases to changes in customer satisfaction and presented the findings to C-level." },
+        { title: null, text: "Refined a Python + LLM pipeline analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year. Handed it over to the team in August 2025." },
+        { title: null, text: "Identified 50+ fixes for the new SME and corporate internet bank and got them into product backlogs, helping customer satisfaction return to benchmark within 8 weeks." },
+        { title: null, text: "Consolidated 300+ friction points from every support channel and VoC into one prioritization framework for 100+ product teams." },
+        { title: null, text: "Linked releases to changes in customer satisfaction and presented the findings to C-level." },
       ],
     },
     {
@@ -367,10 +382,10 @@ const cvEn = {
       period: "Apr 2021 — Dec 2023 · part-time",
       about: "Startup with patented hardware and software for macro- and micronutrient analysis",
       points: [
-        { title: "0 to 1", text: "Designed a mobile product from scratch, from information architecture and core flows to high-fidelity UI and prototypes." },
-        { title: "Iterative testing", text: "Ran 3 rounds of usability testing in Maze and shipped 20+ improvements, raising task completion by 40%." },
-        { title: "Design system", text: "Built and documented 50+ Figma components with design tokens, letting design and development run in parallel." },
-        { title: "Go-to-market", text: "Prepared the Canada market-entry plan (unit economics, TAM/SAM/SOM) that helped secure a partnership with the YEDI institute and ₽4M in funding." },
+        { title: null, text: "Designed a mobile product from scratch, from information architecture to high-fidelity UI and prototypes." },
+        { title: null, text: "Ran 3 rounds of usability testing in Maze and shipped 20+ improvements, raising task completion by 40%." },
+        { title: null, text: "Built a library of 50+ Figma components with design tokens, letting design and development run in parallel." },
+        { title: null, text: "Prepared the Canada market-entry plan (unit economics, TAM/SAM/SOM) that helped secure a partnership with the YEDI institute and ₽4M in funding." },
       ],
     },
     {
@@ -379,36 +394,36 @@ const cvEn = {
       period: "Aug 2021 — May 2022",
       about: "UX research and design agency: Philip Morris, M.Video, MegaFon, Yota, Kaspersky",
       points: [
-        { title: "Research", text: "Delivered 20+ studies, uncovering 100+ UX issues. Benchmarked 50+ B2B account flows of telecom operators, surfacing 10+ product opportunities, and updated the journey map for Philip Morris's 15M customers." },
-        { title: "Prototyping", text: "Built 20+ high-fidelity interactive prototypes in Figma with full states and edge cases." },
-        { title: "Mentoring", text: "Onboarded and mentored junior designers and researchers." },
+        { title: null, text: "Ran 20+ studies uncovering 100+ UX issues and updated the journey map for Philip Morris's 15M customers." },
+        { title: null, text: "Built 20+ interactive Figma prototypes with full states and edge cases." },
+        { title: null, text: "Trained junior designers and researchers." },
       ],
     },
     {
       role: "Product Designer, project-based",
       company: "ModumLab",
       period: "Mar 2022 — Apr 2022",
-      about: null,
+      about: "iOS learning platform",
       points: [
-        { title: null, text: "Redesigned an iOS learning platform, from user stories and journey maps to high-fidelity UI and prototypes ready for testing and handoff." },
+        { title: null, text: "Redesigned the platform's UI and flows, from user stories and journey maps to mockups and prototypes for testing and handoff." },
       ],
     },
     {
       role: "UX/UI Designer, freelance",
       company: "EvilUnion",
       period: "Oct 2020 — Aug 2021",
-      about: null,
+      about: "Client work in e-commerce, food delivery and education",
       points: [
-        { title: null, text: "Designed web and mobile experiences for e-commerce, food delivery and education products, building 30+ reusable Figma components and surfacing 40+ insights through usability testing." },
+        { title: null, text: "Designed web and mobile interfaces, built 30+ Figma components and surfaced 40+ insights through usability testing." },
       ],
     },
     {
       role: "Systems Analyst",
       company: "TaskData",
       period: "Oct 2019 — Apr 2021",
-      about: null,
+      about: "Government clients: RusHydro and Rosleskhoz",
       points: [
-        { title: null, text: "Translated business needs of RusHydro and Rosleskhoz into user stories, use cases, UML/BPMN models and specs for developers, and designed UI for selected tasks." },
+        { title: null, text: "Translated business needs into user stories, use cases, UML/BPMN models and specs for developers, and designed UI for selected tasks." },
       ],
     },
   ],
@@ -418,15 +433,16 @@ const cvEn = {
     { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
   ],
   skills: [
-    { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, high-fidelity UI, iOS HIG, Material Design, design systems & tokens, design reviews, developer handoff" },
-    { group: "Research", items: "Usability testing, customer interviews, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing (p-value, sample size), confidence intervals, paired and independent-sample tests, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
-    { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, AI prototyping, LLM classification & summaries, prompting" },
-    { group: "Tools", items: "Figma (Auto Layout, Variants, Variables, prototyping), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
+    { group: "Research", items: "Interviews, surveys, usability testing, customer development, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
+    { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, iOS HIG, Material Design, design systems & tokens, Figma (Auto Layout, Variants, Variables)" },
+    { group: "Analytics & statistics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, confidence intervals, paired and independent-sample tests, VoC, NPS, CES, Python, R" },
+    { group: "Design in code", items: "JavaScript (ES modules, custom SVG charts), Python, pywebview + PyInstaller, automated tests" },
+    { group: "AI workflow", items: "Claude Code, Figma MCP, custom Claude skills encoding UX, UI and UX writing rules, written rules for agents, LLM classification & summaries" },
   ],
+  keywords: "Keywords: Product Designer, Design Engineer, AI-native, Fintech, Data-dense UI, Dashboards, UX Research",
   education: [
-    { title: "ITMO University, Master's degree", text: "Multimedia Technologies, Design & Usability · Human-Computer Systems Design", period: "2020 — 2022" },
-    { title: "Saint Petersburg State University, Bachelor's degree", text: "Applied Mathematics and Computer Science", period: "2016 — 2020" },
+    { title: "ITMO University, Master's degree", text: "Human-Computer Systems Design (HCI): the base for my research and usability testing", period: "2020 — 2022" },
+    { title: "Saint Petersburg State University, Bachelor's degree", text: "Applied Mathematics and Computer Science: the base for calculation methodology and checking statistics", period: "2016 — 2020" },
   ],
   courses: [
     "UPROCK: Product Researcher & Designer",
