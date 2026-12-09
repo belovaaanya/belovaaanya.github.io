@@ -248,7 +248,7 @@ const cvRu = {
         { title: null, text: "Доработала анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней, экономия 2M+ ₽ в год. В августе 2025 передала команде." },
         { title: null, text: "Выявила 50+ доработок нового интернет-банка для МСБ и корпоративных клиентов и довела их до бэклогов команд: VoC вернулся к прежним значениям за 8 недель." },
         { title: null, text: "Свела 300+ проблем из всех каналов поддержки и VoC в общий фреймворк приоритизации для 100+ продуктовых команд." },
-        { title: null, text: "Связала релизы с динамикой удовлетворённости клиентов и защитила выводы перед C-level." },
+        { title: null, text: "Связала релизы с динамикой удовлетворённости клиентов и подготовила выводы и материалы для C-level." },
       ],
     },
     {
@@ -369,7 +369,7 @@ const cvEn = {
         { title: null, text: "Refined a Python + LLM pipeline analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year. Handed it over to the team in August 2025." },
         { title: null, text: "Identified 50+ fixes for the new SME and corporate internet bank and got them into product backlogs, helping customer satisfaction return to benchmark within 8 weeks." },
         { title: null, text: "Consolidated 300+ friction points from every support channel and VoC into one prioritization framework for 100+ product teams." },
-        { title: null, text: "Linked releases to changes in customer satisfaction and presented the findings to C-level." },
+        { title: null, text: "Linked releases to changes in customer satisfaction and prepared the findings and briefing materials for C-level." },
       ],
     },
     {
