@@ -50,8 +50,10 @@ CV's language), and in English the CV button points to `cv.html?lang=en`.
 
 **CV page.** The «Смотреть CV» header button links to `cv.html`, rendered by `js/cv.js` from the
 `cv` object in `data.js` — `cv.ru` and `cv.en`, switched by `?lang=en` (styles in `css/cv.css`, incl.
-`@media print`). Write each language natively (RU: perfective feminine verb of the result, metric at
-the end; EN: past-tense action verb, effect via "…, raising/reducing …"), never a 1:1 translation.
+`@media print`). Structure: role / focus (domains · city) / contacts, summary + `proofs`, one `about`
+context line per job, skills groups + `keywords`, education with what it is the base for. Points:
+past-tense verb + object + detail + status at the end; «запустила» only where she launched it herself.
+Write each language natively (RU: perfective feminine verb; EN: past-tense action verb), never 1:1.
 «Скачать PDF» downloads the **static** `assets/cv/anna-belova-cv-{ru,en}.pdf` — whenever `cv` or the
 print styles change, regenerate both
 with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit

@@ -63,12 +63,15 @@ name.append(" ", el("span", "cv-head__role", cv.role));
 who.append(name, el("p", "cv-head__focus", cv.focus));
 const contacts = el("p", "cv-head__contacts");
 cv.contacts.forEach((c) => contacts.append(makeLink(c, "text-link")));
-who.append(contacts, el("p", "cv-head__loc", cv.location));
+who.append(contacts);
 head.append(who, photo);
 
 /* summary */
 const summary = el("div", "cv-summary");
 cv.summary.forEach((t) => summary.append(el("p", null, t)));
+const proofs = el("ul", "cv-proofs");
+cv.proofs.forEach((t) => proofs.append(el("li", null, t)));
+summary.append(proofs);
 
 /* experience */
 const jobs = cv.experience.map((j) => {
@@ -90,17 +93,10 @@ const jobs = cv.experience.map((j) => {
   return a;
 });
 
-/* artifacts */
-const arts = el("ul", "cv-list");
-cv.artifacts.forEach((x) => {
-  const li = el("li");
-  li.append(makeLink(x, "text-link"), document.createTextNode(" — " + nbsp(x.text)));
-  arts.append(li);
-});
-
 /* skills */
 const skills = el("dl", "cv-skills");
 cv.skills.forEach((s) => skills.append(el("dt", null, s.group), el("dd", null, s.items)));
+const keywords = el("p", "cv-keywords", cv.keywords);
 
 /* education + courses + languages */
 const edu = el("div", "cv-edu");
@@ -119,8 +115,7 @@ root.append(
   head,
   section(t.about, summary),
   section(t.experience, ...jobs),
-  section(t.artifacts, arts),
-  section(t.skills, skills),
+  section(t.skills, skills, keywords),
   section(t.education, edu),
   section(t.courses, courses),
   section(t.languages, el("p", "cv-plain", cv.languages)),
