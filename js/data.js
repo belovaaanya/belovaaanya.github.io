@@ -222,7 +222,6 @@ const cvRu = {
   proofs: [
     "VoC-дашборд: заменила 8+ разрозненных отчётов одним окном и собрала рабочее приложение с 1 600+ автотестами, его разворачивают в контуре банка",
     "CX-Suggest: на расчётах дашборда собрала прототип карточек-советов продакту к страт-сессии VOC 2027, сайт сессии сделали с руководителем за 2 дня",
-    "Снятие наличных по QR: за 2 рабочих дня с ИИ-агентами прошла от брифа до кликабельного прототипа телефона и банкомата, 25 путей клиента и 62 крайних случая",
   ],
   experience: [
     {
@@ -343,7 +342,6 @@ const cvEn = {
   proofs: [
     "VoC dashboard: replaced 8+ disconnected reports with one view and built a working app with 1,600+ automated tests, now deployed inside the bank's environment",
     "CX-Suggest: built a prototype of advice cards for product managers on top of the dashboard's calculations for the VOC 2027 strategy session; the session site was built with my manager in 2 days",
-    "Cardless cash withdrawal: went from brief to a clickable phone and ATM prototype in 2 working days with AI agents, covering 25 customer paths and 62 edge cases",
   ],
   experience: [
     {
