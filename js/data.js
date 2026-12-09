@@ -225,7 +225,7 @@ const cvRu = {
   ],
   experience: [
     {
-      role: "Product Designer & Senior UX Analyst",
+      role: "Product Designer & UX Analyst",
       company: "Альфа-Банк",
       period: "янв 2026 — сейчас",
       about: "B2B-экосистема банка: 2M+ бизнес-клиентов, четыре цифровых канала. Работала с продактами, аналитиками и руководителями: опросила 19 продактов, провела 5 интервью",
@@ -239,7 +239,7 @@ const cvRu = {
       ],
     },
     {
-      role: "Senior UX Analyst",
+      role: "UX Analyst",
       company: "Альфа-Банк",
       period: "май 2022 — дек 2025",
       about: "Аналитика клиентского опыта B2B: VoC для 100+ продуктовых команд",
@@ -346,7 +346,7 @@ const cvEn = {
   ],
   experience: [
     {
-      role: "Product Designer & Senior UX Analyst",
+      role: "Product Designer & UX Analyst",
       company: "Alfa-Bank",
       period: "Jan 2026 — present",
       about: "B2B banking ecosystem: 2M+ business customers, four digital channels. Worked with product managers, analysts and leadership: surveyed 19 product managers and ran 5 interviews",
@@ -360,7 +360,7 @@ const cvEn = {
       ],
     },
     {
-      role: "Senior UX Analyst",
+      role: "UX Analyst",
       company: "Alfa-Bank",
       period: "May 2022 — Dec 2025",
       about: "B2B customer experience analytics: VoC for 100+ product teams",
