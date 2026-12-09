@@ -243,7 +243,7 @@ const cvRu = {
       role: "Senior UX Analyst",
       company: "Альфа-Банк",
       period: "май 2022 — дек 2025",
-      about: "Аналитика клиентского опыта B2B: колл-центр, чат, бизнес-поддержка и VoC для 100+ продуктовых команд",
+      about: "Аналитика клиентского опыта B2B: VoC для 100+ продуктовых команд",
       points: [
         { title: null, text: "Доработала анализ 5 000+ обращений в месяц на Python и LLM, ввела метрики качества разметки и сократила обработку с 14 до 2 дней, экономия 2M+ ₽ в год. В августе 2025 передала команде." },
         { title: null, text: "Выявила 50+ доработок нового интернет-банка для МСБ и корпоративных клиентов и довела их до бэклогов команд: VoC вернулся к прежним значениям за 8 недель." },
@@ -364,7 +364,7 @@ const cvEn = {
       role: "Senior UX Analyst",
       company: "Alfa-Bank",
       period: "May 2022 — Dec 2025",
-      about: "B2B customer experience analytics: call center, chat, business support and VoC for 100+ product teams",
+      about: "B2B customer experience analytics: VoC for 100+ product teams",
       points: [
         { title: null, text: "Refined a Python + LLM pipeline analyzing 5,000+ customer tickets a month and set up labeling quality metrics, cutting processing time from 14 to 2 days and saving ₽2M+ a year. Handed it over to the team in August 2025." },
         { title: null, text: "Identified 50+ fixes for the new SME and corporate internet bank and got them into product backlogs, helping customer satisfaction return to benchmark within 8 weeks." },
