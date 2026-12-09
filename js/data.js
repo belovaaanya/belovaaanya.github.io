@@ -310,7 +310,7 @@ const cvRu = {
   skills: [
     { group: "Исследование", items: "Интервью, опросы, юзабилити-тесты, CustDev, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
     { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, iOS HIG, Material Design" },
-    { group: "Дизайн-системы", items: "Библиотека 50+ компонентов Figma с токенами с нуля (IonTrack), 50 компонентов в кейсе QR, 30+ компонентов (EvilUnion); Auto Layout, Variants, Variables" },
+    { group: "Дизайн-системы", items: "Библиотека 50+ компонентов Figma с токенами с нуля (IonTrack), 50 компонентов в кейсе QR, 30+ компонентов (EvilUnion), работа с дизайн-системой в CrowdTesting; Auto Layout, Variants, Variables" },
     { group: "Аналитика и статистика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, доверительные интервалы, критерии для связанных и независимых выборок, VoC, NPS, CES, Python, R" },
     { group: "Дизайн в коде", items: "JS (ES-модули, свои SVG-графики), Python, pywebview + PyInstaller, автотесты" },
     { group: "ИИ-процесс", items: "Claude Code, Figma MCP, собственные скиллы для Claude с правилами UX/UI и редактуры, правила для агентов, LLM-классификация и саммари" },
@@ -436,7 +436,7 @@ const cvEn = {
   skills: [
     { group: "Research", items: "Interviews, surveys, usability testing, customer development, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
     { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, iOS HIG, Material Design" },
-    { group: "Design systems", items: "A 50+ component Figma library with tokens built from scratch (IonTrack), 50 components in the cash QR case, 30+ components (EvilUnion); Auto Layout, Variants, Variables" },
+    { group: "Design systems", items: "A 50+ component Figma library with tokens built from scratch (IonTrack), 50 components in the cash QR case, 30+ components (EvilUnion), design-system work at CrowdTesting; Auto Layout, Variants, Variables" },
     { group: "Analytics & statistics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, confidence intervals, paired and independent-sample tests, VoC, NPS, CES, Python, R" },
     { group: "Design in code", items: "JavaScript (ES modules, custom SVG charts), Python, pywebview + PyInstaller, automated tests" },
     { group: "AI workflow", items: "Claude Code, Figma MCP, custom Claude skills encoding UX, UI and UX writing rules, written rules for agents, LLM classification & summaries" },
