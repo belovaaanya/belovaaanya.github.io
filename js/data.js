@@ -257,9 +257,9 @@ const cvRu = {
       period: "апр 2021 — дек 2023 · частичная занятость",
       about: "Стартап с собственными патентами: железо и софт для анализа макро- и микроэлементов",
       points: [
+        { title: null, text: "Собрала с нуля дизайн-систему: 50+ компонентов Figma с токенами; дизайн и разработка шли параллельно." },
         { title: null, text: "Спроектировала мобильное приложение с нуля: от информационной архитектуры до high-fidelity интерфейсов и прототипов." },
         { title: null, text: "Провела 3 раунда юзабилити-тестов в Maze и внедрила 20+ улучшений: доля успешно пройденных сценариев выросла на 40%." },
-        { title: null, text: "Собрала библиотеку из 50+ компонентов Figma с токенами, чтобы дизайн и разработка шли параллельно." },
         { title: null, text: "Подготовила бизнес-план выхода в Канаду (unit-экономика, TAM/SAM/SOM), с которым стартап получил партнёрство с институтом YEDI и 4M ₽ инвестиций." },
       ],
     },
@@ -309,7 +309,8 @@ const cvRu = {
   ],
   skills: [
     { group: "Исследование", items: "Интервью, опросы, юзабилити-тесты, CustDev, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, iOS HIG, Material Design, дизайн-системы и токены, Figma (Auto Layout, Variants, Variables)" },
+    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, iOS HIG, Material Design" },
+    { group: "Дизайн-системы", items: "Библиотека 50+ компонентов Figma с токенами с нуля (IonTrack), 50 компонентов в кейсе QR, 30+ компонентов (EvilUnion); Auto Layout, Variants, Variables" },
     { group: "Аналитика и статистика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, доверительные интервалы, критерии для связанных и независимых выборок, VoC, NPS, CES, Python, R" },
     { group: "Дизайн в коде", items: "JS (ES-модули, свои SVG-графики), Python, pywebview + PyInstaller, автотесты" },
     { group: "ИИ-процесс", items: "Claude Code, Figma MCP, собственные скиллы для Claude с правилами UX/UI и редактуры, правила для агентов, LLM-классификация и саммари" },
@@ -382,9 +383,9 @@ const cvEn = {
       period: "Apr 2021 — Dec 2023 · part-time",
       about: "Startup with patented hardware and software for macro- and micronutrient analysis",
       points: [
+        { title: null, text: "Built a design system from scratch: 50+ Figma components with design tokens, so design and development ran in parallel." },
         { title: null, text: "Designed a mobile product from scratch, from information architecture to high-fidelity UI and prototypes." },
         { title: null, text: "Ran 3 rounds of usability testing in Maze and shipped 20+ improvements, raising task completion by 40%." },
-        { title: null, text: "Built a library of 50+ Figma components with design tokens, letting design and development run in parallel." },
         { title: null, text: "Prepared the Canada market-entry plan (unit economics, TAM/SAM/SOM) that helped secure a partnership with the YEDI institute and ₽4M in funding." },
       ],
     },
@@ -434,7 +435,8 @@ const cvEn = {
   ],
   skills: [
     { group: "Research", items: "Interviews, surveys, usability testing, customer development, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, iOS HIG, Material Design, design systems & tokens, Figma (Auto Layout, Variants, Variables)" },
+    { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, iOS HIG, Material Design" },
+    { group: "Design systems", items: "A 50+ component Figma library with tokens built from scratch (IonTrack), 50 components in the cash QR case, 30+ components (EvilUnion); Auto Layout, Variants, Variables" },
     { group: "Analytics & statistics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, confidence intervals, paired and independent-sample tests, VoC, NPS, CES, Python, R" },
     { group: "Design in code", items: "JavaScript (ES modules, custom SVG charts), Python, pywebview + PyInstaller, automated tests" },
     { group: "AI workflow", items: "Claude Code, Figma MCP, custom Claude skills encoding UX, UI and UX writing rules, written rules for agents, LLM classification & summaries" },
