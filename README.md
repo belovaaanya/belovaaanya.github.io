@@ -69,7 +69,7 @@ The header **«Смотреть CV»** button opens **`cv.html`** — a web vers
 `js/cv.js` from the **`cv`** object in `js/data.js`, which has two languages, `cv.ru` and `cv.en`
 (each: `ui` labels, a three-line header — `role`, `focus` (domains · city), contacts — then
 `summary`, `proofs` (best results, one line each), `experience[]` with an `about` context line
-and `{ title, text }` points, `artifacts`, `skills` groups plus an ATS `keywords` line,
+and `{ title, text }` points, `skills` groups plus an ATS `keywords` line,
 `education` (with what each degree is the base for), `courses`, `languages`). The **RU / EN** switch opens `cv.html` /
 `cv.html?lang=en`; write each language natively, not as a literal translation. **«Скачать PDF»**
 downloads that language's static file, `assets/cv/anna-belova-cv-ru.pdf` or `-en.pdf` — the same

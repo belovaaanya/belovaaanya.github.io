@@ -205,7 +205,7 @@ export const en = {
 
 const cvRu = {
   lang: "ru",
-  ui: { back: "Портфолио", download: "Скачать PDF", about: "О себе", experience: "Опыт", artifacts: "Проекты онлайн", skills: "Навыки", education: "Образование", courses: "Курсы", languages: "Языки" },
+  ui: { back: "Портфолио", download: "Скачать PDF", about: "О себе", experience: "Опыт", skills: "Навыки", education: "Образование", courses: "Курсы", languages: "Языки" },
   name: "Анна Белова",
   role: "Продуктовый дизайнер\u00a0· design engineer",
   focus: "Финтех, enterprise-аналитика, ИИ-агенты · Санкт-Петербург",
@@ -302,11 +302,6 @@ const cvRu = {
       ],
     },
   ],
-  artifacts: [
-    { label: "VoC-дашборд", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "живое демо на синтетических данных" },
-    { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "путь дашборда от макета до продукта: решения, метрики, архитектура" },
-    { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
-  ],
   skills: [
     { group: "Исследование", items: "Интервью, опросы, юзабилити-тесты, CustDev, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
     { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, iOS HIG, Material Design" },
@@ -331,7 +326,7 @@ const cvRu = {
 
 const cvEn = {
   lang: "en",
-  ui: { back: "Portfolio", download: "Download PDF", about: "Summary", experience: "Experience", artifacts: "Live projects", skills: "Skills", education: "Education", courses: "Courses", languages: "Languages" },
+  ui: { back: "Portfolio", download: "Download PDF", about: "Summary", experience: "Experience", skills: "Skills", education: "Education", courses: "Courses", languages: "Languages" },
   name: "Anna Belova",
   role: "Product Designer\u00a0· Design Engineer",
   focus: "Fintech, enterprise analytics, AI agents · Saint Petersburg, Russia",
@@ -427,11 +422,6 @@ const cvEn = {
         { title: null, text: "Translated business needs into user stories, use cases, UML/BPMN models and specs for developers, and designed UI for selected tasks." },
       ],
     },
-  ],
-  artifacts: [
-    { label: "VoC dashboard", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "live demo on synthetic data (in Russian)" },
-    { label: "Project journal", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "how the dashboard went from mockup to product: decisions, metrics, architecture (in Russian)" },
-    { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
   ],
   skills: [
     { group: "Research", items: "Interviews, surveys, usability testing, customer development, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },

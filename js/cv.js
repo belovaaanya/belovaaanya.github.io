@@ -93,14 +93,6 @@ const jobs = cv.experience.map((j) => {
   return a;
 });
 
-/* artifacts */
-const arts = el("ul", "cv-list");
-cv.artifacts.forEach((x) => {
-  const li = el("li");
-  li.append(makeLink(x, "text-link"), document.createTextNode(" — " + nbsp(x.text)));
-  arts.append(li);
-});
-
 /* skills */
 const skills = el("dl", "cv-skills");
 cv.skills.forEach((s) => skills.append(el("dt", null, s.group), el("dd", null, s.items)));
@@ -123,7 +115,6 @@ root.append(
   head,
   section(t.about, summary),
   section(t.experience, ...jobs),
-  section(t.artifacts, arts),
   section(t.skills, skills, keywords),
   section(t.education, edu),
   section(t.courses, courses),
