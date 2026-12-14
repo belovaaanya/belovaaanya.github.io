@@ -224,7 +224,7 @@ const cvRu = {
         { title: "Дизайн-система, около 40 компонентов", text: "Задала токены и правила, продумала загрузку, пустые экраны, ошибки и случаи, когда данных мало для вывода." },
         { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы для редизайна." },
         { title: "Приоритизация", text: "Собрала 117 проблем мобильного приложения из аудита коллеги, обращений и анализа конкурентов и сузила до 18 по модели: критичность, частота, число источников, решения конкурентов." },
-        { title: "Новая методика расчёта VoC", text: "Вместе со своими руководителями подготовила аналитику и слайды, с которыми глава департамента согласовал методику на уровне CEO-1." },
+        { title: "Защита методики VoC на уровне CEO-1", text: "Подготовила аналитику и слайды вместе со своими руководителями, выступал глава департамента. Новую методику расчёта согласовали для всего департамента." },
       ],
     },
     {
@@ -299,11 +299,11 @@ const cvRu = {
     { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
   ],
   skills: [
-    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, визуализация данных, дизайн-системы и токены, iOS HIG, Material Design, handoff" },
+    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, интерактивные прототипы, high-fidelity UI, визуализация данных, дизайн-системы и токены, iOS HIG, Material Design, дизайн-ревью, handoff" },
     { group: "Исследования", items: "Юзабилити-тесты, CustDev, интервью, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Аналитика", items: "Причины изменения метрик, сегментация, сравнение до и после, A/B-тесты, VoC, NPS, CES" },
-    { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, LLM-классификация" },
-    { group: "Инструменты", items: "Figma, FigJam, Maze, Python, R, Jira, Confluence, UML / BPMN" },
+    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, статистическая значимость, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, ИИ-прототипы, LLM-классификация, промптинг" },
+    { group: "Инструменты", items: "Figma (Auto Layout, Variants, Variables, прототипы), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
   education: [
     { title: "Университет ИТМО, магистратура", text: "Мультимедиа-технологии, дизайн и юзабилити · Дизайн человеко-компьютерных систем", period: "2020 – 2022" },
@@ -350,7 +350,7 @@ const cvEn = {
         { title: "Design system of about 40 components", text: "Set the tokens and guidelines and covered loading, empty and error states and cases with too little data to draw a conclusion." },
         { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems to solve in the redesign." },
         { title: "Prioritization", text: "Collected 117 mobile app problems from a colleague's audit, customer feedback and competitor analysis and narrowed them to 18 using severity, frequency, number of sources and competitor solutions." },
-        { title: "New VoC calculation method", text: "Together with my managers, prepared the analytics and slides the department head used to get the method approved one level below the CEO." },
+        { title: "VoC method approved at CEO-1 level", text: "Prepared the analytics and slides together with my managers; the department head presented them one level below the CEO. The new calculation method was approved for the whole department." },
       ],
     },
     {
@@ -425,11 +425,11 @@ const cvEn = {
     { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
   ],
   skills: [
-    { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, data visualization, design systems & tokens, iOS HIG, Material Design, developer handoff" },
+    { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, interactive prototypes, high-fidelity UI, data visualization, design systems & tokens, iOS HIG, Material Design, design reviews, developer handoff" },
     { group: "Research", items: "Usability testing, customer interviews, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, VoC, NPS, CES" },
-    { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, LLM classification" },
-    { group: "Tools", items: "Figma, FigJam, Maze, Python, R, Jira, Confluence, UML / BPMN" },
+    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, statistical significance, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, AI prototyping, LLM classification, prompt engineering" },
+    { group: "Tools", items: "Figma (Auto Layout, Variants, Variables, prototyping), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
   education: [
     { title: "ITMO University, Master's degree", text: "Multimedia Technologies, Design & Usability · Human-Computer Systems Design", period: "2020 – 2022" },
