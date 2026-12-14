@@ -215,7 +215,7 @@ const cvRu = {
       role: "Продуктовый дизайнер",
       company: "Альфа-Банк",
       period: "янв 2026 – сейчас",
-      about: "Плавно перешла из UX-аналитики, с июля в должности старшего продуктового дизайнера. B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ сценариев, четыре цифровых канала",
+      about: "Плавно перешла из UX-аналитики. B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ сценариев, четыре цифровых канала",
       points: [
         { title: "VoC-дашборд end-to-end", text: "Опросила 19 продактов, провела 5 интервью, спроектировала интерфейс и собрала рабочий инструмент на JavaScript и Python с ИИ-агентами. От первых реальных данных до релиза прошло 7 недель." },
         { title: "Ответ за день вместо недели", text: "Объединила 8+ отчётов в одном окне: продакт сам находит, почему упал VoC, и читает отзывы клиентов. Дашборд рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого инструмента." },
@@ -341,7 +341,7 @@ const cvEn = {
       role: "Product Designer",
       company: "Alfa-Bank",
       period: "Jan 2026 – present",
-      about: "Moved gradually from UX analytics, Senior Product Designer by title since July. B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
+      about: "Moved gradually from UX analytics. B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
       points: [
         { title: "Voice of Customer dashboard, end to end", text: "Surveyed 19 product managers, ran 5 interviews, designed the interface and built the working tool in JavaScript and Python with AI agents. Released it 7 weeks after the first real data." },
         { title: "Answers in a day instead of a week", text: "Brought 8+ reports into one view where product managers can see for themselves why VoC dropped and read customer comments. Intended for 40+ teams; after release, product managers called it more convenient than the previous tool." },
