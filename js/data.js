@@ -217,13 +217,13 @@ const cvRu = {
       period: "янв 2026 – сейчас",
       about: "Плавно перешла из UX-аналитики: передала задачи и инструменты, ввела в работу новых коллег и до сих пор им помогаю",
       points: [
-        { title: "VoC-дашборд (голос клиента) end-to-end", text: "Провела CustDev: опрос 19 продактов, 5 интервью и ещё около 30 встреч с продактами, аналитиками, дизайнерами, бизнес-партнёрами и руководителями. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От первых реальных данных до релиза прошло 7 недель." },
+        { title: "VoC-дашборд (голос клиента) end-to-end", text: "Провела CustDev: опрос 19 продактов, 5 интервью и около 30 встреч с продактами, аналитиками, дизайнерами, бизнес-партнёрами и руководителями. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От реальных данных до релиза 7 недель." },
         { title: "Итерации по обратной связи", text: "Договорилась с руководителем о первой версии: главная и страницы по ролям. Регулярно показывала продактам ранние версии и дорабатывала дашборд до релиза." },
         { title: "Ответ за день вместо недели", text: "Объединила 8+ отчётов в одном окне. Руководитель сразу видит метрики, динамику и ключевые факторы, продакт доходит до причин и отзывов по своему продукту. Дашборд рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого инструмента." },
         { title: "Календарь событий", text: "Вместе с техническими командами связала VoC с релизами, раскатками и доступностью сервисов. Так проще понять, что повлияло на метрику: сам продукт или внешние факторы." },
         { title: "Поиск аномалий в метриках", text: "Описала алгоритмы расчёта и критерии просадок по скользящему среднему и стандартному отклонению. Показала методику в интерфейсе, чтобы цифрам доверяли." },
         { title: "Дизайн-система, около 40 компонентов", text: "Задала токены и правила, продумала загрузку, пустые экраны, ошибки и случаи, когда данных мало для вывода." },
-        { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы для редизайна." },
+        { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы." },
         { title: "Приоритизация", text: "Собрала 117 проблем мобильного приложения из аудита коллеги, обращений и анализа конкурентов и сузила до 18 по модели: критичность, частота, число источников, решения конкурентов." },
         { title: "Защита методики VoC на уровне CEO-1", text: "Подготовила аналитику и слайды вместе со своими руководителями, выступал глава департамента. Новую методику расчёта согласовали для всего департамента." },
       ],
@@ -235,11 +235,12 @@ const cvRu = {
       about: null,
       points: [
         { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
+        { title: "Анализ поэтапных раскаток", text: "На каждом этапе сравнила метрики и отзывы пользователей с новой версией и без неё. По этим данным команда решала, раскатывать дальше или откатить." },
         { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде." },
-        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала исправления." },
+        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений в 10+ областях мобильного приложения и инициировала исправления." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
         { title: "Data storytelling для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: показала, что изменилось, почему и насколько это важно. Вместе с руководителем определила поручения другим отделам." },
-        { title: "Обмен опытом", text: "Провела митапы по инструментам аналитики, подготовила структуру и материалы встреч «CX Здоровье» для руководителей." },
+        { title: "Обмен опытом", text: "Провела митапы по аналитике, подготовила структуру и материалы встреч «CX Здоровье»." },
       ],
     },
     {
@@ -302,7 +303,7 @@ const cvRu = {
   skills: [
     { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, интерактивные прототипы, high-fidelity UI, визуализация данных, дизайн-системы, токены, документация компонентов, iOS HIG, Material Design, дизайн-ревью, передача макетов в разработку (handoff)" },
     { group: "Исследования", items: "Юзабилити-тесты, CustDev, интервью, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, статистическая значимость, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, поэтапные раскатки и сравнение групп (подход A/B-тестов), статистическая значимость, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
     { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, ИИ-прототипы, LLM-классификация, промптинг" },
     { group: "Инструменты", items: "Figma (Auto Layout, компоненты, Variants, Variables, библиотеки, прототипы), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
@@ -334,7 +335,7 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer working where interests meet: the business needs to sell, teams need to fit their plans and constraints, and customers need to get things done quickly. Takes a problem from interviews to a working product and builds the code with AI agents.",
+    "Product designer working where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. Takes a problem from interviews to a working product and builds the code with AI agents.",
     "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
   ],
   experience: [
@@ -350,7 +351,7 @@ const cvEn = {
         { title: "Event calendar", text: "Worked with technical teams to link VoC with releases, rollouts and service availability, making it easier to tell the product's own effect from external factors." },
         { title: "Anomaly detection in metrics", text: "Defined the calculation algorithms and the criteria for drops, based on a moving average and standard deviation. Showed the method in the interface so people could trust the numbers." },
         { title: "Design system of about 40 components", text: "Set the tokens and guidelines and covered loading, empty and error states and cases with too little data to draw a conclusion." },
-        { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems to solve in the redesign." },
+        { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems." },
         { title: "Prioritization", text: "Collected 117 mobile app problems from a colleague's audit, customer feedback and competitor analysis and narrowed them to 18 using severity, frequency, number of sources and competitor solutions." },
         { title: "VoC method approved at CEO-1 level", text: "Prepared the analytics and slides together with my managers; the department head presented them one level below the CEO. The new calculation method was approved for the whole department." },
       ],
@@ -362,11 +363,12 @@ const cvEn = {
       about: null,
       points: [
         { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
+        { title: "Staged rollout analysis", text: "At each stage, compared metrics and feedback from users with and without the new version. The team used this data to decide whether to continue or roll back." },
         { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team." },
         { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
         { title: "Data storytelling for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: showed what had changed, why and how much it mattered. Defined requests to other departments together with my manager." },
-        { title: "Knowledge sharing", text: "Ran meetups on analytics tools and prepared the structure and materials of CX Health sessions for executives." },
+        { title: "Knowledge sharing", text: "Ran meetups on analytics tools and prepared the structure and materials of CX Health sessions." },
       ],
     },
     {
@@ -429,7 +431,7 @@ const cvEn = {
   skills: [
     { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, interactive prototypes, high-fidelity UI, data visualization, design systems, tokens, component documentation, iOS HIG, Material Design, design reviews, developer handoff" },
     { group: "Research", items: "Usability testing, customer interviews, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, statistical significance, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, staged rollouts and group comparison (A/B testing approach), statistical significance, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
     { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, AI prototyping, LLM classification, prompt engineering" },
     { group: "Tools", items: "Figma (Auto Layout, components, Variants, Variables, libraries, prototyping), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
