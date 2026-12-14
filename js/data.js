@@ -207,8 +207,8 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду задачу от интервью и данных до макета и работающего интерфейса, код собираю с ИИ-агентами. Больше 5 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов).",
-    "Сильнее всего там, где много данных, ролей и ограничений. Матмех и опыт в системном и бизнес-анализе помогают проектировать логику продукта вместе с экранами.",
+    "Превращаю сложные данные, правила и ограничения в понятные интерфейсы и сама довожу их до работающего продукта: от интервью до кода с ИИ-агентами.",
+    "Больше 5 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ.",
   ],
   experience: [
     {
@@ -217,12 +217,13 @@ const cvRu = {
       period: "март 2026 – сейчас",
       about: "Плавно перешла из UX-аналитики, с июля в должности старшего продуктового дизайнера. B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ сценариев, четыре цифровых канала",
       points: [
-        { title: "VoC-дашборд", text: "Собрала метрики, причины и отзывы в одном окне вместо 8+ отчётов и сократила путь к ответу, почему упал VoC, с недели до одного дня. Дашборд рассчитан на 40+ продуктовых команд." },
-        { title: "Исследование", text: "Выявила четыре главные проблемы продактов в опросе 19 человек и 5 интервью и превратила их в сценарии и структуру дашборда." },
+        { title: "VoC-дашборд", text: "Собрала метрики, причины и отзывы в одном окне вместо 8+ отчётов и сократила путь к ответу, почему упал VoC, с недели до одного дня. Дашборд рассчитан на 40+ продуктовых команд, продакты после релиза назвали его удобнее прошлого инструмента." },
+        { title: "Исследование", text: "Опросила 19 продактов, провела 5 интервью, свела ответы к четырём главным проблемам и построила на них сценарии и структуру дашборда." },
         { title: "Путь до причины", text: "Выстроила спуск от просадки метрики к проблеме, цитатам клиентов и релизу. Раскрыла методику расчёта в интерфейсе, чтобы цифрам доверяли." },
         { title: "От макета до продукта", text: "Довела дашборд до запуска в контуре банка: от первых реальных данных до релиза прошло 7 недель. Закрыла все 52 замечания руководителей. Интерфейс на JavaScript и обработку данных на Python собрала с ИИ-агентами." },
         { title: "Приоритизация", text: "Сузила 117 проблем мобильного приложения до 18 приоритетных. Построила модель по критичности, частоте, числу источников и решениям конкурентов, свела в неё находки аудита коллеги, обращения и свой анализ конкурентов." },
         { title: "Эскалация уровня CEO-1", text: "Подготовила материалы, с которыми руководитель департамента согласовал новую методику расчёта VoC для всего департамента. Собрала аналитику, выстроила структуру и оформила слайды совместно с руководителями." },
+        { title: "Рабочие группы", text: "Искала решения проблем клиентов вместе с продактами, бизнес-партнёрами, экспертами малого и среднего бизнеса и руководителями." },
       ],
     },
     {
@@ -236,6 +237,7 @@ const cvRu = {
         { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала их исправление." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
         { title: "Материалы для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: собрала аналитику, нашла инсайты и выстроила историю. Вместе с руководителем определила поручения другим отделам и запрос ресурсов." },
+        { title: "Митапы", text: "Провела для коллег встречи по инструментам аналитики." },
       ],
     },
     {
@@ -331,8 +333,8 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a problem from interviews and data to a working interface and builds the code with AI agents. 5+ years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers).",
-    "Strongest in products with many roles, constraints and numbers. A degree in applied mathematics and experience in systems and business analysis help design product logic along with the screens.",
+    "Product designer who turns complex data, rules and constraints into clear interfaces and takes them all the way to a working product, from interviews to code built with AI agents.",
+    "5+ years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
   ],
   experience: [
     {
@@ -341,12 +343,13 @@ const cvEn = {
       period: "Mar 2026 – present",
       about: "Moved gradually from UX analytics, Senior Product Designer by title since July. B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
       points: [
-        { title: "Voice of Customer dashboard", text: "Brought metrics, causes and customer comments into one view instead of 8+ reports, cutting the wait for an answer on why VoC dropped from a week to one day. Intended for 40+ product teams." },
-        { title: "Research", text: "Identified the four main problems of product managers through a survey of 19 people and 5 interviews, and turned them into the dashboard's flows and structure." },
+        { title: "Voice of Customer dashboard", text: "Brought metrics, causes and customer comments into one view instead of 8+ reports, cutting the wait for an answer on why VoC dropped from a week to one day. Intended for 40+ product teams; after release, product managers called it more convenient than the previous tool." },
+        { title: "Research", text: "Surveyed 19 product managers, ran 5 interviews, narrowed the answers down to four main problems and built the dashboard's flows and structure around them." },
         { title: "Path to the cause", text: "Structured the drill-down from a drop in the metric to the problem, customer quotes and release. Exposed the calculation method in the interface so people could trust the numbers." },
         { title: "From mockup to product", text: "Took the dashboard to launch inside the bank, 7 weeks from the first real data to release, and closed all 52 comments from management. Built the JavaScript interface and Python data processing with AI agents." },
         { title: "Prioritization", text: "Narrowed 117 mobile app problems to 18 priorities. Built a model based on severity, frequency, number of sources and competitor solutions, combining a colleague's audit findings, customer feedback and my own competitor analysis." },
         { title: "CEO-1 escalation", text: "Prepared the materials the department head used to get a new VoC calculation method approved for the whole department. Gathered the analytics, built the structure and designed the slides together with my managers." },
+        { title: "Working groups", text: "Worked on customer problems together with product managers, business partners, small and mid-size business experts and executives." },
       ],
     },
     {
@@ -360,6 +363,7 @@ const cvEn = {
         { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
         { title: "Materials for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: gathered the analytics, found the insights and shaped the story. Defined requests to other departments and for resources together with my manager." },
+        { title: "Meetups", text: "Ran sessions on analytics tools for colleagues." },
       ],
     },
     {
