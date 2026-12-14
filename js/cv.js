@@ -89,7 +89,7 @@ function build(lang) {
   /* artifacts */
   const arts = el("ul", "cv-list");
   cv.artifacts.forEach((x) => {
-    const li = el("li", x.screenOnly ? "cv-screen-only" : null);
+    const li = el("li");
     li.append(makeLink(x, "text-link"), document.createTextNode(": " + nbsp(x.text)));
     arts.append(li);
   });
@@ -110,13 +110,16 @@ function build(lang) {
   const courses = el("ul", "cv-list");
   cv.courses.forEach((c) => courses.append(el("li", null, c)));
 
+  const projects = section(t.artifacts, arts);
+  projects.classList.add("cv-screen-only");
+
   const page = document.createElement("main");
   page.append(
     bar,
     head,
     section(t.about, summary),
     section(t.experience, ...jobs),
-    section(t.artifacts, arts),
+    projects,
     section(t.skills, skills),
     section(t.education, edu),
     section(t.courses, courses),
