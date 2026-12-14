@@ -207,8 +207,8 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами. Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ.",
-    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Например, команда начала выпускать новую функцию, а клиенты стали хуже оценивать весь сервис. Сравнила метрики и разобрала жалобы, по этим данным отдел предложил откатить функцию, и команда нашла другое решение.",
+    "Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами. Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ",
+    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Например, команда начала выпускать новую функцию, а клиенты стали хуже оценивать весь сервис. Сравнила метрики и разобрала жалобы, по этим данным отдел предложил откатить функцию, и команда нашла другое решение",
   ],
   experience: [
     {
@@ -334,8 +334,8 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a problem from interviews to a working product and builds the code with AI agents. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
-    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. For example, a team started rolling out a new feature, and customers began rating the whole service lower. Compared the metrics and analyzed the complaints; based on that, our department proposed a rollback, and the team found a different solution.",
+    "Product designer who takes a problem from interviews to a working product and builds the code with AI agents. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built",
+    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. For example, a team started rolling out a new feature, and customers began rating the whole service lower. Compared the metrics and analyzed the complaints; based on that, our department proposed a rollback, and the team found a different solution",
   ],
   experience: [
     {
