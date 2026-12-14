@@ -268,7 +268,7 @@ const cvRu = {
       period: "мар 2022 – апр 2022",
       about: null,
       points: [
-        { title: null, text: "Пересобрала сценарии и интерфейсы iOS-платформы для обучения. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы." },
+        { title: null, text: "Пересобрала сценарии и интерфейсы B2B-платформы на iOS, где компании обучают сотрудников. Продумала настройку под бренд заказчика: логотип и фирменный стиль меняются без переделки экранов. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы." },
       ],
     },
     {
@@ -392,7 +392,7 @@ const cvEn = {
       period: "Mar 2022 – Apr 2022",
       about: null,
       points: [
-        { title: null, text: "Reworked the flows and interfaces of an iOS learning platform. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes." },
+        { title: null, text: "Reworked the flows and interfaces of a B2B iOS platform companies use to train their employees. Designed it for white-label use, so each client's logo and brand style can be applied without redesigning the screens. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes." },
       ],
     },
     {
