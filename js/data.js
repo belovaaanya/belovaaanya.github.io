@@ -218,13 +218,14 @@ const cvRu = {
       about: "Плавно перешла из UX-аналитики: передала задачи и инструменты, ввела в работу новых коллег и до сих пор им помогаю",
       points: [
         { title: "VoC-дашборд (голос клиента) end-to-end", text: "Провела CustDev: опрос 19 продактов, 5 интервью и ещё около 30 встреч с продактами, аналитиками, дизайнерами, бизнес-партнёрами и руководителями. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От первых реальных данных до релиза прошло 7 недель." },
+        { title: "Итерации по обратной связи", text: "Договорилась с руководителем о первой версии: главная и страницы по ролям. Регулярно показывала продактам ранние версии и дорабатывала дашборд до релиза." },
         { title: "Ответ за день вместо недели", text: "Объединила 8+ отчётов в одном окне. Руководитель сразу видит метрики, динамику и ключевые факторы, продакт доходит до причин и отзывов по своему продукту. Дашборд рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого инструмента." },
         { title: "Календарь событий", text: "Вместе с техническими командами связала VoC с релизами, раскатками и доступностью сервисов. Так проще понять, что повлияло на метрику: сам продукт или внешние факторы." },
         { title: "Поиск аномалий в метриках", text: "Описала алгоритмы расчёта и критерии просадок по скользящему среднему и стандартному отклонению. Показала методику в интерфейсе, чтобы цифрам доверяли." },
         { title: "Дизайн-система, около 40 компонентов", text: "Задала токены и правила, продумала загрузку, пустые экраны, ошибки и случаи, когда данных мало для вывода." },
         { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы для редизайна." },
         { title: "Приоритизация", text: "Собрала 117 проблем мобильного приложения из аудита коллеги, обращений и анализа конкурентов и сузила до 18 по модели: критичность, частота, число источников, решения конкурентов." },
-        { title: "Новая методика расчёта VoC", text: "Вместе со своими руководителями подготовила аналитику и слайды, с которыми глава департамента согласовал методику на уровне CEO-1." },
+        { title: "Защита методики VoC на уровне CEO-1", text: "Подготовила аналитику и слайды вместе со своими руководителями, выступал глава департамента. Новую методику расчёта согласовали для всего департамента." },
       ],
     },
     {
@@ -247,7 +248,7 @@ const cvRu = {
       period: "апр 2021 – дек 2023 · частичная занятость",
       about: "Стартап с запатентованным тестом здоровья",
       points: [
-        { title: "Продукт с нуля", text: "Превратила тест здоровья в мобильное приложение: от пробы слюны до отчёта и рациона. Собрала дизайн-систему с токенами, чтобы дизайн и разработка шли параллельно. Улучшила интерфейс по итогам нескольких раундов тестов в Maze." },
+        { title: "Продукт с нуля", text: "Превратила тест здоровья в мобильное приложение: от пробы слюны до отчёта и рациона. Собрала дизайн-систему с токенами, улучшила интерфейс после нескольких раундов тестов в Maze. Передала макеты в разработку и сверила сборку с дизайном." },
         { title: "CustDev и проверка гипотез", text: "Проверила спрос до разработки: провела CustDev-интервью и опросы потенциальных пользователей, протестировала концепции с оценкой намерения купить и разобрала возражения. Вместе с командой проработала партнёрский канал: стоматологии и фитнес-клубы." },
         { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду с unit-экономикой и оценкой рынка. Институт YEDI одобрил его и дал проекту письмо поддержки." },
       ],
@@ -260,7 +261,7 @@ const cvRu = {
       points: [
         { title: "Прототипы", text: "Собрала 20+ реалистичных прототипов, в сложных до нескольких сотен связей и переходов. Каждый покрывал все задания для респондентов." },
         { title: "Дизайн под исследования", text: "Спроектировала сценарии и механики, которые заказчики хотели проверить. Для МегаФона встроила макеты в существующую дизайн-систему." },
-        { title: "Лендинги", text: "Спроектировала лендинги для инвесторов и для набора тестировщиков: собрала требования вместе с руководителем и проверила понятность в коридорных тестах." },
+        { title: "Лендинги", text: "Спроектировала лендинги для инвесторов и для набора тестировщиков: собрала требования, проверила понятность в коридорных тестах, передала в разработку и сверила готовые страницы с макетами." },
         { title: "Исследования", text: "Провела 20+ исследований и выявила 100+ проблем. Разобрала 50+ сценариев B2B-кабинетов операторов связи и нашла 10+ продуктовых возможностей. Обновила CJM Philip Morris." },
         { title: "Менторство", text: "Ввела в работу младших дизайнеров и исследователей." },
       ],
@@ -299,11 +300,11 @@ const cvRu = {
     { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
   ],
   skills: [
-    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, high-fidelity UI, визуализация данных, дизайн-системы и токены, iOS HIG, Material Design, handoff" },
+    { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, интерактивные прототипы, high-fidelity UI, визуализация данных, дизайн-системы, токены, документация компонентов, iOS HIG, Material Design, дизайн-ревью, передача макетов в разработку (handoff)" },
     { group: "Исследования", items: "Юзабилити-тесты, CustDev, интервью, дневники, CJM / UJM, JTBD, конкурентный анализ, UX-аудит" },
-    { group: "Аналитика", items: "Причины изменения метрик, сегментация, сравнение до и после, A/B-тесты, VoC, NPS, CES" },
-    { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, LLM-классификация" },
-    { group: "Инструменты", items: "Figma, FigJam, Maze, Python, R, Jira, Confluence, UML / BPMN" },
+    { group: "Аналитика", items: "Root cause analysis, сегментация, pre/post-анализ, A/B-тесты, статистическая значимость, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "ИИ", items: "ИИ-агенты в разработке, собственные скиллы для Claude с правилами UX/UI и редактуры, ИИ-прототипы, LLM-классификация, промптинг" },
+    { group: "Инструменты", items: "Figma (Auto Layout, компоненты, Variants, Variables, библиотеки, прототипы), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
   education: [
     { title: "Университет ИТМО, магистратура", text: "Мультимедиа-технологии, дизайн и юзабилити · Дизайн человеко-компьютерных систем", period: "2020 – 2022" },
@@ -344,13 +345,14 @@ const cvEn = {
       about: "Moved gradually from UX analytics: handed over tasks and tools, onboarded the new colleagues and still support them",
       points: [
         { title: "Voice of Customer dashboard, end to end", text: "Ran customer development: a survey of 19 product managers, 5 interviews and about 30 more meetings with product managers, analysts, designers, business partners and executives. Designed the interface and built the tool in JavaScript and Python with AI agents. Released it 7 weeks after the first real data." },
+        { title: "Iterations on feedback", text: "Agreed the first version with my manager: the main page and role pages. Regularly showed early versions to product managers and refined the dashboard up to release." },
         { title: "Answers in a day instead of a week", text: "Brought 8+ reports into one view. Executives see metrics, trends and key drivers at once, while product managers get down to causes and customer comments for their own product. Intended for 40+ teams; after release, product managers called it more convenient than the previous tool." },
         { title: "Event calendar", text: "Worked with technical teams to link VoC with releases, rollouts and service availability, making it easier to tell the product's own effect from external factors." },
         { title: "Anomaly detection in metrics", text: "Defined the calculation algorithms and the criteria for drops, based on a moving average and standard deviation. Showed the method in the interface so people could trust the numbers." },
         { title: "Design system of about 40 components", text: "Set the tokens and guidelines and covered loading, empty and error states and cases with too little data to draw a conclusion." },
         { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems to solve in the redesign." },
         { title: "Prioritization", text: "Collected 117 mobile app problems from a colleague's audit, customer feedback and competitor analysis and narrowed them to 18 using severity, frequency, number of sources and competitor solutions." },
-        { title: "New VoC calculation method", text: "Together with my managers, prepared the analytics and slides the department head used to get the method approved one level below the CEO." },
+        { title: "VoC method approved at CEO-1 level", text: "Prepared the analytics and slides together with my managers; the department head presented them one level below the CEO. The new calculation method was approved for the whole department." },
       ],
     },
     {
@@ -373,7 +375,7 @@ const cvEn = {
       period: "Apr 2021 – Dec 2023 · part-time",
       about: "Startup with a patented health test",
       points: [
-        { title: "0 to 1", text: "Designed a mobile app from saliva sample to report and diet plan. Built a design system with tokens so design and development could run in parallel. Refined the interface over several rounds of testing in Maze." },
+        { title: "0 to 1", text: "Designed a mobile app from saliva sample to report and diet plan. Built a design system with tokens and refined the interface over several rounds of testing in Maze. Handed the designs over to developers and checked the build against them." },
         { title: "Customer development", text: "Validated demand before development: ran customer interviews and surveys with potential users, tested concepts with a purchase intent scale and analyzed objections. Explored a partner channel with dental clinics and fitness clubs together with the team." },
         { title: "Go-to-market", text: "Prepared a business plan for entering Canada (unit economics, TAM/SAM/SOM). YEDI approved it and issued the project a letter of support." },
       ],
@@ -386,7 +388,7 @@ const cvEn = {
       points: [
         { title: "Prototyping", text: "Built 20+ realistic prototypes, the complex ones with up to several hundred links and transitions. Each covered every task given to respondents." },
         { title: "Design for research", text: "Designed the flows and mechanics clients wanted to test. For MegaFon, fitted the mockups into an existing design system." },
-        { title: "Landing pages", text: "Designed landing pages for investors and for recruiting testers: gathered requirements together with my manager and checked clarity in hallway tests." },
+        { title: "Landing pages", text: "Designed landing pages for investors and for recruiting testers: gathered requirements, checked clarity in hallway tests, handed the designs over to developers and compared the live pages with them." },
         { title: "Research", text: "Ran 20+ studies and found 100+ problems. Analyzed 50+ scenarios in telecom B2B accounts and found 10+ product opportunities. Updated the customer journey map for Philip Morris." },
         { title: "Mentoring", text: "Onboarded junior designers and researchers." },
       ],
@@ -425,11 +427,11 @@ const cvEn = {
     { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
   ],
   skills: [
-    { group: "Product design", items: "User flows, information architecture, service blueprints, high-fidelity UI, data visualization, design systems & tokens, iOS HIG, Material Design, developer handoff" },
+    { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, interactive prototypes, high-fidelity UI, data visualization, design systems, tokens, component documentation, iOS HIG, Material Design, design reviews, developer handoff" },
     { group: "Research", items: "Usability testing, customer interviews, diary studies, CJM / UJM, JTBD, competitive analysis, UX audits" },
-    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, VoC, NPS, CES" },
-    { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, LLM classification" },
-    { group: "Tools", items: "Figma, FigJam, Maze, Python, R, Jira, Confluence, UML / BPMN" },
+    { group: "Analytics", items: "Root cause analysis, segmentation, pre/post analysis, A/B testing, statistical significance, VoC, NPS, CES, Usage, Claim Rate, Contact Rate, Bounce Rate" },
+    { group: "AI", items: "AI agents in development, custom Claude skills encoding UX, UI and UX writing rules, AI prototyping, LLM classification, prompt engineering" },
+    { group: "Tools", items: "Figma (Auto Layout, components, Variants, Variables, libraries, prototyping), FigJam, Maze, Python, R, Excel, Jira, Confluence, UML / BPMN" },
   ],
   education: [
     { title: "ITMO University, Master's degree", text: "Multimedia Technologies, Design & Usability · Human-Computer Systems Design", period: "2020 – 2022" },
