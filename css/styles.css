@@ -27,10 +27,10 @@
   --gutter: 16px;
 
   /* glass buttons: clear and frosted on a dark surface, clear and smoked on a light one */
-  --clear-on-dark: radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.2), transparent), rgba(255, 255, 255, 0.03);
-  --frost-on-dark: radial-gradient(92% 62% at 50% 0%, rgba(255, 255, 255, 0.62), transparent), radial-gradient(80% 40% at 50% 100%, rgba(255, 255, 255, 0.3), transparent), rgba(255, 255, 255, 0.07);
-  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.5), inset 0 0 7px rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
-  --clear-on-light: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.9));
+  --clear-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 42%);
+  --frost-on-dark: radial-gradient(96% 62% at 50% 0%, rgba(255, 255, 255, 0.66), transparent);
+  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.5);
+  --clear-on-light: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0) 60%);
   --frost-on-light: radial-gradient(92% 60% at 50% 0%, rgba(255, 255, 255, 0.42), transparent), radial-gradient(80% 36% at 50% 100%, rgba(255, 255, 255, 0.2), transparent), rgba(10, 10, 16, 0.94);
   --rim-on-light: inset 0 0 0 1px rgba(255, 255, 255, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(30, 32, 51, 0.2), 0 10px 22px -10px rgba(30, 32, 51, 0.5);
   --glass-clear: var(--clear-on-dark); --glass-frost: var(--frost-on-dark); --glass-rim: var(--rim-on-dark);
