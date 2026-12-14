@@ -207,7 +207,7 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Делаю сложный финтех понятным: встраиваю юридические требования, роли и данные в интерфейс так, чтобы они не мешали человеку. Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами.",
+    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами.",
     "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ.",
   ],
   experience: [
@@ -222,11 +222,11 @@ const cvRu = {
         { title: "Путь до причины", text: "Выстроила спуск от просадки метрики к проблеме, цитатам клиентов и релизу. Раскрыла методику расчёта в интерфейсе, чтобы цифрам доверяли." },
         { title: "От макета до продукта", text: "Довела дашборд до запуска в контуре банка: от первых реальных данных до релиза прошло 7 недель. Закрыла все 52 замечания руководителей. Интерфейс на JavaScript и обработку данных на Python собрала с ИИ-агентами." },
         { title: "Дизайн-система и состояния", text: "Собрала библиотеку примерно из 40 компонентов с токенами и правилами. Продумала загрузку, пустые экраны, ошибки, неполный период и случаи, когда данных мало для вывода." },
-        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала их исправление." },
+        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала исправления." },
         { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы для редизайна." },
         { title: "Приоритизация", text: "Сузила 117 проблем мобильного приложения до 18 приоритетных. Построила модель по критичности, частоте, числу источников и решениям конкурентов, свела в неё находки аудита коллеги, обращения и свой анализ конкурентов." },
         { title: "Эскалация уровня CEO-1", text: "Подготовила материалы, с которыми руководитель департамента согласовал новую методику расчёта VoC для всего департамента. Вместе с руководителями собрала аналитику и слайды." },
-        { title: "Рабочие группы", text: "Искала решения вместе с продактами, бизнес-партнёрами, экспертами и руководителями." },
+        { title: "Рабочие группы", text: "Решала проблемы на стыке команд с продактами, бизнес-партнёрами и руководителями." },
       ],
     },
     {
@@ -335,7 +335,7 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who makes complex fintech clear by building legal requirements, roles and data into the interface so they stay out of the user's way. Takes a problem from interviews to a working product and builds the code with AI agents.",
+    "Product designer working where interests meet: the business needs to sell, teams need to fit their plans and constraints, and customers need to get things done quickly. Takes a problem from interviews to a working product and builds the code with AI agents.",
     "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
   ],
   experience: [
@@ -354,7 +354,7 @@ const cvEn = {
         { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems to solve in the redesign." },
         { title: "Prioritization", text: "Narrowed 117 mobile app problems to 18 priorities. Built a model based on severity, frequency, number of sources and competitor solutions, combining a colleague's audit findings, customer feedback and my own competitor analysis." },
         { title: "CEO-1 escalation", text: "Prepared the materials the department head used to get a new VoC calculation method approved for the whole department. Gathered the analytics, built the structure and designed the slides together with my managers." },
-        { title: "Working groups", text: "Worked on customer problems together with product managers, business partners, experts and executives." },
+        { title: "Working groups", text: "Worked on customer problems that span several teams, together with product managers, business partners, experts and executives." },
       ],
     },
     {
