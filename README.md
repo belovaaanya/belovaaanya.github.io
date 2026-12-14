@@ -43,8 +43,9 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
-  - `text` — the bio paragraph. The header is a compact identity row (photo, name, role, text); the
-    first case is the lead: its title is the page `h1` with the green accent, as on «Итоги 2026»
+  - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
+    line; the photo sits in the second), then name and text. The first case is the lead: its title
+    carries the green accent
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
@@ -101,8 +102,8 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 
 ## Fonts
 
-- **Unbounded** 600 for headings, **Manrope** for everything else, both from Google Fonts (linked in
-  `index.html` and `cv.html`) and both with Cyrillic. Same pair as on the «Итоги 2026» page.
+- **Inter Tight** 500 for headings, **Manrope** for everything else, both from Google Fonts (linked in
+  the `<head>` of every page) and both with Cyrillic.
 
 ## Theming & motion
 
@@ -112,9 +113,9 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
-- **Micro-interactions** (block near the end of `css/styles.css`): the name, photo and role come into
+- **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
   focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while
-  the copy cross-fades, links underline on hover, buttons press, the photo tilts, and the theme switches
+  the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
   with a circular reveal (View Transitions API, `initTheme`). Only clickable images lift on hover.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
@@ -127,6 +128,7 @@ cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for
 css/styles.css      all styles: fonts, buttons, showcase, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
+js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
 js/main.js          renders bio/cases/footer from data.js, scales showcase images,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page

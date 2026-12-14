@@ -1,9 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, buildActions, initTheme } from "../js/shared.js";
-
-const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
-try { localStorage.setItem("lang", lang); } catch (e) {}
-document.documentElement.lang = lang;
+import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
 const ITOGI = "https://belovaaanya.github.io/itogi-2026/";
@@ -100,30 +97,31 @@ const T = {
     reuseNodes: [["VOC dashboard", "calculations and charts"], ["CX-Suggest", "prototype: tells a product manager what to fix before VOC drops"], ["Incident management", "colleagues reused the calculations and charts in widgets and alerts. Their project"]],
   },
 };
-const t = T[lang];
-document.title = `${t.title} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
-const tr = (s) => (lang === "en" && EN[s]) || s;
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const rv = (i) => `reveal" style="--i:${i}`;
 
 // t.stats waits for the shared stat-card component of the portfolio main page
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="593" height="392" alt="${alt}" loading="lazy" decoding="async">`).join("");
-const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
+// The page in one language, as inert markup: images load only once it is on the page.
+function build(lang) {
+  const t = T[lang];
+  const tr = (s) => (lang === "en" && EN[s]) || s;
+  const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
 
-const m = t.m;
-const mocks = [
+  const m = t.m;
+  const mocks = [
   `<div class="mock-shot">${shot("below", t.stateList[2][3])}</div>`,
   `<div class="mock summary"><p>${nbsp(m.summary)}</p></div>`,
   `<div class="mock"><div class="mrow"><b>${m.trigger}</b><span class="bad">14 %</span></div><div class="bar"><i class="bar__now" style="width:70%"></i><i class="bar__mark" style="left:30%"></i></div><span class="mock-note">${m.share} · ${m.was} 6 %</span></div>`,
   `<div class="mock">${m.cats.map(([n, v], i) => `<div class="mrow"><span>${n}</span><b class="${i ? "" : "bad"}">${v} %</b></div><div class="bar"><i class="${i ? "bar__was" : "bar__now"}" style="width:${v * 2}%"></i></div>`).join("")}</div>`,
   `<div class="mock quotes">${m.quotes.map((q) => `<p><em>«${nbsp(q)}»</em></p>`).join("")}</div>`,
   `<ol class="mock events">${m.events.map(([d, e], i) => `<li class="${i === 2 ? "is-crit" : i === 1 ? "is-hit" : ""}"><span>${d}</span>${nbsp(e)}</li>`).join("")}</ol>`,
-];
-const chapters = t.chapters.map(([h, s], i) => `<li class="chapter ${rv(i % 2)}"><div class="chapter__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
+  ];
+  const chapters = t.chapters.map(([h, s], i) => `<li class="chapter ${rv(i % 2)}"><div class="chapter__text"><i>${String(i + 1).padStart(2, "0")} · ${t.sections[i]}</i><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p></div>${mocks[i]}</li>`).join("");
 
-const app = document.getElementById("app");
-app.innerHTML = `
+  const page = document.createElement("template");
+  page.innerHTML = `
   <header class="block bio voc-head">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
@@ -136,7 +134,7 @@ app.innerHTML = `
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="chapters">${chapters}</ol></section>
   <section class="block case">${head(t.calc, t.calcLead)}
-    <div class="calc"><div class="fig ${rv(0)}"><svg role="img" aria-label="${t.chart.aria}"></svg>
+    <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div></section>
   <section class="block case">${head(t.quality, t.qualityLead)}
@@ -146,37 +144,60 @@ app.innerHTML = `
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
       <div class="rnodes">${t.reuseNodes.slice(1).map(([h, s], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(s)}</span></div>`).join("")}</div></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-app.querySelector(".voc-bar").append(document.getElementById("theme-toggle"));
-app.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  return page.content;
+}
+
+function setLanguage(lang) {
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.title = `${T[lang].title} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
+}
+
+const app = document.getElementById("app");
+const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
+setLanguage(start);
+app.append(build(start));
+const toggle = document.getElementById("theme-toggle");
+app.querySelector(".voc-bar").append(toggle);
 initTheme();
 
 // Daily VOC and number of scores; day 8 is a quiet day, days 22–23 the real drop
 const DAYS = [[4.81, 140], [4.78, 150], [4.80, 130], [4.77, 160], [4.82, 120], [4.79, 145], [4.76, 150], [4.80, 135], [4.58, 12], [4.79, 140],
   [4.81, 150], [4.78, 155], [4.77, 140], [4.80, 130], [4.79, 150], [4.82, 145], [4.78, 160], [4.80, 150], [4.77, 140], [4.79, 135], [4.78, 150], [4.74, 160], [4.63, 175], [4.62, 180]];
 const SD = 0.45, Z = 2.33, AVG_WIN = 7;
-const fmt = (v) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
+const fmt = (v, lang) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
+let drawChart;
 {
   const svg = app.querySelector(".fig svg");
   const avg = DAYS.map((_, i) => { const w = DAYS.slice(Math.max(0, i - AVG_WIN), i).filter(([, n]) => n > 30); return w.length ? w.reduce((s, [v]) => s + v, 0) / w.length : DAYS[0][0]; });
   const hw = DAYS.map(([, n]) => Math.min(0.24, (Z * SD) / Math.sqrt(n)));
-  const draw = () => {
+  drawChart = () => {
+    const lang = document.documentElement.lang;
     const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520, P = { l: narrow ? 8 : 44, r: 12, t: 24, b: 30 };
     const x = (i) => P.l + (i / (DAYS.length - 1)) * (W - P.l - P.r), y = (v) => P.t + ((5.06 - v) / 0.58) * (H - P.t - P.b);
     const line = (pts) => pts.map(([a, b], i) => `${i ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`).join("");
     const band = line(avg.map((a, i) => [x(i), y(a + hw[i])])) + line(avg.map((a, i) => [x(i), y(a - hw[i])]).reverse()).replace("M", "L") + "Z";
-    const ticks = narrow ? "" : [4.6, 4.7, 4.8].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v)}</text>`).join("");
+    const ticks = narrow ? "" : [4.6, 4.7, 4.8].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v, lang)}</text>`).join("");
     const out = (i) => DAYS[i][0] < avg[i] - hw[i];
     const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === 8 ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === 8 ? 5 : 3}"/>`).join("");
-    const c = t.chart, lx = (i, anchor) => `x="${x(i)}" text-anchor="${anchor}"`;
+    const c = T[lang].chart, lx = (i, anchor) => `x="${x(i)}" text-anchor="${anchor}"`;
+    svg.setAttribute("aria-label", c.aria);
     svg.innerHTML = `${ticks}<path class="band" d="${band}"/><path class="avg" d="${line(avg.map((a, i) => [x(i), y(a)]))}"/>
       <path class="voc" d="${line(DAYS.map(([v], i) => [x(i), y(v)]))}"/>${dots}
       ${narrow ? "" : `<text class="lbl" ${lx(8, "middle")} y="${y(DAYS[8][0]) + 22}">${c.small}</text>
       <text class="lbl lbl--crit" ${lx(23, "end")} y="${y(DAYS[23][0]) + 24}">${c.crit}</text>`}`;
   };
-  const ro = new ResizeObserver(draw);
+  const ro = new ResizeObserver(drawChart);
   ro.observe(svg);
 }
 
 document.documentElement.classList.add("js");
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
+
+onLanguageLink(app, (lang) => {
+  setLanguage(lang);
+  toggle.dispatchEvent(new Event("langchange"));
+  swapLanguage(app, build(lang), drawChart);
+});

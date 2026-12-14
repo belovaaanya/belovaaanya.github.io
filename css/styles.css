@@ -1,4 +1,4 @@
-/* Same visual system as the "Итоги 2026" page: 1080px column, two-tone Unbounded headings,
+/* Same visual system as the "Итоги 2026" page: 1080px column, two-tone Inter Tight headings,
    Manrope 300 body, 24px-radius surfaces, monochrome palette, soft breathing glows.
    Green is the only accent and appears once — in the lead case's thesis. */
 
@@ -21,7 +21,8 @@
   --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 16px 40px -24px rgba(0, 0, 0, 0.72);
   --num-glow: rgba(255, 255, 255, 0.32);
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Manrope", system-ui, sans-serif;
+  --display-weight: 500;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: 16px;
 }
@@ -86,7 +87,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, p { margin: 0; }
-h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 
@@ -166,27 +167,27 @@ html.js .reveal {
 }
 
 /* ── bio ─────────────────────────────────────────────────────────────── */
-.bio { display: flex; flex-direction: column; gap: 56px; }
+.bio { display: flex; flex-direction: column; gap: 40px; }
 .bio__actions { justify-content: flex-end; }
-.bio__inner { display: flex; flex-direction: column; gap: 16px; }
-.bio__who { display: flex; align-items: center; gap: 14px; }
-.bio__photo { width: 52px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--line); }
-.bio__id { display: flex; flex-direction: column; gap: 2px; }
-.bio__name { font: 600 18px/1.25 var(--font-display); letter-spacing: -0.02em; }
+.bio__inner { display: flex; flex-direction: column; gap: 32px; }
+.bio__title { font-size: clamp(38px, 12.2vw, 104px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: nowrap; }
+.bio__line { display: flex; align-items: center; gap: 0.2em; }
+.bio__photo { width: 1.2em; height: 0.74em; margin-top: 0.06em; border-radius: 999px; object-fit: cover; object-position: 50% 42%; flex: none; }
+.bio__about { display: flex; flex-direction: column; gap: 4px; }
+.bio__about .bio__name { font-size: 18px; font-weight: 600; }
 .bio__role {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
 .bio__text { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 54ch; }
-.bio__id .bio__role { font-size: 15px; line-height: 1.35; background: none; color: var(--text-2); }
 .bio .bio__text { font-size: 16px; max-width: 60ch; }
 
 /* ── case block ──────────────────────────────────────────────────────── */
 .case { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.case__title { font-size: clamp(25px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.03em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
+.case__title { font-size: clamp(29px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.025em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
 .case__title .accent { color: var(--fg); }
-.case--lead { margin-top: -64px; }
-.case--lead .case__title { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.035em; max-width: none; color: var(--fg); }
+.case--lead { margin-top: -56px; }
+.case--lead .case__title { max-width: none; color: var(--fg); }
 .case--lead .case__title .accent { background: var(--shine-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .case__summary { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; color: var(--text-2); }
 .case__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 4px; }
@@ -210,7 +211,7 @@ html.js .reveal {
   background: var(--fg); color: var(--bg);
   box-shadow: 0 30px 80px -30px var(--glow-strong);
 }
-.footer__title { font-size: clamp(26px, 3.8vw, 40px); line-height: 1.12; letter-spacing: -0.03em; }
+.footer__title { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -0.025em; }
 .footer .action { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent); }
 .footer .action--primary { background: var(--bg); color: var(--fg); box-shadow: none; }
 .footer .action--primary:focus-visible { outline-color: var(--bg); }
@@ -226,8 +227,7 @@ html.js .reveal {
 /* ── mobile / narrow ─────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   #app { gap: 80px; }
-  .bio { gap: 40px; }
-  .case--lead { margin-top: -40px; }
+  .case--lead { margin-top: -16px; }
 }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
@@ -245,20 +245,19 @@ html.js .reveal {
 /* Only clickable things react to the pointer; the photo tilt is the one playful exception. */
 @media (prefers-reduced-motion: no-preference) {
   .bio__photo { transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-  html.js .bio__name, html.js .bio__role { opacity: 0; filter: blur(8px); transform: translateY(0.3em); transition: opacity 0.8s var(--ease-out), filter 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+  html.js .bio__words, html.js .voc-head h1 span { opacity: 0; filter: blur(8px); transform: translateY(0.3em); transition: opacity 0.8s var(--ease-out), filter 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
   html.js .bio__photo { opacity: 0; transform: scale(0.6) rotate(-12deg); transition-property: transform, opacity; transition-delay: 0.25s; }
-  html.js .bio__role { transition-delay: 0.35s; }
-  .bio.is-in .bio__name, .bio.is-in .bio__role { opacity: 1; filter: none; transform: none; }
+  html.js .bio__words { transition-delay: calc(var(--line) * 0.12s); }
+  html.js .voc-head .bio__role { transition-delay: 0.35s; }
+  .bio.is-in .bio__words, html.js .voc-head.is-in h1 span { opacity: 1; filter: none; transform: none; }
   .bio.is-in .bio__photo { opacity: 1; transform: none; }
-  .bio.is-in .bio__photo:hover { transform: rotate(-5deg) scale(1.06); transition-delay: 0s; }
+  .bio.is-in .bio__photo:hover { transform: rotate(-4deg) scale(1.05); transition-delay: 0s; }
 
   /* the case image settles into place; collages assemble piece by piece */
   html.js .case__media.reveal { transform: translateY(40px) scale(0.965); transition-duration: 1s; }
   .block.is-in .case__media.reveal { transform: none; }
   html.js .showcase-wrap--layered .layer { opacity: 0; transform: translateY(28px) scale(0.94); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(0.35s + var(--layer) * 0.08s); }
   .block.is-in .showcase-wrap--layered .layer { opacity: 1; transform: none; }
-
-  .block.is-instant *, .block.is-instant .reveal { transition-delay: 0s !important; }
 
   @media (hover: hover) { .case__open:hover { transform: translateY(-3px); } }
 }
@@ -278,13 +277,13 @@ html.js .reveal {
 .stat { box-sizing: border-box; min-width: 0; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 20px 22px 22px; border-radius: 24px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); overflow: hidden; }
 .stat:nth-child(even) { margin-top: 48px; }
 .stat span { font-size: 13px; line-height: 1.35; color: var(--text-2); }
-.stat b { font: 600 clamp(40px, 4.6vw, 68px)/0.9 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; color: var(--fg); text-shadow: 0 0 28px var(--num-glow); }
-.stat b.stat__word { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.03em; }
+.stat b { font: var(--display-weight) clamp(48px, 5.6vw, 84px)/0.9 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; color: var(--fg); text-shadow: 0 0 28px var(--num-glow); }
+.stat b.stat__word { font-size: clamp(30px, 3.2vw, 44px); letter-spacing: -0.03em; }
 .stat b small { margin-left: 0.4em; font-size: max(12px, 0.32em); font-weight: 500; letter-spacing: -0.01em; color: var(--text-2); text-shadow: none; }
 @media (max-width: 860px) {
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { min-height: 150px; padding: 16px; }
   .stat:nth-child(even) { margin-top: 0; }
-  .stat b { font-size: clamp(30px, 9vw, 44px); }
-  .stat b.stat__word { font-size: clamp(22px, 6.4vw, 30px); }
+  .stat b { font-size: clamp(38px, 11vw, 54px); }
+  .stat b.stat__word { font-size: clamp(26px, 7.6vw, 36px); }
 }

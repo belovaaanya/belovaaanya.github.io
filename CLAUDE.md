@@ -11,8 +11,8 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
 page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
-monochrome palette with green used once, in the lead case title. The first screen is a thesis with the
-product right under it; cases carry no client pills or tags.
+monochrome palette with green used once, in the lead case title. The first screen is the role as a large
+`h1` with the photo inside its second line, then the lead case; cases carry no client pills or tags.
 
 ## Commands
 
@@ -32,26 +32,32 @@ There is no build, lint, or test step — it's static files served as-is.
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
-array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`; the first
-case's title is the page `h1`), `img` (image box, optional `alt` and `note`, rendered right under
+array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`), `img` (image box, optional `alt` and `note`, rendered right under
 the title), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
 summary (the first one also opens on a click on the image), then optional `facts: [{ value, unit?, text }]` — stat cards
 as in the «Итоги 2026» hero (`.stats` / `.stat`: caption on top, big number, even cards step down). The
-`bio` object (a compact identity row: photo, name, role, text) has `actions[]` (the
+`bio` object (`role` is an array, one item per line of the `h1`; then photo, name, text) has `actions[]` (the
 contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
 header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
 
 **RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
-silently stays Russian). `main.js` deep-copies the content through `tr()` and re-renders `#app` when
+silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
 an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
 is stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
 CV's language), and in English the CV button points to `cv.html?lang=en`.
+
+**Language switch happens in place (`js/lang-swap.js`, all four pages).** Never reload or re-render on a
+switch: each page has a builder that returns its markup in one language (`buildPage()` / `build(lang)`),
+and `swapLanguage()` compares it with the live page and changes only the texts and links that differ, so
+images, scroll and focus stay. Nodes that exist only on the live page (theme toggle, the switch on the
+main page, the drawn chart) carry `data-live` and are skipped. Keep the builders free of side effects.
 
 **CV page.** The «Смотреть CV» header button links to `cv.html`, rendered by `js/cv.js` from the
 `cv` object in `data.js` — `cv.ru` and `cv.en`, switched by `?lang=en` (styles in `css/cv.css`, incl.
 `@media print`). Write each language natively (RU: perfective feminine verb of the result, metric at
 the end; EN: past-tense action verb, effect via "…, raising/reducing …"), never a 1:1 translation.
+Experience points end without a period.
 «Скачать PDF» downloads the **static** `assets/cv/anna-belova-cv-{ru,en}.pdf` — whenever `cv` or the
 print styles change, regenerate both
 with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit
@@ -115,8 +121,8 @@ extension leaves the site's own colors alone.
 
 ## Fonts (and the Cyrillic rule)
 
-- **Unbounded** 600 (`--font-display`) for headings and **Manrope** (`--font-body`) for the rest, loaded
-  from Google Fonts in `index.html` and `cv.html` — change both pages together.
+- **Inter Tight** (`--font-display`, `--display-weight`) for headings and **Manrope** (`--font-body`) for the
+  rest, loaded from Google Fonts in the `<head>` of all four pages — change them together. The PDF sets its own.
 - Never put Russian copy in a font that lacks Cyrillic glyphs.
 
 ## Assets

@@ -1,5 +1,6 @@
 import { bio, cases, en as EN } from "./data.js";
 import { nbsp, makeLink, buildActions, initTheme } from "./shared.js";
+import { swapLanguage } from "./lang-swap.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -11,7 +12,7 @@ const app = document.getElementById("app");
 /* ── language (RU / EN) ──────────────────────────────────────────────── */
 // The page is written in Russian; `en` in data.js maps each Russian string to its
 // English version. The choice is saved in localStorage ("lang") and shared with cv.html.
-const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
+const TITLES = { ru: "Анна Белова — Продуктовый дизайнер и аналитик", en: "Anna Belova — Product Designer & Analyst" };
 let LANG = "ru";
 try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 
@@ -27,6 +28,7 @@ function tr(v) {
 const langBtn = document.createElement("div");
 langBtn.className = "lang-switch";
 langBtn.setAttribute("role", "group");
+langBtn.dataset.live = "";
 ["ru", "en"].forEach((l) => {
   const b = document.createElement("button");
   b.type = "button";
@@ -104,26 +106,37 @@ function renderBio(b) {
   const s = document.createElement("section");
   s.className = "block bio";
 
-  // top-right action bar: header buttons (CV / TG) + the theme toggle to their right
+  // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
-  const toggle = document.getElementById("theme-toggle");
-  actions.appendChild(langBtn);
-  if (toggle) actions.appendChild(toggle);
 
-  // Compact identity row: the first screen belongs to the lead case, as on the «Итоги 2026» page.
-  const who = document.createElement("div");
-  who.className = "bio__who";
-  who.innerHTML =
-    `<img class="bio__photo" src="${b.photo}" alt="" />` +
-    `<div class="bio__id"><p class="bio__name">${b.name}</p><p class="bio__role">${b.role}</p></div>`;
+  // The role is the page's h1, one line per item; the photo opens the second line.
+  const title = document.createElement("h1");
+  title.className = "bio__title";
+  title.append(...b.role.flatMap((words, i) => {
+    const line = document.createElement("span");
+    line.className = "bio__line";
+    if (i === 1) line.innerHTML = `<img class="bio__photo" src="${b.photo}" width="400" height="400" alt="" />`;
+    const text = document.createElement("span");
+    text.className = "bio__words";
+    text.style.setProperty("--line", i);
+    text.textContent = nbsp(words);
+    line.append(text);
+    return [line, " "]; // the space keeps the lines apart for screen readers
+  }));
 
+  const about = document.createElement("div");
+  about.className = "bio__about";
+  const name = document.createElement("p");
+  name.className = "bio__name";
+  name.textContent = b.name;
   const text = document.createElement("p");
   text.className = "bio__text";
   text.textContent = nbsp(b.text);
+  about.append(name, text);
 
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(reveal(who, 1), reveal(text, 2));
+  inner.append(title, reveal(about, 4));
 
   s.append(reveal(actions, 0), inner);
   return s;
@@ -153,8 +166,7 @@ function renderCase(c, lead) {
   s.className = lead ? "block case case--lead" : "block case";
   let i = 0;
 
-  // The case title is the page's h1 on the lead case, so the thesis opens the page.
-  const title = document.createElement(lead ? "h1" : "h2");
+  const title = document.createElement("h2");
   title.className = "case__title";
   title.innerHTML = titleHTML(c.title);
   s.appendChild(reveal(title, i++));
@@ -220,17 +232,21 @@ function sizeShowcases() {
 
 /* ── boot ────────────────────────────────────────────────────────────── */
 
-function renderAll() {
+function buildPage() {
+  const page = document.createElement("main");
   const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/" || l.href === "voc-dashboard/") l.href += "?lang=en"; }));
-  app.appendChild(renderBio(b));
-  cs.forEach((c, n) => app.appendChild(renderCase(c, n === 0)));
-  app.appendChild(renderFooter(b));
+  page.appendChild(renderBio(b));
+  cs.forEach((c, n) => page.appendChild(renderCase(c, n === 0)));
+  page.appendChild(renderFooter(b));
+  return page;
 }
 renderLangBtn();
-renderAll();
+app.append(...buildPage().childNodes);
+const toggle = document.getElementById("theme-toggle");
+app.querySelector(".bio__actions").append(langBtn, toggle);
 
 sizeShowcases();
 window.addEventListener("resize", sizeShowcases);
@@ -256,24 +272,14 @@ if (reduce) {
 
 initTheme();
 
-langBtn.addEventListener("click", async (e) => {
+langBtn.addEventListener("click", (e) => {
   const opt = e.target.closest("button");
   if (!opt || opt.dataset.lang === LANG) return;
   LANG = opt.dataset.lang;
   try { localStorage.setItem("lang", LANG); } catch (e) {}
-  renderLangBtn(); // the thumb slides first, while the old copy fades out
-  const fade = (from, to) => app.querySelectorAll(".bio__inner, .case, .footer, .bio__actions .action").forEach(
-    (n) => n.animate([{ opacity: from }, { opacity: to }], { duration: 180, easing: "ease-out", fill: to ? "none" : "forwards" }));
-  if (!reduce) { fade(1, 0); await new Promise((r) => setTimeout(r, 180)); }
-  const theme = document.getElementById("theme-toggle");
-  document.body.insertBefore(theme, app); // rescue the toggle before clearing #app
-  app.innerHTML = "";
-  renderAll();
-  document.querySelectorAll(".block").forEach((b) => b.classList.add("is-in", "is-instant")); // no re-reveal on switch
-  sizeShowcases();
-  if (!reduce) fade(0, 1);
-  theme.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
-  langBtn.querySelector(`[data-lang="${LANG}"]`).focus({ preventScroll: true });
+  renderLangBtn();
+  toggle.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
+  swapLanguage(app, buildPage());
 });
 
 console.log("[portfolio] rendered", cases.length, "cases (vertical scroll)");
