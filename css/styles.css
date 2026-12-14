@@ -25,16 +25,6 @@
   --display-weight: 700;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: 16px;
-
-  /* glass buttons: clear and frosted on a dark surface, clear and smoked on a light one */
-  --clear-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.08));
-  --frost-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.2));
-  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.2), inset 0 0 9px rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
-  --clear-on-light: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.75));
-  --frost-on-light: linear-gradient(180deg, rgba(24, 24, 32, 0.74), rgba(24, 24, 32, 0.92) 60%, rgba(24, 24, 32, 0.84));
-  --rim-on-light: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 0 9px rgba(255, 255, 255, 0.22), 0 0 0 0.5px rgba(30, 32, 51, 0.22), 0 10px 22px -12px rgba(30, 32, 51, 0.45);
-  --glass-clear: var(--clear-on-dark); --glass-frost: var(--frost-on-dark); --glass-rim: var(--rim-on-dark);
-  --card-clear: var(--clear-on-light); --card-frost: var(--frost-on-light); --card-rim: var(--rim-on-light);
 }
 
 /* Light theme — applied on explicit choice, or on system pref when not overridden.
@@ -57,8 +47,6 @@
   --surface-line: 1px solid rgba(255, 255, 255, 0.9);
   --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
   --num-glow: rgba(30, 32, 51, 0.16);
-  --glass-clear: var(--clear-on-light); --glass-frost: var(--frost-on-light); --glass-rim: var(--rim-on-light);
-  --card-clear: var(--clear-on-dark); --card-frost: var(--frost-on-dark); --card-rim: var(--rim-on-dark);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -79,8 +67,6 @@
     --surface-line: 1px solid rgba(255, 255, 255, 0.9);
     --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
     --num-glow: rgba(30, 32, 51, 0.16);
-    --glass-clear: var(--clear-on-light); --glass-frost: var(--frost-on-light); --glass-rim: var(--rim-on-light);
-    --card-clear: var(--clear-on-dark); --card-frost: var(--frost-on-dark); --card-rim: var(--rim-on-dark);
   }
 }
 
@@ -101,7 +87,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, p { margin: 0; }
-h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 
@@ -130,17 +116,16 @@ html.js .reveal {
 /* ── action buttons + theme toggle ───────────────────────────────────── */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .action, #theme-toggle {
-  background: var(--glass-clear); color: var(--fg); border: 0;
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-  transition: transform 160ms var(--ease-out), filter 160ms ease;
+  background: var(--pill-bg); color: var(--fg); border: 0;
+  box-shadow: inset 0 0 0 1px var(--pill-line);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .action {
   display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px;
   font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;
 }
-.action--primary { background: var(--glass-frost); color: #fff; }
+.action--primary { background: var(--fg); color: var(--bg); box-shadow: none; }
 #theme-toggle { width: 44px; height: 44px; padding: 0; flex: none; display: grid; place-items: center; border-radius: 50%; cursor: pointer; }
 #theme-toggle svg { width: 18px; height: 18px; display: block; }
 .action:active, #theme-toggle:active { transform: scale(0.97); }
@@ -148,11 +133,11 @@ html.js .reveal {
 /* RU | EN — one control on both pages; the filled thumb slides to the current language */
 .lang-switch {
   position: relative; display: inline-flex; flex: none; height: 44px; padding: 4px; border-radius: 999px;
-  background: var(--glass-clear); box-shadow: var(--glass-rim);
+  background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line);
 }
 .lang-switch::before {
   content: ""; position: absolute; inset: 4px auto 4px 4px; width: 40px; border-radius: 999px;
-  background: var(--glass-frost); box-shadow: var(--glass-rim); transition: transform 220ms var(--ease-out);
+  background: var(--fg); transition: transform 220ms var(--ease-out);
 }
 .lang-switch:has(> :last-child:is([aria-current], [aria-pressed="true"]))::before { transform: translateX(40px); }
 .lang-switch__opt {
@@ -161,7 +146,7 @@ html.js .reveal {
   font: 500 13px/1 var(--font-body); letter-spacing: 0.04em; transition: color 220ms ease;
   -webkit-user-select: none; user-select: none;
 }
-.lang-switch__opt:is([aria-current], [aria-pressed="true"]) { color: #fff; cursor: default; }
+.lang-switch__opt:is([aria-current], [aria-pressed="true"]) { color: var(--bg); cursor: default; }
 .lang-switch__opt:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
 
 .text-link {
@@ -174,7 +159,8 @@ html.js .reveal {
 .action:focus-visible, #theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .action--primary:focus-visible { outline-color: var(--fg); }
 @media (hover: hover) {
-  .action:hover, #theme-toggle:hover { filter: brightness(1.22); }
+  .action--ghost:hover, #theme-toggle:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .action--primary:hover { opacity: 0.88; }
   .lang-switch__opt:hover:not([aria-current], [aria-pressed="true"]) { color: var(--fg); }
   .text-link:hover { background-size: 100% 1px, 100% 1px; }
   .text-link--out:hover::after { transform: translate(2px, -2px); }
@@ -231,9 +217,10 @@ html.js .reveal {
   box-shadow: 0 30px 80px -30px var(--glow-strong);
 }
 .footer__title { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.14; letter-spacing: -0.01em; }
-.footer .action { background: var(--card-clear); color: var(--bg); box-shadow: var(--card-rim); }
-.footer .action--primary { background: var(--card-frost); color: #fff; }
+.footer .action { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent); }
+.footer .action--primary { background: var(--bg); color: var(--fg); box-shadow: none; }
 .footer .action--primary:focus-visible { outline-color: var(--bg); }
+@media (hover: hover) { .footer .action--ghost:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); } }
 
 /* ── showcase (image box, scaled from design px) ─────────────────────── */
 .showcase-wrap { position: relative; width: 100%; overflow: hidden; }
