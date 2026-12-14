@@ -22,7 +22,7 @@
 
 export const bio = {
   name: "Анна Белова",
-  role: ["Продуктовый", "дизайнер", "и аналитик"], // one line of the first screen each
+  role: ["Продуктовый", "дизайнер"], // one line of the first screen each
   photo: "assets/bio/photo.webp",
   contactTitle: "Связаться со мной",
   actions: [
@@ -162,7 +162,7 @@ export const en = {
   "автотестов на каждое слияние": "automated tests on every merge",
   "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
   "Анна Белова": "Anna Belova",
-  "Продуктовый": "Product", "дизайнер": "Designer", "и аналитик": "& Analyst",
+  "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",

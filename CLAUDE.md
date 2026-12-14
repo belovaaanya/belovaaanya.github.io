@@ -12,7 +12,7 @@ The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
 page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
 monochrome palette with green used once, in the lead case title. The first screen is the role as a large
-`h1` whose last line runs on into a decorative metric line ending in the photo (`buildTrend`), then the lead case; cases carry no client pills or tags.
+`h1` with the round photo beside it (next to the name on narrow screens), then the lead case; cases carry no client pills or tags.
 
 ## Commands
 

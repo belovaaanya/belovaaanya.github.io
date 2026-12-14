@@ -44,7 +44,7 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; a decorative metric line runs from the last one to the photo), then name and text. The first case is the lead: its title
+    line; the round photo is beside it), then name and text. The first case is the lead: its title
     carries the green accent
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English

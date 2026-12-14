@@ -12,7 +12,7 @@ const app = document.getElementById("app");
 /* ── language (RU / EN) ──────────────────────────────────────────────── */
 // The page is written in Russian; `en` in data.js maps each Russian string to its
 // English version. The choice is saved in localStorage ("lang") and shared with cv.html.
-const TITLES = { ru: "Анна Белова — Продуктовый дизайнер и аналитик", en: "Anna Belova — Product Designer & Analyst" };
+const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
 let LANG = "ru";
 try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 
@@ -102,19 +102,6 @@ function buildMedia(img) {
 
 /* ── blocks ──────────────────────────────────────────────────────────── */
 
-// Decorative chart in % of its box: the metric drops, recovers, and the photo is its last point.
-const TREND = [[2, 84], [9, 79], [16, 85], [23, 82], [31, 95], [38, 89], [46, 72], [54, 75], [63, 54], [71, 57], [80, 34], [88, 28]];
-const TREND_LOW = TREND.reduce((low, p) => (p[1] > low[1] ? p : low));
-function buildTrend(photo) {
-  const trend = document.createElement("span");
-  trend.className = "bio__trend";
-  trend.innerHTML =
-    `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${TREND.map((p) => p.join()).join(" ")}" /></svg>` +
-    `<i class="bio__low" style="left:${TREND_LOW[0]}%;top:${TREND_LOW[1]}%"></i>` +
-    `<img class="bio__photo" src="${photo}" width="400" height="400" alt="" />`;
-  return trend;
-}
-
 function renderBio(b) {
   const s = document.createElement("section");
   s.className = "block bio";
@@ -122,7 +109,7 @@ function renderBio(b) {
   // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
 
-  // The role is the page's h1, one line per item; a metric line runs on from the last one to the photo.
+  // The role is the page's h1, one line per item.
   const title = document.createElement("h1");
   title.className = "bio__title";
   title.append(...b.role.flatMap((words, i) => {
@@ -133,9 +120,12 @@ function renderBio(b) {
     text.style.setProperty("--line", i);
     text.textContent = nbsp(words);
     line.append(text);
-    if (i === b.role.length - 1) line.append(buildTrend(b.photo));
     return [line, " "]; // the space keeps the lines apart for screen readers
   }));
+
+  const photo = document.createElement("img");
+  photo.className = "bio__photo";
+  Object.assign(photo, { src: b.photo, width: 400, height: 400, alt: "" });
 
   const about = document.createElement("div");
   about.className = "bio__about";
@@ -149,7 +139,7 @@ function renderBio(b) {
 
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(title, reveal(about, 4));
+  inner.append(title, photo, reveal(about, 4));
 
   s.append(reveal(actions, 0), inner);
   return s;
