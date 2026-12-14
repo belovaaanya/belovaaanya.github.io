@@ -12,7 +12,7 @@ try { localStorage.setItem("lang", lang); } catch (e) {} // portfolio page follo
 const cv = CV[lang];
 const t = cv.ui;
 document.documentElement.lang = lang;
-document.title = `${cv.name} — CV`;
+document.title = `${cv.name}, CV`;
 
 function el(tag, className, text) {
   const n = document.createElement(tag);
@@ -94,7 +94,7 @@ const jobs = cv.experience.map((j) => {
 const arts = el("ul", "cv-list");
 cv.artifacts.forEach((x) => {
   const li = el("li");
-  li.append(makeLink(x, "text-link"), document.createTextNode(" — " + nbsp(x.text)));
+  li.append(makeLink(x, "text-link"), document.createTextNode(": " + nbsp(x.text)));
   arts.append(li);
 });
 
