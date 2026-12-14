@@ -72,7 +72,7 @@ The header **«Смотреть CV»** button opens **`cv.html`** — a web vers
 `skills`, `education`, `courses`, `languages`). The **RU / EN** switch opens `cv.html` /
 `cv.html?lang=en`; write each language natively, not as a literal translation. **«Скачать PDF»**
 downloads that language's static file, `assets/cv/anna-belova-cv-ru.pdf` or `-en.pdf` — the same
-page printed with the `@media print` styles in `css/cv.css` (A4, classic LaTeX résumé layout; `screenOnly` artifacts are left out). **After editing `cv`,
+page printed with the `@media print` styles in `css/cv.css` (A4, classic LaTeX résumé layout; the projects section is left out). **After editing `cv`,
 regenerate both PDFs:**
 
 ```bash

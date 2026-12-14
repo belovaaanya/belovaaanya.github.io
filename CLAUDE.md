@@ -57,7 +57,7 @@ main page, the drawn chart) carry `data-live` and are skipped. Keep the builders
 `cv` object in `data.js` — `cv.ru` and `cv.en`, switched by `?lang=en` (styles in `css/cv.css`, incl.
 `@media print`). Write each language natively (RU: perfective feminine verb of the result, metric at
 the end; EN: past-tense action verb, effect via "…, raising/reducing …"), never a 1:1 translation.
-Experience points end without a period.
+Experience points end without a period. The projects section is screen-only: the PDF leaves it out.
 «Скачать PDF» downloads the **static** `assets/cv/anna-belova-cv-{ru,en}.pdf` — whenever `cv` or the
 print styles change, regenerate both
 with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit

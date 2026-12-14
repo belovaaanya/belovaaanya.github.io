@@ -186,7 +186,7 @@ export const en = {
 //  pdf:          the downloadable file behind «Скачать PDF». It is a static file
 //                generated from this page — rebuild both after editing:
 //                `node tools/build-cv-pdf.mjs` (see README).
-//  artifacts[].screenOnly: shown on the page, left out of the PDF.
+//  artifacts: shown on the page, left out of the PDF.
 //  experience[].points: { title, text } — title is the bold lead-in (may be null).
 //  Two languages: cv.ru and cv.en (cv.html?lang=en). Write each natively — not a
 //  literal translation (RU: perfective verb + result; EN: past-tense verb, "…, raising X").
@@ -296,7 +296,7 @@ const cvRu = {
     },
   ],
   artifacts: [
-    { label: "VoC-дашборд", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "живое демо на синтетических данных", screenOnly: true },
+    { label: "VoC-дашборд", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "живое демо на синтетических данных" },
     { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "путь дашборда от макета до продукта: решения, метрики, архитектура" },
     { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
   ],
@@ -424,7 +424,7 @@ const cvEn = {
     },
   ],
   artifacts: [
-    { label: "VoC dashboard", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "live demo on synthetic data (in Russian)", screenOnly: true },
+    { label: "VoC dashboard", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "live demo on synthetic data (in Russian)" },
     { label: "Project journal", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "how the dashboard went from mockup to product: decisions, metrics, architecture (in Russian)" },
     { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
   ],
