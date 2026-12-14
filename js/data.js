@@ -221,6 +221,7 @@ const cvRu = {
         { title: "Путь до причины", text: "Выстроила спуск от просадки метрики к проблеме, цитатам клиентов и релизу. Раскрыла методику расчёта в интерфейсе, чтобы цифрам доверяли." },
         { title: "От макета до продукта", text: "Довела дашборд до запуска в контуре банка: от первых реальных данных до релиза прошло 7 недель. Закрыла все 52 замечания руководителей. Интерфейс на JavaScript и обработку данных на Python собрала с ИИ-агентами." },
         { title: "Приоритизация", text: "Сузила 117 проблем мобильного приложения до 18 приоритетных. Построила модель по критичности, частоте, числу источников и решениям конкурентов, свела в неё находки аудита коллеги, обращения и свой анализ конкурентов." },
+        { title: "Эскалация уровня CEO-1", text: "Подготовила материалы, с которыми руководитель департамента согласовал новую методику расчёта VoC для всего департамента. Собрала аналитику, выстроила структуру и оформила слайды совместно с руководителями." },
       ],
     },
     {
@@ -233,7 +234,7 @@ const cvRu = {
         { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, через год усилила их и передала команде." },
         { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала их исправление." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
-        { title: "Работа с руководством", text: "Связала релизы и сбои с динамикой VoC и представила выводы CPO и CDPO в квартальных отчётах." },
+        { title: "Материалы для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: собрала аналитику, нашла инсайты и выстроила историю. Вместе с руководителем определила поручения другим отделам и запрос ресурсов." },
       ],
     },
     {
@@ -342,6 +343,7 @@ const cvEn = {
         { title: "Path to the cause", text: "Structured the drill-down from a drop in the metric to the problem, customer quotes and release. Exposed the calculation method in the interface so people could trust the numbers." },
         { title: "From mockup to product", text: "Took the dashboard to launch inside the bank, 7 weeks from the first real data to release, and closed all 52 comments from management. Built the JavaScript interface and Python data processing with AI agents." },
         { title: "Prioritization", text: "Narrowed 117 mobile app problems to 18 priorities. Built a model based on severity, frequency, number of sources and competitor solutions, combining a colleague's audit findings, customer feedback and my own competitor analysis." },
+        { title: "CEO-1 escalation", text: "Prepared the materials the department head used to get a new VoC calculation method approved for the whole department. Gathered the analytics, built the structure and designed the slides together with my managers." },
       ],
     },
     {
@@ -354,7 +356,7 @@ const cvEn = {
         { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, improved them a year later and handed them over to the team." },
         { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
-        { title: "Reporting to leadership", text: "Linked releases and outages to changes in VoC and presented the findings to the CPO and CDPO in quarterly reports." },
+        { title: "Materials for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: gathered the analytics, found the insights and shaped the story. Defined requests to other departments and for resources together with my manager." },
       ],
     },
     {
