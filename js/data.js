@@ -235,7 +235,7 @@ const cvRu = {
       about: null,
       points: [
         { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
-        { title: "Анализ поэтапных раскаток", text: "На каждом этапе сравнила метрики пользователей с новой версией и без неё и показала продактам, на что жалуются клиенты. Когда на раннем этапе просел VoC всего канала, раскатку откатили." },
+        { title: "Анализ поэтапных раскаток", text: "На каждом этапе сравнила метрики пользователей с новой версией и без неё и разобрала жалобы. В одной раскатке просел VoC всего канала: по этим данным наш отдел предложил откат, и команда выбрала другое решение." },
         { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде." },
         { title: "UX-аудит", text: "Нашла 20+ критичных нарушений в 10+ областях мобильного приложения и инициировала исправления." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
@@ -363,7 +363,7 @@ const cvEn = {
       about: null,
       points: [
         { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
-        { title: "Staged rollout analysis", text: "At each stage, compared metrics for users with and without the new version and showed product managers what customers complained about. When VoC dropped across the whole channel at an early stage, the release was rolled back." },
+        { title: "Staged rollout analysis", text: "At each stage, compared metrics for users with and without the new version and analyzed complaints. When one rollout pulled down VoC for the whole channel, our department used this data to propose a rollback, and the team chose a different solution." },
         { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team." },
         { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
