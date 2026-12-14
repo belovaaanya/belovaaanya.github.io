@@ -27,12 +27,12 @@
   --gutter: 16px;
 
   /* glass buttons: clear and frosted on a dark surface, clear and smoked on a light one */
-  --clear-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.08));
-  --frost-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.2));
-  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.2), inset 0 0 9px rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
-  --clear-on-light: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.75));
-  --frost-on-light: linear-gradient(180deg, rgba(24, 24, 32, 0.74), rgba(24, 24, 32, 0.92) 60%, rgba(24, 24, 32, 0.84));
-  --rim-on-light: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 0 9px rgba(255, 255, 255, 0.22), 0 0 0 0.5px rgba(30, 32, 51, 0.22), 0 10px 22px -12px rgba(30, 32, 51, 0.45);
+  --clear-on-dark: radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.2), transparent), rgba(255, 255, 255, 0.03);
+  --frost-on-dark: radial-gradient(92% 62% at 50% 0%, rgba(255, 255, 255, 0.62), transparent), radial-gradient(80% 40% at 50% 100%, rgba(255, 255, 255, 0.3), transparent), rgba(255, 255, 255, 0.07);
+  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.5), inset 0 0 7px rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+  --clear-on-light: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.9));
+  --frost-on-light: radial-gradient(92% 60% at 50% 0%, rgba(255, 255, 255, 0.42), transparent), radial-gradient(80% 36% at 50% 100%, rgba(255, 255, 255, 0.2), transparent), rgba(10, 10, 16, 0.94);
+  --rim-on-light: inset 0 0 0 1px rgba(255, 255, 255, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(30, 32, 51, 0.2), 0 10px 22px -10px rgba(30, 32, 51, 0.5);
   --glass-clear: var(--clear-on-dark); --glass-frost: var(--frost-on-dark); --glass-rim: var(--rim-on-dark);
   --card-clear: var(--clear-on-light); --card-frost: var(--frost-on-light); --card-rim: var(--rim-on-light);
 }
@@ -101,7 +101,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, p { margin: 0; }
-h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); text-wrap: balance; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 
@@ -152,7 +152,7 @@ html.js .reveal {
 }
 .lang-switch::before {
   content: ""; position: absolute; inset: 4px auto 4px 4px; width: 40px; border-radius: 999px;
-  background: var(--glass-frost); box-shadow: var(--glass-rim); transition: transform 220ms var(--ease-out);
+  background: var(--fg); transition: transform 220ms var(--ease-out);
 }
 .lang-switch:has(> :last-child:is([aria-current], [aria-pressed="true"]))::before { transform: translateX(40px); }
 .lang-switch__opt {
@@ -161,7 +161,7 @@ html.js .reveal {
   font: 500 13px/1 var(--font-body); letter-spacing: 0.04em; transition: color 220ms ease;
   -webkit-user-select: none; user-select: none;
 }
-.lang-switch__opt:is([aria-current], [aria-pressed="true"]) { color: #fff; cursor: default; }
+.lang-switch__opt:is([aria-current], [aria-pressed="true"]) { color: var(--bg); cursor: default; }
 .lang-switch__opt:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
 
 .text-link {

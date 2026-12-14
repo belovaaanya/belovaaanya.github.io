@@ -15,13 +15,13 @@
 .cv-head__photo { width: clamp(88px, 14vw, 152px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--line); }
 
 .cv-section { display: grid; grid-template-columns: 200px 1fr; gap: 16px 40px; margin-top: 72px; }
-.cv-section__title { font-size: 21px; line-height: 1.25; letter-spacing: -0.005em; }
+.cv-section__title { font-size: 23px; line-height: 1.25; letter-spacing: -0.005em; }
 .cv-summary p + p { margin-top: 12px; }
 .cv-summary p { font-size: 18px; }
 
 .cv-job + .cv-job { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .cv-job__top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
-.cv-job__role { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.cv-job__role { margin: 0; font-size: 19px; line-height: 1.35; }
 .cv-job__period { color: var(--text-2); font-size: 15px; }
 .cv-job__about { margin-top: 4px; color: var(--text-2); }
 .cv-job__points, .cv-list { margin: 0; padding-left: 18px; }
