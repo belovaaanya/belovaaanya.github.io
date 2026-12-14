@@ -222,11 +222,9 @@ const cvRu = {
         { title: "Путь до причины", text: "Выстроила спуск от просадки метрики к проблеме, цитатам клиентов и релизу. Раскрыла методику расчёта в интерфейсе, чтобы цифрам доверяли." },
         { title: "От макета до продукта", text: "Довела дашборд до запуска в контуре банка: от первых реальных данных до релиза прошло 7 недель. Закрыла все 52 замечания руководителей. Интерфейс на JavaScript и обработку данных на Python собрала с ИИ-агентами." },
         { title: "Дизайн-система и состояния", text: "Собрала библиотеку примерно из 40 компонентов с токенами и правилами. Продумала загрузку, пустые экраны, ошибки, неполный период и случаи, когда данных мало для вывода." },
-        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала исправления." },
         { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы для редизайна." },
         { title: "Приоритизация", text: "Сузила 117 проблем мобильного приложения до 18 приоритетных. Построила модель по критичности, частоте, числу источников и решениям конкурентов, свела в неё находки аудита коллеги, обращения и свой анализ конкурентов." },
         { title: "Эскалация уровня CEO-1", text: "Подготовила материалы, с которыми руководитель департамента согласовал новую методику расчёта VoC для всего департамента. Вместе с руководителями собрала аналитику и слайды." },
-        { title: "Рабочие группы", text: "Решала проблемы на стыке команд с продактами, бизнес-партнёрами и руководителями." },
       ],
     },
     {
@@ -237,6 +235,7 @@ const cvRu = {
       points: [
         { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
         { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде." },
+        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала исправления." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
         { title: "Материалы для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: собрала аналитику, нашла инсайты и выстроила историю. Вместе с руководителем определила поручения другим отделам и запрос ресурсов." },
         { title: "Обмен опытом", text: "Провела для коллег митапы по инструментам аналитики. Для площадки «CX Здоровье» продумала структуру встреч и собрала материалы, с которыми выступали руководители." },
@@ -350,11 +349,9 @@ const cvEn = {
         { title: "Path to the cause", text: "Structured the drill-down from a drop in the metric to the problem, customer quotes and release. Exposed the calculation method in the interface so people could trust the numbers." },
         { title: "From mockup to product", text: "Took the dashboard to launch inside the bank, 7 weeks from the first real data to release, and closed all 52 comments from management. Built the JavaScript interface and Python data processing with AI agents." },
         { title: "Design system and states", text: "Built a library of about 40 components with tokens and guidelines. Covered loading, empty and error states, incomplete periods and cases with too little data to draw a conclusion." },
-        { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems to solve in the redesign." },
         { title: "Prioritization", text: "Narrowed 117 mobile app problems to 18 priorities. Built a model based on severity, frequency, number of sources and competitor solutions, combining a colleague's audit findings, customer feedback and my own competitor analysis." },
         { title: "CEO-1 escalation", text: "Prepared the materials the department head used to get a new VoC calculation method approved for the whole department. Gathered the analytics, built the structure and designed the slides together with my managers." },
-        { title: "Working groups", text: "Worked on customer problems that span several teams, together with product managers, business partners, experts and executives." },
       ],
     },
     {
@@ -365,6 +362,7 @@ const cvEn = {
       points: [
         { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
         { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team." },
+        { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
         { title: "Materials for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: gathered the analytics, found the insights and shaped the story. Defined requests to other departments and for resources together with my manager." },
         { title: "Knowledge sharing", text: "Ran meetups on analytics tools for colleagues. For the CX Health forum, planned the structure of the sessions and prepared the materials executives presented." },
