@@ -6,7 +6,6 @@ try { localStorage.setItem("lang", lang); } catch (e) {}
 document.documentElement.lang = lang;
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
-const ITOGI = "https://belovaaanya.github.io/itogi-2026/";
 const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
 // "~" marks the bad number, "+" the good one; all numbers on the page are synthetic
@@ -15,7 +14,7 @@ const T = {
     back: "Портфолио", title: "Дашборд VOC", accent: "для продактов",
     lead: "Продакт узнаёт, почему изменился VOC, в день вопроса, а не через недельный апдейт. Спроектировала с нуля и довела до релиза с ИИ-агентами",
     alt: "Дашборд VOC: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
-    demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
+    demo: "Открыть живое демо", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     stats: [["продактов в исследовании, плюс 5 интервью", "19", "", true], ["от реальных данных до релиза", "7", "нед"], ["вместо недели ожидания ответа о VOC", "1", "день", true], ["автотестов на каждое слияние", "1635", ""]],
     states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
     stateList: [
@@ -59,7 +58,7 @@ const T = {
     back: "Portfolio", title: "VOC dashboard", accent: "for product managers",
     lead: "A product manager learns why VOC changed on the day they ask, not after a weekly update. I designed it from scratch and shipped it with AI agents",
     alt: "VOC dashboard: channel and segment scores against plan, the key finding, weekly trends and an events calendar",
-    demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic",
+    demo: "Open the live demo", journal: "Project log", synth: "All data on this page is synthetic",
     stats: [["product managers surveyed, plus 5 interviews", "19", "", true], ["from real data to release", "7", "wks"], ["instead of a week’s wait for a VOC answer", "1", "day", true], ["automated tests on every merge", "1635", ""]],
     states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
     stateList: [
@@ -130,7 +129,7 @@ app.innerHTML = `
     <h1><span class="bio__name">${t.title}</span> <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
     <a class="voc-shot ${rv(1)}" href="${DEMO}" target="_blank" rel="noopener"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"></a>
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
     <div class="stats-slot"></div>
   </header>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>

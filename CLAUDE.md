@@ -10,7 +10,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
-page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
+page (private, not linked from the site): 1080px column, two-tone headings,
 monochrome palette with green used once, in the lead case title. The first screen is a thesis with the
 product right under it; cases carry no client pills or tags.
 
