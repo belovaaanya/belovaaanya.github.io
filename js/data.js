@@ -31,7 +31,7 @@ export const bio = {
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
   text:
-    "Исследую, проектирую и сама собираю работающую фичу с ИИ-агентами, без передачи по цепочке",
+    "Веду задачу end-to-end: нахожу проблему в данных, договариваюсь с бизнесом о решении и довожу его до релиза с ИИ-агентами",
 };
 
 export const cases = [
@@ -167,7 +167,7 @@ export const en = {
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
-  [bio.text]: "I research, design and ship working features with AI agents, with no hand-offs down a chain",
+  [bio.text]: "I own problems end to end: find them in the data, align the business on a solution and ship it with AI agents",
   "Сократила путь от обратной связи **до продуктового решения**": "Shortened the path from feedback **to product decisions**",
   "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов": "Designed a VoC dashboard for product teams and C-level: customer feedback, product and UX metrics in one view instead of 8+ scattered reports",
   "Превратила **медицинскую технологию** в цифровой продукт": "Turned **medical technology** into a digital product",

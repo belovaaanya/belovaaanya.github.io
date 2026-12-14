@@ -102,6 +102,19 @@ function buildMedia(img) {
 
 /* ── blocks ──────────────────────────────────────────────────────────── */
 
+// Decorative chart in % of its box: the metric drops, recovers, and the photo is its last point.
+const TREND = [[2, 84], [9, 79], [16, 85], [23, 82], [31, 95], [38, 89], [46, 72], [54, 75], [63, 54], [71, 57], [80, 34], [88, 28]];
+const TREND_LOW = TREND.reduce((low, p) => (p[1] > low[1] ? p : low));
+function buildTrend(photo) {
+  const trend = document.createElement("span");
+  trend.className = "bio__trend";
+  trend.innerHTML =
+    `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${TREND.map((p) => p.join()).join(" ")}" /></svg>` +
+    `<i class="bio__low" style="left:${TREND_LOW[0]}%;top:${TREND_LOW[1]}%"></i>` +
+    `<img class="bio__photo" src="${photo}" width="400" height="400" alt="" />`;
+  return trend;
+}
+
 function renderBio(b) {
   const s = document.createElement("section");
   s.className = "block bio";
@@ -109,18 +122,18 @@ function renderBio(b) {
   // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
 
-  // The role is the page's h1, one line per item; the photo opens the second line.
+  // The role is the page's h1, one line per item; a metric line runs on from the last one to the photo.
   const title = document.createElement("h1");
   title.className = "bio__title";
   title.append(...b.role.flatMap((words, i) => {
     const line = document.createElement("span");
     line.className = "bio__line";
-    if (i === 1) line.innerHTML = `<img class="bio__photo" src="${b.photo}" width="400" height="400" alt="" />`;
     const text = document.createElement("span");
     text.className = "bio__words";
     text.style.setProperty("--line", i);
     text.textContent = nbsp(words);
     line.append(text);
+    if (i === b.role.length - 1) line.append(buildTrend(b.photo));
     return [line, " "]; // the space keeps the lines apart for screen readers
   }));
 
@@ -131,7 +144,7 @@ function renderBio(b) {
   name.textContent = b.name;
   const text = document.createElement("p");
   text.className = "bio__text";
-  text.textContent = nbsp(b.text);
+  text.textContent = nbsp(b.text).replace("ИИ-", "ИИ\u2011"); // keeps «ИИ-агентами» on one line
   about.append(name, text);
 
   const inner = document.createElement("div");
