@@ -207,14 +207,14 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Превращаю сложные данные, правила и ограничения в понятные интерфейсы и сама довожу их до работающего продукта: от интервью до кода с ИИ-агентами.",
-    "Больше 5 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ.",
+    "Делаю сложный финтех понятным: встраиваю юридические требования, роли и данные в интерфейс так, чтобы они не мешали человеку. Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами.",
+    "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ.",
   ],
   experience: [
     {
       role: "Продуктовый дизайнер",
       company: "Альфа-Банк",
-      period: "март 2026 – сейчас",
+      period: "янв 2026 – сейчас",
       about: "Плавно перешла из UX-аналитики, с июля в должности старшего продуктового дизайнера. B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ сценариев, четыре цифровых канала",
       points: [
         { title: "VoC-дашборд", text: "Собрала метрики, причины и отзывы в одном окне вместо 8+ отчётов и сократила путь к ответу, почему упал VoC, с недели до одного дня. Дашборд рассчитан на 40+ продуктовых команд, продакты после релиза назвали его удобнее прошлого инструмента." },
@@ -222,6 +222,7 @@ const cvRu = {
         { title: "Путь до причины", text: "Выстроила спуск от просадки метрики к проблеме, цитатам клиентов и релизу. Раскрыла методику расчёта в интерфейсе, чтобы цифрам доверяли." },
         { title: "От макета до продукта", text: "Довела дашборд до запуска в контуре банка: от первых реальных данных до релиза прошло 7 недель. Закрыла все 52 замечания руководителей. Интерфейс на JavaScript и обработку данных на Python собрала с ИИ-агентами." },
         { title: "Дизайн-система и состояния", text: "Собрала библиотеку примерно из 40 компонентов с токенами и правилами. Продумала загрузку, пустые экраны, ошибки, неполный период и случаи, когда данных мало для вывода." },
+        { title: "UX-аудит и редизайн", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала их исправление. Спроектировала улучшенный сценарий экспорта выписки." },
         { title: "Приоритизация", text: "Сузила 117 проблем мобильного приложения до 18 приоритетных. Построила модель по критичности, частоте, числу источников и решениям конкурентов, свела в неё находки аудита коллеги, обращения и свой анализ конкурентов." },
         { title: "Эскалация уровня CEO-1", text: "Подготовила материалы, с которыми руководитель департамента согласовал новую методику расчёта VoC для всего департамента. Собрала аналитику, выстроила структуру и оформила слайды совместно с руководителями." },
         { title: "Рабочие группы", text: "Искала решения проблем клиентов вместе с продактами, бизнес-партнёрами, экспертами малого и среднего бизнеса и руководителями." },
@@ -230,15 +231,14 @@ const cvRu = {
     {
       role: "UX-исследователь и аналитик",
       company: "Альфа-Банк",
-      period: "май 2022 – фев 2026",
+      period: "май 2022 – дек 2025",
       about: null,
       points: [
         { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
-        { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, через год усилила их и передала команде." },
-        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений интерфейса в 10+ областях мобильного приложения и инициировала их исправление." },
+        { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде." },
         { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
         { title: "Материалы для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: собрала аналитику, нашла инсайты и выстроила историю. Вместе с руководителем определила поручения другим отделам и запрос ресурсов." },
-        { title: "Митапы", text: "Провела для коллег встречи по инструментам аналитики." },
+        { title: "Обмен опытом", text: "Провела для коллег митапы по инструментам аналитики. Для площадки «CX Здоровье» продумала структуру встреч и собрала материалы, с которыми выступали руководители." },
       ],
     },
     {
@@ -334,14 +334,14 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who turns complex data, rules and constraints into clear interfaces and takes them all the way to a working product, from interviews to code built with AI agents.",
-    "5+ years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
+    "Product designer who makes complex fintech clear by building legal requirements, roles and data into the interface so they stay out of the user's way. Takes a problem from interviews to a working product and builds the code with AI agents.",
+    "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built.",
   ],
   experience: [
     {
       role: "Product Designer",
       company: "Alfa-Bank",
-      period: "Mar 2026 – present",
+      period: "Jan 2026 – present",
       about: "Moved gradually from UX analytics, Senior Product Designer by title since July. B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
       points: [
         { title: "Voice of Customer dashboard", text: "Brought metrics, causes and customer comments into one view instead of 8+ reports, cutting the wait for an answer on why VoC dropped from a week to one day. Intended for 40+ product teams; after release, product managers called it more convenient than the previous tool." },
@@ -349,6 +349,7 @@ const cvEn = {
         { title: "Path to the cause", text: "Structured the drill-down from a drop in the metric to the problem, customer quotes and release. Exposed the calculation method in the interface so people could trust the numbers." },
         { title: "From mockup to product", text: "Took the dashboard to launch inside the bank, 7 weeks from the first real data to release, and closed all 52 comments from management. Built the JavaScript interface and Python data processing with AI agents." },
         { title: "Design system and states", text: "Built a library of about 40 components with tokens and guidelines. Covered loading, empty and error states, incomplete periods and cases with too little data to draw a conclusion." },
+        { title: "UX audit and redesign", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes. Designed an improved flow for exporting account statements." },
         { title: "Prioritization", text: "Narrowed 117 mobile app problems to 18 priorities. Built a model based on severity, frequency, number of sources and competitor solutions, combining a colleague's audit findings, customer feedback and my own competitor analysis." },
         { title: "CEO-1 escalation", text: "Prepared the materials the department head used to get a new VoC calculation method approved for the whole department. Gathered the analytics, built the structure and designed the slides together with my managers." },
         { title: "Working groups", text: "Worked on customer problems together with product managers, business partners, small and mid-size business experts and executives." },
@@ -357,15 +358,14 @@ const cvEn = {
     {
       role: "UX Researcher & Analyst",
       company: "Alfa-Bank",
-      period: "May 2022 – Feb 2026",
+      period: "May 2022 – Dec 2025",
       about: null,
       points: [
         { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
-        { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, improved them a year later and handed them over to the team." },
-        { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
+        { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team." },
         { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
         { title: "Materials for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: gathered the analytics, found the insights and shaped the story. Defined requests to other departments and for resources together with my manager." },
-        { title: "Meetups", text: "Ran sessions on analytics tools for colleagues." },
+        { title: "Knowledge sharing", text: "Ran meetups on analytics tools for colleagues. For the CX Health forum, planned the structure of the sessions and prepared the materials executives presented." },
       ],
     },
     {
