@@ -211,10 +211,10 @@ const cvRu = {
   ],
   experience: [
     {
-      role: "Старший продуктовый дизайнер",
+      role: "Продуктовый дизайнер",
       company: "Альфа-Банк",
-      period: "июль 2026 – сейчас",
-      about: "B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ пользовательских сценариев, четыре цифровых канала",
+      period: "март 2026 – сейчас",
+      about: "Плавно перешла из UX-аналитики, с июля в должности старшего продуктового дизайнера. B2B-экосистема банка: 2M+ бизнес-клиентов, 500+ сценариев, четыре цифровых канала",
       points: [
         { title: "VoC-дашборд", text: "Собрала метрики, причины и отзывы в одном окне вместо 8+ отчётов и сократила путь к ответу, почему упал VoC, с недели до одного дня. Дашборд рассчитан на 40+ продуктовых команд." },
         { title: "Исследование", text: "Выявила четыре главные проблемы продактов в опросе 19 человек и 5 интервью и превратила их в сценарии и структуру дашборда." },
@@ -227,7 +227,7 @@ const cvRu = {
     {
       role: "UX-исследователь и аналитик",
       company: "Альфа-Банк",
-      period: "май 2022 – июнь 2026",
+      period: "май 2022 – фев 2026",
       about: null,
       points: [
         { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
@@ -255,8 +255,10 @@ const cvRu = {
       period: "авг 2021 – май 2022",
       about: "Агентство UX-исследований и дизайна: Philip Morris, М.Видео, МегаФон, Yota, Касперский",
       points: [
+        { title: "Прототипы", text: "Собрала 20+ реалистичных прототипов, в сложных до нескольких сотен связей и переходов. Каждый покрывал все задания для респондентов." },
+        { title: "Дизайн под исследования", text: "Спроектировала сценарии и механики, которые заказчики хотели проверить. Для МегаФона встроила макеты в существующую дизайн-систему." },
+        { title: "Лендинги", text: "Спроектировала лендинги для инвесторов и для набора тестировщиков: собрала требования вместе с руководителем и проверила понятность в коридорных тестах." },
         { title: "Исследования", text: "Провела 20+ исследований и выявила 100+ проблем. Разобрала 50+ сценариев B2B-кабинетов операторов связи и нашла 10+ продуктовых возможностей." },
-        { title: "Дизайн", text: "Собрала 20+ интерактивных прототипов и спроектировала лендинги агентства: от интервью с руководством до готового дизайна." },
         { title: "Менторство", text: "Ввела в работу младших дизайнеров и исследователей." },
       ],
     },
@@ -266,7 +268,7 @@ const cvRu = {
       period: "мар 2022 – апр 2022",
       about: null,
       points: [
-        { title: null, text: "Пересобрала сценарии и интерфейсы iOS-платформы для обучения: от user stories до макетов и прототипов." },
+        { title: null, text: "Пересобрала сценарии и интерфейсы iOS-платформы для обучения. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы." },
       ],
     },
     {
@@ -333,10 +335,10 @@ const cvEn = {
   ],
   experience: [
     {
-      role: "Senior Product Designer",
+      role: "Product Designer",
       company: "Alfa-Bank",
-      period: "Jul 2026 – present",
-      about: "B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
+      period: "Mar 2026 – present",
+      about: "Moved gradually from UX analytics, Senior Product Designer by title since July. B2B banking ecosystem: 2M+ business customers, 500+ user journeys, four digital channels",
       points: [
         { title: "Voice of Customer dashboard", text: "Brought metrics, causes and customer comments into one view instead of 8+ reports, cutting the wait for an answer on why VoC dropped from a week to one day. Intended for 40+ product teams." },
         { title: "Research", text: "Identified the four main problems of product managers through a survey of 19 people and 5 interviews, and turned them into the dashboard's flows and structure." },
@@ -349,7 +351,7 @@ const cvEn = {
     {
       role: "UX Researcher & Analyst",
       company: "Alfa-Bank",
-      period: "May 2022 – Jun 2026",
+      period: "May 2022 – Feb 2026",
       about: null,
       points: [
         { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
@@ -377,8 +379,10 @@ const cvEn = {
       period: "Aug 2021 – May 2022",
       about: "UX research and design agency: Philip Morris, M.Video, MegaFon, Yota, Kaspersky",
       points: [
+        { title: "Prototyping", text: "Built 20+ realistic prototypes, the complex ones with up to several hundred links and transitions. Each covered every task given to respondents." },
+        { title: "Design for research", text: "Designed the flows and mechanics clients wanted to test. For MegaFon, fitted the mockups into an existing design system." },
+        { title: "Landing pages", text: "Designed landing pages for investors and for recruiting testers: gathered requirements together with my manager and checked clarity in hallway tests." },
         { title: "Research", text: "Ran 20+ studies and found 100+ problems. Analyzed 50+ scenarios in telecom B2B accounts and found 10+ product opportunities." },
-        { title: "Design", text: "Built 20+ interactive prototypes and designed the agency's landing pages, from interviews with management to final design." },
         { title: "Mentoring", text: "Onboarded junior designers and researchers." },
       ],
     },
@@ -388,7 +392,7 @@ const cvEn = {
       period: "Mar 2022 – Apr 2022",
       about: null,
       points: [
-        { title: null, text: "Reworked the flows and interfaces of an iOS learning platform, from user stories to mockups and prototypes." },
+        { title: null, text: "Reworked the flows and interfaces of an iOS learning platform. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes." },
       ],
     },
     {
