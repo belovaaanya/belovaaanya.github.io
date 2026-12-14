@@ -12,7 +12,7 @@ The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
 page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
 monochrome palette with green used once, in the lead case title. The first screen is the role as a large
-`h1` with the photo inside its second line, then the lead case; cases carry no client pills or tags.
+`h1` with the round photo beside it (next to the name on narrow screens), then the lead case; cases carry no client pills or tags.
 
 ## Commands
 
@@ -121,8 +121,9 @@ extension leaves the site's own colors alone.
 
 ## Fonts (and the Cyrillic rule)
 
-- **Inter Tight** (`--font-display`, `--display-weight`) for headings and **Manrope** (`--font-body`) for the
+- **Wix Madefor Display** (`--font-display`, `--display-weight`) for headings and **Manrope** (`--font-body`) for the
   rest, loaded from Google Fonts in the `<head>` of all four pages — change them together. The PDF sets its own.
+- Keep heading tracking loose enough that Cyrillic pairs such as «кт», «ит», «за» never touch; check them zoomed in.
 - Never put Russian copy in a font that lacks Cyrillic glyphs.
 
 ## Assets

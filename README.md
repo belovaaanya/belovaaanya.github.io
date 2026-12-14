@@ -44,7 +44,7 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; the photo sits in the second), then name and text. The first case is the lead: its title
+    line; the round photo is beside it), then name and text. The first case is the lead: its title
     carries the green accent
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
@@ -102,7 +102,7 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 
 ## Fonts
 
-- **Inter Tight** 500 for headings, **Manrope** for everything else, both from Google Fonts (linked in
+- **Wix Madefor Display** 700 for headings, **Manrope** for everything else, both from Google Fonts (linked in
   the `<head>` of every page) and both with Cyrillic.
 
 ## Theming & motion
@@ -112,6 +112,8 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
   script in `<head>` applies it before first paint (no flash).
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
+- **Buttons are glass**: `--glass-*` for the page, `--card-*` for the inverted footer, each theme picks the
+  on-dark or on-light set. The text on the filled one is always white, so keep its tint dark enough to read.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
   focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while

@@ -10,7 +10,7 @@
 .voc-space { flex: 1; }
 .voc-head { display: flex; flex-direction: column; gap: 0; }
 .voc-head h1 span { display: inline-block; }
-.voc-head h1 { font-size: clamp(36px, 6.4vw, 72px); line-height: 1.08; letter-spacing: -0.03em; }
+.voc-head h1 { font-size: clamp(36px, 6.4vw, 72px); line-height: 1.1; letter-spacing: -0.015em; }
 .voc-head .bio__text { margin: 20px 0 0; }
 .voc-shot { position: relative; display: block; margin-top: 40px; border-radius: 28px; transition: transform 260ms var(--ease-out); }
 .voc-shot img { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--media-shadow), 0 0 0 1px var(--media-line); }

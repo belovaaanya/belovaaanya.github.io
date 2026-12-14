@@ -12,7 +12,7 @@ const app = document.getElementById("app");
 /* ── language (RU / EN) ──────────────────────────────────────────────── */
 // The page is written in Russian; `en` in data.js maps each Russian string to its
 // English version. The choice is saved in localStorage ("lang") and shared with cv.html.
-const TITLES = { ru: "Анна Белова — Продуктовый дизайнер и аналитик", en: "Anna Belova — Product Designer & Analyst" };
+const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
 let LANG = "ru";
 try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 
@@ -109,13 +109,12 @@ function renderBio(b) {
   // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
 
-  // The role is the page's h1, one line per item; the photo opens the second line.
+  // The role is the page's h1, one line per item.
   const title = document.createElement("h1");
   title.className = "bio__title";
   title.append(...b.role.flatMap((words, i) => {
     const line = document.createElement("span");
     line.className = "bio__line";
-    if (i === 1) line.innerHTML = `<img class="bio__photo" src="${b.photo}" width="400" height="400" alt="" />`;
     const text = document.createElement("span");
     text.className = "bio__words";
     text.style.setProperty("--line", i);
@@ -124,6 +123,10 @@ function renderBio(b) {
     return [line, " "]; // the space keeps the lines apart for screen readers
   }));
 
+  const photo = document.createElement("img");
+  photo.className = "bio__photo";
+  Object.assign(photo, { src: b.photo, width: 400, height: 400, alt: "" });
+
   const about = document.createElement("div");
   about.className = "bio__about";
   const name = document.createElement("p");
@@ -131,12 +134,12 @@ function renderBio(b) {
   name.textContent = b.name;
   const text = document.createElement("p");
   text.className = "bio__text";
-  text.textContent = nbsp(b.text);
+  text.textContent = nbsp(b.text).replace("ИИ-", "ИИ\u2011"); // keeps «ИИ-агентами» on one line
   about.append(name, text);
 
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(title, reveal(about, 4));
+  inner.append(title, photo, reveal(about, 4));
 
   s.append(reveal(actions, 0), inner);
   return s;
