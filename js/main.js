@@ -1,5 +1,6 @@
 import { bio, cases, en as EN } from "./data.js";
 import { nbsp, makeLink, buildActions, initTheme } from "./shared.js";
+import { swapLanguage } from "./lang-swap.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -27,6 +28,7 @@ function tr(v) {
 const langBtn = document.createElement("div");
 langBtn.className = "lang-switch";
 langBtn.setAttribute("role", "group");
+langBtn.dataset.live = "";
 ["ru", "en"].forEach((l) => {
   const b = document.createElement("button");
   b.type = "button";
@@ -104,11 +106,8 @@ function renderBio(b) {
   const s = document.createElement("section");
   s.className = "block bio";
 
-  // top-right action bar: header buttons (CV / TG) + the theme toggle to their right
+  // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
-  const toggle = document.getElementById("theme-toggle");
-  actions.appendChild(langBtn);
-  if (toggle) actions.appendChild(toggle);
 
   // Compact identity row: the first screen belongs to the lead case, as on the «Итоги 2026» page.
   const who = document.createElement("div");
@@ -220,17 +219,21 @@ function sizeShowcases() {
 
 /* ── boot ────────────────────────────────────────────────────────────── */
 
-function renderAll() {
+function buildPage() {
+  const page = document.createElement("main");
   const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/" || l.href === "voc-dashboard/") l.href += "?lang=en"; }));
-  app.appendChild(renderBio(b));
-  cs.forEach((c, n) => app.appendChild(renderCase(c, n === 0)));
-  app.appendChild(renderFooter(b));
+  page.appendChild(renderBio(b));
+  cs.forEach((c, n) => page.appendChild(renderCase(c, n === 0)));
+  page.appendChild(renderFooter(b));
+  return page;
 }
 renderLangBtn();
-renderAll();
+app.append(...buildPage().childNodes);
+const toggle = document.getElementById("theme-toggle");
+app.querySelector(".bio__actions").append(langBtn, toggle);
 
 sizeShowcases();
 window.addEventListener("resize", sizeShowcases);
@@ -256,24 +259,14 @@ if (reduce) {
 
 initTheme();
 
-langBtn.addEventListener("click", async (e) => {
+langBtn.addEventListener("click", (e) => {
   const opt = e.target.closest("button");
   if (!opt || opt.dataset.lang === LANG) return;
   LANG = opt.dataset.lang;
   try { localStorage.setItem("lang", LANG); } catch (e) {}
-  renderLangBtn(); // the thumb slides first, while the old copy fades out
-  const fade = (from, to) => app.querySelectorAll(".bio__inner, .case, .footer, .bio__actions .action").forEach(
-    (n) => n.animate([{ opacity: from }, { opacity: to }], { duration: 180, easing: "ease-out", fill: to ? "none" : "forwards" }));
-  if (!reduce) { fade(1, 0); await new Promise((r) => setTimeout(r, 180)); }
-  const theme = document.getElementById("theme-toggle");
-  document.body.insertBefore(theme, app); // rescue the toggle before clearing #app
-  app.innerHTML = "";
-  renderAll();
-  document.querySelectorAll(".block").forEach((b) => b.classList.add("is-in", "is-instant")); // no re-reveal on switch
-  sizeShowcases();
-  if (!reduce) fade(0, 1);
-  theme.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
-  langBtn.querySelector(`[data-lang="${LANG}"]`).focus({ preventScroll: true });
+  renderLangBtn();
+  toggle.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
+  swapLanguage(app, buildPage());
 });
 
 console.log("[portfolio] rendered", cases.length, "cases (vertical scroll)");

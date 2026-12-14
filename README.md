@@ -114,7 +114,7 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the name, photo and role come into
   focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while
-  the copy cross-fades, links underline on hover, buttons press, the photo tilts, and the theme switches
+  the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
   with a circular reveal (View Transitions API, `initTheme`). Only clickable images lift on hover.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
@@ -127,6 +127,7 @@ cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for
 css/styles.css      all styles: fonts, buttons, showcase, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
+js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
 js/main.js          renders bio/cases/footer from data.js, scales showcase images,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page

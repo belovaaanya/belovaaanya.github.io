@@ -1,10 +1,7 @@
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp, buildActions, initTheme } from "./shared.js";
-
-const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
-try { localStorage.setItem("lang", lang); } catch (e) {}
-document.documentElement.lang = lang;
+import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
   ru: {
@@ -70,9 +67,6 @@ const T = {
     folder: "Shared folder: brief · rules · decisions · status · log. Every chat reads it and adds to it",
   },
 };
-const t = T[lang];
-document.title = `${t.title} ${t.accent} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
-const tr = (s) => (lang === "en" && EN[s]) || s;
 const node = ([a, b]) => `<div class="node"><b>${a}</b><span>${nbsp(b)}</span></div>`;
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
@@ -103,8 +97,12 @@ const shot = ([name, title], n) => {
   return `<figure class="shot" style="--ratio:${(w / h).toFixed(3)}"><figcaption><b><i>${n}</i> ${nbsp(title)}</b></figcaption><div class="shot__frame${FOCUS[name] ? " shot__frame--focus" : ""}"><img src="../assets/cash-qr/${name}.webp" width="${w}" height="${h}" loading="lazy" alt="${title}">${focus(name, w, h)}</div></figure>`;
 };
 
-const app = document.getElementById("app");
-app.innerHTML = `
+// The page in one language, as inert markup: images and the prototype load only once it is on the page.
+function build(lang) {
+  const t = T[lang];
+  const tr = (s) => (lang === "en" && EN[s]) || s;
+  const page = document.createElement("template");
+  page.innerHTML = `
   <header class="qr-head">
     <div class="actions qr-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="qr-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
@@ -129,6 +127,26 @@ app.innerHTML = `
     <div class="team">${t.team.map((x) => (Array.isArray(x[0]) ? `<div class="node-stack">${x.map(node).join("")}</div>` : node(x))).join('<span class="arrow" aria-hidden="true">→</span>')}</div>
     <p class="folder">${nbsp(t.folder)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-app.querySelector(".qr-bar").append(document.getElementById("theme-toggle"));
-app.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  return page.content;
+}
+
+function setLanguage(lang) {
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.title = `${T[lang].title} ${T[lang].accent} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
+}
+
+const app = document.getElementById("app");
+const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
+setLanguage(start);
+app.append(build(start));
+const toggle = document.getElementById("theme-toggle");
+app.querySelector(".qr-bar").append(toggle);
 initTheme();
+
+onLanguageLink(app, (lang) => {
+  setLanguage(lang);
+  toggle.dispatchEvent(new Event("langchange"));
+  swapLanguage(app, build(lang));
+});

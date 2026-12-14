@@ -43,10 +43,16 @@ header shows the buttons flagged `inHeader`; the footer shows all of them under 
 
 **RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
-silently stays Russian). `main.js` deep-copies the content through `tr()` and re-renders `#app` when
+silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
 an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
 is stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
 CV's language), and in English the CV button points to `cv.html?lang=en`.
+
+**Language switch happens in place (`js/lang-swap.js`, all four pages).** Never reload or re-render on a
+switch: each page has a builder that returns its markup in one language (`buildPage()` / `build(lang)`),
+and `swapLanguage()` compares it with the live page and changes only the texts and links that differ, so
+images, scroll and focus stay. Nodes that exist only on the live page (theme toggle, the switch on the
+main page, the drawn chart) carry `data-live` and are skipped. Keep the builders free of side effects.
 
 **CV page.** The «Смотреть CV» header button links to `cv.html`, rendered by `js/cv.js` from the
 `cv` object in `data.js` — `cv.ru` and `cv.en`, switched by `?lang=en` (styles in `css/cv.css`, incl.
