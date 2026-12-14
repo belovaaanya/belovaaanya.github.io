@@ -93,7 +93,7 @@ const jobs = cv.experience.map((j) => {
 /* artifacts */
 const arts = el("ul", "cv-list");
 cv.artifacts.forEach((x) => {
-  const li = el("li");
+  const li = el("li", x.screenOnly ? "cv-screen-only" : null);
   li.append(makeLink(x, "text-link"), document.createTextNode(": " + nbsp(x.text)));
   arts.append(li);
 });
