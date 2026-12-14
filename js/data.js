@@ -22,7 +22,7 @@
 
 export const bio = {
   name: "Анна Белова",
-  role: "Продуктовый дизайнер",
+  role: ["Продуктовый", "дизайнер", "и аналитик"], // one line of the first screen each
   photo: "assets/bio/photo.webp",
   contactTitle: "Связаться со мной",
   actions: [
@@ -162,7 +162,7 @@ export const en = {
   "автотестов на каждое слияние": "automated tests on every merge",
   "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
   "Анна Белова": "Anna Belova",
-  "Продуктовый дизайнер": "Product Designer",
+  "Продуктовый": "Product", "дизайнер": "Designer", "и аналитик": "& Analyst",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
@@ -217,15 +217,15 @@ const cvRu = {
       period: "янв 2026 – сейчас",
       about: "Плавно перешла из UX-аналитики: передала задачи и инструменты, ввела в работу новых коллег и до сих пор им помогаю",
       points: [
-        { title: "VoC-дашборд (голос клиента) end-to-end", text: "Провела CustDev: опрос 19 продактов, 5 интервью и около 30 встреч с продактами, аналитиками, дизайнерами, бизнес-партнёрами и руководителями. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От реальных данных до релиза 7 недель." },
-        { title: "Итерации по обратной связи", text: "Договорилась с руководителем о первой версии: главная и страницы по ролям. Регулярно показывала продактам ранние версии и дорабатывала дашборд до релиза." },
-        { title: "Ответ за день вместо недели", text: "Объединила 8+ отчётов в одном окне. Руководитель сразу видит метрики, динамику и ключевые факторы, продакт доходит до причин и отзывов по своему продукту. Дашборд рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого инструмента." },
-        { title: "Календарь событий", text: "Вместе с техническими командами связала VoC с релизами, раскатками и доступностью сервисов. Так проще понять, что повлияло на метрику: сам продукт или внешние факторы." },
-        { title: "Поиск аномалий в метриках", text: "Описала алгоритмы расчёта и критерии просадок по скользящему среднему и стандартному отклонению. Показала методику в интерфейсе, чтобы цифрам доверяли." },
-        { title: "Дизайн-система, около 40 компонентов", text: "Задала токены и правила, продумала загрузку, пустые экраны, ошибки и случаи, когда данных мало для вывода." },
-        { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы." },
-        { title: "Приоритизация", text: "Собрала 117 проблем мобильного приложения из аудита коллеги, обращений и анализа конкурентов и сузила до 18 по модели: критичность, частота, число источников, решения конкурентов." },
-        { title: "Защита методики VoC на уровне CEO-1", text: "Подготовила аналитику и слайды вместе со своими руководителями, выступал глава департамента. Новую методику расчёта согласовали для всего департамента." },
+        { title: "VoC-дашборд (голос клиента) end-to-end", text: "Провела CustDev: опрос 19 продактов, 5 интервью и около 30 встреч с продактами, аналитиками, дизайнерами, бизнес-партнёрами и руководителями. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От реальных данных до релиза 7 недель" },
+        { title: "Итерации по обратной связи", text: "Договорилась с руководителем о первой версии: главная и страницы по ролям. Регулярно показывала продактам ранние версии и дорабатывала дашборд до релиза" },
+        { title: "Ответ за день вместо недели", text: "Объединила 8+ отчётов в одном окне. Руководитель сразу видит метрики, динамику и ключевые факторы, продакт доходит до причин и отзывов по своему продукту. Дашборд рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого инструмента" },
+        { title: "Календарь событий", text: "Вместе с техническими командами связала VoC с релизами, раскатками и доступностью сервисов. Так проще понять, что повлияло на метрику: сам продукт или внешние факторы" },
+        { title: "Поиск аномалий в метриках", text: "Описала алгоритмы расчёта и критерии просадок по скользящему среднему и стандартному отклонению. Показала методику в интерфейсе, чтобы цифрам доверяли" },
+        { title: "Дизайн-система, около 40 компонентов", text: "Задала токены и правила, продумала загрузку, пустые экраны, ошибки и случаи, когда данных мало для вывода" },
+        { title: "Экспорт выписки", text: "Разобрала обратную связь, сравнила сценарий с конкурентами и нашла три главные проблемы" },
+        { title: "Приоритизация", text: "Собрала 117 проблем мобильного приложения из аудита коллеги, обращений и анализа конкурентов и сузила до 18 по модели: критичность, частота, число источников, решения конкурентов" },
+        { title: "Защита методики VoC на уровне CEO-1", text: "Подготовила аналитику и слайды вместе со своими руководителями, выступал глава департамента. Новую методику расчёта согласовали для всего департамента" },
       ],
     },
     {
@@ -234,13 +234,13 @@ const cvRu = {
       period: "май 2022 – дек 2025",
       about: null,
       points: [
-        { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню." },
-        { title: "Анализ поэтапных раскаток", text: "На каждом этапе сравнила метрики пользователей с новой версией и без неё и разобрала жалобы. Одна фича успешно прошла исследование, но в раскатке просел VoC всего канала: наш отдел предложил откат, и команда выбрала другое решение." },
-        { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде." },
-        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений в 10+ областях мобильного приложения и инициировала исправления." },
-        { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам." },
-        { title: "Data storytelling для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: показала, что изменилось, почему и насколько это важно. Вместе с руководителем определила поручения другим отделам." },
-        { title: "Обмен опытом", text: "Провела митапы по аналитике, подготовила структуру и материалы встреч «CX Здоровье»." },
+        { title: "Миграция на новый интернет-банк", text: "Выявила 50+ доработок для малого и крупного бизнеса и довела их до бэклогов команд. Через 8 недель после миграции VoC вернулся к прежнему уровню" },
+        { title: "Анализ поэтапных раскаток", text: "На каждом этапе сравнила метрики пользователей с новой версией и без неё и разобрала жалобы. Одна фича успешно прошла исследование, но в раскатке просел VoC всего канала: наш отдел предложил откат, и команда выбрала другое решение" },
+        { title: "Анализ обращений с LLM", text: "Сократила обработку 5 000+ обращений в месяц с 14 до 2 дней: написала скрипты, промпт и алгоритм, затем усилила их и передала команде" },
+        { title: "UX-аудит", text: "Нашла 20+ критичных нарушений в 10+ областях мобильного приложения и инициировала исправления" },
+        { title: "Единая база проблем", text: "Объединила 300+ проблем из колл-центра, чата, поддержки и VoC, чтобы 100+ команд выбирали приоритеты по одним правилам" },
+        { title: "Data storytelling для руководства", text: "Подготовила квартальные отчёты для CPO, CDPO и CGO: показала, что изменилось, почему и насколько это важно. Вместе с руководителем определила поручения другим отделам" },
+        { title: "Обмен опытом", text: "Провела митапы по аналитике, подготовила структуру и материалы встреч «CX Здоровье»" },
       ],
     },
     {
@@ -249,9 +249,9 @@ const cvRu = {
       period: "апр 2021 – дек 2023 · частичная занятость",
       about: "Стартап с запатентованным тестом здоровья",
       points: [
-        { title: "Продукт с нуля", text: "Превратила тест здоровья в мобильное приложение: от пробы слюны до отчёта и рациона. Собрала дизайн-систему с токенами, улучшила интерфейс после нескольких раундов тестов в Maze. Передала макеты в разработку и сверила сборку с дизайном." },
-        { title: "CustDev и проверка гипотез", text: "Проверила спрос до разработки: провела CustDev-интервью и опросы потенциальных пользователей, протестировала концепции с оценкой намерения купить и разобрала возражения. Вместе с командой проработала партнёрский канал: стоматологии и фитнес-клубы." },
-        { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду с unit-экономикой и оценкой рынка. Институт YEDI одобрил его и дал проекту письмо поддержки." },
+        { title: "Продукт с нуля", text: "Превратила тест здоровья в мобильное приложение: от пробы слюны до отчёта и рациона. Собрала дизайн-систему с токенами, улучшила интерфейс после нескольких раундов тестов в Maze. Передала макеты в разработку и сверила сборку с дизайном" },
+        { title: "CustDev и проверка гипотез", text: "Проверила спрос до разработки: провела CustDev-интервью и опросы потенциальных пользователей, протестировала концепции с оценкой намерения купить и разобрала возражения. Вместе с командой проработала партнёрский канал: стоматологии и фитнес-клубы" },
+        { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду с unit-экономикой и оценкой рынка. Институт YEDI одобрил его и дал проекту письмо поддержки" },
       ],
     },
     {
@@ -260,11 +260,11 @@ const cvRu = {
       period: "авг 2021 – май 2022",
       about: "Агентство UX-исследований и дизайна: Philip Morris, М.Видео, МегаФон, Yota, Касперский",
       points: [
-        { title: "Прототипы", text: "Собрала 20+ реалистичных прототипов, в сложных до нескольких сотен связей и переходов. Каждый покрывал все задания для респондентов." },
-        { title: "Дизайн под исследования", text: "Спроектировала сценарии и механики, которые заказчики хотели проверить. Для МегаФона встроила макеты в существующую дизайн-систему." },
-        { title: "Лендинги", text: "Спроектировала лендинги для инвесторов и для набора тестировщиков: собрала требования, проверила понятность в коридорных тестах, передала в разработку и сверила готовые страницы с макетами." },
-        { title: "Исследования", text: "Провела 20+ исследований и выявила 100+ проблем. Разобрала 50+ сценариев B2B-кабинетов операторов связи и нашла 10+ продуктовых возможностей. Обновила CJM Philip Morris." },
-        { title: "Менторство", text: "Ввела в работу младших дизайнеров и исследователей." },
+        { title: "Прототипы", text: "Собрала 20+ реалистичных прототипов, в сложных до нескольких сотен связей и переходов. Каждый покрывал все задания для респондентов" },
+        { title: "Дизайн под исследования", text: "Спроектировала сценарии и механики, которые заказчики хотели проверить. Для МегаФона встроила макеты в существующую дизайн-систему" },
+        { title: "Лендинги", text: "Спроектировала лендинги для инвесторов и для набора тестировщиков: собрала требования, проверила понятность в коридорных тестах, передала в разработку и сверила готовые страницы с макетами" },
+        { title: "Исследования", text: "Провела 20+ исследований и выявила 100+ проблем. Разобрала 50+ сценариев B2B-кабинетов операторов связи и нашла 10+ продуктовых возможностей. Обновила CJM Philip Morris" },
+        { title: "Менторство", text: "Ввела в работу младших дизайнеров и исследователей" },
       ],
     },
     {
@@ -273,7 +273,7 @@ const cvRu = {
       period: "мар 2022 – апр 2022",
       about: null,
       points: [
-        { title: null, text: "Пересобрала сценарии и интерфейсы B2B-платформы на iOS, где компании обучают сотрудников. Продумала настройку под бренд заказчика: логотип и фирменный стиль меняются без переделки экранов. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы." },
+        { title: null, text: "Пересобрала сценарии и интерфейсы B2B-платформы на iOS, где компании обучают сотрудников. Продумала настройку под бренд заказчика: логотип и фирменный стиль меняются без переделки экранов. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы" },
       ],
     },
     {
@@ -282,7 +282,7 @@ const cvRu = {
       period: "апр 2021 – авг 2021",
       about: null,
       points: [
-        { title: null, text: "Спроектировала два внутренних десктопных продукта, мобильный конструктор еды и адаптивный лендинг." },
+        { title: null, text: "Спроектировала два внутренних десктопных продукта, мобильный конструктор еды и адаптивный лендинг" },
       ],
     },
     {
@@ -291,7 +291,7 @@ const cvRu = {
       period: "окт 2019 – апр 2021",
       about: null,
       points: [
-        { title: null, text: "Описала требования, API-методы и маппинг полей баз данных, построила UML- и BPMN-схемы для проектов РусГидро и Рослесхоза." },
+        { title: null, text: "Описала требования, API-методы и маппинг полей баз данных, построила UML- и BPMN-схемы для проектов РусГидро и Рослесхоза" },
       ],
     },
   ],
@@ -345,15 +345,15 @@ const cvEn = {
       period: "Jan 2026 – present",
       about: "Moved gradually from UX analytics: handed over tasks and tools, onboarded the new colleagues and still support them",
       points: [
-        { title: "Voice of Customer dashboard, end to end", text: "Ran customer development: a survey of 19 product managers, 5 interviews and about 30 more meetings with product managers, analysts, designers, business partners and executives. Designed the interface and built the tool in JavaScript and Python with AI agents. Released it 7 weeks after the first real data." },
-        { title: "Iterations on feedback", text: "Agreed the first version with my manager: the main page and role pages. Regularly showed early versions to product managers and refined the dashboard up to release." },
-        { title: "Answers in a day instead of a week", text: "Brought 8+ reports into one view. Executives see metrics, trends and key drivers at once, while product managers get down to causes and customer comments for their own product. Intended for 40+ teams; after release, product managers called it more convenient than the previous tool." },
-        { title: "Event calendar", text: "Worked with technical teams to link VoC with releases, rollouts and service availability, making it easier to tell the product's own effect from external factors." },
-        { title: "Anomaly detection in metrics", text: "Defined the calculation algorithms and the criteria for drops, based on a moving average and standard deviation. Showed the method in the interface so people could trust the numbers." },
-        { title: "Design system of about 40 components", text: "Set the tokens and guidelines and covered loading, empty and error states and cases with too little data to draw a conclusion." },
-        { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems." },
-        { title: "Prioritization", text: "Collected 117 mobile app problems from a colleague's audit, customer feedback and competitor analysis and narrowed them to 18 using severity, frequency, number of sources and competitor solutions." },
-        { title: "VoC method approved at CEO-1 level", text: "Prepared the analytics and slides together with my managers; the department head presented them one level below the CEO. The new calculation method was approved for the whole department." },
+        { title: "Voice of Customer dashboard, end to end", text: "Ran customer development: a survey of 19 product managers, 5 interviews and about 30 more meetings with product managers, analysts, designers, business partners and executives. Designed the interface and built the tool in JavaScript and Python with AI agents. Released it 7 weeks after the first real data" },
+        { title: "Iterations on feedback", text: "Agreed the first version with my manager: the main page and role pages. Regularly showed early versions to product managers and refined the dashboard up to release" },
+        { title: "Answers in a day instead of a week", text: "Brought 8+ reports into one view. Executives see metrics, trends and key drivers at once, while product managers get down to causes and customer comments for their own product. Intended for 40+ teams; after release, product managers called it more convenient than the previous tool" },
+        { title: "Event calendar", text: "Worked with technical teams to link VoC with releases, rollouts and service availability, making it easier to tell the product's own effect from external factors" },
+        { title: "Anomaly detection in metrics", text: "Defined the calculation algorithms and the criteria for drops, based on a moving average and standard deviation. Showed the method in the interface so people could trust the numbers" },
+        { title: "Design system of about 40 components", text: "Set the tokens and guidelines and covered loading, empty and error states and cases with too little data to draw a conclusion" },
+        { title: "Statement export", text: "Analyzed customer feedback, compared the flow with competitors and found three main problems" },
+        { title: "Prioritization", text: "Collected 117 mobile app problems from a colleague's audit, customer feedback and competitor analysis and narrowed them to 18 using severity, frequency, number of sources and competitor solutions" },
+        { title: "VoC method approved at CEO-1 level", text: "Prepared the analytics and slides together with my managers; the department head presented them one level below the CEO. The new calculation method was approved for the whole department" },
       ],
     },
     {
@@ -362,13 +362,13 @@ const cvEn = {
       period: "May 2022 – Dec 2025",
       about: null,
       points: [
-        { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration." },
-        { title: "Staged rollout analysis", text: "At each stage, compared metrics for users with and without the new version and analyzed complaints. One feature did well in research but pulled down VoC for the whole channel during rollout: our department proposed a rollback, and the team chose a different solution." },
-        { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team." },
-        { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes." },
-        { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules." },
-        { title: "Data storytelling for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: showed what had changed, why and how much it mattered. Defined requests to other departments together with my manager." },
-        { title: "Knowledge sharing", text: "Ran meetups on analytics tools and prepared the structure and materials of CX Health sessions." },
+        { title: "Online bank migration", text: "Identified 50+ improvements for small and large businesses and got them into team backlogs. VoC returned to its previous level 8 weeks after the migration" },
+        { title: "Staged rollout analysis", text: "At each stage, compared metrics for users with and without the new version and analyzed complaints. One feature did well in research but pulled down VoC for the whole channel during rollout: our department proposed a rollback, and the team chose a different solution" },
+        { title: "Feedback analysis with LLMs", text: "Cut processing of 5,000+ comments a month from 14 days to 2: wrote the scripts, prompt and algorithm, later improved them and handed them over to the team" },
+        { title: "UX audit", text: "Found 20+ critical interface issues across 10+ areas of the mobile app and initiated the fixes" },
+        { title: "Shared problem base", text: "Merged 300+ problems from the call center, chat, support and VoC so 100+ teams could prioritize by the same rules" },
+        { title: "Data storytelling for leadership", text: "Prepared quarterly reports for the CPO, CDPO and CGO: showed what had changed, why and how much it mattered. Defined requests to other departments together with my manager" },
+        { title: "Knowledge sharing", text: "Ran meetups on analytics tools and prepared the structure and materials of CX Health sessions" },
       ],
     },
     {
@@ -377,9 +377,9 @@ const cvEn = {
       period: "Apr 2021 – Dec 2023 · part-time",
       about: "Startup with a patented health test",
       points: [
-        { title: "0 to 1", text: "Designed a mobile app from saliva sample to report and diet plan. Built a design system with tokens and refined the interface over several rounds of testing in Maze. Handed the designs over to developers and checked the build against them." },
-        { title: "Customer development", text: "Validated demand before development: ran customer interviews and surveys with potential users, tested concepts with a purchase intent scale and analyzed objections. Explored a partner channel with dental clinics and fitness clubs together with the team." },
-        { title: "Go-to-market", text: "Prepared a business plan for entering Canada (unit economics, TAM/SAM/SOM). YEDI approved it and issued the project a letter of support." },
+        { title: "0 to 1", text: "Designed a mobile app from saliva sample to report and diet plan. Built a design system with tokens and refined the interface over several rounds of testing in Maze. Handed the designs over to developers and checked the build against them" },
+        { title: "Customer development", text: "Validated demand before development: ran customer interviews and surveys with potential users, tested concepts with a purchase intent scale and analyzed objections. Explored a partner channel with dental clinics and fitness clubs together with the team" },
+        { title: "Go-to-market", text: "Prepared a business plan for entering Canada (unit economics, TAM/SAM/SOM). YEDI approved it and issued the project a letter of support" },
       ],
     },
     {
@@ -388,11 +388,11 @@ const cvEn = {
       period: "Aug 2021 – May 2022",
       about: "UX research and design agency: Philip Morris, M.Video, MegaFon, Yota, Kaspersky",
       points: [
-        { title: "Prototyping", text: "Built 20+ realistic prototypes, the complex ones with up to several hundred links and transitions. Each covered every task given to respondents." },
-        { title: "Design for research", text: "Designed the flows and mechanics clients wanted to test. For MegaFon, fitted the mockups into an existing design system." },
-        { title: "Landing pages", text: "Designed landing pages for investors and for recruiting testers: gathered requirements, checked clarity in hallway tests, handed the designs over to developers and compared the live pages with them." },
-        { title: "Research", text: "Ran 20+ studies and found 100+ problems. Analyzed 50+ scenarios in telecom B2B accounts and found 10+ product opportunities. Updated the customer journey map for Philip Morris." },
-        { title: "Mentoring", text: "Onboarded junior designers and researchers." },
+        { title: "Prototyping", text: "Built 20+ realistic prototypes, the complex ones with up to several hundred links and transitions. Each covered every task given to respondents" },
+        { title: "Design for research", text: "Designed the flows and mechanics clients wanted to test. For MegaFon, fitted the mockups into an existing design system" },
+        { title: "Landing pages", text: "Designed landing pages for investors and for recruiting testers: gathered requirements, checked clarity in hallway tests, handed the designs over to developers and compared the live pages with them" },
+        { title: "Research", text: "Ran 20+ studies and found 100+ problems. Analyzed 50+ scenarios in telecom B2B accounts and found 10+ product opportunities. Updated the customer journey map for Philip Morris" },
+        { title: "Mentoring", text: "Onboarded junior designers and researchers" },
       ],
     },
     {
@@ -401,7 +401,7 @@ const cvEn = {
       period: "Mar 2022 – Apr 2022",
       about: null,
       points: [
-        { title: null, text: "Reworked the flows and interfaces of a B2B iOS platform companies use to train their employees. Designed it for white-label use, so each client's logo and brand style can be applied without redesigning the screens. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes." },
+        { title: null, text: "Reworked the flows and interfaces of a B2B iOS platform companies use to train their employees. Designed it for white-label use, so each client's logo and brand style can be applied without redesigning the screens. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes" },
       ],
     },
     {
@@ -410,7 +410,7 @@ const cvEn = {
       period: "Apr 2021 – Aug 2021",
       about: null,
       points: [
-        { title: null, text: "Designed two internal desktop products, a mobile meal builder and a responsive landing page." },
+        { title: null, text: "Designed two internal desktop products, a mobile meal builder and a responsive landing page" },
       ],
     },
     {
@@ -419,7 +419,7 @@ const cvEn = {
       period: "Oct 2019 – Apr 2021",
       about: null,
       points: [
-        { title: null, text: "Documented requirements, API methods and database field mappings, and built UML and BPMN models for RusHydro and Rosleskhoz projects." },
+        { title: null, text: "Documented requirements, API methods and database field mappings, and built UML and BPMN models for RusHydro and Rosleskhoz projects" },
       ],
     },
   ],

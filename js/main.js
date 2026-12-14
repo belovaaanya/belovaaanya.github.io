@@ -12,7 +12,7 @@ const app = document.getElementById("app");
 /* ── language (RU / EN) ──────────────────────────────────────────────── */
 // The page is written in Russian; `en` in data.js maps each Russian string to its
 // English version. The choice is saved in localStorage ("lang") and shared with cv.html.
-const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
+const TITLES = { ru: "Анна Белова — Продуктовый дизайнер и аналитик", en: "Anna Belova — Product Designer & Analyst" };
 let LANG = "ru";
 try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
 
@@ -109,20 +109,34 @@ function renderBio(b) {
   // top-right action bar; the language switch and the theme toggle join it once at boot
   const actions = buildActions(b.actions.filter((a) => a.inHeader), "bio__actions");
 
-  // Compact identity row: the first screen belongs to the lead case, as on the «Итоги 2026» page.
-  const who = document.createElement("div");
-  who.className = "bio__who";
-  who.innerHTML =
-    `<img class="bio__photo" src="${b.photo}" alt="" />` +
-    `<div class="bio__id"><p class="bio__name">${b.name}</p><p class="bio__role">${b.role}</p></div>`;
+  // The role is the page's h1, one line per item; the photo opens the second line.
+  const title = document.createElement("h1");
+  title.className = "bio__title";
+  title.append(...b.role.flatMap((words, i) => {
+    const line = document.createElement("span");
+    line.className = "bio__line";
+    if (i === 1) line.innerHTML = `<img class="bio__photo" src="${b.photo}" width="400" height="400" alt="" />`;
+    const text = document.createElement("span");
+    text.className = "bio__words";
+    text.style.setProperty("--line", i);
+    text.textContent = nbsp(words);
+    line.append(text);
+    return [line, " "]; // the space keeps the lines apart for screen readers
+  }));
 
+  const about = document.createElement("div");
+  about.className = "bio__about";
+  const name = document.createElement("p");
+  name.className = "bio__name";
+  name.textContent = b.name;
   const text = document.createElement("p");
   text.className = "bio__text";
   text.textContent = nbsp(b.text);
+  about.append(name, text);
 
   const inner = document.createElement("div");
   inner.className = "bio__inner";
-  inner.append(reveal(who, 1), reveal(text, 2));
+  inner.append(title, reveal(about, 4));
 
   s.append(reveal(actions, 0), inner);
   return s;
@@ -152,8 +166,7 @@ function renderCase(c, lead) {
   s.className = lead ? "block case case--lead" : "block case";
   let i = 0;
 
-  // The case title is the page's h1 on the lead case, so the thesis opens the page.
-  const title = document.createElement(lead ? "h1" : "h2");
+  const title = document.createElement("h2");
   title.className = "case__title";
   title.innerHTML = titleHTML(c.title);
   s.appendChild(reveal(title, i++));

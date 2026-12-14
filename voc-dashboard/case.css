@@ -10,7 +10,7 @@
 .voc-space { flex: 1; }
 .voc-head { display: flex; flex-direction: column; gap: 0; }
 .voc-head h1 span { display: inline-block; }
-.voc-head h1 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.12; letter-spacing: -0.035em; }
+.voc-head h1 { font-size: clamp(36px, 6.4vw, 72px); line-height: 1.08; letter-spacing: -0.03em; }
 .voc-head .bio__text { margin: 20px 0 0; }
 .voc-shot { position: relative; display: block; margin-top: 40px; border-radius: 28px; transition: transform 260ms var(--ease-out); }
 .voc-shot img { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--media-shadow), 0 0 0 1px var(--media-line); }
@@ -42,7 +42,7 @@
 .chapters { width: 100%; display: grid; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: ch; }
 .chapter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px 40px; padding: 24px; border-radius: 24px; background: var(--surface); box-shadow: var(--card-line); }
 .chapter__text { display: flex; flex-direction: column; gap: 6px; }
-.chapter__text i { color: var(--text-2); font: 600 13px/1 var(--font-display); font-style: normal; }
+.chapter__text i { color: var(--text-2); font: var(--display-weight) 14px/1 var(--font-display); font-style: normal; }
 .chapter__text p { color: var(--text-2); }
 .mock { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: var(--bg); box-shadow: var(--card-line); }
 .mock-shot { width: 100%; max-width: 296px; }
