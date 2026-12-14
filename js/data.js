@@ -244,7 +244,7 @@ const cvRu = {
       about: "Стартап с запатентованным тестом здоровья",
       points: [
         { title: "Продукт с нуля", text: "Превратила тест здоровья в мобильное приложение: от пробы слюны до отчёта и рациона. Собрала дизайн-систему с токенами, чтобы дизайн и разработка шли параллельно." },
-        { title: "Проверка спроса", text: "Проверила спрос до разработки: показала концепции, попросила оценить интерес от 1 до 10 и выяснила, что останавливает тех, кто поставил 8 и ниже." },
+        { title: "CustDev и проверка гипотез", text: "Проверила спрос до разработки: провела CustDev-интервью и опросы потенциальных пользователей, протестировала концепции с оценкой намерения купить и разобрала возражения. Вместе с командой проработала партнёрский канал: стоматологии и фитнес-клубы." },
         { title: "Юзабилити-тесты", text: "Улучшила интерфейс по итогам нескольких раундов тестов в Maze." },
         { title: "Стратегия", text: "Подготовила бизнес-план выхода в Канаду с unit-экономикой и оценкой рынка. Институт YEDI одобрил его и дал проекту письмо поддержки." },
       ],
@@ -368,7 +368,7 @@ const cvEn = {
       about: "Startup with a patented health test",
       points: [
         { title: "0 to 1", text: "Designed a mobile app from saliva sample to report and diet plan. Built a design system with tokens so design and development could run in parallel." },
-        { title: "Demand testing", text: "Showed concepts before development, asked people to rate their interest from 1 to 10 and found out what held back those who answered 8 or lower." },
+        { title: "Customer development", text: "Validated demand before development: ran customer interviews and surveys with potential users, tested concepts with a purchase intent scale and analyzed objections. Explored a partner channel with dental clinics and fitness clubs together with the team." },
         { title: "Usability testing", text: "Ran several rounds in Maze and refined the interface after each one." },
         { title: "Go-to-market", text: "Prepared a business plan for entering Canada (unit economics, TAM/SAM/SOM). YEDI approved it and issued the project a letter of support." },
       ],
