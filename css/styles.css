@@ -25,16 +25,6 @@
   --display-weight: 700;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: 16px;
-
-  /* glass buttons: clear and frosted on a dark surface, clear and smoked on a light one */
-  --clear-on-dark: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 42%);
-  --frost-on-dark: radial-gradient(96% 62% at 50% 0%, rgba(255, 255, 255, 0.66), transparent);
-  --rim-on-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.5);
-  --clear-on-light: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0) 60%);
-  --frost-on-light: radial-gradient(92% 60% at 50% 0%, rgba(255, 255, 255, 0.42), transparent), radial-gradient(80% 36% at 50% 100%, rgba(255, 255, 255, 0.2), transparent), rgba(10, 10, 16, 0.94);
-  --rim-on-light: inset 0 0 0 1px rgba(255, 255, 255, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(30, 32, 51, 0.2), 0 10px 22px -10px rgba(30, 32, 51, 0.5);
-  --glass-clear: var(--clear-on-dark); --glass-frost: var(--frost-on-dark); --glass-rim: var(--rim-on-dark);
-  --card-clear: var(--clear-on-light); --card-frost: var(--frost-on-light); --card-rim: var(--rim-on-light);
 }
 
 /* Light theme — applied on explicit choice, or on system pref when not overridden.
@@ -57,8 +47,6 @@
   --surface-line: 1px solid rgba(255, 255, 255, 0.9);
   --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
   --num-glow: rgba(30, 32, 51, 0.16);
-  --glass-clear: var(--clear-on-light); --glass-frost: var(--frost-on-light); --glass-rim: var(--rim-on-light);
-  --card-clear: var(--clear-on-dark); --card-frost: var(--frost-on-dark); --card-rim: var(--rim-on-dark);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -79,8 +67,6 @@
     --surface-line: 1px solid rgba(255, 255, 255, 0.9);
     --surface-shadow: 0 1px 2px rgba(30, 32, 51, 0.06), 0 16px 40px -24px rgba(30, 32, 51, 0.25);
     --num-glow: rgba(30, 32, 51, 0.16);
-    --glass-clear: var(--clear-on-light); --glass-frost: var(--frost-on-light); --glass-rim: var(--rim-on-light);
-    --card-clear: var(--clear-on-dark); --card-frost: var(--frost-on-dark); --card-rim: var(--rim-on-dark);
   }
 }
 
@@ -130,17 +116,16 @@ html.js .reveal {
 /* ── action buttons + theme toggle ───────────────────────────────────── */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .action, #theme-toggle {
-  background: var(--glass-clear); color: var(--fg); border: 0;
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-  transition: transform 160ms var(--ease-out), filter 160ms ease;
+  background: var(--pill-bg); color: var(--fg); border: 0;
+  box-shadow: inset 0 0 0 1px var(--pill-line);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease;
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .action {
   display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px;
   font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;
 }
-.action--primary { background: var(--glass-frost); color: #fff; }
+.action--primary { background: var(--fg); color: var(--bg); box-shadow: none; }
 #theme-toggle { width: 44px; height: 44px; padding: 0; flex: none; display: grid; place-items: center; border-radius: 50%; cursor: pointer; }
 #theme-toggle svg { width: 18px; height: 18px; display: block; }
 .action:active, #theme-toggle:active { transform: scale(0.97); }
@@ -148,7 +133,7 @@ html.js .reveal {
 /* RU | EN — one control on both pages; the filled thumb slides to the current language */
 .lang-switch {
   position: relative; display: inline-flex; flex: none; height: 44px; padding: 4px; border-radius: 999px;
-  background: var(--glass-clear); box-shadow: var(--glass-rim);
+  background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line);
 }
 .lang-switch::before {
   content: ""; position: absolute; inset: 4px auto 4px 4px; width: 40px; border-radius: 999px;
@@ -174,7 +159,8 @@ html.js .reveal {
 .action:focus-visible, #theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .action--primary:focus-visible { outline-color: var(--fg); }
 @media (hover: hover) {
-  .action:hover, #theme-toggle:hover { filter: brightness(1.22); }
+  .action--ghost:hover, #theme-toggle:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .action--primary:hover { opacity: 0.88; }
   .lang-switch__opt:hover:not([aria-current], [aria-pressed="true"]) { color: var(--fg); }
   .text-link:hover { background-size: 100% 1px, 100% 1px; }
   .text-link--out:hover::after { transform: translate(2px, -2px); }
@@ -231,9 +217,10 @@ html.js .reveal {
   box-shadow: 0 30px 80px -30px var(--glow-strong);
 }
 .footer__title { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.14; letter-spacing: -0.01em; }
-.footer .action { background: var(--card-clear); color: var(--bg); box-shadow: var(--card-rim); }
-.footer .action--primary { background: var(--card-frost); color: #fff; }
+.footer .action { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent); }
+.footer .action--primary { background: var(--bg); color: var(--fg); box-shadow: none; }
 .footer .action--primary:focus-visible { outline-color: var(--bg); }
+@media (hover: hover) { .footer .action--ghost:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); } }
 
 /* ── showcase (image box, scaled from design px) ─────────────────────── */
 .showcase-wrap { position: relative; width: 100%; overflow: hidden; }
