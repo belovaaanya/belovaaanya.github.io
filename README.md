@@ -112,6 +112,8 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
   script in `<head>` applies it before first paint (no flash).
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
+- **Buttons are glass**: `--glass-*` for the page, `--card-*` for the inverted footer, each theme picks the
+  on-dark or on-light set. The text on the filled one is always white, so keep its tint dark enough to read.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
   focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while
