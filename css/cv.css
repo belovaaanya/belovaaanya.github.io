@@ -93,7 +93,7 @@
   .cv-job__points li::marker, .cv-list li::marker { font-weight: 700; font-size: 10pt; }
   .cv-skills { display: block; }
   .cv-skills dt { float: left; margin-right: 3pt; }
-  .cv-skills dt::after { content: ":"; }
+  .cv-skills dt::after { content: "."; }
   .cv-skills dd:not(:last-child) { margin-bottom: 2pt; }
   .cv-edu__item + .cv-edu__item { margin-top: 3pt; }
   .cv-job, .cv-edu__item { break-inside: avoid; }
