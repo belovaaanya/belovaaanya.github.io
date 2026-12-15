@@ -207,21 +207,21 @@ const cvRu = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду задачу от интервью до работающего продукта, код собираю с ИИ-агентами. Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов). Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ",
-    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Например, команда начала выпускать новую функцию, а клиенты стали хуже оценивать весь сервис. Сравнила метрики и разобрала жалобы, по этим данным отдел предложил откатить функцию, и команда нашла другое решение",
+    "Веду продукт от интервью до релиза: исследую, проектирую и собираю код с ИИ-агентами. Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
+    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Матмех и опыт в аналитике помогают находить решение на данных",
   ],
   experience: [
     {
       role: "Продуктовый дизайнер внутреннего продукта (VoC-дашборд)",
       company: "Альфа-Банк",
       period: "янв 2026 – сейчас",
-      about: "Перешла к дизайну из UX-аналитики внутри своей команды: сама нахожу проблему в данных и проектирую решение",
+      about: "Перешла к дизайну из UX-аналитики внутри своей команды: веду задачу от проблемы в данных до решения в интерфейсе",
       points: [
         { title: "VoC-дашборд (голос клиента) end-to-end", text: "Начала с CustDev: опросила 19 продактов, взяла 5 интервью и провела около 30 встреч со всеми, кто работает с VoC, от аналитиков до руководителей. Спроектировала интерфейс и собрала инструмент на JavaScript и Python с ИИ-агентами. От реальных данных до релиза 7 недель" },
         { title: "Итерации по обратной связи", text: "Согласовала с руководителем состав первой версии: главная и страницы по ролям. На регулярных показах собрала отзывы продактов и по ним доработала дашборд до релиза" },
         { title: "Ответ за день вместо недели", text: "Свела 8+ разрозненных отчётов в один дашборд с единой картиной клиентского опыта. Руководитель сразу видит динамику и то, что давит на метрику, продакт доходит до причин и отзывов по своему продукту. Инструмент рассчитан на 40+ команд, после релиза продакты назвали его удобнее прошлого" },
         { title: "Календарь событий", text: "Вместе с техническими командами добавила в дашборд календарь релизов, раскаток и доступности сервисов. Рядом с динамикой VoC он показывает, где на оценку давит сам продукт, а где внешние факторы" },
-        { title: "Поиск аномалий в метриках", text: "Научила дашборд отличать реальную просадку от обычных колебаний: описала алгоритмы и критерии по скользящему среднему и стандартному отклонению. Прямо в дашборде объяснила, как считается просадка, чтобы цифрам доверяли" },
+        { title: "Поиск аномалий в метриках", text: "Научила дашборд отличать реальную просадку от обычных колебаний: описала алгоритмы и критерии по скользящему среднему и стандартному отклонению. Добавила в интерфейс пояснения к расчётам, чтобы данным доверяли" },
         { title: "Дизайн-система, 40+ компонентов", text: "Задала дашборду единый язык: токены, правила, загрузка, пустые экраны, ошибки и случаи, когда данных мало для вывода" },
         { title: "Экспорт выписки в мобильном приложении", text: "Выдвинула 10+ гипотез, почему клиентам неудобно работать с выпиской, проверила их по обратной связи и сценариям 4 других банков. Нашла три главных барьера и собрала целевой сценарий: от заметной точки входа до предпросмотра и отправки" },
         { title: "Приоритизация проблем Android-приложения", text: "Разобрала 9 разделов и 70+ пользовательских сценариев, от платежей и выписки до программы лояльности. Собрала 117 проблем: классифицировала обратную связь, провела анализ 4 конкурентов (Т-Банк, Точка, Озон, Сбер) и добавила UX-аудит коллеги. Выделила 18 приоритетных по тяжести, охвату и числу источников" },
@@ -272,7 +272,7 @@ const cvRu = {
       period: "мар 2022 – апр 2022",
       about: null,
       points: [
-        { title: null, text: "Пересобрала сценарии и интерфейсы B2B-платформы на iOS, где компании обучают сотрудников. Продумала настройку под бренд заказчика: логотип и фирменный стиль меняются без переделки экранов. Провела SWOT-анализ, построила user journey map, user flow и карту информационной архитектуры, по ним собрала макеты и прототипы" },
+        { title: null, text: "Обновила B2B-приложение на iOS для обучения сотрудников, в том числе с видео 360 и VR-симуляциями. Проанализировала 13 сервисов, провела 5 интервью и разложила user stories в story map по релизам. Спроектировала информационную архитектуру, user flow и макеты, подготовила прототип и сценарий коридорного теста. Продумала настройку под бренд заказчика: логотип и стиль меняются без переделки экранов" },
       ],
     },
     {
@@ -334,21 +334,21 @@ const cvEn = {
     { label: "belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a problem from interviews to a working product and builds the code with AI agents. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers). Applied mathematics and systems analysis help me work out the logic before the screens and verify what AI has built",
-    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. For example, a team started rolling out a new feature, and customers began rating the whole service lower. Compared the metrics and analyzed the complaints; based on that, our department proposed a rollback, and the team found a different solution",
+    "Product designer who takes a product from interviews to release: research, design and code built with AI agents. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
+    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. A background in mathematics and analytics helps find solutions grounded in data",
   ],
   experience: [
     {
       role: "Product Designer, internal product (VoC dashboard)",
       company: "Alfa-Bank",
       period: "Jan 2026 – present",
-      about: "Moved into design from UX analytics within my team, now both finding problems in the data and designing the solutions",
+      about: "Moved into design from UX analytics within my team, taking problems from data to interface",
       points: [
         { title: "Voice of Customer dashboard, end to end", text: "Started with customer development: surveyed 19 product managers, ran 5 interviews and held about 30 meetings with everyone who works with VoC, from analysts to executives. Designed the interface and built the tool in JavaScript and Python with AI agents. Released it 7 weeks after the first real data" },
         { title: "Iterations on feedback", text: "Agreed the scope of the first version with my manager: the main page and role pages. Collected feedback from product managers at regular demos and used it to refine the dashboard before release" },
         { title: "Answers in a day instead of a week", text: "Brought 8+ scattered reports into one dashboard with a single picture of customer experience. Executives see trends and what is weighing on the metric at once, while product managers get down to causes and customer comments for their own product. Intended for 40+ teams; after release, product managers called it more convenient than the previous tool" },
         { title: "Event calendar", text: "Worked with technical teams to add a calendar of releases, rollouts and service availability to the dashboard. Next to the VoC trend, it shows where the product itself weighs on the score and where external factors do" },
-        { title: "Anomaly detection in metrics", text: "Taught the dashboard to tell a real drop from normal fluctuation: defined the algorithms and criteria based on a moving average and standard deviation. Explained right in the dashboard how a drop is calculated, so people could trust the numbers" },
+        { title: "Anomaly detection in metrics", text: "Taught the dashboard to tell a real drop from normal fluctuation: defined the algorithms and criteria based on a moving average and standard deviation. Added explanations of the calculations to the interface to build trust in the data" },
         { title: "Design system of 40+ components", text: "Gave the dashboard a single language: tokens, guidelines, loading, empty and error states, and cases with too little data to draw a conclusion" },
         { title: "Statement export in the mobile app", text: "Put forward 10+ hypotheses about why customers struggle with statements and checked them against feedback and the flows of 4 other banks. Found three main barriers and mapped a target flow, from a visible entry point to preview and sharing" },
         { title: "Prioritizing Android app problems", text: "Covered 9 app areas and 70+ user scenarios, from payments and statements to the loyalty program. Collected 117 problems: classified customer feedback, analyzed 4 competitors (T-Bank, Tochka, Ozon, Sber) and added a colleague's UX audit. Singled out 18 priorities by severity, reach and number of sources" },
@@ -399,7 +399,7 @@ const cvEn = {
       period: "Mar 2022 – Apr 2022",
       about: null,
       points: [
-        { title: null, text: "Reworked the flows and interfaces of a B2B iOS platform companies use to train their employees. Designed it for white-label use, so each client's logo and brand style can be applied without redesigning the screens. Ran a SWOT analysis, mapped the user journey, user flows and information architecture, and turned them into mockups and prototypes" },
+        { title: null, text: "Redesigned a B2B iOS app for employee training, including 360 video and VR simulations. Analyzed 13 services, ran 5 interviews and arranged user stories into a story map by release. Designed the information architecture, user flow and mockups, and prepared a prototype and a script for hallway testing. Made it white-label, so each client's logo and style can be applied without redesigning the screens" },
       ],
     },
     {
