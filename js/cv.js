@@ -56,7 +56,7 @@ function build(lang) {
   const who = el("div");
   const name = el("h1", "cv-head__name", cv.name);
   name.append(" ", el("span", "cv-head__role", cv.role));
-  who.append(name, el("p", "cv-head__focus", cv.focus));
+  who.append(name);
   const contacts = el("p", "cv-head__contacts");
   cv.contacts.forEach((c) => contacts.append(makeLink(c, "text-link")));
   who.append(contacts, el("p", "cv-head__loc", cv.location));

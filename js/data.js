@@ -197,7 +197,6 @@ const cvRu = {
   ui: { back: "Портфолио", download: "Скачать PDF", about: "О себе", experience: "Опыт", artifacts: "Проекты онлайн", skills: "Навыки", education: "Образование", courses: "Курсы", languages: "Языки" },
   name: "Анна Белова",
   role: "Продуктовый дизайнер",
-  focus: "Исследование, дизайн и код с ИИ-агентами",
   location: "Санкт-Петербург · удалённо, гибрид, командировки, релокация",
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
   pdfName: "Anna_Belova_CV_RU.pdf",
@@ -208,7 +207,7 @@ const cvRu = {
   ],
   summary: [
     "Веду продукт от интервью до релиза: исследую, проектирую и собираю код с ИИ-агентами. Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
-    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Матмех и опыт в аналитике помогают находить решение на данных",
+    "Проектирую на стыке интересов: бизнесу нужно продавать, командам укладываться в планы, а клиенту быстро решить свою задачу. Матмех и системный анализ помогают продумать логику раньше экранов и проверить то, что собрал ИИ",
   ],
   experience: [
     {
@@ -324,7 +323,6 @@ const cvEn = {
   ui: { back: "Portfolio", download: "Download PDF", about: "Summary", experience: "Experience", artifacts: "Live projects", skills: "Skills", education: "Education", courses: "Courses", languages: "Languages" },
   name: "Anna Belova",
   role: "Product Designer",
-  focus: "Research, design and code with AI agents",
   location: "Saint Petersburg, Russia · open to remote, hybrid, travel and relocation",
   pdf: "assets/cv/anna-belova-cv-en.pdf",
   pdfName: "Anna_Belova_CV_EN.pdf",
@@ -335,7 +333,7 @@ const cvEn = {
   ],
   summary: [
     "Product designer who takes a product from interviews to release: research, design and code built with AI agents. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
-    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. A background in mathematics and analytics helps find solutions grounded in data",
+    "Works where interests meet: the business needs to sell, teams need to fit their plans, and customers need to get things done quickly. Applied mathematics and systems analysis help work out the logic before the screens and verify what AI has built",
   ],
   experience: [
     {
