@@ -81,15 +81,13 @@ function buildLayer(layer) {
 
 function buildMedia(img) {
   const wrap = document.createElement("div");
-  wrap.className = img.radius ? "showcase-wrap showcase-wrap--framed" : "showcase-wrap"; // radius 0 = free-floating layers, no frame
+  wrap.className = "showcase-wrap";
   if (img.layers.length > 1) wrap.classList.add("showcase-wrap--layered");
   wrap.style.aspectRatio = `${img.w} / ${img.h}`;
   const sc = document.createElement("div");
   sc.className = "showcase";
   sc.dataset.dw = img.w;
-  sc.style.cssText =
-    `width:${img.w}px; height:${img.h}px; border-radius:${img.radius}px;` +
-    (img.bg ? `background:${img.bg};` : "");
+  sc.style.cssText = `width:${img.w}px; height:${img.h}px; background:${img.bg};`;
   img.layers.forEach((l, i) => {
     const layer = buildLayer(l);
     layer.style.setProperty("--layer", i);
@@ -98,6 +96,13 @@ function buildMedia(img) {
   });
   wrap.appendChild(sc);
   return wrap;
+}
+
+function buildTiles(tiles) {
+  const row = document.createElement("div");
+  row.className = "work__tiles";
+  row.append(...tiles.map((src) => Object.assign(document.createElement("img"), { src, alt: "", loading: "lazy" })));
+  return row;
 }
 
 /* ── blocks ──────────────────────────────────────────────────────────── */
@@ -134,7 +139,7 @@ function renderBio(b) {
   name.textContent = b.name;
   const text = document.createElement("p");
   text.className = "bio__text";
-  text.textContent = nbsp(b.text).replace("ИИ-", "ИИ\u2011"); // keeps «ИИ-агентами» on one line
+  text.textContent = nbsp(b.text);
   about.append(name, text);
 
   const inner = document.createElement("div");
@@ -145,73 +150,44 @@ function renderBio(b) {
   return s;
 }
 
-// Stat cards, as in the «Итоги 2026» hero: caption on top, big number below with a smaller unit.
-function buildFacts(items) {
-  const list = document.createElement("ul");
-  list.className = "stats";
-  items.forEach(({ value, unit, text }) => {
-    const li = document.createElement("li");
-    li.className = "stat";
-    const span = document.createElement("span");
-    span.textContent = nbsp(text);
-    const b = document.createElement("b");
-    b.textContent = value;
-    if (value.length > 4) b.className = "stat__word";
-    if (unit) { const u = document.createElement("small"); u.textContent = unit; b.appendChild(u); }
-    li.append(span, b);
-    list.appendChild(li);
-  });
-  return list;
-}
+function renderCase(c) {
+  const card = document.createElement("article");
+  card.className = `block work work--${c.size}`;
 
-function renderCase(c, lead) {
-  const s = document.createElement("section");
-  s.className = lead ? "block case case--lead" : "block case";
-  let i = 0;
-
-  const title = document.createElement("h2");
-  title.className = "case__title";
-  title.innerHTML = titleHTML(c.title);
-  s.appendChild(reveal(title, i++));
-
-  // Product first: the image goes right under the title, the story below it.
-  const figure = document.createElement("figure");
-  figure.className = "case__media";
-  const media = buildMedia(c.img);
-  if (c.links) {
-    const open = makeLink({ ...c.links[0], label: "" }, "case__open");
-    open.setAttribute("aria-label", c.links[0].label);
-    open.appendChild(media);
-    figure.appendChild(open);
-  } else {
-    figure.appendChild(media);
-  }
-  if (c.img.note) {
-    const note = document.createElement("figcaption");
-    note.className = "case__note";
-    note.textContent = nbsp(c.img.note);
-    figure.appendChild(note);
-  }
-  s.appendChild(reveal(figure, i++));
+  const media = document.createElement("div");
+  media.className = "work__media";
+  media.appendChild(c.tiles ? buildTiles(c.tiles) : buildMedia(c.img));
 
   const body = document.createElement("div");
-  body.className = "case__summary";
-  c.summary.forEach((t) => {
-    const p = document.createElement("p");
-    p.textContent = nbsp(t);
-    body.appendChild(p);
-  });
-  s.appendChild(reveal(body, i++));
-
-  if (c.links) {
-    const links = document.createElement("div");
-    links.className = "case__links";
-    c.links.forEach((l) => links.appendChild(makeLink(l, "text-link text-link--out")));
-    s.appendChild(reveal(links, i++));
+  body.className = "work__body";
+  const title = document.createElement("h2");
+  title.className = "work__title";
+  title.innerHTML = titleHTML(c.title);
+  body.appendChild(title);
+  if (c.text) {
+    const text = document.createElement("p");
+    text.className = "work__text";
+    text.textContent = nbsp(c.text);
+    body.appendChild(text);
+  }
+  if (c.link) {
+    const foot = document.createElement("p");
+    foot.className = "work__foot";
+    foot.appendChild(makeLink(c.link, "text-link work__link"));
+    if (c.img.note) {
+      const note = document.createElement("span");
+      note.className = "work__note";
+      note.textContent = nbsp(c.img.note);
+      foot.appendChild(note);
+    }
+    body.appendChild(foot);
   }
 
-  if (c.facts) s.appendChild(reveal(buildFacts(c.facts), i++));
-  return s;
+  const inner = document.createElement("div");
+  inner.className = "work__inner";
+  inner.append(...(c.size === "wide" ? [body, media] : [media, body])); // the lead names itself on the first screen
+  card.appendChild(reveal(inner, 0));
+  return card;
 }
 
 function renderFooter(b) {
@@ -240,9 +216,12 @@ function buildPage() {
   const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") cs.forEach((c) => c.links?.forEach((l) => { if (l.href === "cash-qr/" || l.href === "voc-dashboard/") l.href += "?lang=en"; }));
+  if (LANG === "en") cs.forEach((c) => { if (c.link) c.link.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  cs.forEach((c, n) => page.appendChild(renderCase(c, n === 0)));
+  const works = document.createElement("section");
+  works.className = "works";
+  works.append(...cs.map(renderCase));
+  page.appendChild(works);
   page.appendChild(renderFooter(b));
   return page;
 }

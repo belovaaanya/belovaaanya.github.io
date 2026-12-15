@@ -44,25 +44,24 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; the round photo is beside it), then name and text. The first case is the lead: its title
+    line; the round photo is beside it), then name and text. The wide card is the lead: its title
     carries the green accent
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `cases[]` — per case:
+- `cases[]` — cards in a grid; details belong on the case page, not here. Per case:
+  - `size` — `"wide"` (full width, text above the image), `"half"` or `"strip"`
   - `title` — wrap the highlighted fragment in `**double asterisks**`
-  - `img` — the image box: `w`, `h`, `bg`, `radius`, and positioned `layers` (raw Figma design px;
+  - `text` — optional, one fact under the title
+  - `link` — optional `{ label, href }`; the whole card opens it
+  - `img` — the image box: `w`, `h`, `bg` and positioned `layers` (raw Figma design px;
     `crop` = inner `[left%,top%,width%,height%]` or `null` for `object-fit:cover`). Rendered at
-    design size and scaled to fit its column. Optional `alt` and `note` (caption under the image).
-  - `summary` — array of paragraph strings shown under the image (one `<p>` each). Cases have no
-    client pills or tags: the title, then the product, then the story
-  - `links` — optional `[{ label, href }]` under the summary (live demo, journal, Figma); they open
-    in a new tab, and the first one also opens on a click on the image. Add the labels to `en` too.
-  - `facts` — optional `[{ value, unit?, text }]`, rendered as stat cards like the «Итоги 2026» hero
-    (`.stats` / `.stat` in `styles.css`): caption on top, big number with a smaller unit, even cards step
-    down; 2×2 without the step on narrow screens. Add `text` and `unit` to `en`.
+    design size and scaled to fit the card. Optional `alt` and `note` (caption next to the link).
+  - `tiles` — image paths shown as a row of squares instead of `img`
+
+  The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
 ### CV page
 
@@ -114,9 +113,9 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
-  focus on load, case images settle and collages assemble piece by piece, the RU | EN thumb slides while
+  focus on load, collages assemble piece by piece, the RU | EN thumb slides while
   the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
-  with a circular reveal (View Transitions API, `initTheme`). Only clickable images lift on hover.
+  with a circular reveal (View Transitions API, `initTheme`). Only cards with a link zoom their image on hover.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 
