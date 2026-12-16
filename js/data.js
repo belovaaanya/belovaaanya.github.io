@@ -199,7 +199,7 @@ const cvRu = {
   role: "Продуктовый дизайнер",
   location: "Санкт-Петербург · удалённо, гибрид, командировки, релокация",
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
-  pdfName: "Anna_Belova_CV_RU.pdf",
+  pdfName: "Anna_Belova_Product_Designer_CV_RU.pdf",
   contacts: [
     { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
@@ -325,7 +325,7 @@ const cvEn = {
   role: "Product Designer",
   location: "Saint Petersburg, Russia · open to remote, hybrid, travel and relocation",
   pdf: "assets/cv/anna-belova-cv-en.pdf",
-  pdfName: "Anna_Belova_CV_EN.pdf",
+  pdfName: "Anna_Belova_Product_Designer_CV_EN.pdf",
   contacts: [
     { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
