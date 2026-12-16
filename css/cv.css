@@ -70,7 +70,7 @@
   }
   body { background: #fff; }
   .cv-bar, #theme-toggle, .cv-head__photo, .cv-screen-only { display: none !important; }
-  .cv-page #cv { box-sizing: border-box; max-width: none; padding: 0; font-family: var(--font-body); font-size: 9pt; font-weight: 400; line-height: 1.22; }
+  .cv-page #cv { box-sizing: border-box; max-width: none; padding: 0; font-family: var(--font-body); font-size: 8.85pt; font-weight: 400; line-height: 1.22; }
   .cv-head { display: block; text-align: center; }
   .cv-head__name { font-size: 22pt; font-weight: 700; letter-spacing: 0; line-height: 1.1; }
   .cv-head__role { margin-top: 3pt; font-size: 12pt; font-weight: 400; background: none; color: var(--fg); }
