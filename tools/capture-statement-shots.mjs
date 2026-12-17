@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SCREENS = { home: "", setup: "at=setup", accounts: "at=accounts", calendar: "at=calendar", preview: "at=preview", send: "at=send", ready: "at=saved", empty: "scenario=empty", error: "at=error", slow: "at=slow" };
+const SCREENS = { home: "", hub: "at=setup", setup: "at=both", busy: "scenario=busy&at=busy", accounts: "at=accounts", calendar: "at=calendar", preview: "at=preview", send: "at=send", ready: "at=saved", empty: "scenario=empty", error: "at=error", slow: "at=slow" };
 const COVERS = { wide: [666, 376], narrow: [327, 376] };
 
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

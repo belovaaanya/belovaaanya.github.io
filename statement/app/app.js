@@ -1,5 +1,5 @@
 import { TEXT } from "./texts.js";
-import { ACCOUNTS, PRESETS, TODAY, balance, slice, nearestMonth } from "./ledger.js";
+import { ACCOUNTS, PRESETS, TODAY, balance, contents, nearestMonth } from "./ledger.js";
 
 const params = new URLSearchParams(location.search);
 const lang = params.get("lang") === "en" ? "en" : "ru";
@@ -28,6 +28,7 @@ const range = (from, to) => {
 };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const accName = (id) => `${t.accounts[id]} ··${NB}${ACCOUNTS[id].mask}`;
+const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount(accs.length)}, ${accs.map((id) => `··${NB}${ACCOUNTS[id].mask}`).join(", ")}`);
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
@@ -39,23 +40,38 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P
 
 /* ── state ──────────────────────────────────────────────────────────── */
 const SLOW_FROM = 60; // operations
-const fresh = () => ({ screen: "home", acc: "main", preset: "month", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], docs: [], doc: null, offline: false, sheet: null, pick: null, email: "", error: "", done: null });
+const USUAL = ["pdf", "onec"];
+const SETTINGS = { accs: ["main"], from: PRESETS.month[0], to: PRESETS.month[1], kind: "all", fees: true, who: "", formats: USUAL };
+const settingsOf = (o) => Object.fromEntries(Object.keys(SETTINGS).map((k) => [k, o[k]]));
+const presetOf = (from, to) => Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom";
+const EARLIER = [
+  { ...SETTINGS, from: PRESETS.prev[0], to: PRESETS.prev[1], state: "ready", made: "2026-12-01" },
+  { ...SETTINGS, accs: ["closed"], from: "2026-01-01", to: "2026-06-30", state: "ready", made: "2026-07-01" },
+  { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
+];
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, docs: EARLIER.map((d) => ({ ...d })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
 let s = fresh(), scenario = "happy", createTimer, sendTimer; // a background statement keeps its own timer in doc.timer
-const period = () => slice(s.acc, s.from, s.to);
+const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 
 /* ── screens ────────────────────────────────────────────────────────── */
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
+const totals = (d) => { const p = contents(d); return `<br><span class="in">${signed(p.incoming)}</span>${NB}${NB} ${money(p.outgoing)}`; };
 const DOC_STATE = {
-  ready: (d) => ["open", "doc", `${accName(d.acc)}, ${formatNames(d)}`, icon("next")],
-  pending: (d) => ["", "clock", `${accName(d.acc)}, ${t.pending}`, '<i class="spin"></i>'],
-  failed: (d) => ["retryDoc", "offline", `${accName(d.acc)}, ${t.failed}`, `<span class="row__act">${t.retry}</span>`],
+  ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${d.made ? totals(d) : ""}`, icon("next")],
+  pending: (d) => ["", "clock", `${accsName(d.accs)}, ${t.pending}`, '<i class="spin"></i>'],
+  failed: (d) => ["retryDoc", "offline", `${accsName(d.accs)}, ${t.failed}`, `<span class="row__act">${t.retry}</span>`],
 };
 const docRow = (d, i) => {
   const [act, mark, note, end] = DOC_STATE[d.state](d);
   return `<li><button class="row" data-act="${act}" data-i="${i}" data-key="doc${i}"${act ? "" : " disabled"}><span class="row__icon">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
 };
-const turnover = (p) => `<dl class="turnover"><div><dt>${t.opening}</dt><dd>${money(p.opening)}</dd></div><div><dt>${t.incoming}</dt><dd class="in">${signed(p.incoming)}</dd></div><div><dt>${t.outgoing}</dt><dd>${money(p.outgoing)}</dd></div><div class="turnover__end"><dt>${t.closing}</dt><dd>${money(p.closing)}</dd></div></dl>`;
+const turnover = (p, kind = "all") => {
+  const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${sum}</dd></div>`;
+  return `<dl class="turnover">${p.isFull ? line(t.opening, money(p.opening)) : ""}${kind === "out" ? "" : line(t.incoming, signed(p.incoming), "in")}${kind === "in" ? "" : line(t.outgoing, money(p.outgoing))}${p.isFull ? line(t.closing, money(p.closing), "", ' class="turnover__end"') : ""}</dl>`;
+};
+const docList = (keep) => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="list">${rows}</ul>`; };
+const made = (d) => !d.made; // created during this visit
 const chips = (name, items, current) => `<div class="chips">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
 const SCREENS = {
@@ -63,57 +79,68 @@ const SCREENS = {
       <h1 class="home__name" tabindex="-1">${accName("main")}</h1>
       <p class="home__label">${t.balance}</p><p class="home__sum">${money(balance("main"))}</p>
       <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}">${icon(i)}${label}</button>`).join("")}</div>
-      ${s.docs.length ? `<section><h2>${t.ready}</h2><ul class="list">${s.docs.map(docRow).join("")}</ul></section>` : ""}
+      ${s.docs.some(made) ? `<section><h2>${t.ready}</h2>${docList(made)}</section>` : ""}
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
   setup: () => {
-    const p = period(), near = p.ops.length ? null : nearestMonth(s.acc, s.from, s.to);
-    return `${bar(t.newTitle)}<div class="scroll">
-      <section><h2>${t.account}</h2><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accName(s.acc)}</b><small>${ACCOUNTS[s.acc].isClosed ? t.closedOn : money(balance(s.acc))}</small></span>${icon("next")}</button></section>
-      <section><h2>${t.period}</h2>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button></section>
-      <section class="inside"><h2>${t.inside}</h2>${near ? `<div class="notice"><b>${t.emptyTitle}</b><p>${t.emptyText}, ${money(p.closing)}</p><button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button></div>` : `<p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p)}`}</section>
-      <section><h2>${t.format}</h2><p class="formats__lead">${t.formatLead}</p><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}"><b>${name}<i class="check">${icon("check")}</i></b><small>${why}</small></button>`).join("")}</div></section></div>
+    const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
+    const people = [...new Set(s.accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
+    return `${bar(t.statement)}<div class="scroll">
+      <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${docList((d, i) => i < 2)}</section>
+      <div class="form"><h2>${t.newTitle}</h2>
+      <section><h3>${t.account}</h3><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accsName(s.accs)}</b><small>${one && ACCOUNTS[one].isClosed ? t.closedOn : money(s.accs.reduce((sum, id) => sum + balance(id), 0))}</small></span>${icon("next")}</button></section>
+      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button>
+        ${p.ops.length ? "" : `<div class="notice"><b>${t.emptyTitle}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilter}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
+      <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
+      <section><h3>${t.format}</h3><p class="formats__lead">${t.formatLead}</p><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}"><b>${name}<i class="check">${icon("check")}</i></b><small>${why}</small></button>`).join("")}</div></section>
+      <section class="more"><button class="row" data-act="more" data-key="more" aria-expanded="${s.more}"><span class="row__text"><b>${t.more_}</b><small>${t.moreLead}</small></span>${icon("next")}</button>
+        ${s.more ? `<label class="pick"><span>${t.who}</span><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select></label>
+        <button class="row" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text"><b>${t.fees}</b></span><i class="switch"></i></button>` : ""}</section>
+      ${p.ops.length ? `<section class="inside"><h3>${t.inside}</h3><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
       <footer class="foot"><button class="btn" data-act="create" data-key="create">${t.create}</button></footer>`;
   },
+  archive: () => `${bar(t.all)}<div class="scroll">${docList(() => true)}</div>`,
   loading: () => {
-    const n = period().ops.length, slow = n > SLOW_FROM;
+    const n = contents(s).ops.length, slow = isSlow(s);
     return `<div class="center"><div class="paper-load${slow ? " paper-load--slow" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <h1 tabindex="-1">${t.loading}</h1><p>${slow ? t.slowText(n) : t.loadingSub(n)}</p><p class="center__what">${accName(s.acc)}<br>${range(s.from, s.to)}</p></div>
+      <h1 tabindex="-1">${t.loading}</h1><p>${slow ? (n > SLOW_FROM ? t.slowText(n) : t.busyText) : t.loadingSub(n)}</p><p class="center__what">${accsName(s.accs)}<br>${range(s.from, s.to)}</p></div>
       <footer class="foot">${slow ? `<button class="btn" data-act="background">${t.background}</button>` : ""}<button class="btn btn--quiet" data-act="cancel">${t.cancel}</button></footer>`;
   },
-  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}, ${formatNames(s.doc)}</p></div>
+  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accsName(s.doc.accs)}<br>${range(s.doc.from, s.doc.to)}, ${formatNames(s.doc)}</p></div>
       <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="edit">${t.edit}</button></footer>`,
   preview: () => `${bar(t.preview, `<button class="link bar__link" data-act="edit">${t.change}</button>`)}<div class="scroll scroll--paper">${paper(s.doc)}</div>
       <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save">${icon("save")}${t.save}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
-    const mail = s.done === "mail";
-    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent : t.saved}</h1><p>${mail ? t.sentTo(esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p>
+    const mail = s.done !== "file";
+    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent[s.done] : t.saved}</h1><p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p>
       ${fileCard(s.doc)}</div>
       <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}">${mail ? t.saveToo : t.sendToo}</button></footer>`;
   },
 };
 
 const EXT = { pdf: "pdf", xlsx: "xlsx", onec: "txt" };
-const fileName = (d) => `${t.file}_${ACCOUNTS[d.acc].mask}_${d.from}_${d.to}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
+const fileName = (d) => `${t.file}_${d.accs.map((id) => ACCOUNTS[id].mask).join("-")}_${d.from}_${d.to}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
 const formatNames = (d) => d.formats.map((f) => t.formats[f][0]).join(", ");
-const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accName(d.acc)}<br>${range(d.from, d.to)}</small></div>`;
+const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accsName(d.accs)}<br>${range(d.from, d.to)}</small></div>`;
 
+const filters = (d) => [d.kind !== "all" && t.kinds[d.kind], d.who !== "" && who({ who: /^\d/.test(d.who) ? Number(d.who) : d.who }), !d.fees && t.noFees].filter(Boolean).join(", ");
 const PAPER_ROWS = 12;
 function paper(d) {
-  const p = slice(d.acc, d.from, d.to), rows = p.ops.slice().reverse().slice(0, PAPER_ROWS), rest = p.ops.length - rows.length;
+  const p = contents(d), rows = p.ops.slice().reverse().slice(0, PAPER_ROWS), rest = p.ops.length - rows.length;
   const many = d.formats.length > 1, note = many ? t.filesNote(formatNames(d)) : d.formats[0] === "onec" ? t.onecNote : "";
   return `${note ? `<p class="paper-note">${note}</p>` : ""}<article class="paper paper--${d.formats[0]}">
-    <header><h2>${t.docTitle}</h2><p><b>${range(d.from, d.to)}</b></p><p>${accName(d.acc)}</p><p>${t.owner}</p></header>${turnover(p)}
+    <header><h2>${t.docTitle}</h2><p><b>${range(d.from, d.to)}</b></p><p>${accsName(d.accs)}</p><p>${t.owner}</p>${p.isFull ? "" : `<p>${filters(d)}</p>`}</header>${turnover(p, d.kind)}
     ${rows.length ? `<table><thead><tr><th>${t.date}</th><th>${t.who}</th><th>${t.sum}</th></tr></thead><tbody>${rows.map((o) => `<tr><td>${short(o.day)}</td><td>${who(o)}</td><td class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</td></tr>`).join("")}</tbody></table>` : `<p class="paper__none">${t.none}</p>`}
     ${rest > 0 ? `<p class="paper__more">${t.more(rest)}</p>` : ""}</article>`;
 }
 
 /* ── sheets ─────────────────────────────────────────────────────────── */
 const sheetBar = (title) => `<header class="sheet__bar"><h2 tabindex="-1">${title}</h2><button class="icon-btn" data-act="close" aria-label="${t.close}">${icon("close")}</button></header>`;
-const accRow = (id) => `<li><button class="row" data-act="account" data-v="${id}" data-key="a-${id}" aria-pressed="${id === s.acc}"><span class="row__text"><b>${accName(id)}</b><small>${ACCOUNTS[id].isClosed ? t.closedOn : money(balance(id))}</small></span><i class="radio"></i></button></li>`;
+const accRow = (id) => `<li><button class="row" data-act="account" data-v="${id}" data-key="a-${id}" aria-pressed="${s.draft.includes(id)}"><span class="row__text"><b>${accName(id)}</b><small>${ACCOUNTS[id].isClosed ? t.closedOn : money(balance(id))}</small></span><i class="box">${icon("check")}</i></button></li>`;
 const SHEETS = {
-  accounts: () => `${sheetBar(t.chooseAccount)}<div class="sheet__body">${[[t.open, false], [t.closed, true]].map(([name, closed]) => `<h3>${name}</h3><ul class="list">${Object.keys(ACCOUNTS).filter((id) => !!ACCOUNTS[id].isClosed === closed).map(accRow).join("")}</ul>`).join("")}</div>`,
+  accounts: () => `${sheetBar(t.chooseAccount)}<div class="sheet__body">${[[t.open, false], [t.closed, true]].map(([name, closed]) => `<h3>${name}</h3><ul class="list">${Object.keys(ACCOUNTS).filter((id) => !!ACCOUNTS[id].isClosed === closed).map(accRow).join("")}</ul>`).join("")}</div>
+      <footer class="foot"><button class="btn" data-act="applyAccs" data-key="applyAccs"${s.draft.length ? "" : " disabled"}>${s.draft.length ? t.chooseN(s.draft.length) : t.chooseAccount}</button></footer>`,
   calendar: () => {
-    const [a, b] = s.pick, withOps = new Set(ACCOUNTS[s.acc].ops.map((o) => o.day));
+    const [a, b] = s.pick, withOps = new Set(s.accs.flatMap((id) => ACCOUNTS[id].ops).map((o) => o.day));
     const months = Array.from({ length: 12 }, (_, m) => {
       const first = new Date(Date.UTC(2026, m, 1)), days = new Date(Date.UTC(2026, m + 1, 0)).getUTCDate(), iso = first.toISOString().slice(0, 7);
       const name = new Intl.DateTimeFormat(t.locale, { month: "long", timeZone: "UTC" }).format(first);
@@ -126,13 +153,14 @@ const SHEETS = {
       <footer class="foot foot--pair foot--dates"><button class="btn btn--quiet" data-act="resetDays" data-key="resetDays">${t.reset}</button><button class="btn" data-act="applyDays" data-key="applyDays"${a && b ? "" : " disabled"}>${a && b ? `${t.apply} ${a.slice(0, 7) === b.slice(0, 7) && a !== b ? `${Number(a.slice(8))}–\u2060${dayMonth(b)}` : a === b ? dayMonth(a) : `${short(a)}–${short(b)}`}` : a ? t.calTo : t.calFrom}</button></footer>`;
   },
   send: () => `${sheetBar(t.sendTitle)}<form class="sheet__body send" novalidate>${fileCard(s.doc)}
-      <label for="email">${t.email}</label><input id="email" data-key="email" type="email" inputmode="email" autocomplete="off" value="${esc(s.email)}" placeholder="name@example.com"${s.sending ? " readonly" : ""}${s.error ? ' aria-invalid="true" aria-describedby="mail-error"' : ""}>
-      <button type="button" class="chip" data-act="recent" data-key="recent"${s.sending ? " disabled" : ""}>${t.recentMail}, buh@example.com</button>
-      <p class="field-error" id="mail-error" role="alert">${s.error}</p><button class="btn" type="submit" data-key="submit"${s.sending ? ' aria-disabled="true"' : ""}>${s.sending ? t.sending : s.error === t.mailErr ? t.retry : t.sendMail}</button></form>`,
+      <div class="chips send__via">${Object.entries(t.ways).map(([k, name]) => `<button type="button" class="chip" data-act="via" data-v="${k}" data-key="via-${k}" aria-pressed="${k === s.via}"${s.sending ? " disabled" : ""}>${name}</button>`).join("")}</div>
+      ${s.via === "chat" ? `<ul class="list">${t.chats.map((name, i) => `<li><button type="button" class="row" data-act="chat" data-v="${i}" data-key="chat${i}" aria-pressed="${s.chat === i}"${s.sending ? " disabled" : ""}><span class="row__text"><b>${name}</b></span><i class="radio"></i></button></li>`).join("")}</ul>` : `<label for="email">${t.email}</label><input id="email" data-key="email" type="email" inputmode="email" autocomplete="off" value="${esc(s.email)}" placeholder="name@example.com"${s.sending ? " readonly" : ""}${s.error ? ' aria-invalid="true" aria-describedby="mail-error"' : ""}>
+      <button type="button" class="chip" data-act="recent" data-key="recent"${s.sending ? " disabled" : ""}>${t.recentMail}, buh@example.com</button>`}
+      <p class="field-error" id="mail-error" role="alert">${s.error}</p><button class="btn" type="submit" data-key="submit"${s.sending ? ' aria-disabled="true"' : ""}>${s.sending ? t.sending : s.error === t.mailErr || s.error === t.chatErr ? t.retry : s.via === "chat" ? t.sendChat : t.sendMail}</button></form>`,
 };
 
 /* ── rendering ──────────────────────────────────────────────────────── */
-const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => d.state === "ready") ? "ready" : "") || (s.screen === "loading" && period().ops.length > SLOW_FROM ? "slow" : s.screen);
+const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => made(d) && d.state === "ready") ? "ready" : "") || (s.screen === "loading" && isSlow(s) ? "slow" : "") || (s.screen === "setup" && s.busy ? "busy" : s.screen);
 let shownScreen, shownSheet, returnKey;
 function render() {
   const key = document.activeElement?.dataset?.key, newScreen = shownScreen !== s.screen, newSheet = shownSheet !== s.sheet;
@@ -189,21 +217,21 @@ function say(text, act, label) {
 
 /* ── actions ────────────────────────────────────────────────────────── */
 const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100;
-const waitFor = (doc) => (slice(doc.acc, doc.from, doc.to).ops.length > SLOW_FROM ? SLOW_MS : NORMAL_MS);
+const waitFor = (doc) => (isSlow(doc) ? SLOW_MS : NORMAL_MS);
 function addDoc(doc) {
-  const same = (d) => d !== doc && fileName(d) + d.formats === fileName(doc) + doc.formats;
+  const key = (d) => JSON.stringify(settingsOf(d)), same = (d) => d !== doc && key(d) === key(doc);
   s.docs.filter(same).forEach((d) => clearTimeout(d.timer));
   s.docs = [doc, ...s.docs.filter((d) => d !== doc && !same(d))];
 }
 function create() {
   clearTimeout(createTimer);
   hideToast();
-  const doc = { acc: s.acc, from: s.from, to: s.to, formats: s.formats, state: "ready", startedAt: Date.now() };
+  const doc = { ...settingsOf(s), state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
   createTimer = setTimeout(() => {
     if (s.offline) return set({ screen: "error" });
     addDoc(doc);
-    set({ screen: "preview" });
+    set({ screen: "preview", prev: "home" });
   }, waitFor(doc));
 }
 function runInBackground(doc, ms) {
@@ -222,27 +250,33 @@ const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
 function submitMail() {
   if (s.sending) return;
-  const email = $("email").value.trim();
-  if (!isEmail(email)) { set({ email, error: t.badEmail }); $("email").focus({ preventScroll: true }); return; }
+  const byChat = s.via === "chat", email = byChat ? s.email : $("email").value.trim();
+  if (byChat && s.chat === null) return set({ error: t.noChat });
+  if (!byChat && !isEmail(email)) { set({ email, error: t.badEmail }); $("email").focus({ preventScroll: true }); return; }
   set({ email, error: "", sending: true });
   sendTimer = setTimeout(() => {
-    if (s.offline) return set({ sending: false, offline: false, error: t.mailErr });
-    set({ sending: false, sheet: null, screen: "done", done: "mail", sentTo: email });
+    if (s.offline) return set({ sending: false, offline: false, error: byChat ? t.chatErr : t.mailErr });
+    set({ sending: false, sheet: null, screen: "done", done: s.via, sentTo: byChat ? t.chats[s.chat] : email });
   }, SEND_MS);
 }
 
 const ACTIONS = {
   soon: () => say(t.soon),
-  new: () => { const { acc, preset, from, to, formats } = fresh(); set({ screen: "setup", acc, preset, from, to, formats }); },
-  back: () => set({ screen: "home" }),
+  new: () => set({ ...SETTINGS, preset: "month", more: false, screen: "setup" }),
+  archive: () => set({ screen: "archive" }),
+  more: () => set({ more: !s.more }),
+  kind: (d) => set({ kind: d.v }),
+  fees: () => set({ fees: !s.fees }),
+  back: () => set({ screen: s.screen === "archive" ? "setup" : s.screen === "preview" ? s.prev : "home" }),
   home: () => set({ screen: "home", done: null }),
-  accounts: () => set({ sheet: "accounts" }),
-  account: (d) => set({ acc: d.v, sheet: null }),
+  accounts: () => set({ sheet: "accounts", draft: s.accs }),
+  account: (d) => set({ draft: Object.keys(ACCOUNTS).filter((id) => (id === d.v) !== s.draft.includes(id)) }),
+  applyAccs: () => set({ accs: s.draft, who: "", sheet: null }),
   preset: (d) => (d.v === "custom" ? ACTIONS.calendar() : choose(...PRESETS[d.v], d.v)),
   calendar: () => set({ sheet: "calendar", pick: [s.from, s.to] }),
   day: (d) => { const [a, b] = s.pick; set({ pick: !a || b ? [d.v, null] : d.v < a ? [d.v, a] : [a, d.v] }); },
   resetDays: () => set({ pick: [null, null] }),
-  applyDays: () => choose(...s.pick, Object.keys(PRESETS).find((k) => PRESETS[k].join() === s.pick.join()) || "custom"),
+  applyDays: () => choose(...s.pick, presetOf(...s.pick)),
   near: (d) => choose(d.from, d.to, "custom"),
   format: (d) => {
     const on = s.formats.includes(d.v);
@@ -254,10 +288,12 @@ const ACTIONS = {
   cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
   background: () => { clearTimeout(createTimer); runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt))); set({ screen: "home" }); },
   retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
-  edit: () => { const { acc, from, to, formats } = s.doc; set({ screen: "setup", acc, from, to, formats, preset: Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom" }); },
-  open: (d) => set({ screen: "preview", doc: s.docs[d.i] }),
-  openReady: () => { clearTimeout(createTimer); hideToast(); set({ screen: "preview", doc: toastDoc }); },
+  edit: () => set({ ...settingsOf(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to) }),
+  open: (d) => set({ prev: s.screen, screen: "preview", doc: s.docs[d.i] }),
+  openReady: () => { clearTimeout(createTimer); hideToast(); set({ screen: "preview", prev: "home", doc: toastDoc }); },
   send: () => set({ sheet: "send", error: "" }),
+  via: (d) => set({ via: d.v, error: "" }),
+  chat: (d) => set({ chat: Number(d.v), error: "" }),
   save: () => set({ screen: "done", done: "file" }),
   recent: () => { set({ email: "buh@example.com", error: "" }); },
   close: () => { clearTimeout(sendTimer); set({ sheet: null, pick: null, sending: false, error: "" }); },
@@ -266,9 +302,10 @@ const ACTIONS = {
 const SCENARIOS = {
   happy: () => ({}),
   slow: () => ({ screen: "setup", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] }),
+  busy: () => ({ busy: true }),
   empty: () => ({ screen: "setup", preset: "custom", from: "2026-11-01", to: "2026-11-08" }),
   offline: () => ({ screen: "setup", offline: true }),
-  mail: () => { const doc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
+  mail: () => { const doc = { ...SETTINGS, state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
 };
 function start(name, patch = {}) {
   [createTimer, sendTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
@@ -278,11 +315,18 @@ function start(name, patch = {}) {
   shownScreen = shownSheet = undefined;
   s = { ...fresh(), ...SCENARIOS[name](), ...patch };
   render();
+  if (name === "empty") showSection(".notice");
+}
+
+function showSection(selector) {
+  const scroll = view.querySelector(".scroll"), section = view.querySelector(selector).closest("section");
+  scroll.scrollTop += section.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 8;
 }
 
 guide.innerHTML = `<h2>${t.guide}</h2><div class="guide__list">${Object.entries(t.scenarios).map(([k, label]) => `<button data-scenario="${k}">${label}</button>`).join("")}</div><p class="hint" aria-live="polite"><b></b><span></span></p><p class="guide__note">${t.note}</p>`;
 guide.addEventListener("click", (e) => { const b = e.target.closest("[data-scenario]"); if (b) start(b.dataset.scenario); });
 $("device").addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) ACTIONS[b.dataset.act](b.dataset); });
+view.addEventListener("change", (e) => { if (e.target.id === "who") set({ who: e.target.value }); });
 sheet.addEventListener("submit", (e) => { e.preventDefault(); submitMail(); });
 sheet.addEventListener("input", (e) => { if (e.target.id === "email") s.email = e.target.value; });
 document.addEventListener("keydown", (e) => {
@@ -298,13 +342,15 @@ window.addEventListener("storage", (e) => { if (e.key === "theme" && e.newValue)
 
 // The first render must not steal focus from the page that embeds the prototype.
 let booted = false;
-const sampleDoc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], state: "ready" };
+const sampleDoc = { ...SETTINGS, state: "ready" };
 const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-shots.mjs
-  setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts" }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
+  setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts", draft: ["main", "closed"] }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
   preview: { screen: "preview", doc: sampleDoc, docs: [sampleDoc] }, send: { screen: "preview", doc: sampleDoc, sheet: "send", email: "buh@example.com" },
-  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc] }, error: { screen: "error", doc: sampleDoc, offline: true },
+  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc, ...EARLIER] }, error: { screen: "error", doc: sampleDoc, offline: true },
+  busy: { screen: "setup" }, both: { screen: "setup" },
   slow: { screen: "loading", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1], doc: { ...sampleDoc, from: PRESETS.year[0] } },
 };
 const wanted = params.get("scenario");
 start(SCENARIOS[wanted] ? wanted : "happy", AT[params.get("at")]);
+if (params.get("at") === "both") showSection(".formats");
 booted = true;
