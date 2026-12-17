@@ -9,8 +9,9 @@ const IMG = "../assets/squeven/";
 // Screens come from the design canvas; names and amounts on them are made up
 const T = {
   ru: {
-    back: "Портфолио", product: "Squeven, приложение для общих трат", title: "Предложила считать пару", accent: "одним участником",
-    role: "Совместный проект. Я предложила считать пару вместе, описала функции, подобрала референсы и правила интерфейс. Каркас кода и вход через Google сделал соавтор",
+    back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
+    lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
+    role: "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж",
     open: "Открыть squeven.app", note: "Экраны из макета, имена и суммы вымышленные",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько тебе должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Ваня считаются вместе"], ["Перевод", "Долг Кати закрыт"]],
@@ -19,8 +20,8 @@ const T = {
       ["Решение", "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет"],
       ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"],
     ],
-    parts: [["Как пришли ", "к решению"], ["Как это работает, ", "шаг за шагом"], ["Когда всё идёт ", "не по плану"]],
-    partLeads: ["Сравнение, правило расчёта и выбор стиля", "Цифры на экранах совпадают с номерами в комментариях", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
+    parts: [["Как пришли ", "к решению"], ["Сценарий ", "по шагам"], ["Когда всё идёт ", "не по плану"]],
+    partLeads: ["Сравнение, правило расчёта и выбор стиля", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
         ["group", "Группа", "Экран группы «Грузия 2027», тебе должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Балансы и люди рядом, чтобы было видно, из чего сложилась сумма", "Новый расход добавляют внизу, там, где лежит большой палец"]],
@@ -46,6 +47,7 @@ const T = {
       ] },
     ],
     end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат, в котором пара с общим бюджетом рассчитывается как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс"]],
+    chosen: "Выбрали этот",
     notes: ["Что узнали", "Что это изменило"],
     market: ["Семь сервисов ", "и одна пустая колонка"], marketLead: "Сравнение приложений для общих трат по открытым обзорам и страницам магазинов, декабрь 2026",
     marketCols: ["Сервис", "Без лимита расходов", "Главная валюта группы", "Пара как один участник"],
@@ -57,12 +59,13 @@ const T = {
     splitNotes: ["Если в каждом расходе спрашивать, делить на людей или на пары, запись станет медленнее и появятся ошибки", "Расход всегда делится по людям. Пара влияет только на итоговый расчёт"],
     looks: ["Один экран, ", "десять раундов"], looksLead: "Экран поездки примеряли в разных стилях на одних и тех же данных, чтобы варианты было легко сравнить",
     looksNotes: ["Наклейки оживляют экран, но мешают там, где вводят сумму", "В финал вошла ровная сетка плиток, а стикер остался только для закрытого долга"],
-    lookList: [["quiet", "Тишина"], ["wallet", "Кошелёк"], ["paper", "Газета"], ["night", "Ночь"], ["jelly", "Желе"], ["stickers", "Стикеры"], ["bento", "Плитки"], ["final", "Финал"]],
+    lookList: [["final", "Финал"], ["quiet", "Тишина"], ["wallet", "Кошелёк"], ["paper", "Газета"], ["night", "Ночь"], ["jelly", "Желе"], ["stickers", "Стикеры"], ["bento", "Плитки"]],
     lookAlt: "Экран поездки, вариант",
   },
   en: {
-    back: "Portfolio", product: "Squeven, an app for shared expenses", title: "Suggested counting a couple", accent: "as one member",
-    role: "A joint project. I suggested counting a couple as one, described the features, picked the references and gave edits on the interface. My co-author built the code base and Google sign-in",
+    back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
+    lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
+    role: "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in",
     open: "Open squeven.app", note: "Screens come from the mockup in Russian, names and amounts are made up",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
     demo: [["Group", "You see what you are owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Vanya count as one"], ["Transfer", "Katya’s debt is cleared"]],
@@ -71,8 +74,8 @@ const T = {
       ["Solution", "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this"],
       ["Result", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"],
     ],
-    parts: [["How we got ", "to the solution"], ["How it works, ", "step by step"], ["When things ", "go wrong"]],
-    partLeads: ["A comparison, a rule for the maths and a choice of style", "Numbers on the screens match the numbers in the comments", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
+    parts: [["How we got ", "to the solution"], ["The flow ", "step by step"], ["When things ", "go wrong"]],
+    partLeads: ["A comparison, a rule for the maths and a choice of style", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
         ["group", "Group", "The “Georgia 2027” group screen, you are owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Balances and people sit next to it and show what the sum is made of", "You add an expense at the bottom, where your thumb already is"]],
@@ -98,6 +101,7 @@ const T = {
       ] },
     ],
     end: ["Where it ", "landed"], endNotes: [["Done", "An app for shared expenses where a couple with a shared budget settles up as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance"]],
+    chosen: "Our choice",
     notes: ["What we learned", "What it changed"],
     market: ["Seven services ", "and one empty column"], marketLead: "A comparison of expense-splitting apps, based on public reviews and store pages, December 2026",
     marketCols: ["Service", "No cap on expenses", "Main group currency", "Couple as one member"],
@@ -109,30 +113,41 @@ const T = {
     splitNotes: ["Asking on every expense whether to split by person or by couple would slow entry down and cause mistakes", "An expense is always split by person. The couple only affects the final settlement"],
     looks: ["One screen, ", "ten rounds"], looksLead: "The trip screen was tried in different styles with the same data, which made the options easy to compare",
     looksNotes: ["Stickers bring the screen to life but get in the way where you type an amount", "The straight tile grid made the final version, and the sticker stayed only for a cleared debt"],
-    lookList: [["quiet", "Quiet"], ["wallet", "Wallet"], ["paper", "Newspaper"], ["night", "Night"], ["jelly", "Jelly"], ["stickers", "Stickers"], ["bento", "Tiles"], ["final", "Final"]],
+    lookList: [["final", "Final"], ["quiet", "Quiet"], ["wallet", "Wallet"], ["paper", "Newspaper"], ["night", "Night"], ["jelly", "Jelly"], ["stickers", "Stickers"], ["bento", "Tiles"]],
     lookAlt: "Trip screen, option",
   },
 };
 // Columns follow marketCols: y = yes, n = no, p = partly or not verified
 const MARKET = [["Splitwise", "npn"], ["Tricount", "yyn"], ["Settle Up", "yyn"], ["Splid", "yyn"], ["Splitser", "ypn"], ["Spliit", "yyn"], ["Revolut", "ypn"], ["Squeven", "yyy"]];
 const SIGN = { y: "✓", n: "✕", p: "≈" };
-const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2><p class="case__summary">${nbsp(lead)}</p>`;
-const rv = (i) => `reveal" style="--i:${i}`;
+const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
-const sub = ([a, b], lead) => `<h3 class="sq-sub">${nbsp(a + b)}</h3><p class="case__summary">${nbsp(lead)}</p>`;
-const caption = (name, text) => `<figcaption><b>${name}</b>${text ? `<span>${nbsp(text)}</span>` : ""}</figcaption>`;
-
-const notes = (labels, texts) => `<dl class="sq-notes">${labels.map((label, i) => `<div><dt>${label}</dt><dd>${nbsp(texts[i])}</dd></div>`).join("")}</dl>`;
 const at = ([x, y]) => `left:${x}%;top:${y}%`;
 const screen = (name, alt, eager) => img(name, SCREENS[name].w, SCREENS[name].h, alt, eager);
-const shot = ([name, title, alt, comments], i) => `<figure class="shot sq-shot ${rv(i)}"><span class="sq-view${SCREENS[name].h < SCREENS[name].w ? " is-crop" : ""}"><span class="sq-pinned">${screen(name, alt)}${comments.map((_, n) => `<i class="sq-pin" style="${at(SCREENS[name].pins[n])}" aria-hidden="true">${n + 1}</i>`).join("")}</span></span><figcaption><b>${title}</b><ol>${comments.map((c) => `<li>${nbsp(c)}</li>`).join("")}</ol></figcaption></figure>`;
-const scene = ({ title, lead, shots }) => `<section class="block case sq-scene"><h3 class="sq-sub">${nbsp(title)}</h3><p class="case__summary">${nbsp(lead)}</p><div class="sq-shots">${shots.map(shot).join("")}</div></section>`;
-const demo = (t) => `<div class="sq-demo ${rv(1)}" role="group" aria-label="${t.demoLabel}">
-      <div class="sq-phone"><div class="sq-stage">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div></div>
+const figure = (title, label, inside) => `<figure class="shot shot--phone"><figcaption>${label ? `<span>${label}</span>` : ""}<b>${nbsp(title)}</b></figcaption>${inside}</figure>`;
+const row = (label, inside) => `<div class="scroll-x" tabindex="0" role="group" aria-label="${label}"><div class="shots">${inside}</div></div>`;
+
+const portion = ({ title, lead, shots }) => {
+  let n = 0;
+  const figures = shots.map(([name, label, alt]) => {
+    const inside = screen(name, alt) + SCREENS[name].pins.map((p) => `<i class="pin" style="${at(p)}">${++n}</i>`).join("");
+    return figure(label, "", `<div class="${SCREENS[name].h < SCREENS[name].w ? "sq-crop" : "phone"}">${inside}</div>`);
+  }).join("");
+  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(title)}</h3><p>${nbsp(lead)}</p></div>
+      <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${title}"><div class="shots">${figures}</div></div>
+      <ol class="portion__notes">${shots.flatMap((s) => s[3]).map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
+};
+
+const why = (labels, texts) => `<dl class="artifact__why">${labels.map((label, i) => `<div><dt>${label}</dt><dd>${nbsp(texts[i])}</dd></div>`).join("")}</dl>`;
+const artifact = (title, lead, labels, texts, body) => `<div class="artifact"><h3>${nbsp(title.join(""))}</h3><p class="case__summary">${nbsp(lead)}</p>${why(labels, texts)}${body}</div>`;
+const market = (t) => `<table class="sq-market"><thead><tr>${t.marketCols.map((c) => `<th scope="col">${nbsp(c)}</th>`).join("")}</tr></thead><tbody>${MARKET.map(([name, marks]) => `<tr${name === "Squeven" ? ' class="is-ours"' : ""}><th scope="row">${name}</th>${[...marks].map((m) => `<td class="is-${m}"><span role="img" aria-label="${t.marks[m]}">${SIGN[m]}</span></td>`).join("")}</tr>`).join("")}</tbody></table><p class="sq-legend">≈ ${t.marks.p}</p>`;
+const split = (t) => `<div class="sq-split">${t.splitCases.map(([title, debts, result]) => `<div class="sq-case"><h4>${title}</h4><ul>${debts.map(([from, to, sum]) => `<li><span>${from} → ${to}</span><b>${sum}</b></li>`).join("")}</ul><p>${nbsp(result)}</p></div>`).join("")}</div>`;
+const looks = (t) => row(t.looks.join(""), t.lookList.map(([name, title]) => figure(title, name === "final" ? t.chosen : "&nbsp;", `<div class="phone">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</div>`)).join(""));
+
+const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria-label="${t.demoLabel}">
+      <div class="phone">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div>
       <div class="sq-side"><div class="sq-tabs">${t.demo.map(([name, text], i) => `<button class="sq-tab" type="button" aria-pressed="${!i}"><b>${name}</b><span>${nbsp(text)}</span></button>`).join("")}</div>
       <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div></div>`;
-const market = (t) => `<table class="sq-market ${rv(0)}"><thead><tr>${t.marketCols.map((c) => `<th scope="col">${nbsp(c)}</th>`).join("")}</tr></thead><tbody>${MARKET.map(([name, marks]) => `<tr${name === "Squeven" ? ' class="is-ours"' : ""}><th scope="row">${name}</th>${[...marks].map((m) => `<td class="is-${m}"><span role="img" aria-label="${t.marks[m]}">${SIGN[m]}</span></td>`).join("")}</tr>`).join("")}</tbody></table><p class="sq-legend">≈ ${t.marks.p}</p>`;
-const split = (t) => `<div class="sq-split">${t.splitCases.map(([title, debts, result], i) => `<div class="sq-case ${rv(i)}"><h4>${title}</h4><ul>${debts.map(([from, to, sum]) => `<li><span>${from} → ${to}</span><b>${sum}</b></li>`).join("")}</ul><p>${nbsp(result)}</p></div>`).join("")}</div>`;
 
 // The page in one language, as inert markup: images load only once it is on the page.
 function build(lang) {
@@ -143,23 +158,17 @@ function build(lang) {
   <header class="block bio voc-head">
     <div class="actions sq-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="sq-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    <p class="sq-product">${nbsp(t.product)}</p>
     <h1><span class="bio__name">${nbsp(t.title)}</span> <span class="bio__role">${nbsp(t.accent)}</span></h1>
+    <p class="bio__text">${nbsp(t.lead)}</p>
     ${demo(t)}
     <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p>
-    <dl class="sq-brief">${t.brief.map(([label, text]) => `<div><dt>${label}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl>
-    <p class="sq-role">${nbsp(t.role)}</p>
   </header>
-  <section class="block case">${head(t.parts[0], t.partLeads[0])}</section>
-  <section class="block case sq-scene">${sub(t.market, t.marketLead)}${market(t)}${notes(t.notes, t.marketNotes)}</section>
-  <section class="block case sq-scene">${sub(t.split, t.splitLead)}${split(t)}${notes(t.splitLabels, t.splitNotes)}</section>
-  <section class="block case sq-scene">${sub(t.looks, t.looksLead)}
-    <div class="sq-looks" tabindex="0" role="group" aria-label="${t.looks.join("")}">${t.lookList.map(([name, title], i) => `<figure class="shot ${rv(i % 4)}"><span class="sq-screen${name === "final" ? " is-final" : ""}">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</span>${caption(title)}</figure>`).join("")}</div>${notes(t.notes, t.looksNotes)}</section>
-  <section class="block case">${head(t.parts[1], t.partLeads[1])}</section>
-  ${t.scenes.map(scene).join("")}
-  <section class="block case">${head(t.parts[2], t.partLeads[2])}</section>
-  ${t.edges.map(scene).join("")}
-  <section class="block case"><h2 class="case__title">${t.end[0]}<span class="accent">${t.end[1]}</span></h2>${notes(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
+  <section class="brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}<p class="sq-role">${nbsp(t.role)}</p></section>
+  <section class="case">${head(t.parts[0], t.partLeads[0])}
+    ${artifact(t.market, t.marketLead, t.notes, t.marketNotes, market(t))}${artifact(t.split, t.splitLead, t.splitLabels, t.splitNotes, split(t))}${artifact(t.looks, t.looksLead, t.notes, t.looksNotes, looks(t))}</section>
+  <section class="case">${head(t.parts[1], t.partLeads[1])}${t.scenes.map(portion).join("")}</section>
+  <section class="case">${head(t.parts[2], t.partLeads[2])}${t.edges.map(portion).join("")}</section>
+  <section class="case">${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
