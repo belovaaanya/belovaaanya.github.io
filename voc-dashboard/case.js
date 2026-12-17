@@ -9,24 +9,36 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic
 const T = {
   ru: {
-    back: "Портфолио", title: "Дашборд VOC", accent: "для продактов",
-    lead: "Продакт узнаёт, почему изменился VOC, в день вопроса, а не из недельного апдейта. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
+    back: "Портфолио", title: "Дашборд VOC", kicker: "Дашборд VOC для продактов", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    lead: "Дашборд объясняет, почему изменился VOC, средняя оценка канала банка от 1 до 5. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
     alt: "Дашборд VOC. Оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
     app: "Дашборд VOC", demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
-    voc: ["VOC", "это средняя оценка, которую клиенты ставят каналу банка, от 1 до 5. У каждого канала и сегмента свой план"],
-    stats: [["продактов в исследовании, плюс 5 интервью", "19", "", true], ["от реальных данных до релиза", "7", "нед"], ["вместо недели ожидания ответа о VOC", "1", "день", true], ["автотестов на каждое слияние", "1635", ""]],
-    flow: ["Увидел просадку, ", "что дальше"], flowLead: "Путь продакта от красной карточки до причины на одном экране",
     tour: [
-      ["Карточка краснеет", "VOC сегмента СБ ниже плана. Красный угол видно раньше, чем цифру"],
-      ["Главный вывод", "Одна фраза называет тему, которая тянет оценку вниз, и подсказывает, где искать"],
-      ["Динамика", "График показывает, когда оценка вышла из плана и вернулась ли обратно"],
-      ["Календарь событий", "Аварии и раскатки стоят на одной ленте со снижениями. Видно, что совпало по датам"],
+      ["Весь экран", "Оценки к плану, причина и события вместе"],
+      ["Карточка краснеет", "Видно, какой сегмент просел"],
+      ["Главный вывод", "Названа тема и где искать"],
+      ["Динамика", "Видно, когда оценка вышла из плана"],
+      ["Календарь", "Видно, что совпало по датам"],
     ],
-    next: "Дальше", again: "Сначала", tourAria: "Увеличенный фрагмент дашборда",
-    deep: ["Внутри темы ", "видно, что сломалось"], deepLead: "Дальше продакт спускается от темы к словам клиентов. Другой пример, тема «Вход в приложение»",
+    pause: "Пауза", play: "Показать путь", tourAria: "Путь продакта по экрану дашборда",
+    psr: [
+      ["Проблема", "Неделя", "Почему изменился VOC, продакт узнавал из недельного апдейта. Данные лежали в разных отчётах"],
+      ["Решение", "19 продактов", "Опросила их, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране"],
+      ["Результат", "1 день", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса"],
+    ],
+    walk: ["Увидел просадку, ", "что дальше"], walkLead: "Путь продакта от красной карточки до слов клиента. Номера на экране ведут к пояснениям",
+    parts: [
+      ["Заметить просадку", "Ответ на вопрос «всё ли в порядке» есть ещё до чтения цифр"],
+      ["Проверить, с чем совпало", "График и события стоят рядом, чтобы не искать даты в другом отчёте"],
+      ["Дойти до слов клиента", "От темы к конкретной поломке и живым отзывам. Другой пример, тема «Вход в приложение»"],
+    ],
+    notes: [
+      [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата аварии подсказывают следующий шаг"]],
+      [["Коридор плана", "фон графика, поэтому выход за него заметен сразу"], ["Красный отрезок", "только там, где оценка ниже плана"], ["Фильтр событий", "аварии, раскатки и снижения включаются отдельно"], ["Авария и снижение", "стоят рядом в ленте. Совпадение по дате это подсказка, вывод делает продакт"]],
+    ],
     deepTiles: [
-      ["Антидрайверы", "Что тянет вниз", "Тема, на которую жалуются заметно чаще обычного"],
-      ["Топ проблем", "Что сломалось", "Отзывы размечены по справочнику проблем, поэтому видна конкретная поломка, а не общая тема"],
+      ["Антидрайверы", "Что тянет вниз", "Метка на полосе показывает обычную долю, поэтому рост виден без второй таблицы"],
+      ["Топ проблем", "Что сломалось", "Отзывы размечены по справочнику проблем. Видна конкретная поломка, а не общая тема"],
       ["Прямая речь", "Что говорят клиенты", "Продакт читает проблему словами клиента и проверяет вывод сам"],
     ],
     m: {
@@ -34,7 +46,7 @@ const T = {
       cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
       quotes: ["Третий раз запрашиваю код, а его всё нет", "Код пришёл через десять минут, когда уже не действовал"],
     },
-    states: ["Карточка ", "сама говорит, куда смотреть"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
+    states: ["Карточка ", "в разных состояниях"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ, 4,92, в плане"],
       ["above", "Выше плана", "зелёный угол", "Карточка VOC СБ, 4,90, выше плана, зелёное свечение в углу"],
@@ -42,6 +54,7 @@ const T = {
       ["few", "Мало оценок", "без свечения", "Карточка VOC КИБ, 4,83 по 12 оценкам, статус ниже плана без свечения"],
     ],
     statesNote: "Есть и «Сильно ниже плана» с плотным свечением, в демо-данных такого случая нет",
+    empty: ["Данных ещё нет", "Блок остаётся на месте и прямо говорит, что данные собираются. Пустой график можно принять за ноль"], emptyAlt: "Блок «Конверсия опроса» с надписью «Данные в процессе сбора»",
     learned: "Что узнала", changed: "Что изменила",
     res: ["Исследование ", "стало блоками дашборда"], resLead: "Опросила 19 продактов и поговорила с пятью подробно. На каждую боль в дашборде есть ответ",
     resRows: [
@@ -63,31 +76,42 @@ const T = {
     ],
     calcWhy: ["В тихие дни оценка прыгает сама по себе", "Порог тревоги зависит от числа оценок, а не стоит на одной цифре"],
     chart: { avg: "привычный уровень", band: "обычные колебания", small: "мало оценок, в коридоре", crit: "критическое снижение", aria: "Дневной VOC, скользящее среднее и коридор обычных колебаний", n: "оценок" },
-    quality: ["Качество ", "держится на проверках"], qualityLead: "Логику, методику расчётов и требования продумываю сама. Код пишут ИИ-агенты, каждую правку проверяю сама, а автотесты страхуют",
-    qualityFacts: [["Одно ядро", "все цифры считает одно место, экраны только показывают"], ["8 слоёв", "в коде, тест их порядка роняет сборку при нарушении"], ["Синтетика", "агенты работают на выдуманных данных, реальные выгрузки к ним не попадают"], ["Проверка", "каждое слияние убеждается, что реальных данных в репозитории нет"]],
-    stack: "Расчёты и сборка данных на Python, интерфейс на JavaScript без фреймворка, графики на SVG, десктоп на pywebview",
-    reuse: ["Расчёты стали ", "основой для других инструментов"], reuseLead: "Расчёты и графики дашборда пригодились не только ему",
+    out: ["Что ", "получилось"], outLead: "Дашборд в релизе, а его расчёты и графики пригодились и другим инструментам",
+    outFacts: [["7 недель", "от реальных данных до релиза"], ["1635 автотестов", "на каждое слияние"], ["Синтетика", "в разработке только выдуманные данные, реальные выгрузки к ИИ-агентам не попадают"]],
+    outHow: "Логику, методику расчётов и требования продумывала сама. Код писали ИИ-агенты, каждую правку проверяла я",
     reuseNodes: [["Дашборд VOC", "расчёты и визуализация"], ["Прототип подсказок", "советует продакту, что поправить, до просадки VOC"], ["Инцидент-менеджмент", "коллеги переиспользовали расчёты и графики в виджетах и алертах. Это их проект"]],
   },
   en: {
-    back: "Portfolio", title: "VOC dashboard", accent: "for product managers",
-    lead: "A product manager learns why VOC changed on the day they ask, not from a weekly update. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
+    back: "Portfolio", title: "VOC dashboard", kicker: "VOC dashboard for product managers", h1: ["I cut the path ", "from feedback to a product decision"],
+    lead: "The dashboard explains why VOC changed, the average score of a bank channel from 1 to 5. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
     alt: "VOC dashboard. Channel and segment scores against plan, the key finding, weekly trends and an events calendar",
     app: "VOC dashboard", demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic, the interface is in Russian",
-    voc: ["VOC", "is the average score customers give a bank channel, from 1 to 5. Every channel and segment has its own plan"],
-    stats: [["product managers surveyed, plus 5 interviews", "19", "", true], ["from real data to release", "7", "wks"], ["instead of a week’s wait for a VOC answer", "1", "day", true], ["automated tests on every merge", "1635", ""]],
-    flow: ["Saw a drop, ", "now what"], flowLead: "A product manager’s path from a red card to the cause, on one screen",
     tour: [
-      ["The card turns red", "VOC for mid-sized business is below plan. You notice the red corner before the number"],
-      ["Key finding", "One sentence names the topic pulling the score down and hints where to look"],
-      ["Trend", "The chart shows when the score left the plan and whether it came back"],
-      ["Events calendar", "Outages and rollouts share a timeline with the drops, so matching dates stand out"],
+      ["The whole screen", "Scores against plan, the cause and events together"],
+      ["The card turns red", "You see which segment dropped"],
+      ["Key finding", "It names the topic and where to look"],
+      ["Trend", "You see when the score left the plan"],
+      ["Calendar", "You see which dates match"],
     ],
-    next: "Next", again: "Start over", tourAria: "Enlarged part of the dashboard",
-    deep: ["Inside a topic ", "you see what broke"], deepLead: "From here the product manager goes from the topic down to customers’ words. A different example, the topic is signing in",
+    pause: "Pause", play: "Show the path", tourAria: "A product manager’s path across the dashboard screen",
+    psr: [
+      ["Problem", "A week", "Product managers learned why VOC changed from a weekly update. The data sat in separate reports"],
+      ["Solution", "19 PMs", "I surveyed them, talked to five in depth and put metrics, causes and reviews on one screen"],
+      ["Result", "1 day", "The dashboard is released. A product manager gets the answer on the day they ask"],
+    ],
+    walk: ["Saw a drop, ", "now what"], walkLead: "A product manager’s path from a red card to the customer’s words. Numbers on the screen lead to the notes",
+    parts: [
+      ["Notice the drop", "You know whether things are fine before you read the numbers"],
+      ["Check what it coincided with", "The chart and the events sit side by side, so nobody hunts for dates in another report"],
+      ["Get to the customer’s words", "From a topic to the exact failure and real reviews. A different example, the topic is signing in"],
+    ],
+    notes: [
+      [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the outage date hint at the next step"]],
+      [["Plan band", "is the chart background, so leaving it stands out"], ["Red stretch", "only where the score is below plan"], ["Event filter", "outages, rollouts and drops switch on separately"], ["Outage and drop", "sit next to each other. A matching date is a hint, the product manager draws the conclusion"]],
+    ],
     deepTiles: [
-      ["Antidrivers", "What pulls it down", "A topic customers complain about far more than usual"],
-      ["Top problems", "What broke", "Reviews are tagged against a catalogue of problems, so you see the exact failure, not a broad topic"],
+      ["Antidrivers", "What pulls it down", "A mark on the bar shows the usual share, so the growth needs no second table"],
+      ["Top problems", "What broke", "Reviews are tagged against a catalogue of problems. You see the exact failure, not a broad topic"],
       ["Verbatim", "What customers say", "The product manager reads the problem in the customer’s words and checks the finding"],
     ],
     m: {
@@ -95,14 +119,15 @@ const T = {
       cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
       quotes: ["Third time I’m asking for the code and it’s still not here", "The code came ten minutes later, when it had already expired"],
     },
-    states: ["The card ", "tells you where to look"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
+    states: ["The card ", "in different states"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card, 4.92, on plan"],
       ["above", "Above plan", "green corner", "Mid-sized business VOC card, 4.90, above plan, green glow in the corner"],
       ["below", "Below plan", "red corner", "Mid-sized business VOC card, 4.87, below plan, red glow in the corner"],
-      ["few", "Few ratings", "no glow", "Corporate VOC card, 4.83 from 12 ratings, below plan without a glow"],
+      ["few", "Few scores", "no glow", "Corporate VOC card, 4.83 from 12 scores, below plan without a glow"],
     ],
-    statesNote: "There is also “Far below plan” with a denser glow; the demo data has no such case",
+    statesNote: "There is also “Far below plan” with a denser glow. The demo data has no such case",
+    empty: ["No data yet", "The block stays in place and says plainly that data is being collected. An empty chart could be read as zero"], emptyAlt: "The “Survey conversion” block with the message “Data is being collected”",
     learned: "What I learned", changed: "What I changed",
     res: ["The research ", "became dashboard blocks"], resLead: "I surveyed 19 product managers and talked to five in depth. The dashboard answers each pain they named",
     resRows: [
@@ -124,10 +149,9 @@ const T = {
     ],
     calcWhy: ["On quiet days the score jumps on its own", "The alarm threshold depends on how many scores there are, it isn’t one fixed number"],
     chart: { avg: "usual level", band: "normal swings", small: "few scores, inside the band", crit: "critical drop", aria: "Daily VOC, rolling average and the band of normal swings", n: "scores" },
-    quality: ["Quality ", "rests on checks"], qualityLead: "I work out the logic, the calculation method and the requirements. AI agents write the code, I check and accept every change, and automated tests back me up",
-    qualityFacts: [["One core", "every number is computed in one place, screens only show it"], ["8 layers", "in the code; a test of their order fails the build"], ["Synthetic", "agents work on made-up data, real exports never reach them"], ["Check", "every merge verifies there is no real data in the repo"]],
-    stack: "Calculations and data build in Python, UI in framework-free JavaScript, SVG charts, desktop app on pywebview",
-    reuse: ["The calculations became ", "a base for other tools"], reuseLead: "The dashboard’s calculations and charts turned out useful beyond it",
+    out: ["How it ", "turned out"], outLead: "The dashboard is released, and its calculations and charts proved useful to other tools too",
+    outFacts: [["7 weeks", "from real data to release"], ["1635 automated tests", "on every merge"], ["Synthetic data", "only made-up data in development, real exports never reach the AI agents"]],
+    outHow: "I worked out the logic, the calculation method and the requirements. AI agents wrote the code, and I checked every change",
     reuseNodes: [["VOC dashboard", "calculations and charts"], ["Tips prototype", "tells a product manager what to fix before VOC drops"], ["Incident management", "colleagues reused the calculations and charts in widgets and alerts. Their project"]],
   },
 };
@@ -149,11 +173,19 @@ function build(lang) {
   `<div class="mock">${m.cats.map(([n, v], i) => `<div class="mrow"><span>${n}</span><b class="${i ? "" : "bad"}">${pct(v)}</b></div><div class="bar"><i class="${i ? "bar__was" : "bar__now"}" style="width:${v * 2}%"></i></div>`).join("")}</div>`,
   `<div class="mock quotes">${m.quotes.map((q) => `<p>${lang === "en" ? `“${q}”` : `«${nbsp(q)}»`}</p>`).join("")}</div>`,
   ];
-  const deep = t.deepTiles.map(([where, h, s], i) => `<li class="deep__tile ${rv(i)}"><h3>${nbsp(h)}</h3><p>${nbsp(s)}</p>${frame(where, mocks[i])}</li>`).join("");
-  const tour = `<div class="tour ${rv(0)}">
-    ${frame(t.app, `<div class="tour__view" role="img" aria-label="${t.tourAria}"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="" loading="lazy" decoding="async"><span class="tour__hole"></span></div></div>`)}
-    <div class="tour__side"><ol class="tour__steps">${t.tour.map(([h, s], i) => `<li><button type="button" class="tour__step"><i>${i + 1}</i><span><b>${nbsp(h)}</b><span>${nbsp(s)}</span></span></button></li>`).join("")}</ol>
-      <button type="button" class="action action--primary tour__next"><span>${t.next}</span><span>${t.again}</span></button></div></div>`;
+  const deep = t.deepTiles.map(([where, h, text], i) => `<li class="deep__tile ${rv(i)}"><h4>${nbsp(h)}</h4><p>${nbsp(text)}</p>${frame(where, mocks[i])}</li>`).join("");
+  // A piece of the real screenshot; marks and the crop are in screenshot pixels, `narrow` is the crop for a phone
+  const crop = ([x, y, w, h], marks, narrow = [x, y, w, h], alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h};--nx:${narrow[0]};--ny:${narrow[1]};--nw:${narrow[2]};--nh:${narrow[3]}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="mark" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
+  const views = [
+    crop([1178, 268, 912, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1955, 837]]),
+    crop([200, 984, 1350, 792], [[1, 900, 1385], [2, 372, 1395]], [226, 1120, 800, 460]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
+  ];
+  const part = (i, body) => `<article class="part part--${i + 1}"><h3>${nbsp(t.parts[i][0])}</h3><p class="part__lead">${nbsp(t.parts[i][1])}</p>${body}</article>`;
+  const parts = views.map((view, i) => part(i, `<div class="part__views ${rv(0)}">${view}</div><ol class="notes">${t.notes[i].map(([h, text], k) => `<li><i class="mark">${k + 1}</i><p><b>${h}</b> ${nbsp(text)}</p></li>`).join("")}</ol>`)).join("") + part(2, `<ol class="deep">${deep}</ol>`);
+  const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
+    ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
+    <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text]) => `<li><button type="button" class="tour__step"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol>
+      <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span></button></div></div>`;
   const why = ([a, b]) => `<dl class="why"><div><dt>${t.learned}</dt><dd>${nbsp(a)}</dd></div><div><dt>${t.changed}</dt><dd>${nbsp(b)}</dd></div></dl>`;
   const findings = `<div class="finds ${rv(0)}"><div class="finds__head" aria-hidden="true"><span>${t.learned}</span><span>${t.changed}</span></div><ul>${t.resRows.map(([a, b]) => `<li><p><span class="finds__tag">${t.learned}</span>${nbsp(a)}</p><p><span class="finds__tag">${t.changed}</span>${nbsp(b)}</p></li>`).join("")}</ul></div>`;
   const cmp = `<div class="cmp">
@@ -167,28 +199,27 @@ function build(lang) {
   <header class="block bio voc-head">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    <h1><span class="bio__name">${t.title}</span> <span class="bio__role">${t.accent}</span></h1>
+    <p class="voc-kicker">${t.kicker}</p>
+    <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    <a class="voc-shot ${rv(1)}" href="${DEMO}" target="_blank" rel="noopener">${frame(t.app, `<img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}">`)}</a>
+    ${tour}
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
-    <p class="voc-what"><b>${t.voc[0]}</b> ${nbsp(t.voc[1])}</p>
-    <ul class="stats ${rv(2)}">${t.stats.map(([text, value, unit]) => `<li class="stat"><span>${nbsp(text)}</span><b>${value}${unit ? `<small>${unit}</small>` : ""}</b></li>`).join("")}</ul>
   </header>
-  <section class="block case">${head(t.flow, t.flowLead)}${tour}</section>
-  <section class="block case">${head(t.deep, t.deepLead)}<ol class="deep">${deep}</ol></section>
-  <section class="block case">${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p></section>
+  <section class="block case"><ul class="psr">${t.psr.map(([k, v, text], i) => `<li class="${rv(i)}"><h2>${k}</h2><b>${v}</b><p>${nbsp(text)}</p></li>`).join("")}</ul></section>
   <section class="block case">${head(t.res, t.resLead)}${findings}</section>
   <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}${why(t.cmpWhy)}</section>
+  <section class="block case">${head(t.walk, t.walkLead)}${parts}</section>
+  <section class="block case">${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p>
+    <div class="empty">${crop([722, 588, 916, 300], [], undefined, t.emptyAlt)}<div><h3>${t.empty[0]}</h3><p>${nbsp(t.empty[1])}</p></div></div></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>${why(t.calcWhy)}</section>
-  <section class="block case">${head(t.quality, t.qualityLead)}
-    <ul class="facts">${t.qualityFacts.map(([v, s], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(s)}</span></li>`).join("")}</ul>
-    <p class="stack">${nbsp(t.stack)}</p></section>
-  <section class="block case">${head(t.reuse, t.reuseLead)}
+  <section class="block case">${head(t.out, t.outLead)}
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
-      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, s], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(s)}</span></div>`).join("")}</div></div></section>
+      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, text], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(text)}</span></div>`).join("")}</div></div>
+    <ul class="facts">${t.outFacts.map(([v, text], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>
+    <p class="how">${nbsp(t.outHow)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
@@ -238,25 +269,33 @@ let drawChart;
   ro.observe(svg);
 }
 
-// The guided path: each step zooms the same screenshot to one block. Regions are in screenshot pixels
+// The first screen plays the product manager's path: the whole dashboard, then one block after another.
+// Regions are in screenshot pixels. It runs only while visible and stays still under prefers-reduced-motion
 let showStep;
 {
-  const REGIONS = [[1185, 276, 446, 294], [1642, 595, 444, 286], [205, 990, 1340, 590], [1570, 1000, 512, 755]], TREND_NARROW = [226, 1140, 760, 440], IMG_W = 2160, IMG_H = 1755;
+  const REGIONS = [null, [1185, 276, 446, 294], [1642, 595, 444, 286], [205, 990, 1340, 590], [1570, 1000, 512, 755]], TREND_NARROW = [226, 1140, 760, 440], IMG_W = 2160, IMG_H = 1755, HOLD = 3200;
   const tour = app.querySelector(".tour"), view = tour.querySelector(".tour__view"), canvas = tour.querySelector(".tour__canvas"), hole = tour.querySelector(".tour__hole");
-  const steps = [...tour.querySelectorAll(".tour__step")], next = tour.querySelector(".tour__next");
-  let step = 0;
+  const steps = [...tour.querySelectorAll(".tour__step")], button = tour.querySelector(".tour__play");
+  let step = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, timer;
   showStep = (to = step) => {
     step = to;
-    const W = view.clientWidth, [x, y, w, h] = step === 2 && W < 520 ? TREND_NARROW : REGIONS[step], H = view.clientHeight, unit = W / IMG_W;
-    const scale = Math.max(1, Math.min(3.2, (0.86 * W) / (w * unit), (0.84 * H) / (h * unit)));
+    const W = view.clientWidth, H = view.clientHeight, unit = W / IMG_W, cover = Math.max(1, H / (IMG_H * unit));
+    const [x, y, w, h] = step === 3 && W < 520 ? TREND_NARROW : REGIONS[step] || [400, 0, 1760, 1400];
+    const scale = REGIONS[step] ? Math.max(cover, Math.min(W < 520 ? 3.2 : 2.2, (0.86 * W) / (w * unit), (0.84 * H) / (h * unit))) : cover;
     const shift = (size, full, start, length) => Math.min(0, Math.max(size - full * unit * scale, size / 2 - (start + length / 2) * unit * scale));
     canvas.style.transform = `translate(${shift(W, IMG_W, x, w)}px, ${shift(H, IMG_H, y, h)}px) scale(${scale})`;
-    hole.style.cssText = `left:${(x / IMG_W) * 100}%;top:${(y / IMG_H) * 100}%;width:${(w / IMG_W) * 100}%;height:${(h / IMG_H) * 100}%`;
+    hole.style.cssText = !REGIONS[step] ? "left:0;top:0;width:100%;height:100%" : `left:${(x / IMG_W) * 100}%;top:${(y / IMG_H) * 100}%;width:${(w / IMG_W) * 100}%;height:${(h / IMG_H) * 100}%`;
     steps.forEach((b, i) => (i === step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
-    next.classList.toggle("is-last", step === steps.length - 1);
   };
-  steps.forEach((b, i) => b.addEventListener("click", () => showStep(i)));
-  next.addEventListener("click", () => showStep((step + 1) % steps.length));
+  const run = () => {
+    clearInterval(timer);
+    button.classList.toggle("is-paused", !playing);
+    if (playing && visible && !document.hidden) timer = setInterval(() => showStep((step + 1) % steps.length), HOLD);
+  };
+  steps.forEach((b, i) => b.addEventListener("click", () => { playing = false; showStep(i); run(); }));
+  button.addEventListener("click", () => { playing = !playing; if (playing) showStep((step + 1) % steps.length); run(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(view);
+  document.addEventListener("visibilitychange", run);
   new ResizeObserver(() => showStep()).observe(view);
 }
 
