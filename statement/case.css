@@ -44,7 +44,7 @@
 
 /* process artifacts, redrawn from the research board */
 .art { width: 100%; margin-top: 40px; }
-.art > p { margin: 8px 0 20px; color: var(--text-2); }
+.art > p { max-width: 68ch; margin: 8px 0 20px; color: var(--text-2); }
 .hyp > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 40px; padding: 16px 0; border-top: 1px solid var(--pill-line); }
 .hyp > .hyp__head { padding: 0 0 8px; border: 0; color: var(--text-2); font-size: 14px; }
 .hyp dt { color: var(--text-2); }
