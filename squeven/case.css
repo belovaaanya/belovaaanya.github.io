@@ -35,11 +35,6 @@
   .is-tapped .sq-tap { opacity: 1; transform: scale(0.9); }
 }
 
-.sq-crop { position: relative; padding: 14px 8px; border-radius: 20px; background: var(--sq-paper); box-shadow: var(--edge); }
-.sq-page .shot > .sq-crop { margin-top: 0; }
-.sq-page .shot:has(.sq-crop) { width: 300px; }
-.sq-crop img { display: block; width: 100%; height: auto; }
-
 /* process artifacts, same look as in the QR case */
 .artifact { width: 100%; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
 .artifact + .artifact { margin-top: 24px; border-top: 1px solid var(--pill-line); }
@@ -57,6 +52,8 @@
 .sq-market .is-ours > :first-child { border-radius: 14px 0 0 14px; }
 .sq-market .is-ours > :last-child { border-radius: 0 14px 14px 0; }
 .sq-page .sq-legend { color: var(--text-2); font-size: 14px; }
+.sq-picnic { table-layout: auto; }
+.sq-picnic td { font-size: 17px; font-weight: 400; white-space: nowrap; }
 .sq-split { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .sq-case { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: var(--pill-bg); box-shadow: inset var(--edge); }
 .sq-case h4 { margin: 0; font-size: 19px; line-height: 1.3; }

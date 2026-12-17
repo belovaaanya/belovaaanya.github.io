@@ -1,14 +1,17 @@
-// The only file to touch when the app gets a new look: swap the images, then move the pins and taps (percent of the screen).
+// Generated with the images by the screen builder: pins and taps are percent of the screen.
+export const SIZE = [780, 1688];
 export const SCREENS = {
-  group: { w: 780, h: 1688, tap: [88.5, 93.6], pins: [[93, 18], [95, 40], [96, 89.5]] },
-  add: { w: 780, h: 1688, tap: [50, 81.4], pins: [[92, 9], [46, 31], [93, 78]] },
-  "pair-offer": { w: 716, h: 354, pins: [[95, 10], [95, 76]] },
-  balances: { w: 780, h: 1688, tap: [78, 65.4], pins: [[46, 20], [50, 58], [94, 72]] },
-  settled: { w: 780, h: 1688, pins: [[94, 15], [93, 51], [93, 73]] },
-  "even-group": { w: 764, h: 344, pins: [[95, 88]] },
-  "edge-offline": { w: 780, h: 1688, pins: [[93, 15], [44, 48]] },
-  "edge-rate": { w: 780, h: 1688, pins: [[93, 41], [93, 51]] },
-  "edge-pending": { w: 780, h: 1688, pins: [[93, 14], [44, 55]] },
-  "edge-split": { w: 780, h: 1688, pins: [[94, 15], [93, 22]] },
+  "group": { tap: [50, 93.8], pins: [[95.4, 17.7], [95.4, 50.8], [95.4, 90]] },
+  "add": { tap: [50, 93.8], pins: [[80.8, 17.3], [95.4, 36.8], [95.4, 90]] },
+  "balances": { tap: [50, 93.8], pins: [[61, 28.5], [61, 47.5], [95.4, 90]] },
+  "categories": { pins: [[90.3, 23.1], [95.4, 59.6]] },
+  "add-part": { pins: [[7.4, 29.8], [72.5, 56.5]] },
+  "transfers": { tap: [78.9, 29.2], pins: [[83.6, 17.8], [91.3, 26.6]] },
+  "settled": { pins: [[88.8, 47.3], [90.1, 54.4]] },
+  "pair-offer": { pins: [[88.7, 55.3], [95.4, 90]] },
+  "edge-offline": { pins: [[95.4, 17.7], [46.8, 62.1]] },
+  "edge-rate": { pins: [[95.5, 40], [95.5, 49.5]] },
+  "edge-pending": { pins: [[95.4, 10], [95.1, 53]] },
+  "edge-split": { pins: [[95.4, 22.6], [95.4, 30]] },
 };
-export const DEMO = ["group", "add", "balances", "settled"];
+export const DEMO = ["group", "add", "balances", "transfers", "settled"];
