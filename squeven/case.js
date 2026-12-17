@@ -35,6 +35,11 @@ const T = {
         ["categories", "Категории", "Группа «Шашлыки», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
         ["add-part", "Расход на троих", "Вино за 45 €, скидываются Аня, я и Борис, по 15 €", ["Категория уже выбрана и подставила своих людей", "Сразу видно, сколько выйдет на каждого. Дима и Катя не пьют, поэтому их имена приглушены"]],
       ] },
+      { title: "Делить не только поровну", lead: "Поровну и точными суммами приложение уже считает. Доли, проценты и несколько плательщиков запланированы", shots: [
+        ["split-shares", "Долями", "Дом за 240 €, двенадцать ночей по 20 €, у Ани и Димы по три ночи, у остальных по две", ["Цену одной ночи видно сразу, так проще понять, откуда взялась сумма", "Дом делят по ночам. Кто приехал позже, платит меньше, и считать в уме ничего не нужно"]],
+        ["split-exact", "Суммами", "Ужин за 90 €, у каждого своя сумма, осталось раскидать 12 €", ["Остаток стоит прямо под суммой, поэтому не нужно искать, где не сошлось", "Способ меняют одним нажатием, выходить из расхода не нужно. Пока остаток есть, кнопка «Готово» не работает"]],
+        ["payers", "Платили двое", "Расход на 180 €, Аня заплатила 100 €, я 80 €", ["Под суммой написано, что всё сходится, пересчитывать за приложением не нужно", "Бывает, что на кассе платят двумя картами. Записываем один расход, а не два. Кто не платил, приглушён"]],
+      ] },
       { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
         ["pair-offer", "Предложение", "Аня предлагает считать пару вместе, кнопки «Согласиться» и «Отказаться»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки рядом и одного размера"]],
         ["balances", "Балансы", "Балансы, у Ани и Димы общая строка +184,60 €, ниже остальные участники", ["Аня и Дима это такая же строка, как у всех, только на ней двое. Долга между ними нет", "Плюс значит получит, минус значит отдаст. Цветом никого не выделяем", "Сначала сказано, сколько переводов нужно. Сам список открывается кнопкой"]],
@@ -96,6 +101,11 @@ const T = {
       { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is a category that remembers who chips in", shots: [
         ["categories", "Categories", "The “Barbecue” group, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
         ["add-part", "An expense for three", "Wine for €45, shared by Anya, me and Boris, €15 each", ["The category is already chosen and has filled in its people", "You see each person’s part right away. Dima and Katya don’t drink, so their names are dimmed"]],
+      ] },
+      { title: "Split in more ways than equally", lead: "The app already splits equally and by exact amounts. Shares, percentages and several payers are planned", shots: [
+        ["split-shares", "By shares", "A house for €240, twelve nights at €20, Anya and Dima stayed three nights, the others two", ["The price of one night is in plain view, so you can tell where each amount comes from", "The house is split by nights. Whoever came later pays less, with no maths to do in your head"]],
+        ["split-exact", "By amounts", "A dinner for €90, everyone has their own amount, €12 is left to assign", ["What is left stands right under the total, so there is no hunting for the mismatch", "One tap changes the method, without leaving the expense. The Done button stays off while something is left"]],
+        ["payers", "Two people paid", "An expense of €180, Anya paid €100 and I paid €80", ["The line under the total says it all adds up, so there is nothing to recount", "Sometimes a bill is paid with two cards. It is one expense, not two. Those who didn’t pay are dimmed"]],
       ] },
       { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
         ["pair-offer", "Suggestion", "Anya suggests counting the couple as one, with Agree and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit together and are the same size"]],
