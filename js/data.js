@@ -1,15 +1,16 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
-//  cases[] — the home page under the bio, one big card per case: { id, badge, title, text, number, fact, fill, ink?, spot, href?, live?, media[] }.
-//    The interface fills the card like an illustration, its lower part melts into a blur with the words on top.
+//  cases[] — the home page under the bio, one big card per case: { id, title, text, number, fact, fill, ink?, spot, href?, live?, media[] }.
+//    The interface fills the card like an illustration, its words stand under it. Screens are shown whole, only the dashboard melts into a blur.
 //    Only media is required, a card without words is a close-up beside its case. id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
 //    media[]: { as, src?, frames?, part?, focus?, alt };
 //             as: "window" | "phone" | "body" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
-//    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live?, badge? } or a number { number, text, fill, ink, spot }.
+//    quotes[] + quotesBy: a row of quote cards under the case, the words stay exactly as people said them.
+//    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -32,15 +33,19 @@ export const bio = {
 export const cases = [
   {
     id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
-    badge: "Альфа-Банк",
     title: "Спроектировала дашборд для принятия решений",
     text: "Продакт получает ответ за день вместо недели. Данные на картинке синтетические",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",
     media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    quotes: [
+      "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента",
+      "Это улучшение процесса работы с VOC для всех команд",
+      "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться",
+    ],
+    quotesBy: "Продакт B2B",
   },
   {
     id: "desktop", fill: "#c9bcff", spot: "#ffc2ea", live: true,
-    badge: "In progress",
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     number: "7", fact: "шагов знакомства с банком",
@@ -51,7 +56,6 @@ export const cases = [
   },
   {
     id: "statement", fill: "#a9cfff", spot: "#fff", live: true,
-    badge: "Концепт",
     title: "Собрала экспорт выписки в один короткий путь",
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
@@ -59,7 +63,6 @@ export const cases = [
   },
   {
     id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/",
-    badge: "Тестовое задание",
     title: "Спроектировала снятие наличных по QR",
     text: "От приложения до банкомата за 2 рабочих дня",
     number: "25", fact: "путей клиента в прототипе",
@@ -71,20 +74,19 @@ export const cases = [
   },
   {
     id: "squeven", fill: "#d7f75b", spot: "#fffbb0", live: true,
-    badge: "Свой проект",
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
     media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
   },
   {
-    id: "drawings",
+    id: "drawings", title: "Иллюстрации",
     tiles: [
       { fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
       { src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
-      { big: true, live: true, badge: "Иллюстрации", frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
+      { big: true, live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
       { src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
-      { fill: "linear-gradient(#e2764f, #c04a2e)", ink: "#fff", spot: "#ffb08f", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
       { src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
     ],
@@ -99,6 +101,10 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента": "You pushed through something seriously tough. 9999999 in usefulness and comfort compared to the previous tool",
+  "Это улучшение процесса работы с VOC для всех команд": "This improves how every team works with VOC",
+  "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться": "The link opened right away, without a pile of logins. I’ll be using it",
+  "Продакт B2B": "B2B product manager",
   "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
   "Портрет в профиль, белое каре на розовом фоне": "Portrait in profile, a white bob on pink",
   "Портреты в оранжевых и синих тонах": "Portraits in orange and blue",
@@ -113,14 +119,11 @@ export const en = {
   "Редизайн главной страницы": "Home page redesign",
   "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
   "шагов знакомства с банком": "steps to get to know the bank",
-  "Концепт": "Concept",
   "Собрала экспорт выписки в один короткий путь": "Brought statement export into one short flow",
   "Несколько форматов сразу, готовые выписки рядом": "Several formats at once, ready statements at hand",
-  "Тестовое задание": "Test task",
   "Спроектировала снятие наличных по QR": "Designed cash withdrawal by QR",
   "От приложения до банкомата за 2 рабочих дня": "From the app to the ATM in 2 working days",
   "путей клиента в прототипе": "customer paths in the prototype",
-  "Свой проект": "Own project",
   "Спроектировала приложение для общих трат": "Designed an app for shared costs",
   "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
   "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",

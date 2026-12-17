@@ -31,14 +31,14 @@ There is no build, lint, or test step — it's static files served as-is.
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from `bio` and
-`cases[]`. Each case is one big card: the interface fills it like an illustration, a badge stands in the upper left corner, the lower part
-melts into a blur with a title, one line, one number and the link. The fields are described at the top of `data.js`. The grid: the dashboard
+`cases[]`. Each case is one big card: the interface is the illustration and is shown whole, a title, one line, one number and the link
+stand under it. Only the dashboard is cropped and melts into a blur. `quotes[]` adds a row of quote cards under a case. The fields are described at the top of `data.js`. The grid: the dashboard
 takes the full row, the desktop redesign stands beside the statement, then three columns (QR with the ATM, Squeven, square drawings from `tiles[]`). Cards sit almost flush and part only at the rounded corners
 (`--gap`, `--corner`). Every phone has the same width, `--phone`.
 A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
 `spot` is the glow that follows the pointer. `live: true` makes the `frames` and components of a card (`stepPart` in `js/parts.js`) change
 together, see `js/live.js`; with reduced motion the second step stays. The `bio` object (`role` is an array,
-one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
+joined in the `h1`; then photo, name, text; all of it stays small, so the first case shows on the first screen) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
 

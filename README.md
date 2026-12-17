@@ -43,15 +43,15 @@ content. `js/main.js` renders the bio, cards and footer from it; `js/cv.js` rend
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
-  - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; the round photo is beside it), then name and text
+  - `text` — the bio paragraph. The header is one compact row: the round photo, `role` as the `h1`, name and text,
+    so the first case shows on the first screen
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
   theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `cases[]` — the home page under the bio, one big card per case: the interface as an illustration, a badge, and a title, a line
-  and a number over the blurred lower part. `fill` is the card colour, `live` makes its pictures change. The fields are described
+- `cases[]` — the home page under the bio, one big card per case: the whole interface as an illustration, then a title, a line
+  and a number. `quotes` adds a row of quote cards under the case. `fill` is the card colour, `live` makes its pictures change. The fields are described
   at the top of `data.js`, the grid and the places of the pictures are in `.covers` and `.cover--<id>` in `styles.css`.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.

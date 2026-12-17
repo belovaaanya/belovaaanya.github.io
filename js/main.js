@@ -146,19 +146,30 @@ function caseLink({ href, title, media }) {
 function renderDrawing(t) {
   const picture = (t.src || t.frames) && buildPicture({ as: "art", ...t });
   const words = t.number && box("div", "art__words", textEl("b", "", t.number), textEl("p", "", t.text));
-  const inner = box("div", "tile__inner", picture, words, t.badge && textEl("h2", "cover__badge", t.badge));
+  const inner = box("div", "tile__inner", picture, words);
   const tile = box("article", `block tile art${t.big ? " art--big" : ""}${t.live ? " is-live" : ""}`, reveal(inner, 0));
   paint(tile, t);
   return tile;
 }
 
+function renderQuote(text, c) {
+  const inner = box("figure", "tile__inner quote", textEl("blockquote", "quote__text", `«${text}»`), textEl("figcaption", "quote__by", c.quotesBy));
+  const card = box("div", "block tile quote-card", reveal(inner, 0));
+  paint(card, c);
+  return card;
+}
+
 function renderCase(c) {
-  if (c.tiles) return box("div", `art-grid cover--${c.id}`, ...c.tiles.map(renderDrawing));
+  if (c.tiles) {
+    const grid = box("section", `art-grid cover--${c.id}`, ...c.tiles.map(renderDrawing));
+    grid.setAttribute("aria-label", c.title);
+    return grid;
+  }
   const go = c.href && textEl("span", "cover__go", tr("Смотреть кейс"));
   if (go) go.setAttribute("aria-hidden", "true");
   const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);
   const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && textEl("p", "cover__text", c.text), row);
-  const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), c.badge && textEl("p", "cover__badge", c.badge), words, c.href && caseLink(c));
+  const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), words, c.href && caseLink(c));
   const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
   paint(card, c);
   return card;
@@ -183,7 +194,7 @@ function buildPage() {
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  page.append(box("div", "covers", ...cs.map(renderCase)));
+  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), ...(c.quotes || []).map((q) => renderQuote(q, c))])));
   page.appendChild(renderFooter(b));
   return page;
 }
