@@ -10,7 +10,7 @@ document.documentElement.classList.toggle("shot", params.has("shot"));
 document.documentElement.classList.toggle("is-play", params.has("play"));
 
 const $ = (id) => document.getElementById(id);
-const guide = $("guide"), view = $("view"), sheet = $("sheet"), toast = $("toast");
+const guide = $("guide"), view = $("view"), sheet = $("sheet"), toast = $("toast"), island = $("island");
 
 /* ── formatting ─────────────────────────────────────────────────────── */
 const NB = " ";
@@ -51,8 +51,8 @@ const EARLIER = [
   { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
 ];
 let nextId = 1;
-const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
-let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer; // a background statement keeps its own timer in doc.timer
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null, isSaving: false });
+let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer, saveTimer; // a background statement keeps its own timer in doc.timer
 const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 
@@ -112,12 +112,12 @@ const SCREENS = {
   error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accsName(s.doc.accs)}<br>${range(s.doc.from, s.doc.to)}, ${formatNames(s.doc)}</p></div>
       <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="later">${t.later}</button></footer>`,
   preview: () => `${bar(t.preview, `<button class="link bar__link" data-act="edit">${t.change}</button>`)}<div class="scroll scroll--paper">${paper(s.doc)}</div>
-      <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save">${icon("save")}${t.save}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
+      <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save" data-key="save"${s.isSaving ? ' aria-disabled="true"' : ""}>${s.isSaving ? `${t.saving}…` : `${icon("save")}${t.save}`}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
     const mail = s.done !== "file";
     return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent[s.done] : t.saved}</h1><p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p>
       ${fileCard(s.doc)}</div>
-      <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}">${mail ? t.saveToo : t.sendToo}</button></footer>`;
+      <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}" data-key="more"${s.isSaving ? ' aria-disabled="true"' : ""}>${s.isSaving ? `${t.saving}…` : mail ? t.saveToo : t.sendToo}</button></footer>`;
   },
 };
 
@@ -186,6 +186,7 @@ function render() {
     else if (s.sheet === "calendar") body.scrollTop = body.querySelector(`[data-v="${s.from}"]`).offsetTop - 96;
   } else sheet.innerHTML = "";
   view.inert = !!s.sheet;
+  showIsland();
   if (newScreen) hideToast();
 
   const [tag, text] = t.hints[hintKey()];
@@ -227,8 +228,21 @@ function say(text, act, label) {
   toastTimer = setTimeout(() => { hideToast(); tellNews(); }, act ? 8000 : 3200);
 }
 
+/* ── dynamic island: a file being saved, a statement being made in the background ── */
+let islandShows = "", islandTimer;
+function showIsland() {
+  const isMaking = s.docs.some((d) => d.state === "pending");
+  const next = s.isSaving ? "saving" : islandShows === "saving" && s.done === "file" ? "saved" : islandShows === "making" && !isMaking ? "made" : isMaking ? "making" : ["saved", "made"].includes(islandShows) ? islandShows : "";
+  if (next === islandShows) return;
+  islandShows = next;
+  clearTimeout(islandTimer);
+  island.className = `island${next && ` is-${next}`}`;
+  if (next) island.innerHTML = `${icon("doc")}<span><b>${next === "saving" ? t.saving : t.inPhone}</b><small>${s.doc ? formatNames(s.doc) : ""}</small></span><svg class="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>`;
+  if (next === "saved" || next === "made") islandTimer = setTimeout(() => { islandShows = ""; island.className = "island"; }, 2200);
+}
+
 /* ── actions ────────────────────────────────────────────────────────── */
-const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100, NETWORK_MS = 4000;
+const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100, NETWORK_MS = 4000, SAVE_MS = 1500;
 const waitFor = (doc) => (isSlow(doc) ? SLOW_MS : NORMAL_MS);
 function addDoc(doc) {
   const key = (d) => JSON.stringify(settingsOf(d)), same = (d) => d !== doc && key(d) === key(doc) && (doc.state === "ready" || d.state !== "ready");
@@ -264,6 +278,7 @@ function runInBackground(doc, ms) {
     if (doc.state === "ready") addDoc(doc);
     news.push(doc);
     if (["home", "setup", "archive"].includes(s.screen)) render();
+    else showIsland();
     tellNews();
   }, ms);
 }
@@ -337,10 +352,20 @@ const ACTIONS = {
   send: () => set({ sheet: "send", error: "" }),
   via: (d) => set({ via: d.v, error: "" }),
   chat: (d) => set({ chat: Number(d.v), error: "" }),
-  save: () => set({ screen: "done", done: "file" }),
+  save: () => {
+    if (s.isSaving) return;
+    set({ isSaving: true });
+    saveTimer = setTimeout(() => set({ isSaving: false, screen: "done", done: "file" }), SAVE_MS);
+  },
   recent: () => { set({ email: "buh@example.com", error: "" }); },
   close: () => { clearTimeout(sendTimer); set({ sheet: null, pick: null, sending: false, error: "" }); },
 };
+
+// Any other action stops the saving that is under way.
+function act(data) {
+  if (s.isSaving && data.act !== "save") { clearTimeout(saveTimer); s.isSaving = false; }
+  ACTIONS[data.act](data);
+}
 
 const SCENARIOS = {
   happy: () => ({}),
@@ -351,9 +376,11 @@ const SCENARIOS = {
   mail: () => { const doc = { ...SETTINGS, state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
 };
 function start(name, patch = {}) {
-  [createTimer, sendTimer, netTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
+  [createTimer, sendTimer, netTimer, saveTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
   hideToast();
   news = [];
+  islandShows = "";
+  island.className = "island";
   scenario = name;
   shownScreen = shownSheet = undefined;
   s = { ...fresh(), ...SCENARIOS[name](), ...patch };
@@ -368,7 +395,7 @@ function showSection(selector) {
 
 guide.innerHTML = `<h2>${t.guide}</h2><div class="guide__list">${Object.entries(t.scenarios).map(([k, label]) => `<button data-scenario="${k}">${label}</button>`).join("")}</div><p class="hint" aria-live="polite"><b></b><span></span></p><p class="guide__note">${t.note}</p>`;
 guide.addEventListener("click", (e) => { const b = e.target.closest("[data-scenario]"); if (b) start(b.dataset.scenario); });
-$("device").addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) ACTIONS[b.dataset.act](b.dataset); });
+$("device").addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) act(b.dataset); });
 view.addEventListener("change", (e) => { if (e.target.id === "who") set({ who: e.target.value }); });
 sheet.addEventListener("submit", (e) => { e.preventDefault(); submitMail(); });
 sheet.addEventListener("input", (e) => { if (e.target.id === "email") s.email = e.target.value; });
@@ -405,7 +432,7 @@ if (at === "readyToast") say(t.readyToast, "openReady", t.openIt);
 booted = !params.has("play");
 
 /* ── the path plays by itself on the case page until somebody touches it ── */
-const PLAY = [["q-doc", 1600], [".formats", 1700], ["create", 1900], ["send", 3800], ["recent", 1300], ["submit", 1200], ["home", 3200]];
+const PLAY = [["q-doc", 1600], [".formats", 1700], ["create", 1900], ["send", 3800], ["recent", 1300], ["submit", 1200], ["save", 2400], ["home", 4600]];
 const playButton = document.createElement("button"), finger = document.createElement("i");
 let playTimer, playStep = 0, isPlaying = false, isWanted = params.has("play") && !matchMedia("(prefers-reduced-motion: reduce)").matches, isSeen = false, isTouched = true;
 function setPlaying(on) {

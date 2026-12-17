@@ -44,7 +44,7 @@ export const TEXT = {
     onecNote: "Файл для учётной программы. Здесь показан его состав",
     send: "Отправить", save: "Сохранить", sendTitle: "Отправить выписку", ways: { mail: "Почта", chat: "Мессенджер" }, chats: ["Ольга, бухгалтер", "Рабочий чат «Север»"], sendChat: "Отправить в чат", noChat: "Выберите, кому отправить", chatErr: "Нет соединения. Сообщение не ушло, выписка на месте", email: "Почта получателя", recentMail: "Бухгалтер", sendMail: "Отправить письмо", sending: "Отправляем…",
     badEmail: "Проверьте адрес, например name@example.com", mailErr: "Нет соединения. Письмо не ушло, выписка на месте",
-    sent: { mail: "Письмо отправлено", chat: "Сообщение отправлено" }, sentTo: { mail: (m) => `Выписка ушла на ${m}`, chat: (m) => `Получатель ${m}` }, saved: "Выписка сохранена", savedTo: (n) => (n > 1 ? "Файлы лежат в загрузках на телефоне" : "Файл лежит в загрузках на телефоне"), done: "Готово", sendToo: "Отправить", saveToo: "Сохранить на телефон", file: "Vypiska",
+    sent: { mail: "Письмо отправлено", chat: "Сообщение отправлено" }, sentTo: { mail: (m) => `Выписка ушла на ${m}`, chat: (m) => `Получатель ${m}` }, saving: "Сохраняем", inPhone: "Сохранено", saved: "Выписка сохранена", savedTo: (n) => (n > 1 ? "Файлы лежат в загрузках на телефоне" : "Файл лежит в загрузках на телефоне"), done: "Готово", sendToo: "Отправить", saveToo: "Сохранить на телефон", file: "Vypiska",
     people: ["Кафе «Полдень»", "Студия «Лист»", "«Мост и Ко»", "Аренда мастерской", "Поставка фанеры", "Доставка заказов", "Налоги и взносы", "Зарплата"], interest: "Проценты по депозиту", deposit: "Пополнение депозита",
   },
   en: {
@@ -88,7 +88,7 @@ export const TEXT = {
     onecNote: "A file for accounting software. This is what it contains",
     send: "Send", save: "Save", sendTitle: "Send the statement", ways: { mail: "Email", chat: "Messenger" }, chats: ["Olga, accountant", "North Workshop team chat"], sendChat: "Send to chat", noChat: "Choose who to send it to", chatErr: "No connection. The message wasn’t sent, your statement is safe", email: "Recipient’s email", recentMail: "Accountant", sendMail: "Send email", sending: "Sending…",
     badEmail: "Check the address, for example name@example.com", mailErr: "No connection. The email wasn’t sent, your statement is safe",
-    sent: { mail: "Email sent", chat: "Message sent" }, sentTo: { mail: (m) => `The statement is on its way to ${m}`, chat: (m) => `Sent to ${m}` }, saved: "Statement saved", savedTo: (n) => (n > 1 ? "The files are in your phone’s downloads" : "The file is in your phone’s downloads"), done: "Done", sendToo: "Send", saveToo: "Save to phone", file: "Statement",
+    sent: { mail: "Email sent", chat: "Message sent" }, sentTo: { mail: (m) => `The statement is on its way to ${m}`, chat: (m) => `Sent to ${m}` }, saving: "Saving", inPhone: "Saved", saved: "Statement saved", savedTo: (n) => (n > 1 ? "The files are in your phone’s downloads" : "The file is in your phone’s downloads"), done: "Done", sendToo: "Send", saveToo: "Save to phone", file: "Statement",
     people: ["Noon Café", "Leaf Studio", "Bridge & Co", "Workshop rent", "Plywood supply", "Order delivery", "Taxes and fees", "Payroll"], interest: "Deposit interest", deposit: "Deposit top-up",
   },
 };
