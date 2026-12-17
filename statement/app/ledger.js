@@ -48,8 +48,8 @@ export const PRESETS = {
 };
 
 // The month closest to an empty range that does have operations on this account.
-export function nearestMonth(id, from) {
-  const gap = (o) => Math.abs(Date.parse(o.day) - Date.parse(from));
+export function nearestMonth(id, from, to) {
+  const gap = (o) => (o.day < from ? Date.parse(from) - Date.parse(o.day) : Date.parse(o.day) - Date.parse(to));
   const near = ACCOUNTS[id].ops.reduce((a, b) => (gap(b) < gap(a) ? b : a));
   const end = monthEnd(near.day);
   return [monthStart(near.day), end > TODAY ? TODAY : end];

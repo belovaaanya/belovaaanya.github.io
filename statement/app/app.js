@@ -40,15 +40,21 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P
 /* ── state ──────────────────────────────────────────────────────────── */
 const SLOW_FROM = 60; // operations
 const fresh = () => ({ screen: "home", acc: "main", preset: "month", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", docs: [], doc: null, offline: false, sheet: null, pick: null, email: "", error: "", done: null });
-let s = fresh(), scenario = "happy", timers = [];
-const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-const stopTimers = () => { timers.forEach(clearTimeout); timers = []; };
+let s = fresh(), scenario = "happy", createTimer, sendTimer; // a background statement keeps its own timer in doc.timer
 const period = () => slice(s.acc, s.from, s.to);
 
 /* ── screens ────────────────────────────────────────────────────────── */
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
-const docRow = (d, i) => `<li><button class="row" data-act="open" data-i="${i}" data-key="doc${i}"${d.ready ? "" : " disabled"}><span class="row__icon">${icon(d.ready ? "doc" : "clock")}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${d.ready ? `${accName(d.acc)}, ${t.formats[d.format][0]}` : t.pending}</small></span>${d.ready ? icon("next") : '<i class="spin"></i>'}</button></li>`;
+const DOC_STATE = {
+  ready: (d) => ["open", "doc", `${accName(d.acc)}, ${t.formats[d.format][0]}`, icon("next")],
+  pending: (d) => ["", "clock", `${accName(d.acc)}, ${t.pending}`, '<i class="spin"></i>'],
+  failed: (d) => ["retryDoc", "offline", `${accName(d.acc)}, ${t.failed}`, `<span class="row__act">${t.retry}</span>`],
+};
+const docRow = (d, i) => {
+  const [act, mark, note, end] = DOC_STATE[d.state](d);
+  return `<li><button class="row" data-act="${act}" data-i="${i}" data-key="doc${i}"${act ? "" : " disabled"}><span class="row__icon">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
+};
 const turnover = (p) => `<dl class="turnover"><div><dt>${t.opening}</dt><dd>${money(p.opening)}</dd></div><div><dt>${t.incoming}</dt><dd class="in">${signed(p.incoming)}</dd></div><div><dt>${t.outgoing}</dt><dd>${money(p.outgoing)}</dd></div><div class="turnover__end"><dt>${t.closing}</dt><dd>${money(p.closing)}</dd></div></dl>`;
 const chips = (name, items, current) => `<div class="chips">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
@@ -60,7 +66,7 @@ const SCREENS = {
       ${s.docs.length ? `<section><h2>${t.ready}</h2><ul class="list">${s.docs.map(docRow).join("")}</ul></section>` : ""}
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
   setup: () => {
-    const p = period(), near = p.ops.length ? null : nearestMonth(s.acc, s.from);
+    const p = period(), near = p.ops.length ? null : nearestMonth(s.acc, s.from, s.to);
     return `${bar(t.newTitle)}<div class="scroll">
       <section><h2>${t.account}</h2><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accName(s.acc)}</b><small>${ACCOUNTS[s.acc].isClosed ? t.closedOn : money(balance(s.acc))}</small></span>${icon("next")}</button></section>
       <section><h2>${t.period}</h2>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button></section>
@@ -74,13 +80,13 @@ const SCREENS = {
       <h1 tabindex="-1">${t.loading}</h1><p>${slow ? t.slowText(n) : t.loadingSub(n)}</p><p class="center__what">${accName(s.acc)}<br>${range(s.from, s.to)}</p></div>
       <footer class="foot">${slow ? `<button class="btn" data-act="background">${t.background}</button>` : ""}<button class="btn btn--quiet" data-act="cancel">${t.cancel}</button></footer>`;
   },
-  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accName(s.acc)}<br>${range(s.from, s.to)}, ${t.formats[s.format][0]}</p></div>
+  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}, ${t.formats[s.doc.format][0]}</p></div>
       <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="edit">${t.edit}</button></footer>`,
   preview: () => `${bar(t.preview, `<button class="link bar__link" data-act="edit">${t.change}</button>`)}<div class="scroll scroll--paper">${paper(s.doc)}</div>
       <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save">${icon("save")}${t.save}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
     const mail = s.done === "mail";
-    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent : t.saved}</h1><p>${mail ? t.sentTo(esc(s.email)) : t.savedTo}</p>
+    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent : t.saved}</h1><p>${mail ? t.sentTo(esc(s.sentTo)) : t.savedTo}</p>
       <div class="file"><b>${fileName(s.doc)}</b><small>${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}</small></div></div>
       <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}">${mail ? t.saveToo : t.sendToo}</button></footer>`;
   },
@@ -116,13 +122,13 @@ const SHEETS = {
       <footer class="foot foot--pair foot--dates"><button class="btn btn--quiet" data-act="resetDays" data-key="resetDays">${t.reset}</button><button class="btn" data-act="applyDays" data-key="applyDays"${a && b ? "" : " disabled"}>${a && b ? `${t.apply} ${a.slice(0, 7) === b.slice(0, 7) && a !== b ? `${Number(a.slice(8))}–\u2060${dayMonth(b)}` : a === b ? dayMonth(a) : `${short(a)}–${short(b)}`}` : a ? t.calTo : t.calFrom}</button></footer>`;
   },
   send: () => `${sheetBar(t.sendTitle)}<form class="sheet__body send" novalidate><div class="file"><b>${fileName(s.doc)}</b><small>${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}</small></div>
-      <label for="email">${t.email}</label><input id="email" type="email" inputmode="email" autocomplete="off" value="${esc(s.email)}" placeholder="name@example.com"${s.error ? ' aria-invalid="true" aria-describedby="mail-error"' : ""}>
-      <button type="button" class="chip" data-act="recent" data-key="recent">${t.recentMail}, buh@example.com</button>
-      <p class="field-error" id="mail-error" role="alert">${s.error}</p><button class="btn" type="submit" data-key="submit"${s.sending ? " disabled" : ""}>${s.sending ? t.sending : s.error === t.mailErr ? t.retry : t.sendMail}</button></form>`,
+      <label for="email">${t.email}</label><input id="email" data-key="email" type="email" inputmode="email" autocomplete="off" value="${esc(s.email)}" placeholder="name@example.com"${s.sending ? " readonly" : ""}${s.error ? ' aria-invalid="true" aria-describedby="mail-error"' : ""}>
+      <button type="button" class="chip" data-act="recent" data-key="recent"${s.sending ? " disabled" : ""}>${t.recentMail}, buh@example.com</button>
+      <p class="field-error" id="mail-error" role="alert">${s.error}</p><button class="btn" type="submit" data-key="submit"${s.sending ? ' aria-disabled="true"' : ""}>${s.sending ? t.sending : s.error === t.mailErr ? t.retry : t.sendMail}</button></form>`,
 };
 
 /* ── rendering ──────────────────────────────────────────────────────── */
-const hintKey = () => s.sheet || (s.screen === "home" && s.docs.length ? "ready" : "") || (s.screen === "loading" && period().ops.length > SLOW_FROM ? "slow" : s.screen);
+const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => d.state === "ready") ? "ready" : "") || (s.screen === "loading" && period().ops.length > SLOW_FROM ? "slow" : s.screen);
 let shownScreen, shownSheet, returnKey;
 function render() {
   const key = document.activeElement?.dataset?.key, newScreen = shownScreen !== s.screen, newSheet = shownSheet !== s.sheet;
@@ -138,6 +144,7 @@ function render() {
     else if (s.sheet === "calendar") body.scrollTop = body.querySelector(`[data-v="${s.from}"]`).offsetTop - 96;
   } else sheet.innerHTML = "";
   view.inert = !!s.sheet;
+  if (newScreen) hideToast();
 
   const [tag, text] = t.hints[hintKey()];
   guide.querySelector(".hint b").textContent = tag;
@@ -154,46 +161,75 @@ function render() {
   if (newSheet && s.sheet) returnKey = key;
   shownScreen = s.screen; shownSheet = s.sheet;
 }
-const set = (patch) => { Object.assign(s, patch); render(); };
+function set(patch) {
+  Object.assign(s, patch);
+  render();
+  if (readyDoc && !s.sheet) announceReady(readyDoc);
+}
 
-let toastTimer;
+let toastTimer, toastDoc, readyDoc;
+function hideToast() { clearTimeout(toastTimer); toast.innerHTML = ""; }
+// Over an open sheet the news waits until the sheet is closed.
+function announceReady(doc) {
+  readyDoc = s.sheet ? doc : null;
+  if (s.sheet) return;
+  toastDoc = doc;
+  say(t.readyToast, "openReady", t.openIt);
+}
 function say(text, act, label) {
   clearTimeout(toastTimer);
+  toast.style.bottom = `${(view.querySelector(".foot")?.offsetHeight || 12) + 12}px`;
   toast.innerHTML = `<div class="toast"><span>${text}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
-  toastTimer = setTimeout(() => { toast.innerHTML = ""; }, act ? 8000 : 3200);
+  toastTimer = setTimeout(hideToast, act ? 8000 : 3200);
 }
 
 /* ── actions ────────────────────────────────────────────────────────── */
 const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100;
+const waitFor = (doc) => (slice(doc.acc, doc.from, doc.to).ops.length > SLOW_FROM ? SLOW_MS : NORMAL_MS);
+function addDoc(doc) {
+  const same = (d) => d !== doc && fileName(d) === fileName(doc);
+  s.docs.filter(same).forEach((d) => clearTimeout(d.timer));
+  s.docs = [doc, ...s.docs.filter((d) => d !== doc && !same(d))];
+}
 function create() {
-  stopTimers();
-  const doc = { acc: s.acc, from: s.from, to: s.to, format: s.format, ready: true };
+  clearTimeout(createTimer);
+  hideToast();
+  const doc = { acc: s.acc, from: s.from, to: s.to, format: s.format, state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
-  later(() => {
+  createTimer = setTimeout(() => {
     if (s.offline) return set({ screen: "error" });
-    const waiting = s.docs.find((d) => d === doc);
-    doc.ready = true;
-    if (!waiting) return set({ screen: "preview", docs: [doc, ...s.docs.filter((d) => fileName(d) !== fileName(doc))].slice(0, 3) });
+    addDoc(doc);
+    set({ screen: "preview" });
+  }, waitFor(doc));
+}
+function runInBackground(doc, ms) {
+  doc.state = "pending";
+  addDoc(doc);
+  doc.timer = setTimeout(() => {
+    doc.state = s.offline ? "failed" : "ready";
+    s.offline = false;
     if (s.screen === "home") render();
-    say(t.readyToast, "openReady", t.openIt);
-  }, period().ops.length > SLOW_FROM ? SLOW_MS : NORMAL_MS);
+    if (doc.state === "ready") announceReady(doc);
+    else if (!s.sheet) say(t.failedToast);
+  }, ms);
 }
 const choose = (from, to, preset) => set({ from, to, preset, sheet: null, pick: null });
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
 function submitMail() {
-  s.email = $("email").value.trim();
-  if (!isEmail(s.email)) { set({ error: t.badEmail }); $("email").focus({ preventScroll: true }); return; }
-  set({ error: "", sending: true });
-  later(() => {
+  if (s.sending) return;
+  const email = $("email").value.trim();
+  if (!isEmail(email)) { set({ email, error: t.badEmail }); $("email").focus({ preventScroll: true }); return; }
+  set({ email, error: "", sending: true });
+  sendTimer = setTimeout(() => {
     if (s.offline) return set({ sending: false, offline: false, error: t.mailErr });
-    set({ sending: false, sheet: null, screen: "done", done: "mail" });
+    set({ sending: false, sheet: null, screen: "done", done: "mail", sentTo: email });
   }, SEND_MS);
 }
 
 const ACTIONS = {
   soon: () => say(t.soon),
-  new: () => set({ screen: "setup" }),
+  new: () => { const { acc, preset, from, to, format } = fresh(); set({ screen: "setup", acc, preset, from, to, format }); },
   back: () => set({ screen: "home" }),
   home: () => set({ screen: "home", done: null }),
   accounts: () => set({ sheet: "accounts" }),
@@ -207,15 +243,16 @@ const ACTIONS = {
   format: (d) => set({ format: d.v }),
   create,
   retry: () => { s.offline = false; create(); },
-  cancel: () => { stopTimers(); set({ screen: "setup" }); say(t.cancelled); },
-  background: () => { s.doc.ready = false; set({ screen: "home", docs: [s.doc, ...s.docs].slice(0, 3) }); },
+  cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
+  background: () => { clearTimeout(createTimer); runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt))); set({ screen: "home" }); },
+  retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
   edit: () => { const { acc, from, to, format } = s.doc; set({ screen: "setup", acc, from, to, format, preset: Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom" }); },
   open: (d) => set({ screen: "preview", doc: s.docs[d.i] }),
-  openReady: () => { toast.innerHTML = ""; set({ screen: "preview", doc: s.docs.find((d) => d.ready), sheet: null }); },
+  openReady: () => { clearTimeout(createTimer); hideToast(); set({ screen: "preview", doc: toastDoc }); },
   send: () => set({ sheet: "send", error: "" }),
   save: () => set({ screen: "done", done: "file" }),
   recent: () => { set({ email: "buh@example.com", error: "" }); },
-  close: () => { if (s.sending) stopTimers(); set({ sheet: null, pick: null, sending: false, error: "" }); },
+  close: () => { clearTimeout(sendTimer); set({ sheet: null, pick: null, sending: false, error: "" }); },
 };
 
 const SCENARIOS = {
@@ -223,11 +260,12 @@ const SCENARIOS = {
   slow: () => ({ screen: "setup", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] }),
   empty: () => ({ screen: "setup", preset: "custom", from: "2026-11-01", to: "2026-11-08" }),
   offline: () => ({ screen: "setup", offline: true }),
-  mail: () => { const doc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", ready: true }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
+  mail: () => { const doc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
 };
 function start(name, patch = {}) {
-  stopTimers();
-  toast.innerHTML = "";
+  [createTimer, sendTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
+  hideToast();
+  readyDoc = null;
   scenario = name;
   shownScreen = shownSheet = undefined;
   s = { ...fresh(), ...SCENARIOS[name](), ...patch };
@@ -243,21 +281,20 @@ document.addEventListener("keydown", (e) => {
   if (!s.sheet) return;
   if (e.key === "Escape") return ACTIONS.close();
   if (e.key !== "Tab") return;
-  const stops = [...sheet.querySelectorAll("button:not(:disabled), input")], last = stops.at(-1);
-  if (!sheet.contains(document.activeElement)) return;
-  if (e.shiftKey && document.activeElement === stops[0]) { e.preventDefault(); last.focus(); }
-  if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); stops[0].focus(); }
+  const stops = [...sheet.querySelectorAll("button:not(:disabled), input")], at = stops.indexOf(document.activeElement);
+  const next = e.shiftKey ? (at <= 0 ? stops.at(-1) : null) : at === stops.length - 1 || !sheet.contains(document.activeElement) ? stops[0] : null;
+  if (next) { e.preventDefault(); next.focus(); }
 });
 // The case page switches the theme in the parent window, the prototype follows it.
 window.addEventListener("storage", (e) => { if (e.key === "theme" && e.newValue) document.documentElement.dataset.theme = e.newValue; });
 
 // The first render must not steal focus from the page that embeds the prototype.
 let booted = false;
-const sampleDoc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", ready: true };
+const sampleDoc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", state: "ready" };
 const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-shots.mjs
   setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts" }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
   preview: { screen: "preview", doc: sampleDoc, docs: [sampleDoc] }, send: { screen: "preview", doc: sampleDoc, sheet: "send", email: "buh@example.com" },
-  done: { screen: "done", doc: sampleDoc, done: "mail", email: "buh@example.com" }, saved: { docs: [sampleDoc] }, error: { screen: "error", doc: sampleDoc, offline: true },
+  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc] }, error: { screen: "error", doc: sampleDoc, offline: true },
   slow: { screen: "loading", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1], doc: { ...sampleDoc, from: PRESETS.year[0] } },
 };
 const wanted = params.get("scenario");

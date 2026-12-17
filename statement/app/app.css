@@ -66,7 +66,7 @@ section > h2, .sheet h3 { margin-bottom: 12px; font-size: 16px; font-weight: 500
 .foot--dates { grid-template-columns: 2fr 3fr; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 12px; border-radius: 16px; background: var(--ink); color: var(--on-ink); font-weight: 600; text-align: center; transition: transform 200ms var(--ease); }
 .btn--quiet { background: var(--fill); color: var(--ink); }
-.btn:disabled { background: var(--fill); color: var(--ink-2); }
+.btn:is(:disabled, [aria-disabled="true"]) { background: var(--fill); color: var(--ink-2); }
 .btn svg { width: 20px; height: 20px; }
 .in { color: var(--good); }
 
@@ -88,6 +88,7 @@ section > h2, .sheet h3 { margin-bottom: 12px; font-size: 16px; font-weight: 500
 .row__text { flex: 1; min-width: 0; }
 .row__text b { display: block; font-weight: 500; }
 .row__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--fill); }
+.row__act { font-size: 14px; font-weight: 600; }
 .row--field { padding: 12px 16px; border-radius: var(--r-in); background: var(--fill); }
 .row--slim { min-height: 52px; margin-top: 12px; }
 .radio { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink-2); }
@@ -170,7 +171,7 @@ section > h2, .sheet h3 { margin-bottom: 12px; font-size: 16px; font-weight: 500
 .send input[aria-invalid] { box-shadow: inset 0 0 0 2px var(--bad); }
 .send .chip { align-self: flex-start; margin-top: 8px; }
 .field-error { min-height: 40px; margin: 8px 0; color: var(--bad); font-size: 14px; }
-.toast-root { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 112px; }
+.toast-root { position: absolute; z-index: 3; left: 16px; right: 16px; }
 .toast { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 16px; border-radius: 16px; background: var(--ink); color: var(--on-ink); font-size: 14px; }
 .toast button { min-height: 28px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .toast :focus-visible { outline-color: var(--on-ink); }
@@ -178,7 +179,7 @@ section > h2, .sheet h3 { margin-bottom: 12px; font-size: 16px; font-weight: 500
 @media (hover: hover) {
   .guide__list button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
   .chip:not([aria-pressed="true"]):hover, .format:not([aria-pressed="true"]):hover, .row--field:hover, .btn--quiet:hover, .icon-btn:hover { background: var(--fill-2); }
-  .btn:not(.btn--quiet, :disabled):hover, .quick__btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+  .btn:not(.btn--quiet, :disabled, [aria-disabled="true"]):hover, .quick__btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn:active, .quick__btn:active { transform: scale(0.98); }
