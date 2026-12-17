@@ -332,6 +332,10 @@ html.js .reveal {
   .lang-switch:has(> :last-child:is([aria-current], [aria-pressed="true"]))::before { transform: translateX(32px); }
   .footer { padding: 32px 24px; }
 }
+@media (max-width: 380px) {
+  .bio__actions { flex-wrap: wrap; }
+  .bio__actions .action { flex: 1 0 calc(50% - 3px); justify-content: center; }
+}
 
 /* ── micro-interactions ──────────────────────────────────────────────── */
 /* Only clickable things react to the pointer; the photo tilt is the one playful exception. */
