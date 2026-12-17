@@ -65,7 +65,7 @@ function buildPicture({ as, src, light, alt }) {
   const image = (path, theme) => {
     const img = document.createElement("img");
     if (theme) img.className = `on-${theme}`;
-    Object.assign(img, { src: path, alt, decoding: "async" });
+    Object.assign(img, { loading: "lazy", decoding: "async", src: path, alt });
     return img;
   };
   box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));
@@ -166,7 +166,7 @@ function renderPlayground(p) {
   s.className = "block playground";
   const pile = document.createElement("div");
   pile.className = "pile";
-  pile.append(...p.works.map((src) => Object.assign(document.createElement("img"), { src, alt: "", decoding: "async" })));
+  pile.append(...p.works.map((src) => Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", src, alt: "" })));
   s.append(reveal(textEl("h2", "playground__title", p.title), 0), reveal(textEl("p", "playground__text", p.text), 1), reveal(pile, 2));
   return s;
 }
@@ -215,7 +215,7 @@ if (reduce) {
         obs.unobserve(e.target);
       });
     },
-    { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+    { rootMargin: `0px 0px -${Math.min(100, Math.round(innerHeight * 0.12))}px 0px`, threshold: 0.08 } // capped, or a tall window never reveals the footer
   );
   document.querySelectorAll(".block").forEach((b) => io.observe(b));
 }

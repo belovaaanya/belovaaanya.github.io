@@ -108,7 +108,7 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
   focus on load, drawings straighten under the pointer, the RU | EN thumb slides while
   the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
-  with a circular reveal (View Transitions API, `initTheme`). Only tiles with a link react to the pointer.
+  with a circular reveal (View Transitions API, `initTheme`). Among tiles only those with a link react to the pointer.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 

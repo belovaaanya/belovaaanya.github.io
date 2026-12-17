@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1344px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then a grid of tiles of different
-sizes (interfaces, big numbers) and the Playground, a loose pile of drawings. Each case has one glow colour,
+sizes (interfaces, big numbers) and the Playground, a loose pile of drawings. Tiles of one case share a glow hue,
 green is used once, in the lead title. The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
@@ -81,7 +81,7 @@ layout, update `README.md` (and this file) in the **same change** — don't let 
 ## Architecture (the parts that span multiple files)
 
 **Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio`,
-`renderTile`, `renderPlayground` and `renderFooter` create `<section/footer class="block …">` nodes and append them
+`renderTile`, `renderPlayground` and `renderFooter` create nodes with `class="block …"` and append them
 to `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
 built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions` and `initTheme` live in
 `js/shared.js`, used by both `main.js` and `cv.js`): the top-right header row shows only the ones flagged
@@ -103,7 +103,7 @@ scroll; every block stays visible. Animatable elements get `class="reveal"` + `s
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
 them in with a per-element delay from `--i`. Hover micro-interactions live in a
-`prefers-reduced-motion: no-preference` block in `styles.css`; only tiles with a link react to the pointer. `document.documentElement.classList.add("js")` gates
+`prefers-reduced-motion: no-preference` block in `styles.css`; among tiles only those with a link react to the pointer, the photo and the drawings move too. `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
