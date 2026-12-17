@@ -28,8 +28,8 @@ const T = {
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
       ] },
       { title: "Узнавать своих с первого взгляда", lead: "В списке проще искать по картинке. Но загружать фото хочется не всем", shots: [
-        ["avatar", "Фото или стикер", "Выбор аватарки, кнопка «Загрузить фото» и шесть стикеров, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт стикер. Одно нажатие, и аватарка готова"]],
-        ["people", "Участники", "Пять участников, у Ани, Димы и Бориса фото, у Кати и у меня стикеры", ["Фото и стикеры стоят рядом на равных, размер и форма у всех одни", "Стикер видно и в мелком списке, поэтому люди без фото не превращаются в одинаковые буквы"]],
+        ["avatar", "Фото или персонаж", "Выбор аватарки, кнопка «Загрузить фото» и шесть 3D-персонажей, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт персонажа. Одно нажатие, и аватарка готова"]],
+        ["people", "Участники", "Пять участников, у Ани, Димы и Бориса фото, у Кати кот, у меня хинкали", ["Фото и персонажи стоят рядом на равных, размер и форма у всех одни", "Персонажа видно и в мелком списке, поэтому люди без фото не превращаются в одинаковые буквы"]],
       ] },
       { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что категория сама помнит, кто скидывается", shots: [
         ["categories", "Категории", "Группа «Шашлыки», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
@@ -41,7 +41,8 @@ const T = {
       ] },
       { title: "Рассчитаться и увидеть, что всё ровно", lead: "Деньги переводят в банке, а здесь отмечают, что долг закрыт", shots: [
         ["transfers", "Переводы", "Три перевода, которые закрывают все долги", ["Число переводов вынесено в заголовок, понятно, сколько осталось сделать", "Кнопка стоит напротив каждого перевода, искать нужного человека не придётся"]],
-        ["settled", "Долг закрыт", "Лаймовый экран «Катя в расчёте», 163,50 € получила Аня", ["Итог написан словами, у Кати больше нет долга. Весь экран лаймовый только в этот момент", "Пара считается вместе, но деньги приходят одному, и здесь видно, кому"]],
+        ["settled", "Долг закрыт", "Лаймовый экран «Катя в расчёте» с Катиным персонажем, котом, 163,50 € получила Аня", ["Итог написан словами, у Кати больше нет долга. Весь экран лаймовый только в этот момент", "Пара считается вместе, но деньги приходят одному, и здесь видно, кому"]],
+        ["transfers-done", "Осталось два", "Список переводов, первый зачёркнут, осталось два", ["Число в заголовке само уменьшилось, сверять список не нужно", "Закрытый перевод зачёркнут от руки, как дело в блокноте. Он остаётся на месте, чтобы никто не перевёл второй раз"]],
       ] },
     ],
     edges: [
@@ -94,8 +95,8 @@ const T = {
         ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
       ] },
       { title: "Spot your people at a glance", lead: "A picture is easier to find in a list. But not everyone wants to upload a photo", shots: [
-        ["avatar", "Photo or sticker", "Choosing an avatar, an “Upload a photo” button and six stickers, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a sticker. One tap and the avatar is ready"]],
-        ["people", "Members", "Five members, Anya, Dima and Boris have photos, Katya and I have stickers", ["Photos and stickers stand side by side as equals, with one size and shape for all", "A sticker is clear even in a small list, so people without a photo don’t turn into identical letters"]],
+        ["avatar", "Photo or character", "Choosing an avatar, an “Upload a photo” button and six 3D characters, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a character. One tap and the avatar is ready"]],
+        ["people", "Members", "Five members, Anya, Dima and Boris have photos, Katya has a cat, I have a khinkali", ["Photos and characters stand side by side as equals, with one size and shape for all", "A character is clear even in a small list, so people without a photo don’t turn into identical letters"]],
       ] },
       { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is a category that remembers who chips in", shots: [
         ["categories", "Categories", "The “Barbecue” group, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
@@ -107,7 +108,8 @@ const T = {
       ] },
       { title: "Settle up and see that it’s even", lead: "The money moves in a bank app. Here you mark the debt as cleared", shots: [
         ["transfers", "Transfers", "Three transfers that clear every debt", ["The number of transfers is in the heading, so you know how much is left to do", "Each transfer has its own button, so there is no one to search for"]],
-        ["settled", "Debt cleared", "A lime screen saying Katya is settled up, Anya received €163.50", ["The outcome is written in words, Katya owes nothing. The whole screen turns lime only at this moment", "A couple counts as one, but the money reaches one person, and you see who"]],
+        ["settled", "Debt cleared", "A lime screen saying Katya is settled up, with her cat character, Anya received €163.50", ["The outcome is written in words, Katya owes nothing. The whole screen turns lime only at this moment", "A couple counts as one, but the money reaches one person, and you see who"]],
+        ["transfers-done", "Two left", "The list of transfers, the first one is crossed out, two are left", ["The number in the heading goes down by itself, so there is no list to check", "A cleared transfer is scribbled out by hand, like a task in a notebook. It stays in place so that nobody pays twice"]],
       ] },
     ],
     edges: [

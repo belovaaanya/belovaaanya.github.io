@@ -1,5 +1,5 @@
 /* Squeven case page, builds on styles.css and case-flow.css. Lime and the screen grey are the product's own colours */
-.sq-page { --sq-lime: #D7F75B; --sq-paper: #EFEFEC; --edge: 0 0 0 1px var(--pill-line); }
+.sq-page { --sq-lime: #C8FA2E; --sq-paper: #EFEFEC; --edge: 0 0 0 1px var(--pill-line); }
 .sq-bar { margin-bottom: 56px; }
 .sq-space { flex: 1; }
 .voc-head { gap: 0; }
