@@ -39,7 +39,7 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P
 
 /* ── state ──────────────────────────────────────────────────────────── */
 const SLOW_FROM = 60; // operations
-const fresh = () => ({ screen: "home", acc: "main", preset: "month", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", docs: [], doc: null, offline: false, sheet: null, pick: null, email: "", error: "", done: null });
+const fresh = () => ({ screen: "home", acc: "main", preset: "month", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], docs: [], doc: null, offline: false, sheet: null, pick: null, email: "", error: "", done: null });
 let s = fresh(), scenario = "happy", createTimer, sendTimer; // a background statement keeps its own timer in doc.timer
 const period = () => slice(s.acc, s.from, s.to);
 
@@ -47,7 +47,7 @@ const period = () => slice(s.acc, s.from, s.to);
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
 const DOC_STATE = {
-  ready: (d) => ["open", "doc", `${accName(d.acc)}, ${t.formats[d.format][0]}`, icon("next")],
+  ready: (d) => ["open", "doc", `${accName(d.acc)}, ${formatNames(d)}`, icon("next")],
   pending: (d) => ["", "clock", `${accName(d.acc)}, ${t.pending}`, '<i class="spin"></i>'],
   failed: (d) => ["retryDoc", "offline", `${accName(d.acc)}, ${t.failed}`, `<span class="row__act">${t.retry}</span>`],
 };
@@ -71,7 +71,7 @@ const SCREENS = {
       <section><h2>${t.account}</h2><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accName(s.acc)}</b><small>${ACCOUNTS[s.acc].isClosed ? t.closedOn : money(balance(s.acc))}</small></span>${icon("next")}</button></section>
       <section><h2>${t.period}</h2>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button></section>
       <section class="inside"><h2>${t.inside}</h2>${near ? `<div class="notice"><b>${t.emptyTitle}</b><p>${t.emptyText}, ${money(p.closing)}</p><button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button></div>` : `<p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p)}`}</section>
-      <section><h2>${t.format}</h2><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${k === s.format}"><b>${name}</b><small>${why}</small></button>`).join("")}</div></section></div>
+      <section><h2>${t.format}</h2><p class="formats__lead">${t.formatLead}</p><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}"><b>${name}<i class="check">${icon("check")}</i></b><small>${why}</small></button>`).join("")}</div></section></div>
       <footer class="foot"><button class="btn" data-act="create" data-key="create">${t.create}</button></footer>`;
   },
   loading: () => {
@@ -80,24 +80,28 @@ const SCREENS = {
       <h1 tabindex="-1">${t.loading}</h1><p>${slow ? t.slowText(n) : t.loadingSub(n)}</p><p class="center__what">${accName(s.acc)}<br>${range(s.from, s.to)}</p></div>
       <footer class="foot">${slow ? `<button class="btn" data-act="background">${t.background}</button>` : ""}<button class="btn btn--quiet" data-act="cancel">${t.cancel}</button></footer>`;
   },
-  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}, ${t.formats[s.doc.format][0]}</p></div>
+  error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}, ${formatNames(s.doc)}</p></div>
       <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="edit">${t.edit}</button></footer>`,
   preview: () => `${bar(t.preview, `<button class="link bar__link" data-act="edit">${t.change}</button>`)}<div class="scroll scroll--paper">${paper(s.doc)}</div>
       <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save">${icon("save")}${t.save}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
     const mail = s.done === "mail";
-    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent : t.saved}</h1><p>${mail ? t.sentTo(esc(s.sentTo)) : t.savedTo}</p>
-      <div class="file"><b>${fileName(s.doc)}</b><small>${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}</small></div></div>
+    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent : t.saved}</h1><p>${mail ? t.sentTo(esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p>
+      ${fileCard(s.doc)}</div>
       <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}">${mail ? t.saveToo : t.sendToo}</button></footer>`;
   },
 };
 
-const fileName = (d) => `${t.file}_${ACCOUNTS[d.acc].mask}_${d.from}_${d.to}.${{ pdf: "pdf", xlsx: "xlsx", onec: "txt" }[d.format]}`;
+const EXT = { pdf: "pdf", xlsx: "xlsx", onec: "txt" };
+const fileName = (d) => `${t.file}_${ACCOUNTS[d.acc].mask}_${d.from}_${d.to}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
+const formatNames = (d) => d.formats.map((f) => t.formats[f][0]).join(", ");
+const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accName(d.acc)}<br>${range(d.from, d.to)}</small></div>`;
 
 const PAPER_ROWS = 12;
 function paper(d) {
   const p = slice(d.acc, d.from, d.to), rows = p.ops.slice().reverse().slice(0, PAPER_ROWS), rest = p.ops.length - rows.length;
-  return `${d.format === "onec" ? `<p class="paper-note">${t.onecNote}</p>` : ""}<article class="paper paper--${d.format}">
+  const many = d.formats.length > 1, note = many ? t.filesNote(formatNames(d)) : d.formats[0] === "onec" ? t.onecNote : "";
+  return `${note ? `<p class="paper-note">${note}</p>` : ""}<article class="paper paper--${d.formats[0]}">
     <header><h2>${t.docTitle}</h2><p><b>${range(d.from, d.to)}</b></p><p>${accName(d.acc)}</p><p>${t.owner}</p></header>${turnover(p)}
     ${rows.length ? `<table><thead><tr><th>${t.date}</th><th>${t.who}</th><th>${t.sum}</th></tr></thead><tbody>${rows.map((o) => `<tr><td>${short(o.day)}</td><td>${who(o)}</td><td class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</td></tr>`).join("")}</tbody></table>` : `<p class="paper__none">${t.none}</p>`}
     ${rest > 0 ? `<p class="paper__more">${t.more(rest)}</p>` : ""}</article>`;
@@ -121,7 +125,7 @@ const SHEETS = {
     return `${sheetBar(t.calendar)}<div class="week" aria-hidden="true">${t.week.map((w) => `<span>${w}</span>`).join("")}</div><div class="sheet__body months">${months.join("")}</div>
       <footer class="foot foot--pair foot--dates"><button class="btn btn--quiet" data-act="resetDays" data-key="resetDays">${t.reset}</button><button class="btn" data-act="applyDays" data-key="applyDays"${a && b ? "" : " disabled"}>${a && b ? `${t.apply} ${a.slice(0, 7) === b.slice(0, 7) && a !== b ? `${Number(a.slice(8))}–\u2060${dayMonth(b)}` : a === b ? dayMonth(a) : `${short(a)}–${short(b)}`}` : a ? t.calTo : t.calFrom}</button></footer>`;
   },
-  send: () => `${sheetBar(t.sendTitle)}<form class="sheet__body send" novalidate><div class="file"><b>${fileName(s.doc)}</b><small>${accName(s.doc.acc)}<br>${range(s.doc.from, s.doc.to)}</small></div>
+  send: () => `${sheetBar(t.sendTitle)}<form class="sheet__body send" novalidate>${fileCard(s.doc)}
       <label for="email">${t.email}</label><input id="email" data-key="email" type="email" inputmode="email" autocomplete="off" value="${esc(s.email)}" placeholder="name@example.com"${s.sending ? " readonly" : ""}${s.error ? ' aria-invalid="true" aria-describedby="mail-error"' : ""}>
       <button type="button" class="chip" data-act="recent" data-key="recent"${s.sending ? " disabled" : ""}>${t.recentMail}, buh@example.com</button>
       <p class="field-error" id="mail-error" role="alert">${s.error}</p><button class="btn" type="submit" data-key="submit"${s.sending ? ' aria-disabled="true"' : ""}>${s.sending ? t.sending : s.error === t.mailErr ? t.retry : t.sendMail}</button></form>`,
@@ -187,14 +191,14 @@ function say(text, act, label) {
 const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100;
 const waitFor = (doc) => (slice(doc.acc, doc.from, doc.to).ops.length > SLOW_FROM ? SLOW_MS : NORMAL_MS);
 function addDoc(doc) {
-  const same = (d) => d !== doc && fileName(d) === fileName(doc);
+  const same = (d) => d !== doc && fileName(d) + d.formats === fileName(doc) + doc.formats;
   s.docs.filter(same).forEach((d) => clearTimeout(d.timer));
   s.docs = [doc, ...s.docs.filter((d) => d !== doc && !same(d))];
 }
 function create() {
   clearTimeout(createTimer);
   hideToast();
-  const doc = { acc: s.acc, from: s.from, to: s.to, format: s.format, state: "ready", startedAt: Date.now() };
+  const doc = { acc: s.acc, from: s.from, to: s.to, formats: s.formats, state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
   createTimer = setTimeout(() => {
     if (s.offline) return set({ screen: "error" });
@@ -229,7 +233,7 @@ function submitMail() {
 
 const ACTIONS = {
   soon: () => say(t.soon),
-  new: () => { const { acc, preset, from, to, format } = fresh(); set({ screen: "setup", acc, preset, from, to, format }); },
+  new: () => { const { acc, preset, from, to, formats } = fresh(); set({ screen: "setup", acc, preset, from, to, formats }); },
   back: () => set({ screen: "home" }),
   home: () => set({ screen: "home", done: null }),
   accounts: () => set({ sheet: "accounts" }),
@@ -240,13 +244,17 @@ const ACTIONS = {
   resetDays: () => set({ pick: [null, null] }),
   applyDays: () => choose(...s.pick, Object.keys(PRESETS).find((k) => PRESETS[k].join() === s.pick.join()) || "custom"),
   near: (d) => choose(d.from, d.to, "custom"),
-  format: (d) => set({ format: d.v }),
+  format: (d) => {
+    const on = s.formats.includes(d.v);
+    if (on && s.formats.length === 1) return say(t.oneFormat);
+    set({ formats: Object.keys(t.formats).filter((k) => (k === d.v ? !on : s.formats.includes(k))) });
+  },
   create,
   retry: () => { s.offline = false; create(); },
   cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
   background: () => { clearTimeout(createTimer); runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt))); set({ screen: "home" }); },
   retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
-  edit: () => { const { acc, from, to, format } = s.doc; set({ screen: "setup", acc, from, to, format, preset: Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom" }); },
+  edit: () => { const { acc, from, to, formats } = s.doc; set({ screen: "setup", acc, from, to, formats, preset: Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom" }); },
   open: (d) => set({ screen: "preview", doc: s.docs[d.i] }),
   openReady: () => { clearTimeout(createTimer); hideToast(); set({ screen: "preview", doc: toastDoc }); },
   send: () => set({ sheet: "send", error: "" }),
@@ -260,7 +268,7 @@ const SCENARIOS = {
   slow: () => ({ screen: "setup", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] }),
   empty: () => ({ screen: "setup", preset: "custom", from: "2026-11-01", to: "2026-11-08" }),
   offline: () => ({ screen: "setup", offline: true }),
-  mail: () => { const doc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
+  mail: () => { const doc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
 };
 function start(name, patch = {}) {
   [createTimer, sendTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
@@ -290,7 +298,7 @@ window.addEventListener("storage", (e) => { if (e.key === "theme" && e.newValue)
 
 // The first render must not steal focus from the page that embeds the prototype.
 let booted = false;
-const sampleDoc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], format: "pdf", state: "ready" };
+const sampleDoc = { acc: "main", from: PRESETS.month[0], to: PRESETS.month[1], formats: ["pdf"], state: "ready" };
 const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-shots.mjs
   setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts" }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
   preview: { screen: "preview", doc: sampleDoc, docs: [sampleDoc] }, send: { screen: "preview", doc: sampleDoc, sheet: "send", email: "buh@example.com" },
