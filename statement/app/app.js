@@ -68,7 +68,7 @@ const DOC_STATE = {
 };
 const docRow = (d, i) => {
   const [act, mark, note, end] = DOC_STATE[d.state](d);
-  return `<li><button class="row" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${i}" data-key="doc${d.id}"><span class="row__icon">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
+  return `<li><button class="row" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${i}" data-key="doc${d.id}"><span class="row__icon row__icon--${mark}">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
 };
 const turnover = (p, kind = "all") => {
   const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${sum}</dd></div>`;
@@ -81,8 +81,8 @@ const chips = (name, items, current) => `<div class="chips">${items.map(([key, l
 const SCREENS = {
   home: () => `<div class="scroll home">
       <h1 class="home__name" tabindex="-1">${accName("main")}</h1>
-      <p class="home__label">${t.balance}</p><p class="home__sum">${money(balance("main"))}</p>
-      <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}"><i>${icon(i)}</i>${label}</button>`).join("")}</div>
+      <div class="card card--sum"><p class="home__label">${t.balance}</p><p class="home__sum">${money(balance("main"))}</p>
+      <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}"><i>${icon(i)}</i>${label}</button>`).join("")}</div></div>
       ${s.unsent || s.docs.some(made) ? `<section><h2>${t.ready}</h2>${unsentRow()}${docList(made)}</section>` : ""}
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
   setup: () => {
@@ -390,12 +390,19 @@ function start(name, patch = {}) {
 
 function showSection(selector) {
   const scroll = view.querySelector(".scroll"), section = view.querySelector(selector).closest("section");
-  scroll.scrollTop += section.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 8;
+  scroll.scrollTop += section.getBoundingClientRect().top - scroll.getBoundingClientRect().top - parseFloat(getComputedStyle(scroll).paddingTop);
 }
 
 guide.innerHTML = `<h2>${t.guide}</h2><div class="guide__list">${Object.entries(t.scenarios).map(([k, label]) => `<button data-scenario="${k}">${label}</button>`).join("")}</div><p class="hint" aria-live="polite"><b></b><span></span></p><p class="guide__note">${t.note}</p>`;
 guide.addEventListener("click", (e) => { const b = e.target.closest("[data-scenario]"); if (b) start(b.dataset.scenario); });
 $("device").addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) act(b.dataset); });
+let scrollTimer;
+$("device").addEventListener("scroll", (e) => {
+  if (!e.target.matches(".scroll, .sheet__body")) return;
+  $("device").classList.add("is-scrolling");
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => $("device").classList.remove("is-scrolling"), 900);
+}, true);
 view.addEventListener("change", (e) => { if (e.target.id === "who") set({ who: e.target.value }); });
 sheet.addEventListener("submit", (e) => { e.preventDefault(); submitMail(); });
 sheet.addEventListener("input", (e) => { if (e.target.id === "email") s.email = e.target.value; });
