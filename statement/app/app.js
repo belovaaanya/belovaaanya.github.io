@@ -414,8 +414,6 @@ document.addEventListener("keydown", (e) => {
   const next = e.shiftKey ? (at <= 0 ? stops.at(-1) : null) : at === stops.length - 1 || !sheet.contains(document.activeElement) ? stops[0] : null;
   if (next) { e.preventDefault(); next.focus(); }
 });
-// The case page switches the theme in the parent window, the prototype follows it.
-window.addEventListener("storage", (e) => { if (e.key === "theme" && e.newValue) document.documentElement.dataset.theme = e.newValue; });
 
 // The first render must not steal focus from the page that embeds the prototype.
 let booted = false;
