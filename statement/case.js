@@ -10,7 +10,13 @@ const T = {
     brief: [
       ["Проблема", "Оценка клиентов после экспорта выписки медленно снижалась. Раздел было трудно найти, ради второго формата всё настраивали заново, готовую искали ещё раз"],
       ["Решение", "Разобрала путь от входа до экрана успеха, обратную связь и сценарии четырёх банков. Готовые выписки и форма новой теперь рядом, PDF и 1С создаются вместе"],
-      ["Результат", "Кликабельный прототип с ожиданием, обрывом связи и закрытым счётом. Запуска не было, поэтому показателей нет"],
+      ["Результат", "Кликабельный прототип с ожиданием, обрывом связи и закрытым счётом. Собрала его для портфолио, запуска не было"],
+    ],
+    stats: [
+      ["4", "шага", "вместо 6 на пути к готовой выписке"],
+      ["2", "формата", "PDF и 1С за одну настройку"],
+      ["11", "", "гипотез, 9 вошли в прототип"],
+      ["4", "банка", "сравнила по пути к выписке"],
     ],
     flow: ["Путь клиента ", "по шагам"],
     portions: [
@@ -60,17 +66,16 @@ const T = {
       ["Другие банки", "Где клиентам удобнее"],
       ["Решение", "Готовые и новая на одном экране"],
     ],
-    hyp: "11 гипотез, 9 вошли в прототип",
+    hyp: "Гипотезы по этапам",
     hypotheses: [
       ["Вход", ["Трудно найти раздел", "Не видно нужных операций"], "Регулярная выписка, отложила"],
       ["Создание", ["Неудобно выбирать период", "Неудобно настраивать счёт", "Нет закрытых счетов", "Нужно несколько форматов"]],
       ["Готовая выписка", ["Трудно найти созданную", "Неудобно делиться", "Нужен предпросмотр"], "Вид файла, подтверждений нет"],
     ],
-    path: "Путь клиента до и после",
-    was: "Было", now: "Стало", again: "Для второго формата всё сначала",
+    path: ["Путь к выписке ", "до и после"],
+    was: "As is", now: "To be", again: "Для второго формата всё сначала",
     wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
     nowSteps: ["Нажать «Выписка»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
-    end: ["Что ", "получилось"], endText: "В прототипе можно дойти от экрана счёта до отправленного письма и пройти через каждую ошибку. Это моё самостоятельное исследование, с релизом команды оно не связано. На клиентах прототип ещё не проверен", endNext: "Следующим шагом дала бы прототип клиентам и посмотрела, находят ли они вход с первой попытки, понимают ли состав выписки до создания и доходят ли до отправки без подсказок",
   },
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
@@ -78,7 +83,13 @@ const T = {
     brief: [
       ["Problem", "Customer ratings after a statement export were slowly falling. The section was hard to find, a second format meant starting over, and the finished statement had to be found again"],
       ["Solution", "I studied the path from the entry to the success screen, customer feedback and the flows of four banks. Ready statements now sit next to the form, PDF and 1C are created together"],
-      ["Result", "A clickable prototype with waiting, a lost connection and a closed account. It wasn’t launched, so there are no figures"],
+      ["Result", "A clickable prototype with waiting, a lost connection and a closed account. I built it for the portfolio, it wasn’t launched"],
+    ],
+    stats: [
+      ["4", "steps", "instead of 6 to a finished statement"],
+      ["2", "formats", "PDF and 1C from one setup"],
+      ["11", "", "hypotheses, 9 made it into the prototype"],
+      ["4", "banks", "compared by their statement flow"],
     ],
     flow: ["The customer’s path, ", "step by step"],
     portions: [
@@ -128,21 +139,20 @@ const T = {
       ["Other banks", "Where customers find it easier"],
       ["Solution", "Ready ones and a new one on one screen"],
     ],
-    hyp: "11 hypotheses, 9 made it into the prototype",
+    hyp: "Hypotheses by stage",
     hypotheses: [
       ["Entry", ["The section is hard to find", "Certain transactions are hard to see"], "Recurring statements, set aside"],
       ["Creating", ["Choosing a period is awkward", "Setting the account is awkward", "No closed accounts", "Several formats are needed"]],
       ["Finished statement", ["Hard to find the one you created", "Sharing is awkward", "A preview is needed"], "File design, no evidence found"],
     ],
-    path: "The customer’s path before and after",
-    was: "Before", now: "After", again: "All over again for the second format",
+    path: ["Getting a statement ", "before and after"],
+    was: "As is", now: "To be", again: "All over again for the second format",
     wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
     nowSteps: ["Tap Statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
-    end: ["What ", "came out of it"], endText: "In the prototype you can get from the account screen to a sent email and go through every error. This is my own research, not tied to a team release. The prototype hasn’t been tested with customers yet", endNext: "Next I would give the prototype to customers and see whether they find the entry on the first try, understand what the statement includes before creating it, and get to sending without hints",
   },
 };
 
-const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
+const head = ([a, b]) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>`;
 // Both languages are in the markup and CSS shows one: the language switch changes texts, not images.
 const screen = (name, alt) => ["ru", "en"].map((l) => `<img class="only-${l}" src="../assets/statement/${name}-${l}.webp" width="750" height="1624" alt="${alt}" loading="lazy" decoding="async">`).join("");
 const callout = (name, i, [title, text]) => `<li style="--ru:${MARKS[`${name}-ru`][i]}%;--en:${MARKS[`${name}-en`][i]}%"><b>${nbsp(title)}</b><p>${nbsp(text)}</p></li>`;
@@ -166,15 +176,15 @@ function build(lang) {
   </header>
   <section class="block brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
     <a class="action action--primary" href="app/?lang=${lang}" target="_blank" rel="noopener">${t.open}</a></section>
+  <section class="block case">${head(t.path)}
+    <div class="lanes"><div class="lane"><h3>${t.was}</h3>${track(t.wasSteps, t.again)}</div>
+      <div class="lane"><h3>${t.now}</h3>${track(t.nowSteps)}</div></div>
+    <ul class="stats">${t.stats.map(([value, unit, text], i) => `<li class="stat${i % 2 ? "" : " stat--hot"}"><span>${nbsp(text)}</span><b>${value}${unit && `<small>${unit}</small>`}</b></li>`).join("")}</ul></section>
   <section class="block case">${head(t.process)}
     <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
-    <div class="artifact"><h3>${t.path}</h3>
-      <div class="lane"><h4>${t.was}</h4>${track(t.wasSteps, t.again)}</div>
-      <div class="lane"><h4>${t.now}</h4>${track(t.nowSteps)}</div></div>
     <div class="artifact"><h3>${t.hyp}</h3><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="hyps__left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
   <section class="block case">${head(t.flow)}${t.portions.map(portion).join("")}</section>
   <section class="block case">${head(t.edge)}${t.edges.map(portion).join("")}</section>
-  <section class="block case">${head(t.end)}<div class="case__summary"><p>${nbsp(t.endText)}</p><p>${nbsp(t.endNext)}</p></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
