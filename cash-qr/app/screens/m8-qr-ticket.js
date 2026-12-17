@@ -22,7 +22,7 @@ const clock = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).
 export const follows = true;
 
 // M76 from the Plain Words pair of M8 (ADR-0031, ADR-0032); close is the step's primary action, Cancel QR says `qr.cancel` on every step and marks the `cancel` fork where the step has one.
-// The plate switches brightness Max ↔ Auto and says so in the shell above the phone (ADR-0071), share opens M75; steps on this same screen hand over the status line, and brightness (ADR-0046).
+// The plate switches brightness Max ↔ Auto and says so in the shell above the phone (ADR-0071), share opens M75; steps on this same screen hand over the status line and brightness (ADR-0046).
 const brightnessLine = max => `Brightness: ${max ? "Max" : "Auto"} · tap the QR to switch`;
 
 export function render(ctx) {

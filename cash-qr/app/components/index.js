@@ -5,7 +5,6 @@ import { ButtonPrimary } from './atoms/button-primary.js';
 import { ButtonDark } from './atoms/button-dark.js';
 import { ButtonSecondary } from './atoms/button-secondary.js';
 import { ButtonText } from './atoms/button-text.js';
-import { ButtonOnDark } from './atoms/button-on-dark.js';
 import { ButtonAtmGlass } from './atoms/button-atm-glass.js';
 import { ButtonIcon } from './atoms/button-icon.js';
 import { ButtonGlass } from './atoms/button-glass.js';
@@ -49,7 +48,7 @@ import { motionMs, motionEase, reducedMotion } from './lib/motion.js';
 
 export {
   Icon, ICON_NAMES,
-  ButtonPrimary, ButtonDark, ButtonSecondary, ButtonText, ButtonOnDark, ButtonAtmGlass, ButtonIcon, ButtonGlass,
+  ButtonPrimary, ButtonDark, ButtonSecondary, ButtonText, ButtonAtmGlass, ButtonIcon, ButtonGlass,
   Chip, Badge, StatusPill, KeypadKey, CashTile, AtmPin, IconTile, QrPlate, Backdrop, AccountIcon,
   TextTitle, TextAmount, TextBody, TextCaption, TextAtm, TextHeading,
   StatusBar, NavBar, AccountRow, AtmRow, DetailRow, SearchField, ChipRow, AccountPill, LimitRow, Toast, CodeField, PlainWords,
@@ -60,7 +59,7 @@ export {
 // Every library component by its Figma name; the gallery and check-gallery.cjs read it.
 export const registry = Object.fromEntries([
   ...Object.values(icons),
-  ButtonPrimary, ButtonDark, ButtonSecondary, ButtonText, ButtonOnDark, ButtonAtmGlass, ButtonIcon, ButtonGlass,
+  ButtonPrimary, ButtonDark, ButtonSecondary, ButtonText, ButtonAtmGlass, ButtonIcon, ButtonGlass,
   Chip, Badge, StatusPill, KeypadKey, CashTile, AtmPin, IconTile, QrPlate, Backdrop, AccountIcon,
   TextTitle, TextAmount, TextBody, TextCaption, TextAtm, TextHeading,
   StatusBar, NavBar, AccountRow, AtmRow, DetailRow, SearchField, ChipRow, AccountPill, LimitRow, Toast, CodeField, PlainWords,

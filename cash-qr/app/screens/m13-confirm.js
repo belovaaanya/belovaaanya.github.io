@@ -73,6 +73,7 @@ export function render(ctx) {
   if (acts) notMe.dataset.screenFork = "not-me";
   const plate = QrPlate({ state: "Active" });
   plate.dataset.used = "";
+  plate.setAttribute("aria-label", "Withdrawal QR · Scanned");
   plate.dataset.shared = "qr-plate";
   const plateBox = el("div", platePlace(147, 308), plate);
   const check = el("div", box(165, 272, 72, 72), IconTile({ icon: "Green check" }));

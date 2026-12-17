@@ -8,7 +8,12 @@ const RESEND_S = 30;
 // The one SMS code of the session: M53 shows it, A5 takes it on the ATM.
 export const CODE = "305718";
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const caption = text => TextCaption({ style: "Footnote", tone: "Secondary", text, align: "center" });
+// Secondary grey is below 4.5:1 on the darker silver patches.
+const caption = text => {
+  const line = TextCaption({ style: "Footnote", tone: "Secondary", text, align: "center" });
+  line.style.color = "var(--plata-gray-700)";
+  return line;
+};
 const column = (gap, ...children) => el("div", { display: "flex", flexDirection: "column", alignItems: "center", gap: `var(--plata-space-${gap})`, width: "100%" }, ...children);
 
 // The iOS SMS banner of the frame: an illustration, no library component.

@@ -1,6 +1,6 @@
 // Shoot the cash QR case screens straight from the hosted prototype (cash-qr/app), at 2x, into assets/cash-qr/:
 //   python3 serve.py 5555 &   then   node tools/capture-qr-shots.mjs [http://localhost:5555] [name …]
-// Every shot is `name: [prototype step, device, buttons to press first, wait in ms]`; DRAWN and the island are made for the page only. Rerun after copying a new prototype build. Needs Google Chrome and cwebp.
+// Every shot is `name: [prototype step, device, buttons to press first, wait in ms]`; DRAWN and the island are made for the page only. Rerun after the prototype's screens change. Needs Google Chrome and cwebp.
 import { spawn, execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

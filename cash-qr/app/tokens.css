@@ -132,8 +132,6 @@
   --plata-fill-gradient-qr-card-edge: linear-gradient(180deg, rgb(255 255 255 / 0.549) 0.0%, rgb(255 255 255 / 0.078) 40.0%, rgb(0 0 0 / 0.22) 100.0%); /* Gradient/QR card edge */
   --plata-fill-gradient-qr-faded-paper: linear-gradient(135deg, #f2ebd9 0.0%, #e0cfa8 100.0%); /* Gradient/QR faded paper */
   --plata-fill-gradient-qr-faded-ink: linear-gradient(135deg, rgb(110 98 80 / 0.62) 0.0%, rgb(156 142 112 / 0.322) 55.0%, rgb(201 185 148 / 0.122) 100.0%); /* Gradient/QR faded ink */
-  --plata-fill-glass-qr-plate: linear-gradient(180deg, rgb(255 255 255 / 0.859) 0.0%, rgb(255 255 255 / 0.78) 55.0%, rgb(255 238 228 / 0.722) 100.0%); /* Glass/QR plate */
-  --plata-fill-glass-qr-plate-edge: linear-gradient(135deg, rgb(255 255 255 / 0.949) 0.0%, rgb(255 255 255 / 0.2) 35.0%, rgb(255 255 255 / 0.051) 60.0%, rgb(255 180 140 / 0.6) 100.0%); /* Glass/QR plate edge */
 
   /* Figma effect styles → --plata-effect-<style>: box-shadow; blur effects → --plata-effect-<style>-filter */
   --plata-effect-shadow-icon-button: 0px 12px 24px rgb(0 0 0 / 0.059); /* Shadow/Icon button */
@@ -164,8 +162,6 @@
   --plata-effect-glow-icon-tile-grey-filter: blur(5.0px); /* Glow/Icon tile grey · LAYER_BLUR */
   --plata-effect-glow-icon-tile-coral-filter: blur(5.0px); /* Glow/Icon tile coral · LAYER_BLUR */
   --plata-effect-glow-timer-dot: 0px 0px 10px rgb(255 92 26 / 0.898); /* Glow/Timer dot */
-  --plata-effect-glass-qr-plate: 0px 30px 60px rgb(0 0 0 / 0.451), inset 0px 2px 0px #ffffff, inset 0px -14px 30px rgb(255 140 90 / 0.102); /* Glass/QR plate */
-  --plata-effect-glass-qr-plate-backdrop: blur(15.0px); /* Glass/QR plate · BACKGROUND_BLUR */
 
   /* Figma text styles → --plata-text-<style>: font shorthand; letter-spacing → --plata-text-<style>-tracking */
   --plata-font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
@@ -264,11 +260,9 @@
   --motion-stagger: 35ms;
   --motion-spin: 800ms; /* one turn of a waiting spinner; under Reduce Motion, one pulse */
   --motion-wave: 4400ms; /* one pop-and-fade cycle of a module of the QR being created on M19; the starts of the modules spread over all of it */
-  --motion-ambient: 3600ms; /* one study of the backdrop shimmer; a cycle is one study per hue */
   --ease-out: ease-out;
   --ease-in: ease-in;
   --ease-in-out: ease-in-out;
-  --ease-sine: cubic-bezier(0.37, 0, 0.63, 1); /* ambient: hues, glows and rays of the shimmer */
   /* settle: Figma Plata/Pop · success, spring bounce 0.35 over --motion-settle, sampled; peaks at 106.8 % of the travel. */
   --ease-settle: linear(0, 0.043, 0.148, 0.287, 0.436, 0.581, 0.711, 0.82, 0.907, 0.973, 1.019, 1.047, 1.063, 1.068, 1.066, 1.059, 1.05, 1.04, 1.03, 1.021, 1);
   --ease-swift: cubic-bezier(.32, .72, 0, 1);

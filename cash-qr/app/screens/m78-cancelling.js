@@ -50,10 +50,9 @@ function glitchArt(plate) {
   const pic = el("div", {}, tint("orange", 1), tint("cyan", -1), ...bands, grain());
   pic.className = "sm-m78-pic";
   pic.style.setProperty("--bands", BANDS);
-  const dark = el("div", {}), beam = el("div", {});
-  dark.className = "sm-m78-dark";
+  const beam = el("div", {});
   beam.className = "sm-m78-beam";
-  art.replaceWith(dark, pic, beam);
+  art.replaceWith(pic, beam);
 }
 
 // M78 from Agent Research 3242:610: the QR goes off air while Plata confirms the cancel, the plate runs K5 until the server answers, a tap or ANSWER_MS after the screen settles, then collapses to a line and a dot (ADR-0024); the frame's loose plate is Atoms/QR plate Cancelling.
