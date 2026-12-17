@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="darkreader-lock" />
+  <meta name="robots" content="noindex" />
+  <title>Прототип выписки</title>
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <aside class="guide" id="guide"></aside>
+  <main class="device" id="device">
+    <div class="status" aria-hidden="true"><b>9:41</b><i></i></div>
+    <div class="view" id="view"></div>
+    <div class="sheet-root" id="sheet"></div>
+    <div class="toast-root" id="toast" role="status"></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
