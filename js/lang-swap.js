@@ -3,7 +3,7 @@
 
 const LEAVE = 140, ENTER = 420, WORD_STEP = 28, DIM = 0.18, EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 const HEADINGS = "h1, h2";
-const BLOCKS = ".case__media, .voc-shot, .state, .chapter, .fig, .shot, .qr-proto, .stat, .card, .node, .rnode";
+const BLOCKS = ".work, .voc-shot, .state, .chapter, .fig, .shot, .qr-proto, .stat, .card, .node, .rnode";
 const ATTRS = ["href", "alt", "aria-label", "title", "lang", "download", "aria-current"];
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 

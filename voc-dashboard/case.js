@@ -100,7 +100,6 @@ const T = {
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const rv = (i) => `reveal" style="--i:${i}`;
 
-// t.stats waits for the shared stat-card component of the portfolio main page
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="593" height="392" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -129,7 +128,7 @@ function build(lang) {
     <p class="bio__text">${nbsp(t.lead)}</p>
     <a class="voc-shot ${rv(1)}" href="${DEMO}" target="_blank" rel="noopener"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"></a>
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
-    <div class="stats-slot"></div>
+    <ul class="stats ${rv(2)}">${t.stats.map(([text, value, unit]) => `<li class="stat"><span>${nbsp(text)}</span><b>${value}${unit ? `<small>${unit}</small>` : ""}</b></li>`).join("")}</ul>
   </header>
   <section class="block case">${head(t.states, t.statesLead)}<div class="states">${states}</div><p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.flow, t.flowLead)}<ol class="chapters">${chapters}</ol></section>

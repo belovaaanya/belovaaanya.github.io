@@ -186,28 +186,36 @@ html.js .reveal {
 .bio__role { background-image: var(--shine-accent); }
 .bio__text { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 54ch; }
 .bio .bio__text { font-size: 16px; max-width: 60ch; }
+.bio__about .bio__text { font-size: clamp(16px, 1.7vw, 20px); max-width: 56ch; }
 
 /* ── case block ──────────────────────────────────────────────────────── */
 .case { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .case__title { font-size: clamp(29px, 4.2vw, 48px); line-height: 1.14; letter-spacing: -0.01em; max-width: 26ch; color: light-dark(#83838d, #77777f); }
 .case__title .accent { color: var(--fg); }
-.case--lead { margin-top: -56px; }
-.case--lead .case__title { max-width: none; color: var(--fg); }
-.case--lead .case__title .accent { background: var(--shine-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .case__summary { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; color: var(--text-2); }
-.case__links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 4px; }
-.case__note { margin-top: 16px; font-size: 14px; color: var(--text-2); }
-.case__open { display: block; border-radius: 28px; transition: transform 260ms var(--ease-out); }
-.case__open:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
-.case__media { position: relative; width: 100%; margin: 16px 0 0; }
-/* Soft light behind the image; the wrapper's reveal transform keeps it in its own stacking context. */
-.case__media::before {
-  content: ""; position: absolute; z-index: -1; inset: -12% -6%; pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 50%, var(--glow), transparent 70%);
-  animation: glow-breathe 6s ease-in-out infinite;
-}
-.case:nth-of-type(even) .case__media::before { animation-delay: -3s; }
 @keyframes glow-breathe { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* ── work cards (main page) ──────────────────────────────────────────── */
+.works { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: -56px; }
+.work { min-width: 0; }
+.work--wide, .work--strip { grid-column: 1 / -1; }
+.work__inner {
+  position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 28px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow);
+}
+.work__media { overflow: hidden; }
+.work__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 28px 28px; }
+.work__title { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.2; letter-spacing: -0.01em; }
+.work--wide .work__title { font-size: clamp(24px, 3.4vw, 40px); }
+.work--wide .accent { background: var(--shine-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.work__text { color: var(--text-2); }
+.work__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: auto; padding-top: 8px; }
+.work__link::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 28px; }
+.work__link:focus-visible { outline: 0; }
+.work__link:focus-visible::after { outline: 2px solid var(--fg); outline-offset: -4px; }
+.work__note { font-size: 13px; color: var(--text-2); }
+.work__tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 8px 8px 0; }
+.work__tiles img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
 
 /* ── footer (contact) — the inverted closing card ────────────────────── */
 .footer {
@@ -224,7 +232,6 @@ html.js .reveal {
 
 /* ── showcase (image box, scaled from design px) ─────────────────────── */
 .showcase-wrap { position: relative; width: 100%; overflow: hidden; }
-.showcase-wrap--framed { border-radius: 28px; box-shadow: var(--media-shadow), 0 0 0 1px var(--media-line); }
 .showcase { position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; }
 .layer { position: absolute; overflow: hidden; }
 .layer__img { position: absolute; display: block; max-width: none; }
@@ -232,7 +239,7 @@ html.js .reveal {
 /* ── mobile / narrow ─────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   #app { gap: 80px; }
-  .case--lead { margin-top: -16px; }
+  .works { grid-template-columns: 1fr; gap: 16px; margin-top: -40px; }
 }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
@@ -242,8 +249,11 @@ html.js .reveal {
   .bio__actions .action, .cv-bar .action { padding: 0 11px; font-size: 13px; }
   .lang-switch::before, .lang-switch__opt { width: 32px; }
   .lang-switch:has(> :last-child:is([aria-current], [aria-pressed="true"]))::before { transform: translateX(32px); }
-  .showcase-wrap--framed { border-radius: 16px; }
   .footer { padding: 32px 24px; }
+  .work__inner, .work__link::after { border-radius: 20px; }
+  .work__body { padding: 18px 20px 22px; }
+  .work__tiles { grid-template-columns: repeat(3, 1fr); }
+  .work__tiles img { border-radius: 14px; }
 }
 
 /* ── micro-interactions ──────────────────────────────────────────────── */
@@ -258,13 +268,14 @@ html.js .reveal {
   html.js .bio.is-in .bio__photo { opacity: 1; transform: none; }
   html.js .bio.is-in .bio__photo:hover { transform: rotate(-4deg) scale(1.05); transition-delay: 0s; }
 
-  /* the case image settles into place; collages assemble piece by piece */
-  html.js .case__media.reveal { transform: translateY(40px) scale(0.965); transition-duration: 1s; }
-  .block.is-in .case__media.reveal { transform: none; }
+  /* collages assemble piece by piece */
   html.js .showcase-wrap--layered .layer { opacity: 0; transform: translateY(28px) scale(0.94); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(0.35s + var(--layer) * 0.08s); }
   .block.is-in .showcase-wrap--layered .layer { opacity: 1; transform: none; }
 
-  @media (hover: hover) { .case__open:hover { transform: translateY(-3px); } }
+  .work__media > * { transition: scale 600ms var(--ease-out); }
+  @media (hover: hover) {
+    .work:has(.work__link):hover .work__media > * { scale: 1.03; }
+  }
 }
 
 /* theme switch: circular reveal from the toggle (View Transitions API, see initTheme) */
@@ -273,8 +284,7 @@ html.js .reveal {
 /* ── reduced motion ──────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal { opacity: 1 !important; transform: none !important; transition: none; }
-  .case__media::before { animation: none; }
-  .action, #theme-toggle, .lang-switch::before, .lang-switch__opt, .text-link, .text-link::after, .case__open { transition: none; }
+  .action, #theme-toggle, .lang-switch::before, .lang-switch__opt, .text-link, .text-link::after { transition: none; }
 }
 
 /* Stat cards, as in the «Итоги 2026» hero: caption on top, number below, even cards step down */

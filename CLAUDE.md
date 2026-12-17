@@ -12,7 +12,8 @@ The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key
 Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
 page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
 monochrome palette with green used once, in the lead case title. The first screen is the role as a large
-`h1` with the round photo beside it (next to the name on narrow screens), then the lead case; cases carry no client pills or tags.
+`h1` with the round photo beside it (next to the name on narrow screens), then the top of the lead card; cases are
+cards in a grid, each with one fact, and carry no client pills or tags. Details belong on the case pages.
 
 ## Commands
 
@@ -32,10 +33,9 @@ There is no build, lint, or test step — it's static files served as-is.
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
-array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`), `img` (image box, optional `alt` and `note`, rendered right under
-the title), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
-summary (the first one also opens on a click on the image), then optional `facts: [{ value, unit?, text }]` — stat cards
-as in the «Итоги 2026» hero (`.stats` / `.stat`: caption on top, big number, even cards step down). The
+array. Per case: `size` (`"wide" | "half" | "strip"`, its share of the grid), `title` (wrap the highlighted fragment
+in `**double asterisks**`), optional `text` (one fact), optional `link: { label, href }` (the whole card opens it),
+and `img` (image box, optional `alt` and `note`) or `tiles` (a row of square images). The wide card shows its text above the image. The
 `bio` object (`role` is an array, one item per line of the `h1`; then photo, name, text) has `actions[]` (the
 contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
 header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
@@ -108,8 +108,7 @@ scroll; every block stays visible. Animatable elements get `class="reveal"` + `s
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
 them in with a per-element delay from `--i`. Hover micro-interactions live in a
-`prefers-reduced-motion: no-preference` block in `styles.css`; the lift of clickable
-images is on `.case__open` (not `.case__media`, whose transition belongs to the reveal). `document.documentElement.classList.add("js")` gates
+`prefers-reduced-motion: no-preference` block in `styles.css`; only cards with a link zoom their image. `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 

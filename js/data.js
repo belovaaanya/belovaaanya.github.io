@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
+//  size:        "wide" | "half" | "strip" — how much of the grid the card takes.
 //  title:       plain string; wrap the accent fragment in **double asterisks**.
-//  summary:     array of paragraph strings shown under the image (one <p> each).
-//  links:       optional [{ label, href }] under the summary (live demo, journal, Figma);
-//               they open in a new tab. The first one also opens on a click on the image.
-//  facts:       optional [{ value, unit?, text }] — stat cards under the links: caption on top, big number, unit beside it.
-//  img.note:    optional caption under the image.
+//  text:        optional one-line fact under the title.
+//  link:        optional { label, href }; the whole card opens it. Details belong on the case page.
+//  img.note:    optional caption next to the link.
+//  tiles:       image paths shown as a row of squares instead of img.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -30,103 +30,59 @@ export const bio = {
     { label: "Написать по почте", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
-  text:
-    "Веду задачу end-to-end: нахожу проблему в данных, договариваюсь с бизнесом о решении и довожу его до релиза с ИИ-агентами",
+  text: "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Веду продукт от интервью до релиза",
 };
 
 export const cases = [
   {
     id: "alfa",
-    title: "Сократила путь от обратной связи **до продуктового решения**",
+    size: "wide",
+    title: "Дашборд клиентского опыта **для Альфа-Банка**",
+    text: "Ответ за день вместо недели, 8+ отчётов в одном окне",
+    link: { label: "Читать кейс", href: "voc-dashboard/" },
     img: {
-      w: 970, h: 788, bg: "#050506", radius: 32,
-      alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
-      note: "Актуальная версия дашборда. Данные на картинке и в демо синтетические",
+      w: 970, h: 540, bg: "#050506",
+      alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям",
+      note: "Данные на картинке синтетические",
       layers: [
         { src: "assets/alfa/dashboard.webp", box: [0, 0, 970, 788], radius: 0, crop: null },
       ],
     },
-    links: [
-      { label: "Читать кейс", href: "voc-dashboard/" },
-      { label: "Открыть живое демо", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" },
-      { label: "Итоги 2026: от интервью до релиза", href: "https://belovaaanya.github.io/itogi-2026/" },
-      { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/" },
-    ],
-    summary: [
-      "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов",
-      "Довела его от макета до рабочего приложения в паре с ИИ-агентами",
-    ],
-    facts: [
-      { value: "7", unit: "нед", text: "от реальных данных до релиза" },
-      { value: "1", unit: "день", text: "вместо недели ожидания ответа о VOC" },
-      { value: "1635", text: "автотестов на каждое слияние" },
-      { value: "19", text: "продактов в исследовании, плюс 5 интервью" },
-    ],
   },
   {
     id: "cash-qr",
-    title: "Спроектировала снятие наличных **без карты**",
+    size: "half",
+    title: "Снятие наличных **по QR**",
+    text: "Тестовое задание за 2 рабочих дня, есть живой прототип",
+    link: { label: "Смотреть кейс и прототип", href: "cash-qr/" },
     img: {
-      w: 970, h: 667, bg: "#0d0d0e", radius: 32,
-      note: "Тестовое задание, 2 рабочих дня вместе с ИИ-агентами",
+      w: 970, h: 600, bg: "#0d0d0e",
       alt: "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне",
       layers: [
-        { src: "assets/cash-qr/qr.webp", box: [32, 40, 270, 587], radius: 40, crop: null },
-        { src: "assets/cash-qr/atm-scan.webp", box: [332, 220, 306, 227], radius: 24, crop: [0, -139.97, 100, 240] },
-        { src: "assets/cash-qr/confirm.webp", box: [668, 40, 270, 587], radius: 40, crop: null },
+        { src: "assets/cash-qr/qr.webp", box: [32, 48, 270, 587], radius: 40, crop: null },
+        { src: "assets/cash-qr/atm-scan.webp", box: [332, 187, 306, 227], radius: 24, crop: [0, -139.97, 100, 240] },
+        { src: "assets/cash-qr/confirm.webp", box: [668, 48, 270, 587], radius: 40, crop: null },
       ],
     },
-    links: [
-      { label: "Смотреть кейс и прототип", href: "cash-qr/" },
-      { label: "Макеты в Figma", href: "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27" },
-    ],
-    summary: [
-      "QR на сумму → банкомат сканирует → подтверждение на телефоне",
-    ],
-    facts: [
-      { value: "7", text: "аналогов в ресёрче" },
-      { value: "25", text: "путей клиента" },
-      { value: "62", text: "крайних случая" },
-      { value: "50", text: "компонентов в Figma" },
-    ],
   },
   {
     id: "iontrack",
-    title: "Превратила **медицинскую технологию** в цифровой продукт",
+    size: "half",
+    title: "Приложение **для теста здоровья**",
+    text: "Стартап IonTrack, с нуля: от пробы слюны до отчёта и рациона",
     img: {
-      w: 970, h: 539, bg: null, radius: 0,
+      w: 970, h: 600, bg: "#233cd7",
+      alt: "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья",
       layers: [
-        { src: "assets/iontrack/main.webp", box: [0, -1, 691, 532], radius: 40, crop: [-0.3, -0.04, 150.09, 106.66] },
-        { src: "assets/iontrack/main.webp", box: [714, 7, 246, 524], radius: 34, crop: [-290.82, -5.53, 431.56, 110.93] },
-        { src: "assets/iontrack/phone.webp", box: [704, 0, 265.545, 540.862], radius: 0, crop: null },
+        { src: "assets/iontrack/main.webp", box: [0, 0, 970, 600], radius: 0, crop: [-13, 0, 113, 100] },
       ],
     },
-    summary: [
-      "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона",
-    ],
-    facts: [
-      { value: "4", unit: "млн ₽", text: "грант на научную разработку теста" },
-      { value: "Канада", text: "Институт YEDI одобрил бизнес-план выхода на рынок и дал письмо поддержки" },
-    ],
   },
   {
     id: "illustrations",
+    size: "strip",
     title: "Некоммерческие **иллюстрации**",
-    img: {
-      w: 970, h: 657, bg: null, radius: 0,
-      layers: [
-        { src: "assets/illustrations/p259.webp", box: [342.33, 0, 285.343, 329.826], radius: 32, crop: [-1.66, 0, 103.29, 118.77] },
-        { src: "assets/illustrations/p254.webp", box: [639.92, 0, 330.081, 330.081], radius: 32, crop: null },
-        { src: "assets/illustrations/p255.webp", box: [641, 342, 329, 307], radius: 32, crop: [0, 0, 100, 107.34] },
-        { src: "assets/illustrations/p256.webp", box: [343, 342, 286, 307], radius: 32, crop: [-5.43, -3.82, 115.99, 103.68] },
-        { src: "assets/illustrations/p257.webp", box: [0, 342, 331, 307], radius: 32, crop: [0, -2.15, 100.05, 107.87] },
-        { src: "assets/illustrations/p258.webp", box: [0, 0, 330.081, 330.081], radius: 32, crop: null },
-      ],
-    },
-    summary: [
-      "Помимо продуктового дизайна рисую иллюстрации и стикерпаки",
-      "Выпустила работы вместе с No Kids Stickers (NKS) — у бренда 400 000+ подписчиков",
-    ],
+    tiles: ["p258", "p259", "p254", "p257", "p256", "p255"].map((name) => `assets/illustrations/${name}.webp`),
   },
 ];
 
@@ -138,47 +94,26 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
-  "Спроектировала снятие наличных **без карты**": "Designed cash withdrawal **without a card**",
   "Смотреть кейс и прототип": "View the case and prototype",
   "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне": "Cash QR screens: a $1,000 QR in the app, the ATM asking to show it to the scanner, Face ID confirmation on the phone",
-  "QR на сумму → банкомат сканирует → подтверждение на телефоне": "A QR for the amount → the ATM scans it → the owner confirms on the phone",
-  "Тестовое задание, 2 рабочих дня вместе с ИИ-агентами": "A test task, 2 working days with AI agents",
-  "аналогов в ресёрче": "products reviewed",
-  "путей клиента": "customer paths",
-  "крайних случая": "corner cases",
-  "компонентов в Figma": "components in Figma",
-  "Макеты в Figma": "Mockups in Figma",
-  "Открыть живое демо": "Open the live demo (in Russian)",
-  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий": "VoC dashboard: channel and segment scores against targets, key takeaway, weekly trend and event calendar",
-  "Актуальная версия дашборда. Данные на картинке и в демо синтетические": "Current version of the dashboard. The data in the image and the demo is synthetic",
-  "Довела его от макета до рабочего приложения в паре с ИИ-агентами": "Took it from mockup to a working app, pairing with AI agents",
   "Читать кейс": "Read the case study",
-  "Итоги 2026: от интервью до релиза": "2026 results: from interviews to release (in Russian)",
-  "Журнал проекта": "Project journal (in Russian)",
-  "нед": "wks",
-  "день": "day",
-  "от реальных данных до релиза": "from real data to release",
-  "вместо недели ожидания ответа о VOC": "instead of a week's wait for a VOC answer",
-  "автотестов на каждое слияние": "automated tests on every merge",
-  "продактов в исследовании, плюс 5 интервью": "product managers in the research, plus 5 interviews",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
-  [bio.text]: "I own problems end to end: find them in the data, align the business on a solution and ship it with AI agents",
-  "Сократила путь от обратной связи **до продуктового решения**": "Shortened the path from feedback **to product decisions**",
-  "Спроектировала VoC-дашборд для продуктовых команд и C-level: обратная связь клиентов, продуктовые и UX-метрики в одном окне вместо 8+ разрозненных отчётов": "Designed a VoC dashboard for product teams and C-level: customer feedback, product and UX metrics in one view instead of 8+ scattered reports",
-  "Превратила **медицинскую технологию** в цифровой продукт": "Turned **medical technology** into a digital product",
-  "Спроектировала с нуля мобильное приложение для стартапа с запатентованным тестом здоровья: от пробы слюны до отчёта и рациона": "Designed a mobile app from scratch for a startup with a patented health test, from the saliva sample to the report and diet plan",
-  "млн ₽": "M ₽",
-  "грант на научную разработку теста": "research grant to develop the test",
-  "Канада": "Canada",
-  "Институт YEDI одобрил бизнес-план выхода на рынок и дал письмо поддержки": "YEDI approved the market-entry plan and issued a letter of support",
   "Некоммерческие **иллюстрации**": "Non-commercial **illustrations**",
-  "Помимо продуктового дизайна рисую иллюстрации и стикерпаки": "Alongside product design, I draw illustrations and sticker packs",
-  "Выпустила работы вместе с No Kids Stickers (NKS) — у бренда 400 000+ подписчиков": "Released work with No Kids Stickers (NKS), a brand with 400,000+ followers",
+  [bio.text]: "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I take products from interviews to release",
+  "Дашборд клиентского опыта **для Альфа-Банка**": "Customer experience dashboard **for Alfa-Bank**",
+  "Ответ за день вместо недели, 8+ отчётов в одном окне": "Answers in a day instead of a week, 8+ reports in one view",
+  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
+  "Данные на картинке синтетические": "The data in the image is synthetic",
+  "Снятие наличных **по QR**": "Cash withdrawal **by QR**",
+  "Тестовое задание за 2 рабочих дня, есть живой прототип": "A test task done in 2 working days, with a live prototype",
+  "Приложение **для теста здоровья**": "An app **for a health test**",
+  "Стартап IonTrack, с нуля: от пробы слюны до отчёта и рациона": "IonTrack startup, from scratch: from the saliva sample to the report and diet plan",
+  "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья": "IonTrack screens: saliva sample, diet plan and health report",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
