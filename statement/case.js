@@ -34,7 +34,7 @@ const T = {
       ]],
       ["Отправка и поиск готовой", "Раньше вместо выписки появлялось сообщение, что она формируется, и её снова искали", [
         ["send", "Отправка", [["Что уйдёт", "Файлы, счёт и период видны до отправки"], ["Куда", "Адрес бухгалтера подставляется одним нажатием"]]],
-        ["ready", "Снова экран счёта", [["Готовая", "Ждёт там, откуда клиент начал, и открывается одним нажатием"]]],
+        ["ready", "Снова главная", [["Готовая", "Ждёт там, откуда клиент начал, и открывается одним нажатием"]]],
       ]],
     ],
     edge: ["Когда всё идёт ", "не по плану"],
@@ -107,7 +107,7 @@ const T = {
       ]],
       ["Sending it and finding it later", "Instead of the statement there used to be a message that it was being prepared, and people went looking for it again", [
         ["send", "Sending", [["What goes out", "You see the files, account and period before sending"], ["Where to", "One tap fills in the accountant’s address"]]],
-        ["ready", "Back on the account screen", [["Ready", "Waits where the customer started and opens in one tap"]]],
+        ["ready", "Back on the home screen", [["Ready", "Waits where the customer started and opens in one tap"]]],
       ]],
     ],
     edge: ["When things don’t ", "go to plan"],

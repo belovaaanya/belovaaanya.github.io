@@ -34,7 +34,7 @@ const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
-  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", add: "M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6", plus: "M12 5v14M5 12h14",
+  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", add: "M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7", save: "M12 4v11M7 11l5 5 5-5M5 20h14", offline: "M3 3l18 18M8.5 15.5a5 5 0 017 0M5 12a10 10 0 014-2.4M19 12a10 10 0 00-5-2.7M12 19h.01", clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
 };
@@ -246,7 +246,7 @@ function say(text, act, label) {
 let islandShows = "", islandTimer;
 function showIsland() {
   const isMaking = s.docs.some((d) => d.state === "pending");
-  const next = s.isSaving ? "saving" : islandShows === "saving" && s.done === "file" ? "saved" : islandShows === "making" && !isMaking ? "made" : isMaking ? "making" : ["saved", "made"].includes(islandShows) ? islandShows : "";
+  const next = s.isSaving ? "saving" : islandShows === "saving" && s.screen === "done" ? "saved" : islandShows === "making" && !isMaking ? "made" : isMaking ? "making" : ["saved", "made"].includes(islandShows) ? islandShows : "";
   if (next === islandShows) return;
   islandShows = next;
   clearTimeout(islandTimer);
@@ -326,12 +326,12 @@ const ACTIONS = {
   resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), screen: "setup", isFromDraft: true }); },
   soon: () => say(t.soon),
   new: () => { if (toast.querySelector("[data-act=resume]")) hideToast(); set({ ...SETTINGS, preset: "month", screen: "setup", isFromDraft: false }); },
-  archive: () => set({ screen: "archive" }),
+  archive: () => set({ screen: "archive", archiveBack: s.screen === "done" ? "home" : "setup" }),
   kind: (d) => set({ kind: d.v }),
   fees: () => set({ fees: !s.fees }),
   back: () => {
     if (s.screen === "setup" && s.offline && !(s.unsent && isDefault())) s.unsent = settingsOf(s);
-    set({ screen: s.screen === "archive" ? "setup" : s.screen === "preview" ? s.prev : "home" });
+    set({ screen: s.screen === "archive" ? s.archiveBack : s.screen === "preview" ? s.prev : "home" });
     waitForNetwork();
   },
   home: () => set({ screen: "home", done: null }),
