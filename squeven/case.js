@@ -14,7 +14,7 @@ const T = {
     role: "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж",
     open: "Открыть squeven.app", note: "Это новый вид экранов, в самом приложении его пока нет. Имена и суммы вымышленные",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
-    demo: [["Группа", "Сразу видно, сколько тебе должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Переводы", "Хватит трёх, чтобы всё закрыть"], ["Готово", "Долг Кати закрыт"]],
+    demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Переводы", "Хватит трёх, чтобы всё закрыть"], ["Готово", "Долг Кати закрыт"]],
     brief: [
       ["Проблема", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"],
       ["Решение", "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет"],
@@ -24,12 +24,12 @@ const T = {
     partLeads: ["Сравнение, правило расчёта и выбор стиля", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
-        ["group", "Группа", "Экран группы «Грузия 2027», тебе должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
+        ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
       ] },
       { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что категория сама помнит, кто скидывается", shots: [
         ["categories", "Категории", "Группа «Шашлыки», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
-        ["add-part", "Расход на троих", "Вино за 45 €, скидываются Аня, ты и Борис, по 15 €", ["Категория уже выбрана и подставила своих людей", "Сразу видно, сколько выйдет на каждого. Дима и Катя не пьют, поэтому их имена приглушены"]],
+        ["add-part", "Расход на троих", "Вино за 45 €, скидываются Аня, я и Борис, по 15 €", ["Категория уже выбрана и подставила своих людей", "Сразу видно, сколько выйдет на каждого. Дима и Катя не пьют, поэтому их имена приглушены"]],
       ] },
       { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
         ["pair-offer", "Предложение", "Аня предлагает считать пару вместе, кнопки «Согласиться» и «Отказаться»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки рядом и одного размера"]],
@@ -76,7 +76,7 @@ const T = {
     role: "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in",
     open: "Open squeven.app", note: "This is a new look, not in the app itself yet. Screens are in Russian, names and amounts are made up",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
-    demo: [["Group", "You see what you are owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfers", "Three are enough to clear it all"], ["Done", "Katya’s debt is cleared"]],
+    demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfers", "Three are enough to clear it all"], ["Done", "Katya’s debt is cleared"]],
     brief: [
       ["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"],
       ["Solution", "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this"],
@@ -86,12 +86,12 @@ const T = {
     partLeads: ["A comparison, a rule for the maths and a choice of style", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
-        ["group", "Group", "The “Georgia 2027” group screen, you are owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
+        ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
         ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
       ] },
       { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is a category that remembers who chips in", shots: [
         ["categories", "Categories", "The “Barbecue” group, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
-        ["add-part", "An expense for three", "Wine for €45, shared by Anya, you and Boris, €15 each", ["The category is already chosen and has filled in its people", "You see each person’s part right away. Dima and Katya don’t drink, so their names are dimmed"]],
+        ["add-part", "An expense for three", "Wine for €45, shared by Anya, me and Boris, €15 each", ["The category is already chosen and has filled in its people", "You see each person’s part right away. Dima and Katya don’t drink, so their names are dimmed"]],
       ] },
       { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
         ["pair-offer", "Suggestion", "Anya suggests counting the couple as one, with Agree and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit together and are the same size"]],
