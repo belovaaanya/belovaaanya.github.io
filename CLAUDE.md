@@ -35,7 +35,7 @@ to touch to change content.** `main.js` renders everything from `bio` and
 `cases[]`. Each case is a group with its heading above its tiles, wide gaps keep the cases apart. The fields are described at the top of
 `data.js`: `tint` is the case colour, `href` opens the case from every tile (its «Смотреть кейс» label follows the pointer, touch
 screens get a link under the heading), `media[]` holds the pictures (`as` picks the frame: window, card, screen, phone, part, cover, art).
-Keep a case to three tiles: one large screen, one component, one number; the rest belongs on the case page. No pale or white tiles, they
+Keep a case to three or four tiles on an uneven grid: one large screen, one or two components, one number; the rest belongs on the case page. No pale or white tiles, they
 glare on the dark page: `tinted` gives one tile a deep tone of the case colour, `soft` dims a screenshot of a light interface.
 Never put the same number on two tiles. Components are drawn in `js/parts.js`, sized in `cqw` so they scale with the tile.
 Drawings are the last group. The `bio` object (`role` is an array,
@@ -97,7 +97,7 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Tile grid.** Each `.group` has its own `.tiles` grid, 4 columns on desktop and 2 on a phone; `size` sets the columns and the height.
+**Tile grid.** Each `.group` has its own `.tiles` grid, 4 columns on desktop and 2 on a phone; `size` sets the columns and the height. `stack` halves the column beside a `screen`, `top` and `rest` share the column beside a `wide`.
 Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`. `assets/alfa/dashboard.webp` and
 `dashboard-light.webp` (`reason.webp` is a crop of the first) are the same screen of the public synthetic demo (repo `voc-dashboard-releases`, commit `89df7b1`,
 week 17–23.05.26, chart by weeks for May, 1440×1170 at 1.5x): reshoot both together.

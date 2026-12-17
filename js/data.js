@@ -4,13 +4,14 @@
 //  cases[] — the home page under the bio, one group per case: { id, title, text?, note?, href?, tint, tiles[] }.
 //    The heading stands above its tiles, groups are separated by a wide gap. href opens the case from every
 //    tile of the group, tint is its colour. Tiles stand on a grid of 4 columns on desktop and 2 on a phone:
-//    size:    "hero" (full row) | "screen" (2 columns) | "half" (2 columns, 1 on a phone) | "one" | "art".
-//             A case is one "screen" and two "one", or a "hero" and two "half".
+//    size:    "hero" (full row) | "screen", "half" (2 columns) | "one" | "stack" (half the height of "one") |
+//             "wide" (3 columns) with "top" and "rest" beside it | "art".
+//             A case is uneven: "hero", "half", "one", "one"; "screen", "one", two "stack"; or "wide", "top", "rest".
 //    tinted:  true gives the tile a deep tone of the case colour, one per case. No pale or white tiles.
 //    soft:    true dims a picture of a light interface, so it does not glare on the dark page.
 //    title, text, number are optional.
 //    media[]: { as, src?, light?, part?, focus?, alt };
-//             as: "window" | "card" | "screen" | "phone" | "part" | "cover" | "art",
+//             as: "window" | "card" | "screen" | "phone" | "island" | "part" | "cover" | "art",
 //             light = the picture for the light theme, focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //
@@ -41,7 +42,8 @@ export const cases = [
     tiles: [
       { id: "voc-main", size: "hero", media: [{ as: "window", src: "assets/alfa/dashboard.webp", light: "assets/alfa/dashboard-light.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }] },
       { id: "voc-reports", size: "half", number: "8+ → 1", text: "отчёты собраны в одном окне" },
-      { id: "voc-reason", size: "half", tinted: true, title: "Причина видна сразу", media: [{ as: "card", src: "assets/alfa/reason.webp", alt: "Карточка «Главный вывод» называет причину снижения" }] },
+      { id: "voc-reason", size: "one", tinted: true, title: "Причина видна сразу", media: [{ as: "card", src: "assets/alfa/reason.webp", alt: "Карточка «Главный вывод» называет причину снижения" }] },
+      { id: "voc-state", size: "one", title: "Просадка подсвечена", media: [{ as: "card", src: "assets/alfa/below-plan.webp", alt: "Карточка метрики ниже плана, оценка упала на 0,04" }] },
     ],
   },
   {
@@ -49,7 +51,9 @@ export const cases = [
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     tiles: [
-      { id: "desktop-progress", size: "hero", soft: true, title: "In progress", media: [{ as: "window", src: "assets/desktop/in-progress.webp", alt: "Размытый макет главной страницы, работа ещё идёт" }] },
+      { id: "desktop-page", size: "wide", soft: true, media: [{ as: "window", src: "assets/desktop/in-progress.webp", alt: "Размытый макет главной страницы, работа ещё идёт" }] },
+      { id: "desktop-progress", size: "top", text: "In progress" },
+      { id: "desktop-ring", size: "rest", tinted: true, soft: true, media: [{ as: "card", src: "assets/desktop/ring.webp", alt: "Размытый фрагмент, кольцо прогресса" }] },
     ],
   },
   {
@@ -59,7 +63,8 @@ export const cases = [
     tiles: [
       { id: "qr-phone", size: "screen", media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }] },
       { id: "qr-atm", size: "one", tinted: true, title: "Экран банкомата", media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }] },
-      { id: "qr-paths", size: "one", number: "25", text: "путей клиента можно прокликать в прототипе" },
+      { id: "qr-island", size: "stack", title: "Срок виден вне приложения", media: [{ as: "island", src: "assets/cash-qr/island-card.webp", alt: "Dynamic Island: QR на $1,000, осталось 22:51" }] },
+      { id: "qr-paths", size: "stack", number: "25", text: "путей клиента можно прокликать в прототипе" },
     ],
   },
   {
@@ -69,8 +74,8 @@ export const cases = [
       { id: "stickers", size: "art", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
       { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
       { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
-      { id: "followers", size: "art", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
+      { id: "followers", size: "art", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
       { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
       { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },
@@ -86,6 +91,11 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Просадка подсвечена": "A drop lights up",
+  "Карточка метрики ниже плана, оценка упала на 0,04": "Metric card below plan, the score fell by 0.04",
+  "Размытый фрагмент, кольцо прогресса": "Blurred fragment, a progress ring",
+  "Срок виден вне приложения": "Time left shows outside the app",
+  "Dynamic Island: QR на $1,000, осталось 22:51": "Dynamic Island: a $1,000 QR, 22:51 left",
   "Редизайн главной страницы": "Home page redesign",
   "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
   "Размытый макет главной страницы, работа ещё идёт": "Blurred mockup of the home page, work in progress",
