@@ -27,7 +27,17 @@ const T = {
     ],
     even: ["Стикер ", "появляется по делу"], evenLead: "Суммы, поля и клавиатура всегда стоят ровно. Наклейка «ровно!» отмечает закрытый долг, и этот момент легко заметить",
     evenShots: [["even-group", 344, "Все в группе рассчитались", "Плитка «ДР Бориса» со стикером «ровно!»"], ["even-transfer", 272, "Перевод закрыл долг", "Сумма перевода 163,50 € со стикером «ровно!»"]],
-    looks: ["Один экран, ", "десять раундов"], looksLead: "Экран поездки примеряли в разных стилях на одних и тех же данных, чтобы варианты было легко сравнить. В финал вошла сетка плиток, а от наклеек остался один стикер",
+    notes: ["Что узнали", "Что это изменило"],
+    market: ["Семь сервисов ", "и одна пустая колонка"], marketLead: "Сравнение приложений для общих трат по открытым обзорам и страницам магазинов, декабрь 2026",
+    marketCols: ["Сервис", "Без лимита расходов", "Главная валюта группы", "Пара как один участник"],
+    marks: { y: "да", n: "нет", p: "частично или не проверено" },
+    marketNotes: ["Пару одним участником не считает ни один из семи. Бесплатно, без лимита и с главной валютой группы уже умеют многие", "Общий бюджет пары стал главной идеей продукта. Остальное приняли за обязательный минимум"],
+    split: ["Один ужин, ", "два способа посчитать"], splitLead: "Схема расчёта. Аня заплатила 90 € за троих, за себя, Ваню и Бориса",
+    splitCases: [["Каждый сам за себя", [["Ваня", "Аня", "30 €"], ["Борис", "Аня", "30 €"]], "Ваня должен Ане, хотя деньги у них общие"], ["Аня и Ваня вместе", [["Борис", "Аня и Ваня", "30 €"]], "Внутри пары долга нет, остался один перевод"]],
+    splitLabels: ["Как рассуждали", "Что решили"],
+    splitNotes: ["Если в каждом расходе спрашивать, делить на людей или на пары, запись станет медленнее и появятся ошибки", "Расход всегда делится по людям. Пара влияет только на итоговый расчёт"],
+    looks: ["Один экран, ", "десять раундов"], looksLead: "Экран поездки примеряли в разных стилях на одних и тех же данных, чтобы варианты было легко сравнить",
+    looksNotes: ["Наклейки оживляют экран, но мешают там, где вводят сумму", "В финал вошла ровная сетка плиток, а стикер остался только для закрытого долга"],
     lookList: [["quiet", "Тишина"], ["wallet", "Кошелёк"], ["paper", "Газета"], ["night", "Ночь"], ["jelly", "Желе"], ["stickers", "Стикеры"], ["bento", "Плитки"], ["final", "Финал"]],
     lookAlt: "Экран поездки, вариант",
   },
@@ -51,15 +61,32 @@ const T = {
     ],
     even: ["The sticker ", "has a reason to appear"], evenLead: "Amounts, fields and the keypad always stay straight. The “even!” sticker marks a cleared debt, so the moment is easy to notice",
     evenShots: [["even-group", 344, "Everyone in the group is settled", "The “Boris’s birthday” tile with an “even!” sticker"], ["even-transfer", 272, "The transfer cleared the debt", "A €163.50 transfer with an “even!” sticker"]],
-    looks: ["One screen, ", "ten rounds"], looksLead: "The trip screen was tried in different styles with the same data, which made the options easy to compare. The tile grid made the final version, and one sticker stayed from the sticker look",
+    notes: ["What we learned", "What it changed"],
+    market: ["Seven services ", "and one empty column"], marketLead: "A comparison of expense-splitting apps, based on public reviews and store pages, December 2026",
+    marketCols: ["Service", "No cap on expenses", "Main group currency", "Couple as one member"],
+    marks: { y: "yes", n: "no", p: "partly or not verified" },
+    marketNotes: ["None of the seven counts a couple as one member. Free use without a cap and a main group currency are already common", "The couple’s shared budget became the main idea of the product. The rest was taken as the required minimum"],
+    split: ["One dinner, ", "two ways to count it"], splitLead: "How the maths works. Anya paid €90 for three people, herself, Vanya and Boris",
+    splitCases: [["Everyone for themselves", [["Vanya", "Anya", "€30"], ["Boris", "Anya", "€30"]], "Vanya owes Anya, although they share their money"], ["Anya and Vanya together", [["Boris", "Anya and Vanya", "€30"]], "No debt inside the couple, one transfer left"]],
+    splitLabels: ["The reasoning", "The decision"],
+    splitNotes: ["Asking on every expense whether to split by person or by couple would slow entry down and cause mistakes", "An expense is always split by person. The couple only affects the final settlement"],
+    looks: ["One screen, ", "ten rounds"], looksLead: "The trip screen was tried in different styles with the same data, which made the options easy to compare",
+    looksNotes: ["Stickers bring the screen to life but get in the way where you type an amount", "The straight tile grid made the final version, and the sticker stayed only for a cleared debt"],
     lookList: [["quiet", "Quiet"], ["wallet", "Wallet"], ["paper", "Newspaper"], ["night", "Night"], ["jelly", "Jelly"], ["stickers", "Stickers"], ["bento", "Tiles"], ["final", "Final"]],
     lookAlt: "Trip screen, option",
   },
 };
+// Columns follow marketCols: y = yes, n = no, p = partly or not verified
+const MARKET = [["Splitwise", "npn"], ["Tricount", "yyn"], ["Settle Up", "yyn"], ["Splid", "yyn"], ["Splitser", "ypn"], ["Spliit", "yyn"], ["Revolut", "ypn"], ["Squeven", "yyy"]];
+const SIGN = { y: "✓", n: "✕", p: "≈" };
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2><p class="case__summary">${nbsp(lead)}</p>`;
 const rv = (i) => `reveal" style="--i:${i}`;
 const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
 const caption = (name, text) => `<figcaption><b>${name}</b>${text ? `<span>${nbsp(text)}</span>` : ""}</figcaption>`;
+
+const notes = (labels, texts) => `<dl class="sq-notes">${labels.map((label, i) => `<div><dt>${label}</dt><dd>${nbsp(texts[i])}</dd></div>`).join("")}</dl>`;
+const market = (t) => `<table class="sq-market ${rv(0)}"><thead><tr>${t.marketCols.map((c) => `<th scope="col">${nbsp(c)}</th>`).join("")}</tr></thead><tbody>${MARKET.map(([name, marks]) => `<tr${name === "Squeven" ? ' class="is-ours"' : ""}><th scope="row">${name}</th>${[...marks].map((m) => `<td class="is-${m}"><span role="img" aria-label="${t.marks[m]}">${SIGN[m]}</span></td>`).join("")}</tr>`).join("")}</tbody></table><p class="sq-legend">≈ ${t.marks.p}</p>`;
+const split = (t) => `<div class="sq-split">${t.splitCases.map(([title, debts, result], i) => `<div class="sq-case ${rv(i)}"><h3>${title}</h3><ul>${debts.map(([from, to, sum]) => `<li><span>${from} → ${to}</span><b>${sum}</b></li>`).join("")}</ul><p>${nbsp(result)}</p></div>`).join("")}</div>`;
 
 // The page in one language, as inert markup: images load only once it is on the page.
 function build(lang) {
@@ -81,8 +108,10 @@ function build(lang) {
     <div class="sq-crops">${t.pairSteps.map(([name, h, title, text, alt], i) => `<figure class="shot ${rv(i)}"><span class="sq-crop">${img(name, 716, h, alt)}</span>${caption(title, text)}</figure>`).join("")}</div></section>
   <section class="block case">${head(t.even, t.evenLead)}
     <div class="sq-crops sq-crops--two">${t.evenShots.map(([name, h, title, alt], i) => `<figure class="shot ${rv(i)}"><span class="sq-crop">${img(name, 764, h, alt)}</span>${caption(title)}</figure>`).join("")}</div></section>
+  <section class="block case">${head(t.market, t.marketLead)}${market(t)}${notes(t.notes, t.marketNotes)}</section>
+  <section class="block case">${head(t.split, t.splitLead)}${split(t)}${notes(t.splitLabels, t.splitNotes)}</section>
   <section class="block case">${head(t.looks, t.looksLead)}
-    <div class="sq-looks" tabindex="0" role="group" aria-label="${t.looks.join("")}">${t.lookList.map(([name, title], i) => `<figure class="shot ${rv(i % 4)}"><span class="sq-screen${name === "final" ? " is-final" : ""}">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</span>${caption(title)}</figure>`).join("")}</div></section>
+    <div class="sq-looks" tabindex="0" role="group" aria-label="${t.looks.join("")}">${t.lookList.map(([name, title], i) => `<figure class="shot ${rv(i % 4)}"><span class="sq-screen${name === "final" ? " is-final" : ""}">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</span>${caption(title)}</figure>`).join("")}</div>${notes(t.notes, t.looksNotes)}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
