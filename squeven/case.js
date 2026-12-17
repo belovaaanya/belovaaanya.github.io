@@ -21,7 +21,7 @@ const T = {
       ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"],
     ],
     parts: [["Как пришли ", "к решению"], ["Сценарий ", "по шагам"], ["Когда всё идёт ", "не по плану"]],
-    partLeads: ["Сравнение, правило расчёта и выбор стиля", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
+    partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
         ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
@@ -56,7 +56,6 @@ const T = {
       ] },
     ],
     end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат, в котором пара с общим бюджетом рассчитывается как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс"]],
-    lookMarks: { new: "Выбрали сейчас", final: "Выбрали сначала" },
     notes: ["Что узнали", "Что это изменило"],
     market: ["Семь сервисов ", "и одна пустая колонка"], marketLead: "Сравнение приложений для общих трат по открытым обзорам и страницам магазинов, декабрь 2026",
     marketCols: ["Сервис", "Без лимита расходов", "Главная валюта группы", "Пара как один участник"],
@@ -70,10 +69,6 @@ const T = {
     picnicNotes: ["Аня и Дима это два человека, поэтому доля у каждого своя. Аня пьёт вино, Дима нет, и за алкоголь платит только она", "Бюджет у них общий, поэтому неважно, кто из двоих платил. Сложили обе оплаты и обе доли, получилась одна сумма"],
     picnicCols: ["Кто", "Еда", "Машина", "Алкоголь", "Доля"], picnicTotal: "Всего", people: ["Аня", "Дима", "Лена", "Борис", "Катя"], skip: "не скидывается",
     picnicCases: [["Кто сколько заплатил", [["Аня за еду", "100 €"], ["Дима за машину", "60 €"], ["Лена за алкоголь", "45 €"]], "Аня и Дима вместе заплатили 160 €, а их доли 50 и 35 €. Вернуть им нужно 75 €"], ["Кто кому переводит", [["Борис → Аня и Дима", "35 €"], ["Катя → Аня и Дима", "35 €"], ["Лена → Аня и Дима", "5 €"]], "Лена отдаёт только 5 €, ведь за алкоголь она уже заплатила"]],
-    looks: ["Один экран, ", "много попыток"], looksLead: "Экран поездки примеряли в разных стилях на одних и тех же данных, чтобы варианты было легко сравнить",
-    looksNotes: ["Наклейки оживляют экран, но мешают там, где вводят сумму", "Сначала выбрали ровную сетку плиток. Потом я оставила на экране меньше блоков и добавила воздуха, так получился новый вид"],
-    lookList: [["new", "Новый вид"], ["final", "Сетка плиток"], ["quiet", "Тишина"], ["wallet", "Кошелёк"], ["paper", "Газета"], ["night", "Ночь"], ["jelly", "Желе"], ["stickers", "Стикеры"], ["bento", "Плитки"]],
-    lookAlt: "Экран поездки, вариант",
   },
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
@@ -88,7 +83,7 @@ const T = {
       ["Result", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"],
     ],
     parts: [["How we got ", "to the solution"], ["The flow ", "step by step"], ["When things ", "go wrong"]],
-    partLeads: ["A comparison, a rule for the maths and a choice of style", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
+    partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
         ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
@@ -123,7 +118,6 @@ const T = {
       ] },
     ],
     end: ["Where it ", "landed"], endNotes: [["Done", "An app for shared expenses where a couple with a shared budget settles up as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance"]],
-    lookMarks: { new: "Our choice now", final: "Our first choice" },
     notes: ["What we learned", "What it changed"],
     market: ["Seven services ", "and one empty column"], marketLead: "A comparison of expense-splitting apps, based on public reviews and store pages, December 2026",
     marketCols: ["Service", "No cap on expenses", "Main group currency", "Couple as one member"],
@@ -137,10 +131,6 @@ const T = {
     picnicNotes: ["Anya and Dima are two people, so each has their own part. Anya drinks wine and Dima doesn’t, so only she pays for alcohol", "Their budget is shared, so it doesn’t matter which of them paid. Both payments and both parts add up to one sum"],
     picnicCols: ["Who", "Food", "Car", "Alcohol", "Part"], picnicTotal: "Total", people: ["Anya", "Dima", "Lena", "Boris", "Katya"], skip: "not chipping in",
     picnicCases: [["Who paid what", [["Anya for food", "€100"], ["Dima for the car", "€60"], ["Lena for alcohol", "€45"]], "Anya and Dima paid €160 together, and their parts are €50 and €35. They get €75 back"], ["Who sends to whom", [["Boris → Anya and Dima", "€35"], ["Katya → Anya and Dima", "€35"], ["Lena → Anya and Dima", "€5"]], "Lena sends only €5, because she has already paid for the alcohol"]],
-    looks: ["One screen, ", "many attempts"], looksLead: "The trip screen was tried in different styles with the same data, which made the options easy to compare",
-    looksNotes: ["Stickers bring the screen to life but get in the way where you type an amount", "We first chose a straight tile grid. Then I kept fewer blocks on the screen and added space, and that became the new look"],
-    lookList: [["new", "New look"], ["final", "Tile grid"], ["quiet", "Quiet"], ["wallet", "Wallet"], ["paper", "Newspaper"], ["night", "Night"], ["jelly", "Jelly"], ["stickers", "Stickers"], ["bento", "Tiles"]],
-    lookAlt: "Trip screen, option",
   },
 };
 // Columns follow marketCols: y = yes, n = no, p = partly or not verified
@@ -153,7 +143,6 @@ const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${
 const at = ([x, y]) => `left:${x}%;top:${y}%`;
 const screen = (name, alt, eager) => img(name, ...SIZE, alt, eager);
 const figure = (title, label, inside) => `<figure class="shot shot--phone"><figcaption>${label ? `<span>${label}</span>` : ""}<b>${nbsp(title)}</b></figcaption>${inside}</figure>`;
-const row = (label, inside) => `<div class="scroll-x" tabindex="0" role="group" aria-label="${label}"><div class="shots">${inside}</div></div>`;
 
 const portion = ({ title, lead, shots }) => {
   let n = 0;
@@ -175,7 +164,6 @@ const picnic = (t, money) => {
   const line = (name, parts, cls = "") => `<tr${cls}><th scope="row">${name}</th>${parts.map((n) => `<td>${n ? money(n) : `<span role="img" aria-label="${t.skip}">—</span>`}</td>`).join("")}<td><b>${money(sum(parts))}</b></td></tr>`;
   return `<table class="sq-market sq-picnic"><thead><tr>${t.picnicCols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${PICNIC.map((parts, i) => line(t.people[i], parts)).join("")}${line(t.picnicTotal, PICNIC[0].map((_, c) => sum(PICNIC.map((p) => p[c]))), ' class="is-ours"')}</tbody></table>${split(t.picnicCases)}`;
 };
-const looks = (t) => row(t.looks.join(""), t.lookList.map(([name, title]) => figure(title, t.lookMarks[name] || "&nbsp;", `<div class="phone">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</div>`)).join(""));
 
 const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria-label="${t.demoLabel}">
       <div class="phone">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div>
@@ -198,7 +186,7 @@ function build(lang) {
   </header>
   <section class="brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}<p class="sq-role">${nbsp(t.role)}</p></section>
   <section class="case">${head(t.parts[0], t.partLeads[0])}
-    ${artifact(t.market, t.marketLead, t.notes, t.marketNotes, market(t))}${artifact(t.split, t.splitLead, t.splitLabels, t.splitNotes, split(t.splitCases))}${artifact(t.picnic, t.picnicLead, t.splitLabels, t.picnicNotes, picnic(t, (n) => (lang === "en" ? `€${n}` : `${n} €`)))}${artifact(t.looks, t.looksLead, t.notes, t.looksNotes, looks(t))}</section>
+    ${artifact(t.market, t.marketLead, t.notes, t.marketNotes, market(t))}${artifact(t.split, t.splitLead, t.splitLabels, t.splitNotes, split(t.splitCases))}${artifact(t.picnic, t.picnicLead, t.splitLabels, t.picnicNotes, picnic(t, (n) => (lang === "en" ? `€${n}` : `${n} €`)))}</section>
   <section class="case">${head(t.parts[1], t.partLeads[1])}${t.scenes.map(portion).join("")}</section>
   <section class="case">${head(t.parts[2], t.partLeads[2])}${t.edges.map(portion).join("")}</section>
   <section class="case">${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
