@@ -7,7 +7,8 @@
 //    size:    "hero" (full row) | "screen", "half" (2 columns) | "one" | "stack" (half the height of "one") |
 //             "wide" (3 columns) with "top" and "rest" beside it | "art".
 //             A case is uneven: "hero", "half", "one", "one"; "screen", "one", two "stack"; or "wide", "top", "rest".
-//    tinted:  true gives the tile a deep tone of the case colour, one per case. No pale or white tiles.
+//    tinted:  true gives the tile a deep tone of the case colour, one per case.
+//    fill:    a bright background for a tile with a light interface, the text on it is dark; ink: "light" makes it white.
 //    soft:    true dims a picture of a light interface, so it does not glare on the dark page.
 //    title, text, number are optional.
 //    media[]: { as, src?, light?, part?, focus?, alt };
@@ -51,9 +52,9 @@ export const cases = [
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     tiles: [
-      { id: "desktop-page", size: "wide", soft: true, media: [{ as: "window", src: "assets/desktop/main-page.webp", alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
-      { id: "desktop-progress", size: "top", text: "In progress" },
-      { id: "desktop-tasks", size: "rest", tinted: true, soft: true, media: [{ as: "card", src: "assets/desktop/tasks.webp", alt: "Блок «Дела в работе» со счётчиками и одной рекомендацией" }] },
+      { id: "desktop-page", size: "wide", fill: "#c9bcff", media: [{ as: "window", src: "assets/desktop/main-page.webp", alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
+      { id: "desktop-progress", size: "top", fill: "#d7f75b", text: "In progress" },
+      { id: "desktop-tasks", size: "rest", fill: "#b3a1ff", media: [{ as: "card", src: "assets/desktop/tasks.webp", alt: "Блок «Дела в работе» со счётчиками и одной рекомендацией" }] },
     ],
   },
   {
@@ -61,10 +62,10 @@ export const cases = [
     title: "Экспорт выписки",
     text: "Короткий путь от счёта до готового файла",
     tiles: [
-      { id: "statement-formats", size: "stack", soft: true, title: "Несколько форматов сразу", media: [{ as: "card", src: "assets/statement/formats-ru.webp", alt: "Выбор формата, отмечены PDF и 1С" }] },
-      { id: "statement-banks", size: "stack", number: "4", text: "банка, чьи сценарии я сравнила" },
-      { id: "statement-ready", size: "one", tinted: true, soft: true, title: "Готовые выписки рядом", media: [{ as: "screen", src: "assets/statement/hub-ru.webp", alt: "Готовые выписки стоят над формой новой" }] },
-      { id: "statement-phone", size: "screen", soft: true, media: [{ as: "phone", src: "assets/statement/preview-ru.webp", alt: "Предпросмотр выписки перед сохранением и отправкой" }] },
+      { id: "statement-formats", size: "stack", fill: "#d9f2e3", title: "Несколько форматов сразу", media: [{ as: "card", src: "assets/statement/formats-ru.webp", alt: "Выбор формата, отмечены PDF и 1С" }] },
+      { id: "statement-banks", size: "stack", fill: "#8fe3b4", number: "4", text: "банка, чьи сценарии я сравнила" },
+      { id: "statement-ready", size: "one", fill: "#4fc98a", title: "Готовые выписки рядом", media: [{ as: "screen", src: "assets/statement/hub-ru.webp", alt: "Готовые выписки стоят над формой новой" }] },
+      { id: "statement-phone", size: "screen", fill: "#b4ebcb", media: [{ as: "phone", src: "assets/statement/preview-ru.webp", alt: "Предпросмотр выписки перед сохранением и отправкой" }] },
     ],
   },
   {
@@ -83,21 +84,21 @@ export const cases = [
     title: "Squeven, приложение для общих трат",
     text: "Делит траты в поездке и считает пару одним участником",
     tiles: [
-      { id: "squeven-categories", size: "one", tinted: true, soft: true, title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
-      { id: "squeven-phone", size: "screen", soft: true, media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
-      { id: "squeven-pair", size: "stack", soft: true, title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
-      { id: "squeven-research", size: "stack", number: "7", text: "похожих сервисов мы сравнили" },
+      { id: "squeven-categories", size: "one", fill: "#c9bcff", title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
+      { id: "squeven-phone", size: "screen", fill: "#d7f75b", media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
+      { id: "squeven-pair", size: "stack", fill: "#c9bcff", title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
+      { id: "squeven-research", size: "stack", fill: "#eef0e6", number: "7", text: "похожих сервисов мы сравнили" },
     ],
   },
   {
     id: "drawings", tint: "#b04fd0",
     title: "Иллюстрации",
     tiles: [
-      { id: "stickers", size: "art", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { id: "stickers", size: "art", fill: "#2b14ff", ink: "light", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
       { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
       { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
       { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
-      { id: "followers", size: "art", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { id: "followers", size: "art", fill: "#ff7a3d", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
       { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
       { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },

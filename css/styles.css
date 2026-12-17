@@ -230,6 +230,11 @@ html.js .reveal {
 }
 .tile--tinted { --tint-share: 26%; --tile-bg: color-mix(in srgb, var(--tint) 15%, light-dark(#fff, #121214)); }
 .tile--top .tile__text { color: var(--fg); }
+.tile--fill { --fg: #141416; --text-2: rgb(20 20 22 / 0.76); }
+.tile--fill.tile--ink-light { --fg: #fff; --text-2: rgb(255 255 255 / 0.86); }
+.tile--fill .tile__inner { background: var(--fill); }
+.tile--fill :is(.tile__title, .tile__text) { font-weight: 500; }
+.tile--fill .tile__cta { background: #0b0b0d; color: #fff; }
 .tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: var(--pad) var(--pad) 0; }
 .tile__title { margin: 0; font: 400 16px/1.35 var(--font-body); color: var(--text-2); }
 .tile__text { font-size: 16px; line-height: 1.4; color: var(--text-2); text-wrap: pretty; }

@@ -51,8 +51,8 @@ content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` rend
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
 - `cases[]` — the home page under the bio, one group per case: a heading, then one large screen, one component and one
-  number (4 columns on desktop, 2 on a phone). All tiles are dark, `tinted` adds a deep tone of the case colour, `soft` dims a
-  light screenshot. The fields are described at the top of `data.js`. Components (`part`) are drawn in `js/parts.js`.
+  number (4 columns on desktop, 2 on a phone). Dark interfaces stand on dark tiles, `tinted` adds a deep tone of the case colour;
+  light interfaces stand on a bright `fill`. The fields are described at the top of `data.js`. Components (`part`) are drawn in `js/parts.js`.
   Drawings are the last group.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.

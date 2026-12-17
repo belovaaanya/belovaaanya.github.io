@@ -35,8 +35,9 @@ to touch to change content.** `main.js` renders everything from `bio` and
 `cases[]`. Each case is a group with its heading above its tiles, wide gaps keep the cases apart. The fields are described at the top of
 `data.js`: `tint` is the case colour, `href` opens the case from every tile (its «Смотреть кейс» label follows the pointer, touch
 screens get a link under the heading), `media[]` holds the pictures (`as` picks the frame: window, card, screen, phone, part, cover, art).
-Keep a case to three or four tiles on an uneven grid: one large screen, one or two components, one number; the rest belongs on the case page. No pale or white tiles, they
-glare on the dark page: `tinted` gives one tile a deep tone of the case colour, `soft` dims a screenshot of a light interface.
+Keep a case to three or four tiles on an uneven grid: one large screen, one or two components, one number; the rest belongs on the case page.
+A dark interface stands on a dark tile, `tinted` gives one of them a deep tone of the case colour. A light interface stands on a bright
+`fill` (lavender, lime, mint), on a dark tile it looks too contrasty. The number tiles of the drawings take a bright colour from the drawings.
 Never put the same number on two tiles. Components are drawn in `js/parts.js`, sized in `cqw` so they scale with the tile.
 Drawings are the last group. The `bio` object (`role` is an array,
 one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:

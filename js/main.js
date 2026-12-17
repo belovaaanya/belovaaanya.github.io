@@ -145,7 +145,8 @@ function caseLink(href, name) {
 
 function renderTile(t, href, caseName) {
   const tile = document.createElement("article");
-  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft"].filter(Boolean).join(" ");
+  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft", t.fill && "tile--fill", t.ink === "light" && "tile--ink-light"].filter(Boolean).join(" ");
+  if (t.fill) tile.style.setProperty("--fill", t.fill);
 
   const body = document.createElement("div");
   body.className = "tile__body";
