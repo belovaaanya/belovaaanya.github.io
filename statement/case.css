@@ -66,10 +66,23 @@
 .track--loop { position: relative; padding-top: 44px; }
 .track__again { position: absolute; top: 12px; left: 5px; right: calc(100% / 6 - 5px); height: 26px; border: dashed var(--text-2); border-width: 1px 1px 0; border-radius: 14px 14px 0 0; color: var(--text-2); font-size: 14px; line-height: 20px; text-align: center; }
 .track__again::after { content: ""; position: absolute; left: -4px; bottom: -1px; width: 7px; height: 7px; border: solid var(--text-2); border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.hyps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; margin-top: 32px; }
-.hyps ul { margin-top: 8px; }
-.hyps li { padding: 12px 0; border-top: 1px solid var(--pill-line); font-size: 15px; line-height: 1.4; }
-.hyps .hyps__left { color: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; color: var(--text-2); font-size: 14px; }
+.legend span::before, .hyps li::after { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.legend .is-left::before, .hyps .is-left::after { border: 1px solid var(--text-2); background: none; }
+.legend span::before { display: inline-block; margin-right: 8px; vertical-align: 1px; }
+/* stages on one line, hypotheses branch down from each */
+.hyps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+.hyps > div { position: relative; padding: 18px 24px 0 0; }
+.hyps > div::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fg); }
+.hyps > div:not(:last-child)::after { content: ""; position: absolute; top: 4.5px; left: 0; right: 0; height: 1px; background: var(--text-2); }
+.hyps h4 { padding-left: 28px; }
+.hyps ul { margin: -36px 0 0 4.5px; padding-top: 44px; }
+.hyps li { position: relative; padding: 8px 0 8px 44px; font-size: 15px; line-height: 1.4; }
+.hyps li::before { content: ""; position: absolute; left: 0; top: -14px; width: 24px; height: 32px; border: solid var(--text-2); border-width: 0 0 1px 1px; border-radius: 0 0 0 10px; }
+.hyps li:not(:last-child) { background: linear-gradient(var(--text-2), var(--text-2)) 0 0 / 1px 100% no-repeat; }
+.hyps li:first-child::before { top: -40px; height: 58px; }
+.hyps li::after { position: absolute; left: 24px; top: 14px; }
+.hyps .is-left { color: var(--text-2); }
 
 @media (max-width: 1080px) {
   .portion__claim { margin: 0 0 24px; text-align: left; }
@@ -86,6 +99,11 @@
   .portion { padding-top: 48px; }
   .st-proto { height: 900px; }
   .timeline, .track ol, .lane, .hyps { grid-template-columns: 1fr; }
+  .hyps > div { padding: 0 0 28px; }
+  .hyps > div::before { top: 7px; }
+  .hyps > div:not(:last-child)::after { top: 12px; bottom: -12px; left: 4.5px; right: auto; width: 1px; height: auto; }
+  .hyps ul { margin-top: 0; padding-top: 4px; }
+  .hyps li:first-child::before { top: -16px; height: 34px; }
   .timeline li, .track li { min-height: 0; padding: 0 0 20px 28px; }
   .timeline li::before, .track li::before { top: 7px; }
   .timeline li:not(:last-child)::after, .track li:not(:last-child)::after { top: 12px; bottom: -12px; left: calc(var(--dot) / 2 - 0.5px); right: auto; width: 1px; height: auto; }

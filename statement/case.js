@@ -66,7 +66,7 @@ const T = {
       ["Другие банки", "Где клиентам удобнее"],
       ["Решение", "Готовые и новая на одном экране"],
     ],
-    hyp: "Гипотезы по этапам",
+    hyp: "Гипотезы по этапам", taken: "вошла в прототип", notTaken: "не вошла",
     hypotheses: [
       ["Вход", ["Трудно найти раздел", "Не видно нужных операций"], "Регулярная выписка, отложила"],
       ["Создание", ["Неудобно выбирать период", "Неудобно настраивать счёт", "Нет закрытых счетов", "Нужно несколько форматов"]],
@@ -139,7 +139,7 @@ const T = {
       ["Other banks", "Where customers find it easier"],
       ["Solution", "Ready ones and a new one on one screen"],
     ],
-    hyp: "Hypotheses by stage",
+    hyp: "Hypotheses by stage", taken: "made it into the prototype", notTaken: "didn’t",
     hypotheses: [
       ["Entry", ["The section is hard to find", "Certain transactions are hard to see"], "Recurring statements, set aside"],
       ["Creating", ["Choosing a period is awkward", "Setting the account is awkward", "No closed accounts", "Several formats are needed"]],
@@ -182,7 +182,7 @@ function build(lang) {
     <ul class="stats">${t.stats.map(([value, unit, text], i) => `<li class="stat${i % 2 ? "" : " stat--hot"}"><span>${nbsp(text)}</span><b>${value}${unit && `<small>${unit}</small>`}</b></li>`).join("")}</ul></section>
   <section class="block case">${head(t.process)}
     <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
-    <div class="artifact"><h3>${t.hyp}</h3><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="hyps__left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
+    <div class="artifact"><h3>${t.hyp}</h3><p class="legend"><span>${t.taken}</span><span class="is-left">${t.notTaken}</span></p><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="is-left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
   <section class="block case">${head(t.flow)}${t.portions.map(portion).join("")}</section>
   <section class="block case">${head(t.edge)}${t.edges.map(portion).join("")}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
