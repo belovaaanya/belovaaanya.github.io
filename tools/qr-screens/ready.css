@@ -1,0 +1,7 @@
+/* ready QR: the same white card as the entry point, with cash and the code in one picture */
+.ready { position: relative; width: var(--ready, 362px); height: 86px; padding: 20px; border-radius: 26px; background: #fff; color: #121416; text-align: left; font: 400 15px/20px -apple-system, system-ui; }
+.ready b { display: block; font-size: 19px; line-height: 24px; }
+.ready span { display: block; margin-top: 3px; color: #3c4146; }
+.ready__art { position: absolute; right: 16px; top: 11px; width: 104px; height: 64px; }
+.ready__coins { position: absolute; left: 2px; top: 0; width: 66px; height: 60px; }
+.ready__qr { position: absolute; right: 0; top: 18px; width: 42px; height: 42px; border-radius: 12px; background: #fff center / 100% no-repeat; box-shadow: 0 4px 12px rgb(40 48 66 / 0.22); }

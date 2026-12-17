@@ -72,6 +72,14 @@
 .atm[data-step=scan] .atm__scanner, .atm[data-step=code] .atm__keys, .atm[data-step=cash] .atm__tray { outline: 0.8cqw solid var(--signal); outline-offset: 0.8cqw; }
 .atm[data-step=cash] .atm__cash { display: block; position: absolute; left: 17cqw; right: 17cqw; top: 4.4cqw; height: 12.5cqw; border-radius: 0 0 0.8cqw 0.8cqw; background: radial-gradient(circle at 50% 58%, #d9efdf 0 2.6cqw, transparent 2.7cqw), linear-gradient(#5f9c76, #8cc3a0 30%); box-shadow: inset 0 0 0 0.7cqw #b9dcc5, 0.8cqw 0.8cqw 0 #6fa985, 1.6cqw 1.6cqw 0 #578f6d, 0 3cqw 3cqw -1cqw rgb(0 0 0 / 0.5); }
 
+/* ── the app's background: large silver patches wider than the phone; screens with a transparent background lie on it ── */
+.qr-page .phone {
+  background: radial-gradient(60% 42% at 78% 18%, #c6ccd6, transparent 72%), radial-gradient(58% 46% at 16% 56%, #ccd1da, transparent 72%), radial-gradient(62% 40% at 82% 92%, #d3d7df, transparent 72%), #f4f5f8;
+  background-size: 190% 170%; background-position: 70% 20%, 20% 60%, 80% 80%, 0 0;
+}
+.scene.is-playing .phone { animation: qr-silver 16s ease-in-out infinite alternate; }
+@keyframes qr-silver { to { background-position: 20% 45%, 75% 25%, 30% 55%, 0 0; } }
+
 /* ── first screen: one withdrawal on both devices ── */
 .scene { display: grid; grid-template-columns: 200px 380px; justify-content: center; align-items: end; gap: 18px 72px; margin-top: 8px; }
 .scene__name { margin-bottom: 16px; text-align: center; font-weight: 600; }
@@ -80,6 +88,9 @@
 .scene img:not(:first-child) { position: absolute; inset: 0; }
 .scene img { opacity: 0; transition: opacity 450ms var(--ease-out); }
 .scene img.is-on { opacity: 1; }
+/* See-through phone screens change one after another, or their texts would overlap */
+.scene .phone img { transition-duration: 140ms; }
+.scene .phone img.is-on { transition: opacity 260ms var(--ease-out) 140ms; }
 .scene__bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 16px; }
 .scene__line { display: grid; text-align: center; font-size: 17px; font-weight: 400; line-height: 1.4; }
 .scene__line span { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; transition: opacity 300ms var(--ease-out), visibility 300ms; }
