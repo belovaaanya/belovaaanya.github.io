@@ -35,7 +35,7 @@ You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 ## Edit the content
 
 All copy, links and images live in **`js/data.js`** — the only file to touch to change
-content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` renders the CV page.
+content. `js/main.js` renders the bio, tiles, playground and footer from it; `js/cv.js` renders the CV page.
 
 - `bio`:
   - `name`, `role`, `photo`
@@ -44,22 +44,15 @@ content. `js/main.js` renders the bio, cases and footer from it; `js/cv.js` rend
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; the round photo is beside it), then name and text. The wide card is the lead: its title
-    carries the green accent
+    line; the round photo is beside it), then name and text
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
-  theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
+  theme toggle). Keys are the exact Russian strings from `bio` / `tiles` / `playground`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `cases[]` — cards in a grid; details belong on the case page, not here. Per case:
-  - `size` — `"wide"` (full width, text above the image), `"half"` or `"strip"`
-  - `title` — wrap the highlighted fragment in `**double asterisks**`
-  - `text` — optional, one fact under the title
-  - `link` — optional `{ label, href }`; the whole card opens it
-  - `img` — the image box: `w`, `h`, `bg` and positioned `layers` (raw Figma design px;
-    `crop` = inner `[left%,top%,width%,height%]` or `null` for `object-fit:cover`). Rendered at
-    design size and scaled to fit the card. Optional `alt` and `note` (caption next to the link).
-  - `tiles` — image paths shown as a row of squares instead of `img`
+- `tiles[]` — the home grid: 4 columns on desktop, 2 on a phone. Fields (size, tone, colour, texts, number, link,
+  pictures) are described at the top of `data.js`. Details belong on the case page, not here.
+- `playground` — `title`, `text` and `works[]`, the drawings shown as a loose pile; add a path to add a drawing.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
@@ -97,7 +90,7 @@ screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states ar
 synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
-loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected).
+loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, `apple-touch-icon.png`.
 
 ## Fonts
 
@@ -113,9 +106,9 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
-  focus on load, collages assemble piece by piece, the RU | EN thumb slides while
+  focus on load, drawings straighten under the pointer, the RU | EN thumb slides while
   the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
-  with a circular reveal (View Transitions API, `initTheme`). Only cards with a link zoom their image on hover.
+  with a circular reveal (View Transitions API, `initTheme`). Only tiles with a link react to the pointer.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 
@@ -124,11 +117,11 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 ```
 index.html          theme toggle + #app + inline pre-paint theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
-css/styles.css      all styles: fonts, buttons, showcase, reveal, theming, responsive
+css/styles.css      all styles: fonts, buttons, home tiles, playground, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
-js/data.js          ALL content — edit here (bio + cases[] + en + cv)
+js/data.js          ALL content — edit here (bio + tiles[] + playground + en + cv)
 js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
-js/main.js          renders bio/cases/footer from data.js, scales showcase images,
+js/main.js          renders bio/tiles/playground/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle

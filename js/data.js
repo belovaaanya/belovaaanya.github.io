@@ -1,23 +1,19 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
-//  size:        "wide" | "half" | "strip" — how much of the grid the card takes.
-//  title:       plain string; wrap the accent fragment in **double asterisks**.
-//  text:        optional one-line fact under the title.
-//  link:        optional { label, href }; the whole card opens it. Details belong on the case page.
-//  img.note:    optional caption next to the link.
-//  tiles:       image paths shown as a row of squares instead of img.
+//  tiles[] — the home grid, 4 columns on desktop and 2 on a phone, in reading order:
+//    span:    columns, 1 | 2 | 4. Keep single-column tiles in pairs, a phone shows two in a row.
+//    height:  "s" | "m" | "l" | "xl" | "hero". An "xl" tile stands on the right, the "l" and "s" after it stack on its left.
+//    tone:    "dark" | "light" fixes the tile's colours in both themes; without it they follow the theme.
+//    tint:    the case colour of the background glow.
+//    title, text, note, number, link { label, href } are optional; a link opens from the whole tile.
+//    media[]: { as, src, light?, alt }; as: "window" | "card" | "screen" | "phone" | "cover",
+//             light = the picture for the light theme.
+//    layout:  "side" puts the text beside the media on desktop.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
 //                    the footer shows all of them under bio.contactTitle.
-//
-//  img.layers use raw Figma design-pixel coordinates inside the img box
-//  (img.w × img.h). Each layer:
-//    box:    [left, top, width, height]  (design px, origin = box top-left)
-//    radius: corner radius (design px)
-//    crop:   inner <img> position [left%, top%, width%, height%], or
-//            null => object-fit:cover filling the layer box.
 // ─────────────────────────────────────────────────────────────────────────
 
 export const bio = {
@@ -33,87 +29,154 @@ export const bio = {
   text: "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Веду продукт от интервью до релиза",
 };
 
-export const cases = [
+export const tiles = [
   {
-    id: "alfa",
-    size: "wide",
+    id: "voc", span: 4, height: "hero", tone: "dark", tint: "#7d1f3a",
     title: "Дашборд клиентского опыта **для Альфа-Банка**",
-    text: "Ответ за день вместо недели, 8+ отчётов в одном окне",
+    text: "Продакт получает ответ за день вместо недели",
+    note: "Данные на картинке синтетические",
     link: { label: "Читать кейс", href: "voc-dashboard/" },
-    img: {
-      w: 970, h: 540, bg: "#050506",
-      alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям",
-      note: "Данные на картинке синтетические",
-      layers: [
-        { src: "assets/alfa/dashboard.webp", box: [0, 0, 970, 788], radius: 0, crop: null },
-      ],
-    },
+    media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
   },
   {
-    id: "cash-qr",
-    size: "half",
+    id: "voc-reports", span: 2, height: "m", tint: "#c22a55",
+    title: "Дашборд клиентского опыта",
+    number: "8+ → 1",
+    text: "одно окно вместо разрозненных отчётов",
+    link: { label: "О кейсе", href: "voc-dashboard/" },
+  },
+  {
+    id: "voc-above", span: 1, height: "m",
+    text: "Метрика выше плана",
+    media: [{ as: "card", src: "assets/alfa/states/above-dark.webp", light: "assets/alfa/states/above-light.webp", alt: "Карточка метрики выше плана, зелёный бейдж" }],
+  },
+  {
+    id: "voc-below", span: 1, height: "m",
+    text: "Метрика ниже плана",
+    media: [{ as: "card", src: "assets/alfa/states/below-dark.webp", light: "assets/alfa/states/below-light.webp", alt: "Карточка метрики ниже плана, красный бейдж и снижение" }],
+  },
+  {
+    id: "qr-phone", span: 2, height: "xl", tone: "dark", tint: "#b4531a",
     title: "Снятие наличных **по QR**",
-    text: "Тестовое задание за 2 рабочих дня, есть живой прототип",
+    text: "Без карты, код на сумму в приложении",
     link: { label: "Смотреть кейс и прототип", href: "cash-qr/" },
-    img: {
-      w: 970, h: 600, bg: "#0d0d0e",
-      alt: "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне",
-      layers: [
-        { src: "assets/cash-qr/qr.webp", box: [32, 48, 270, 587], radius: 40, crop: null },
-        { src: "assets/cash-qr/atm-scan.webp", box: [332, 187, 306, 227], radius: 24, crop: [0, -139.97, 100, 240] },
-        { src: "assets/cash-qr/confirm.webp", box: [668, 48, 270, 587], radius: 40, crop: null },
-      ],
-    },
+    media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }],
   },
   {
-    id: "iontrack",
-    size: "half",
-    title: "Приложение **для теста здоровья**",
-    text: "Стартап IonTrack, с нуля: от пробы слюны до отчёта и рациона",
-    img: {
-      w: 970, h: 600, bg: "#233cd7",
-      alt: "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья",
-      layers: [
-        { src: "assets/iontrack/main.webp", box: [0, 0, 970, 600], radius: 0, crop: [-13, 0, 113, 100] },
-      ],
-    },
+    id: "qr-atm", span: 2, height: "l", tone: "dark", tint: "#7a3a12",
+    title: "Экран банкомата",
+    media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }],
   },
   {
-    id: "illustrations",
-    size: "strip",
-    title: "Некоммерческие **иллюстрации**",
-    tiles: ["p258", "p259", "p254", "p257", "p256", "p255"].map((name) => `assets/illustrations/${name}.webp`),
+    id: "qr-cases", span: 2, height: "s", tint: "#e0701f",
+    title: "Снятие наличных по QR",
+    number: "62",
+    text: "крайних случая продумано в сценарии",
+  },
+  {
+    id: "qr-not-me", span: 1, height: "l", tone: "light", tint: "#f6c9c4",
+    text: "«Это не я», выдачу остановили",
+    media: [{ as: "phone", src: "assets/cash-qr/not-me.webp", alt: "Экран «We stopped it»: выдача отменена, QR заблокирован" }],
+  },
+  {
+    id: "qr-lock", span: 1, height: "l", tone: "dark", tint: "#2b3550",
+    text: "Ожидание на экране блокировки",
+    media: [{ as: "phone", src: "assets/cash-qr/lock-screen.webp", alt: "Экран блокировки с карточкой снятия" }],
+  },
+  {
+    id: "qr-days", span: 2, height: "l", tint: "#e0701f",
+    title: "Снятие наличных по QR",
+    number: "2 дня",
+    text: "на тестовое задание, от исследования до живого прототипа",
+    link: { label: "О кейсе", href: "cash-qr/" },
+  },
+  {
+    id: "iontrack", span: 2, height: "l", tone: "dark", tint: "#233cd7",
+    title: "IonTrack, приложение **для теста здоровья**",
+    media: [{ as: "cover", src: "assets/iontrack/main.webp", alt: "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья" }],
+  },
+  {
+    id: "iontrack-grant", span: 1, height: "l", tint: "#2f55ff",
+    title: "IonTrack",
+    number: "4 млн ₽",
+    text: "грант на научную разработку теста",
+  },
+  {
+    id: "iontrack-canada", span: 1, height: "l", tint: "#2f55ff",
+    title: "IonTrack",
+    number: "Канада",
+    text: "институт YEDI одобрил бизнес-план и дал письмо поддержки",
+  },
+  {
+    id: "kefir", span: 4, height: "l", tone: "dark", tint: "#4150f5", layout: "side",
+    title: "Блок комментариев для приложения сотрудников Kefir",
+    text: "6 сценариев, светлая и тёмная тема на переменных",
+    media: [
+      { as: "phone", src: "assets/kefir/comments-light.webp", alt: "Комментарии в светлой теме: ответы, реакции, поле ввода" },
+      { as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Те же комментарии в тёмной теме" },
+    ],
   },
 ];
 
+// Drawings shown as a loose pile; add a path and it takes its place.
+export const playground = {
+  title: "Playground",
+  text: "Рисую иллюстрации и стикерпаки. Выпустила работы вместе с No Kids Stickers, у бренда 400 000+ подписчиков",
+  works: ["p258", "p259", "p254", "p257", "p256", "p255"].map((name) => `assets/illustrations/${name}.webp`),
+};
+
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / cases above, values are their
+//  Keys are the exact Russian strings from bio / tiles / playground above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
-  "Смотреть кейс и прототип": "View the case and prototype",
-  "Экраны снятия по QR: QR на $1,000 в приложении, банкомат просит поднести QR к сканеру, подтверждение по Face ID на телефоне": "Cash QR screens: a $1,000 QR in the app, the ATM asking to show it to the scanner, Face ID confirmation on the phone",
-  "Читать кейс": "Read the case study",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
-  "Некоммерческие **иллюстрации**": "Non-commercial **illustrations**",
   [bio.text]: "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I take products from interviews to release",
+  "Читать кейс": "Read the case study",
+  "О кейсе": "About the case",
+  "Смотреть кейс и прототип": "View the case and prototype",
   "Дашборд клиентского опыта **для Альфа-Банка**": "Customer experience dashboard **for Alfa-Bank**",
-  "Ответ за день вместо недели, 8+ отчётов в одном окне": "Answers in a day instead of a week, 8+ reports in one view",
-  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
+  "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "Данные на картинке синтетические": "The data in the image is synthetic",
+  "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
+  "Дашборд клиентского опыта": "Customer experience dashboard",
+  "одно окно вместо разрозненных отчётов": "one view instead of scattered reports",
+  "Метрика выше плана": "A metric above plan",
+  "Метрика ниже плана": "A metric below plan",
+  "Карточка метрики выше плана, зелёный бейдж": "Metric card above plan with a green badge",
+  "Карточка метрики ниже плана, красный бейдж и снижение": "Metric card below plan with a red badge and a drop",
+  "Экран банкомата": "ATM screen",
+  "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
   "Снятие наличных **по QR**": "Cash withdrawal **by QR**",
-  "Тестовое задание за 2 рабочих дня, есть живой прототип": "A test task done in 2 working days, with a live prototype",
-  "Приложение **для теста здоровья**": "An app **for a health test**",
-  "Стартап IonTrack, с нуля: от пробы слюны до отчёта и рациона": "IonTrack startup, from scratch: from the saliva sample to the report and diet plan",
+  "Без карты, код на сумму в приложении": "No card, a code for the amount in the app",
+  "QR на $1,000 в приложении": "A $1,000 QR in the app",
+  "Снятие наличных по QR": "Cash withdrawal by QR",
+  "крайних случая продумано в сценарии": "edge cases covered in the flow",
+  "«Это не я», выдачу остановили": "“It wasn’t me”, payout stopped",
+  "Экран «We stopped it»: выдача отменена, QR заблокирован": "“We stopped it” screen: the withdrawal is cancelled, the QR is blocked",
+  "Ожидание на экране блокировки": "Waiting on the lock screen",
+  "Экран блокировки с карточкой снятия": "Lock screen with the withdrawal card",
+  "2 дня": "2 days",
+  "на тестовое задание, от исследования до живого прототипа": "for the test task, from research to a live prototype",
+  "IonTrack, приложение **для теста здоровья**": "IonTrack, an app **for a health test**",
   "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья": "IonTrack screens: saliva sample, diet plan and health report",
+  "4 млн ₽": "₽4M",
+  "грант на научную разработку теста": "grant for the test’s scientific development",
+  "Канада": "Canada",
+  "институт YEDI одобрил бизнес-план и дал письмо поддержки": "the YEDI institute approved the business plan and issued a support letter",
+  "Блок комментариев для приложения сотрудников Kefir": "Comments block for the Kefir employee app",
+  "6 сценариев, светлая и тёмная тема на переменных": "6 scenarios, light and dark themes built on variables",
+  "Комментарии в светлой теме: ответы, реакции, поле ввода": "Comments in the light theme: replies, reactions, input field",
+  "Те же комментарии в тёмной теме": "The same comments in the dark theme",
+  [playground.text]: "I draw illustrations and sticker packs. Some were released with No Kids Stickers, a brand with 400,000+ followers",
 };
 
 // ─────────────────────────────────────────────────────────────────────────

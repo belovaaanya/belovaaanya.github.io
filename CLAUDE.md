@@ -9,11 +9,10 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 (ES modules), no build step, no framework, no dependencies**.
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
-Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
-page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
-monochrome palette with green used once, in the lead case title. The first screen is the role as a large
-`h1` with the round photo beside it (next to the name on narrow screens), then the top of the lead card; cases are
-cards in a grid, each with one fact, and carry no client pills or tags. Details belong on the case pages.
+the home grid follows its frame «1 · Ритм — 1441». The home page is a 1344px column: the role as a large
+`h1` with the round photo beside it (next to the name on narrow screens), then a grid of tiles of different
+sizes (interfaces, big numbers) and the Playground, a loose pile of drawings. Each case has one glow colour,
+green is used once, in the lead title. The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -32,15 +31,16 @@ There is no build, lint, or test step — it's static files served as-is.
 ## Editing content
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
-to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
-array. Per case: `size` (`"wide" | "half" | "strip"`, its share of the grid), `title` (wrap the highlighted fragment
-in `**double asterisks**`), optional `text` (one fact), optional `link: { label, href }` (the whole card opens it),
-and `img` (image box, optional `alt` and `note`) or `tiles` (a row of square images). The wide card shows its text above the image. The
-`bio` object (`role` is an array, one item per line of the `h1`; then photo, name, text) has `actions[]` (the
-contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
-header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
+to touch to change content.** `main.js` renders everything from `bio`, `tiles[]` and
+`playground`. The fields of a tile are described at the top of `data.js`: `span` and `height` place it in the grid,
+`tone` fixes its colours in both themes, `tint` is the case colour, `media[]` holds the pictures (`as` picks the
+frame: window, card, screen, phone, cover). Keep single-column tiles in pairs, a phone shows two in a row. Never put
+the same number on two tiles. `playground.works` takes any number of drawings. The `bio` object (`role` is an array,
+one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
+`{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
+`inHeader`; the footer shows all of them under `contactTitle`.
 
-**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
+**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `tiles` / `playground` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
 silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
 an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
@@ -81,7 +81,7 @@ layout, update `README.md` (and this file) in the **same change** — don't let 
 ## Architecture (the parts that span multiple files)
 
 **Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio`,
-`renderCase`, and `renderFooter` create `<section/footer class="block …">` nodes and append them
+`renderTile`, `renderPlayground` and `renderFooter` create `<section/footer class="block …">` nodes and append them
 to `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
 built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions` and `initTheme` live in
 `js/shared.js`, used by both `main.js` and `cv.js`): the top-right header row shows only the ones flagged
@@ -94,21 +94,16 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Showcase image system (non-obvious).** Each case image is a composition of layers positioned in
-**raw Figma design pixels**. `data.js` stores `img.w/h` (the design box size) and `layers[]` with
-`box:[x,y,w,h]`, `radius`, and `crop:[l,t,w,h]%` (inner-image position; `null` = `object-fit:cover`).
-`buildMedia`/`buildLayer` render the box at literal design px, and `sizeShowcases()` sets
-`transform: scale(columnWidth / designWidth)` on `.showcase` to fit its column while preserving
-exact positioning. `sizeShowcases()` runs on load + resize and **owns the `.showcase` transform** —
-don't set that transform elsewhere. Spans `data.js` (model) → `main.js` (build + scale) →
-`styles.css` (`.showcase`/`.layer`).
+**Tile grid.** `.tiles` in `styles.css` uses fixed row units (`--unit`) with `grid-auto-flow: dense`; `height`
+maps to a row span, and an `xl` tile is pinned to the right half so the `l` and `s` tiles after it stack on its left.
+Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`.
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical
 scroll; every block stays visible. Animatable elements get `class="reveal"` + `style="--i:<n>"`
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
 them in with a per-element delay from `--i`. Hover micro-interactions live in a
-`prefers-reduced-motion: no-preference` block in `styles.css`; only cards with a link zoom their image. `document.documentElement.classList.add("js")` gates
+`prefers-reduced-motion: no-preference` block in `styles.css`; only tiles with a link react to the pointer. `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
@@ -129,16 +124,11 @@ extension leaves the site's own colors alone.
 
 ## Assets
 
-Case images are downloaded from Figma into `assets/<case-id>/`. **Figma asset URLs expire ~7 days**,
-so images are always pulled into the repo, never hotlinked. Images are stored as **WebP**
-(converted from the Figma PNG exports with `cwebp -q 80` — cut ~12.5 MB of PNGs to ~0.8 MB for
-fast loading; conversion preserves pixel dimensions, so layer `crop` geometry is unaffected).
-When refreshing from a new Figma revision: re-fetch each node's `get_design_context`, download the
-new URLs, convert to `.webp`, and update `js/data.js` + `docs/superpowers/asset-manifest.md`
-(the node→file→coordinates mapping).
+Case images live in `assets/<case-id>/` as **WebP** (`cwebp -q 80`). **Figma asset URLs expire**, so images are
+always pulled into the repo, never hotlinked. `assets/bio/favicon.png` and `apple-touch-icon.png` are cut from the
+photo; every page shell links them, so replace them together with `photo.webp`.
 
 ## Where the design intent is recorded
 
-`docs/superpowers/` holds the original spec (`specs/`), the implementation plan (`plans/`), and
-`asset-manifest.md` (Figma node ids, per-case background colors, and layer coordinates). Consult
-the manifest before touching showcase layer geometry.
+`docs/superpowers/` holds the original spec (`specs/`), the implementation plan (`plans/`) and `asset-manifest.md`
+(Figma node ids of the first version). They describe the first version of the home page, not the tiles.
