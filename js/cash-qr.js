@@ -120,7 +120,7 @@ const FIGMA = "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Tes
 const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
 // Where a comment points on its screen, design px [x, y] (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments.
 const PINS = {
-  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[38, 584]], "qr": [[104, 541]],
+  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[38, 584]], "qr": [[104, 528]],
   "home-qr": [[2, 349], [2, 667]], "qr-list": [[2, 413]], "lock-screen": [[2, 329]], "island": [[201, 120]],
   "map": [[74, 543], [2, 638]], "atm-card": [[50, 346], [150, 590]],
   "atm-home": [[326, 918]], "atm-scan": [[92, 850]], "confirm": [[2, 590], [2, 800]], "atm-code": [[76, 715]],

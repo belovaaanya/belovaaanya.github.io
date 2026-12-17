@@ -84,10 +84,19 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 ### Cash QR prototype (`cash-qr/`)
 
-`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in `assets/cash-qr/`). The page tells the flow in chapters (entry → create → find the QR → find an ATM → at the ATM → done → failures), each a line plus screens; `FOCUS` in `cash-qr.js` keeps one part of a screen sharp and blurs the rest. The screens are shot from the hosted prototype: `node tools/capture-qr-shots.mjs` (server on 5555 running; the list of shots is `SHOTS` in the script) — rerun it after copying a new prototype build. `cash-qr/app/` is a static
-copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer.css` / `layer.js` are
-ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
-from the PDF. Edit the prototype in the source repo and copy it again.
+`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in
+`assets/cash-qr/`). The flow is told in portions: a short claim, its screens and comments tied to numbers on them. `PINS` in
+`cash-qr.js` holds where each number sits on a screen, so check it after reshooting.
+
+The screens are shot from the hosted prototype with `node tools/capture-qr-shots.mjs` (server on 5555 running, the list is `SHOTS`
+in the script). Two drafts are drawn over it (`DRAWN`), and the Dynamic Island timer is the page in `tools/qr-screens/`, because the prototype has no
+such steps. The QR, creation and confirmation screens are shot without a background: the case page puts its own moving silver under them.
+
+**`cash-qr/app/` has diverged from its source, do not refresh it by plain copying.** It began as a copy of `prototype/app` from the
+private `plata-qr-withdrawal` repo, and the light phone screens, the QR sign with a coin, the ATM pins and statuses exist only here.
+A new build copied over it brings the old dark look back. Edit the copy here, or port a source change by hand, then reshoot the screens.
+The scenarios and their logic are the source's. `layer.css` / `layer.js` are the site's own: the phone layout, the `?embed` view and the
+Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` are older pages linked from the PDF.
 
 ### VOC dashboard case (`voc-dashboard/`)
 
