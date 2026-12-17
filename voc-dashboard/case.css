@@ -1,6 +1,6 @@
 /* VOC dashboard case page — builds on styles.css. Red and green mean only bad and good */
 .voc-page {
-  --red: #FF376B; --good: light-dark(#14905f, #3ee08f);
+  --red: light-dark(#cf1547, #ff376b); --good: light-dark(#14905f, #3ee08f);
   --surface: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.04));
   --card-line: inset 0 0 0 1px var(--pill-line);
   --halo: light-dark(rgba(83, 84, 245, 0.16), rgba(154, 168, 255, 0.2));
@@ -55,8 +55,9 @@
 .tour__step[aria-current] { background: var(--surface); box-shadow: var(--card-line); }
 .tour__step:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .tour__play { justify-content: center; min-width: 148px; cursor: pointer; font-family: inherit; }
-.tour__play > :last-child, .tour__play.is-paused > :first-child { display: none; }
-.tour__play.is-paused > :last-child { display: inline; }
+.tour__play > span + span, .tour__play:is(.is-paused, .is-manual) > span { display: none; }
+.tour__play.is-paused:not(.is-manual) > :nth-child(2), .tour__play.is-manual > :nth-child(3) { display: inline; }
+.tour__step i, .tour__caption { display: none; }
 @media (hover: hover) { .tour__step:hover:not([aria-current]) { background: var(--pill-bg); } }
 
 /* problem, solution, result */
@@ -110,7 +111,7 @@
 .finds li { font-size: 17px; line-height: 1.4; }
 .finds li p:first-child { color: var(--text-2); }
 .finds li p:last-child { font-weight: 500; }
-.finds__tag { display: none; }
+.finds__tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .why { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; margin: 8px 0 0; }
 .why dt { margin-bottom: 4px; color: var(--text-2); font-size: 14px; }
 .why dd { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.4; }
@@ -148,7 +149,6 @@
 .fig .dot--small { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
 .fig .dot--crit { fill: var(--red); }
 .fig .lbl { fill: var(--text-2); font-size: 13px; }
-.fig .lbl--fg { fill: var(--fg); }
 .fig .lbl--crit { fill: var(--red); font-weight: 600; }
 .fig__legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0 20px; list-style: none; color: var(--text-2); font-size: 13px; }
 .fig__legend li { display: flex; align-items: center; gap: 8px; }
@@ -184,8 +184,12 @@
   .facts { grid-template-columns: minmax(0, 1fr); }
   .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tour__bar { align-items: stretch; flex-direction: column; }
-  .tour__steps { grid-template-columns: minmax(0, 1fr); }
-  .tour__steps li:not(:has([aria-current])) { display: none; }
+  .tour__step { align-items: center; justify-content: center; min-height: 44px; padding: 0; font-size: 15px; font-weight: 500; }
+  .tour__step i { display: block; font-style: normal; }
+  .tour__step[aria-current] { background: var(--fg); color: var(--bg); }
+  .tour__step > :is(b, span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tour__caption { display: grid; gap: 2px; padding: 0 4px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+  .tour__caption b { color: var(--fg); font-size: 17px; font-weight: 600; }
   .reuse { grid-template-columns: minmax(0, 1fr); }
   .rarrow { justify-self: center; width: 2px; height: 32px; }
   .rarrow::after { right: -5px; top: auto; bottom: -1px; border: 6px solid transparent; border-top: 9px solid var(--pill-line); border-bottom: 0; }
@@ -204,10 +208,9 @@
   .finds__head { display: none; }
   .finds li, .why { grid-template-columns: minmax(0, 1fr); }
   .finds li { gap: 12px; }
-  .finds__tag { display: block; margin-bottom: 2px; color: var(--text-2); font-size: 13px; font-weight: 400; }
+  .finds__tag { position: static; display: block; width: auto; height: auto; clip-path: none; margin-bottom: 2px; color: var(--text-2); font-size: 13px; font-weight: 400; }
   .scheme { padding: 18px; }
   .mess { gap: 44px 8px; }
   .mess__node { padding: 7px 9px; border-radius: 12px; font-size: 13px; }
-  .facts { grid-template-columns: minmax(0, 1fr); }
   .fig svg { min-height: 240px; }
 }

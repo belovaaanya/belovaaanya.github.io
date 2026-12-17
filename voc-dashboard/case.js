@@ -3,24 +3,23 @@ import { nbsp, buildActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
-const ITOGI = "https://belovaaanya.github.io/itogi-2026/";
 const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
 // All product data on the page is synthetic
 const T = {
   ru: {
     back: "Портфолио", title: "Дашборд VOC", kicker: "Дашборд VOC для продактов", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
-    lead: "Дашборд объясняет, почему изменился VOC, средняя оценка канала банка от 1 до 5. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
+    lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
     alt: "Дашборд VOC. Оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
-    app: "Дашборд VOC", demo: "Открыть живое демо", itogi: "Итоги 2026", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
+    app: "Дашборд VOC", demo: "Открыть живое демо", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     tour: [
       ["Весь экран", "Оценки к плану, причина и события вместе"],
       ["Карточка краснеет", "Видно, какой сегмент просел"],
       ["Главный вывод", "Названа тема и где искать"],
-      ["Динамика", "Видно, когда оценка вышла из плана"],
+      ["Динамика", "Видно, когда оценка была ниже плана"],
       ["Календарь", "Видно, что совпало по датам"],
     ],
-    pause: "Пауза", play: "Показать путь", tourAria: "Путь продакта по экрану дашборда",
+    pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
     psr: [
       ["Проблема", "Неделя", "Почему изменился VOC, продакт узнавал из недельного апдейта. Данные лежали в разных отчётах"],
       ["Решение", "19 продактов", "Опросила их, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране"],
@@ -33,7 +32,7 @@ const T = {
       ["Дойти до слов клиента", "От темы к конкретной поломке и живым отзывам. Другой пример, тема «Вход в приложение»"],
     ],
     notes: [
-      [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата аварии подсказывают следующий шаг"]],
+      [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата события, с которых стоит начать проверку"]],
       [["Коридор плана", "фон графика, поэтому выход за него заметен сразу"], ["Красный отрезок", "только там, где оценка ниже плана"], ["Фильтр событий", "аварии, раскатки и снижения включаются отдельно"], ["Авария и снижение", "стоят рядом в ленте. Совпадение по дате это подсказка, вывод делает продакт"]],
     ],
     deepTiles: [
@@ -46,7 +45,7 @@ const T = {
       cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
       quotes: ["Третий раз запрашиваю код, а его всё нет", "Код пришёл через десять минут, когда уже не действовал"],
     },
-    states: ["Карточка ", "в разных состояниях"], statesLead: "Цвет только у хорошего и плохого. Всё, что в плане, остаётся нейтральным, чтобы глаз не цеплялся",
+    states: ["Карточка ", "в разных состояниях"], statesLead: "Цвет только у хорошего и плохого. Если оценка в плане, угол и статус нейтральные, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ, 4,92, в плане"],
       ["above", "Выше плана", "зелёный угол", "Карточка VOC СБ, 4,90, выше плана, зелёное свечение в углу"],
@@ -83,17 +82,17 @@ const T = {
   },
   en: {
     back: "Portfolio", title: "VOC dashboard", kicker: "VOC dashboard for product managers", h1: ["I cut the path ", "from feedback to a product decision"],
-    lead: "The dashboard explains why VOC changed, the average score of a bank channel from 1 to 5. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
+    lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
     alt: "VOC dashboard. Channel and segment scores against plan, the key finding, weekly trends and an events calendar",
-    app: "VOC dashboard", demo: "Open the live demo", itogi: "Results 2026", journal: "Project log", synth: "All data on this page is synthetic, the interface is in Russian",
+    app: "VOC dashboard", demo: "Open the live demo", journal: "Project log", synth: "All data on this page is synthetic, the interface is in Russian",
     tour: [
       ["The whole screen", "Scores against plan, the cause and events together"],
       ["The card turns red", "You see which segment dropped"],
       ["Key finding", "It names the topic and where to look"],
-      ["Trend", "You see when the score left the plan"],
+      ["Trend", "You see when the score was below plan"],
       ["Calendar", "You see which dates match"],
     ],
-    pause: "Pause", play: "Show the path", tourAria: "A product manager’s path across the dashboard screen",
+    pause: "Pause", play: "Show the path", next: "Next", tourAria: "A product manager’s path across the dashboard screen",
     psr: [
       ["Problem", "A week", "Product managers learned why VOC changed from a weekly update. The data sat in separate reports"],
       ["Solution", "19 PMs", "I surveyed them, talked to five in depth and put metrics, causes and reviews on one screen"],
@@ -106,7 +105,7 @@ const T = {
       ["Get to the customer’s words", "From a topic to the exact failure and real reviews. A different example, the topic is signing in"],
     ],
     notes: [
-      [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the outage date hint at the next step"]],
+      [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the event date to start checking from"]],
       [["Plan band", "is the chart background, so leaving it stands out"], ["Red stretch", "only where the score is below plan"], ["Event filter", "outages, rollouts and drops switch on separately"], ["Outage and drop", "sit next to each other. A matching date is a hint, the product manager draws the conclusion"]],
     ],
     deepTiles: [
@@ -119,7 +118,7 @@ const T = {
       cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
       quotes: ["Third time I’m asking for the code and it’s still not here", "The code came ten minutes later, when it had already expired"],
     },
-    states: ["The card ", "in different states"], statesLead: "Only good and bad get colour. Everything on plan stays neutral, so the eye moves on",
+    states: ["The card ", "in different states"], statesLead: "Only good and bad get colour. On plan, the corner and the status stay neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card, 4.92, on plan"],
       ["above", "Above plan", "green corner", "Mid-sized business VOC card, 4.90, above plan, green glow in the corner"],
@@ -177,15 +176,15 @@ function build(lang) {
   // A piece of the real screenshot; marks and the crop are in screenshot pixels, `narrow` is the crop for a phone
   const crop = ([x, y, w, h], marks, narrow = [x, y, w, h], alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h};--nx:${narrow[0]};--ny:${narrow[1]};--nw:${narrow[2]};--nh:${narrow[3]}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="mark" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
   const views = [
-    crop([1178, 268, 912, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1955, 837]]),
+    crop([1178, 268, 912, 312], [[1, 1590, 372], [2, 1440, 525]], [1178, 268, 456, 312]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
     crop([200, 984, 1350, 792], [[1, 900, 1385], [2, 372, 1395]], [226, 1120, 800, 460]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
   ];
   const part = (i, body) => `<article class="part part--${i + 1}"><h3>${nbsp(t.parts[i][0])}</h3><p class="part__lead">${nbsp(t.parts[i][1])}</p>${body}</article>`;
   const parts = views.map((view, i) => part(i, `<div class="part__views ${rv(0)}">${view}</div><ol class="notes">${t.notes[i].map(([h, text], k) => `<li><i class="mark">${k + 1}</i><p><b>${h}</b> ${nbsp(text)}</p></li>`).join("")}</ol>`)).join("") + part(2, `<ol class="deep">${deep}</ol>`);
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
     ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
-    <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text]) => `<li><button type="button" class="tour__step"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol>
-      <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span></button></div></div>`;
+    <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
+      <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div></div>`;
   const why = ([a, b]) => `<dl class="why"><div><dt>${t.learned}</dt><dd>${nbsp(a)}</dd></div><div><dt>${t.changed}</dt><dd>${nbsp(b)}</dd></div></dl>`;
   const findings = `<div class="finds ${rv(0)}"><div class="finds__head" aria-hidden="true"><span>${t.learned}</span><span>${t.changed}</span></div><ul>${t.resRows.map(([a, b]) => `<li><p><span class="finds__tag">${t.learned}</span>${nbsp(a)}</p><p><span class="finds__tag">${t.changed}</span>${nbsp(b)}</p></li>`).join("")}</ul></div>`;
   const cmp = `<div class="cmp">
@@ -203,7 +202,7 @@ function build(lang) {
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
     ${tour}
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${ITOGI}" target="_blank" rel="noopener">${t.itogi}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
   </header>
   <section class="block case"><ul class="psr">${t.psr.map(([k, v, text], i) => `<li class="${rv(i)}"><h2>${k}</h2><b>${v}</b><p>${nbsp(text)}</p></li>`).join("")}</ul></section>
   <section class="block case">${head(t.res, t.resLead)}${findings}</section>
@@ -275,26 +274,31 @@ let showStep;
 {
   const REGIONS = [null, [1185, 276, 446, 294], [1642, 595, 444, 286], [205, 990, 1340, 590], [1570, 1000, 512, 755]], TREND_NARROW = [226, 1140, 760, 440], IMG_W = 2160, IMG_H = 1755, HOLD = 3200;
   const tour = app.querySelector(".tour"), view = tour.querySelector(".tour__view"), canvas = tour.querySelector(".tour__canvas"), hole = tour.querySelector(".tour__hole");
-  const steps = [...tour.querySelectorAll(".tour__step")], button = tour.querySelector(".tour__play");
-  let step = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, timer;
+  const steps = [...tour.querySelectorAll(".tour__step")], button = tour.querySelector(".tour__play"), caption = tour.querySelector(".tour__caption");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let step = 0, playing = !calm, visible = false, held = false, timer;
+  button.classList.toggle("is-manual", calm);
   showStep = (to = step) => {
     step = to;
     const W = view.clientWidth, H = view.clientHeight, unit = W / IMG_W, cover = Math.max(1, H / (IMG_H * unit));
-    const [x, y, w, h] = step === 3 && W < 520 ? TREND_NARROW : REGIONS[step] || [400, 0, 1760, 1400];
+    const [x, y, w, h] = step === 3 && W < 520 ? TREND_NARROW : REGIONS[step] || (W < 520 ? [160, 0, 1755, 1755] : [0, 0, IMG_W, 1400]);
     const scale = REGIONS[step] ? Math.max(cover, Math.min(W < 520 ? 3.2 : 2.2, (0.86 * W) / (w * unit), (0.84 * H) / (h * unit))) : cover;
     const shift = (size, full, start, length) => Math.min(0, Math.max(size - full * unit * scale, size / 2 - (start + length / 2) * unit * scale));
     canvas.style.transform = `translate(${shift(W, IMG_W, x, w)}px, ${shift(H, IMG_H, y, h)}px) scale(${scale})`;
     hole.style.cssText = !REGIONS[step] ? "left:0;top:0;width:100%;height:100%" : `left:${(x / IMG_W) * 100}%;top:${(y / IMG_H) * 100}%;width:${(w / IMG_W) * 100}%;height:${(h / IMG_H) * 100}%`;
     steps.forEach((b, i) => (i === step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    caption.replaceChildren(...[...steps[step].children].slice(1).map((n) => n.cloneNode(true)));
   };
   const run = () => {
     clearInterval(timer);
     button.classList.toggle("is-paused", !playing);
-    if (playing && visible && !document.hidden) timer = setInterval(() => showStep((step + 1) % steps.length), HOLD);
+    if (playing && visible && !held && !document.hidden) timer = setInterval(() => showStep((step + 1) % steps.length), HOLD);
   };
   steps.forEach((b, i) => b.addEventListener("click", () => { playing = false; showStep(i); run(); }));
-  button.addEventListener("click", () => { playing = !playing; if (playing) showStep((step + 1) % steps.length); run(); });
+  button.addEventListener("click", () => { playing = !calm && !playing; if (calm) showStep((step + 1) % steps.length); if (playing) showStep((step + 1) % steps.length); run(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(view);
+  tour.addEventListener("pointerenter", (e) => { held = e.pointerType === "mouse"; run(); });
+  tour.addEventListener("pointerleave", () => { held = false; run(); });
   document.addEventListener("visibilitychange", run);
   new ResizeObserver(() => showStep()).observe(view);
 }
