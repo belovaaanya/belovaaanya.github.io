@@ -1,0 +1,47 @@
+/* Shared look of a case: brief, portions of the flow, devices. Copy the file to another case as is. */
+
+/* ── brief: problem, solution, result ── */
+.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
+.brief h2 { font: 400 16px/1.4 var(--font-body); color: var(--text-2); }
+.brief p { margin-top: 8px; font-size: 18px; font-weight: 400; line-height: 1.4; }
+.brief .action { justify-self: start; }
+
+/* ── portion: a claim, 2–3 screens, comments tied to numbers on the screens ── */
+.portion {
+  width: 100%; display: grid; grid-template: "claim screens" auto "notes screens" 1fr / 280px minmax(0, 1fr);
+  gap: 24px 40px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--pill-line);
+}
+.portion__claim { grid-area: claim; }
+.portion__claim p { margin-top: 8px; font-size: 17px; font-weight: 400; line-height: 1.4; }
+.portion__claim .portion__origin { color: var(--text-2); font-size: 15px; }
+.portion__screens { grid-area: screens; }
+.portion__notes { grid-area: notes; display: grid; align-content: start; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: note; }
+.portion__notes li { position: relative; counter-increment: note; padding-left: 34px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.portion__notes li::before, .pin {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: #0b0b0d; color: #fff; box-shadow: 0 0 0 2px #fff; font: 600 12px/1 var(--font-body);
+}
+.portion__notes li::before { content: counter(note); position: absolute; left: 2px; top: 0; }
+.pin { position: absolute; z-index: 1; translate: -50% -50%; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgb(0 0 0 / 0.5); }
+.scroll-x { width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.scroll-x:has(.shots) { margin: -8px -14px; width: calc(100% + 28px); padding: 8px 14px; }
+.shots { display: flex; gap: 22px; }
+.shot { flex: none; display: flex; flex-direction: column; margin: 0; }
+.shot > div { margin-top: auto; }
+.shot--phone { width: 228px; }
+.shot--atm { width: 332px; }
+.shot figcaption { margin-bottom: 16px; font-size: 14px; line-height: 1.35; }
+.shot figcaption b { display: block; font-weight: 600; }
+.shot figcaption span { display: block; color: var(--text-2); }
+
+/* ── phone ── */
+.phone { position: relative; width: 100%; aspect-ratio: 402 / 874; border-radius: 14% / 6.4%; box-shadow: 0 0 0 5px #0c0c0e, 0 0 0 6px light-dark(#0c0c0e, #55555c); }
+.phone img { display: block; width: 100%; height: auto; border-radius: inherit; }
+
+@media (max-width: 1000px) {
+  .brief { grid-template-columns: 1fr; gap: 20px; }
+  .portion { grid-template: "claim" auto "screens" auto "notes" auto / minmax(0, 1fr); gap: 20px; }
+  .shots { width: max-content; }
+  .shot--phone { width: 216px; }
+  .shot--atm { width: 300px; }
+}

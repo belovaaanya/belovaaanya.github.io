@@ -21,9 +21,9 @@ const T = {
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
     psr: [
-      ["Проблема", "Неделя", "Почему изменился VOC, продакт узнавал из недельного апдейта. Данные лежали в разных отчётах"],
-      ["Решение", "19 продактов", "Опросила их, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране"],
-      ["Результат", "1 день", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса"],
+      ["Проблема", "Почему изменился VOC, продакт узнавал через неделю, из общего апдейта. Данные лежали в разных отчётах"],
+      ["Решение", "Опросила 19 продактов, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране"],
+      ["Результат", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса, а не через неделю"],
     ],
     walk: ["Увидел просадку, ", "что дальше"], walkLead: "Путь продакта от красной карточки до слов клиента. Номера на экране ведут к пояснениям",
     parts: [
@@ -34,12 +34,9 @@ const T = {
     notes: [
       [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата события, с которых стоит начать проверку"]],
       [["Коридор плана", "фон графика, поэтому выход за него заметен сразу"], ["Красный отрезок", "только там, где оценка ниже плана"], ["Фильтр событий", "аварии, раскатки и снижения включаются отдельно"], ["Авария и снижение", "стоят рядом в ленте. Совпадение по дате это подсказка, вывод делает продакт"]],
+      [["Обычная доля", "отмечена прямо на полосе, поэтому рост виден без второй таблицы"], ["Конкретная поломка", "отзывы размечены по справочнику проблем, а не по общим темам"], ["Прямая речь", "продакт читает проблему словами клиента и проверяет вывод сам"]],
     ],
-    deepTiles: [
-      ["Антидрайверы", "Что тянет вниз", "Метка на полосе показывает обычную долю, поэтому рост виден без второй таблицы"],
-      ["Топ проблем", "Что сломалось", "Отзывы размечены по справочнику проблем. Видна конкретная поломка, а не общая тема"],
-      ["Прямая речь", "Что говорят клиенты", "Продакт читает проблему словами клиента и проверяет вывод сам"],
-    ],
+    widgets: ["Антидрайверы", "Топ проблем", "Прямая речь"],
     m: {
       trigger: "Вход в приложение", share: "доля в оценках 1–2", was: "обычно",
       cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
@@ -94,9 +91,9 @@ const T = {
     ],
     pause: "Pause", play: "Show the path", next: "Next", tourAria: "A product manager’s path across the dashboard screen",
     psr: [
-      ["Problem", "A week", "Product managers learned why VOC changed from a weekly update. The data sat in separate reports"],
-      ["Solution", "19 PMs", "I surveyed them, talked to five in depth and put metrics, causes and reviews on one screen"],
-      ["Result", "1 day", "The dashboard is released. A product manager gets the answer on the day they ask"],
+      ["Problem", "Product managers learned why VOC changed a week later, from a general update. The data sat in separate reports"],
+      ["Solution", "I surveyed 19 product managers, talked to five in depth and put metrics, causes and reviews on one screen"],
+      ["Result", "The dashboard is released. A product manager gets the answer on the day they ask, not a week later"],
     ],
     walk: ["Saw a drop, ", "now what"], walkLead: "A product manager’s path from a red card to the customer’s words. Numbers on the screen lead to the notes",
     parts: [
@@ -107,12 +104,9 @@ const T = {
     notes: [
       [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the event date to start checking from"]],
       [["Plan band", "is the chart background, so leaving it stands out"], ["Red stretch", "only where the score is below plan"], ["Event filter", "outages, rollouts and drops switch on separately"], ["Outage and drop", "sit next to each other. A matching date is a hint, the product manager draws the conclusion"]],
+      [["Usual share", "is marked right on the bar, so the growth needs no second table"], ["Exact failure", "reviews are tagged against a catalogue of problems, not broad topics"], ["Customers’ words", "the product manager reads the problem first-hand and checks the finding"]],
     ],
-    deepTiles: [
-      ["Antidrivers", "What pulls it down", "A mark on the bar shows the usual share, so the growth needs no second table"],
-      ["Top problems", "What broke", "Reviews are tagged against a catalogue of problems. You see the exact failure, not a broad topic"],
-      ["Verbatim", "What customers say", "The product manager reads the problem in the customer’s words and checks the finding"],
-    ],
+    widgets: ["Antidrivers", "Top problems", "Verbatim"],
     m: {
       trigger: "Signing in", share: "share of 1–2 scores", was: "usually",
       cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
@@ -166,21 +160,20 @@ function build(lang) {
   const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
 
   const m = t.m, pct = (v) => (lang === "en" ? `${v}%` : `${v} %`);
-  const frame = (label, body, cls = "") => `<div class="app-frame ${cls}"><div class="app-frame__bar"><i></i><i></i><i></i><span>${label}</span></div>${body}</div>`;
+  const frame = (label, body, n) => `<div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${label}</span>${n ? `<b class="pin" aria-hidden="true">${n}</b>` : ""}</div>${body}</div>`;
   const mocks = [
   `<div class="mock"><div class="mrow"><b>${m.trigger}</b><b class="bad">${pct(14)}</b></div><div class="bar"><i class="bar__now" style="width:70%"></i><i class="bar__mark" style="left:30%"></i></div><span class="mock-note">${m.share} · ${m.was} ${pct(6)}</span></div>`,
   `<div class="mock">${m.cats.map(([n, v], i) => `<div class="mrow"><span>${n}</span><b class="${i ? "" : "bad"}">${pct(v)}</b></div><div class="bar"><i class="${i ? "bar__was" : "bar__now"}" style="width:${v * 2}%"></i></div>`).join("")}</div>`,
   `<div class="mock quotes">${m.quotes.map((q) => `<p>${lang === "en" ? `“${q}”` : `«${nbsp(q)}»`}</p>`).join("")}</div>`,
   ];
-  const deep = t.deepTiles.map(([where, h, text], i) => `<li class="deep__tile ${rv(i)}"><h4>${nbsp(h)}</h4><p>${nbsp(text)}</p>${frame(where, mocks[i])}</li>`).join("");
-  // A piece of the real screenshot; marks and the crop are in screenshot pixels, `narrow` is the crop for a phone
-  const crop = ([x, y, w, h], marks, narrow = [x, y, w, h], alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h};--nx:${narrow[0]};--ny:${narrow[1]};--nw:${narrow[2]};--nh:${narrow[3]}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="mark" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
+  // A piece of the real screenshot; pins and the crop are in screenshot pixels
+  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
   const views = [
-    crop([1178, 268, 912, 312], [[1, 1590, 372], [2, 1440, 525]], [1178, 268, 456, 312]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
-    crop([200, 984, 1350, 792], [[1, 900, 1385], [2, 372, 1395]], [226, 1120, 800, 460]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
+    crop([1178, 268, 456, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
+    crop([226, 1120, 800, 462], [[1, 900, 1385], [2, 372, 1395]]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
+    t.widgets.map((name, i) => frame(name, mocks[i], i + 1)).join(""),
   ];
-  const part = (i, body) => `<article class="part part--${i + 1}"><h3>${nbsp(t.parts[i][0])}</h3><p class="part__lead">${nbsp(t.parts[i][1])}</p>${body}</article>`;
-  const parts = views.map((view, i) => part(i, `<div class="part__views ${rv(0)}">${view}</div><ol class="notes">${t.notes[i].map(([h, text], k) => `<li><i class="mark">${k + 1}</i><p><b>${h}</b> ${nbsp(text)}</p></li>`).join("")}</ol>`)).join("") + part(2, `<ol class="deep">${deep}</ol>`);
+  const parts = views.map((view, i) => `<article class="portion portion--${i + 1}"><div class="portion__claim"><h3>${nbsp(t.parts[i][0])}</h3><p>${nbsp(t.parts[i][1])}</p></div><div class="portion__screens ${rv(0)}">${view}</div><ol class="portion__notes">${t.notes[i].map(([h, text]) => `<li><b>${h}</b> ${nbsp(text)}</li>`).join("")}</ol></article>`).join("");
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
     ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
     <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
@@ -204,12 +197,12 @@ function build(lang) {
     ${tour}
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
   </header>
-  <section class="block case"><ul class="psr">${t.psr.map(([k, v, text], i) => `<li class="${rv(i)}"><h2>${k}</h2><b>${v}</b><p>${nbsp(text)}</p></li>`).join("")}</ul></section>
+  <section class="block brief">${t.psr.map(([k, text], i) => `<div class="${rv(i)}"><h2>${k}</h2><p>${nbsp(text)}</p></div>`).join("")}</section>
   <section class="block case">${head(t.res, t.resLead)}${findings}</section>
   <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}${why(t.cmpWhy)}</section>
   <section class="block case">${head(t.walk, t.walkLead)}${parts}</section>
   <section class="block case">${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p>
-    <div class="empty">${crop([722, 588, 916, 300], [], undefined, t.emptyAlt)}<div><h3>${t.empty[0]}</h3><p>${nbsp(t.empty[1])}</p></div></div></section>
+    <div class="empty">${crop([722, 588, 916, 300], [], t.emptyAlt)}<div><h3>${t.empty[0]}</h3><p>${nbsp(t.empty[1])}</p></div></div></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
