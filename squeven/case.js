@@ -28,7 +28,7 @@ const T = {
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
       ] },
       { title: "Узнавать своих с первого взгляда", lead: "В списке проще искать по картинке. Но загружать фото хочется не всем", shots: [
-        ["avatar", "Фото или персонаж", "Выбор аватарки, кнопка «Загрузить фото» и шесть 3D-персонажей, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт персонажа. Одно нажатие, и аватарка готова"]],
+        ["avatar", "Фото или персонаж", "Выбор аватарки, кнопка «Загрузить фото» и девять 3D-персонажей, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт персонажа. Одно нажатие, и аватарка готова"]],
         ["people", "Участники", "Пять участников, у Ани, Димы и Бориса фото, у Кати кот, у меня хинкали", ["Фото и персонажи стоят рядом на равных, размер и форма у всех одни", "Персонажа видно и в мелком списке, поэтому люди без фото не превращаются в одинаковые буквы"]],
       ] },
       { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что категория сама помнит, кто скидывается", shots: [
@@ -95,7 +95,7 @@ const T = {
         ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
       ] },
       { title: "Spot your people at a glance", lead: "A picture is easier to find in a list. But not everyone wants to upload a photo", shots: [
-        ["avatar", "Photo or character", "Choosing an avatar, an “Upload a photo” button and six 3D characters, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a character. One tap and the avatar is ready"]],
+        ["avatar", "Photo or character", "Choosing an avatar, an “Upload a photo” button and nine 3D characters, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a character. One tap and the avatar is ready"]],
         ["people", "Members", "Five members, Anya, Dima and Boris have photos, Katya has a cat, I have a khinkali", ["Photos and characters stand side by side as equals, with one size and shape for all", "A character is clear even in a small list, so people without a photo don’t turn into identical letters"]],
       ] },
       { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is a category that remembers who chips in", shots: [
