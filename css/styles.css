@@ -206,6 +206,8 @@ html.js .reveal {
 .group__open { display: none; margin-top: 4px; font-size: 15px; font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 @property --x { syntax: "<length-percentage>"; inherits: true; initial-value: 100%; }
+@property --spot-share { syntax: "<percentage>"; inherits: true; initial-value: 45%; }
+@property --tint-share { syntax: "<percentage>"; inherits: true; initial-value: 18%; }
 @property --y { syntax: "<length-percentage>"; inherits: true; initial-value: 0%; }
 .tiles {
   --pad: 24px; --tile-bg: light-dark(#fff, #121214); --tint-share: 18%;
@@ -230,9 +232,9 @@ html.js .reveal {
 }
 .tile--tinted { --tint-share: 26%; --tile-bg: color-mix(in srgb, var(--tint) 15%, light-dark(#fff, #121214)); }
 .tile--top .tile__text { color: var(--fg); }
-.tile--fill { --fg: #141416; --text-2: rgb(20 20 22 / 0.76); }
-.tile--fill.tile--ink-light { --fg: #fff; --text-2: rgb(255 255 255 / 0.86); }
-.tile--fill .tile__inner { background: var(--fill); }
+.tile--fill { --fg: var(--ink, #141416); --text-2: color-mix(in srgb, var(--fg) 80%, transparent); }
+.tile--fill:is([style*="--ink"]) { --text-2: color-mix(in srgb, var(--fg) 92%, transparent); }
+.tile--fill .tile__inner { background: radial-gradient(70% 70% at var(--x) var(--y), color-mix(in srgb, var(--spot) var(--spot-share), transparent), transparent), var(--fill); }
 .tile--fill :is(.tile__title, .tile__text) { font-weight: 500; }
 .tile--fill .tile__cta { background: #0b0b0d; color: #fff; }
 .tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: var(--pad) var(--pad) 0; }
@@ -257,6 +259,12 @@ html.js .reveal {
 .tile__media { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 40px var(--pad) 0; }
 .tile__pic { min-width: 0; }
 .tile__pic img { width: 100%; }
+.tile__pic--frames { display: grid; }
+.tile__pic--frames img { grid-area: 1 / 1; min-height: 0; opacity: 0; transition: opacity 0s 600ms; }
+.tile__pic--frames .is-on { z-index: 1; opacity: 1; transition: opacity 600ms var(--ease-out); }
+.tile__media:has(> .tile__pic--body) { padding: 16px 0 0; }
+.tile__pic--body { width: 100%; max-width: 340px; }
+.tile--art .tile__media::after { content: ""; position: absolute; inset: 0; border-radius: 24px; background: radial-gradient(60% 60% at var(--x) var(--y), rgb(255 255 255 / 0.55), transparent); mix-blend-mode: soft-light; opacity: 0; transition: opacity 400ms var(--ease-out); pointer-events: none; }
 .tile__pic--window { width: 100%; }
 .tile__pic--window img { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px light-dark(rgba(11, 11, 15, 0.1), rgba(255, 255, 255, 0.08)); }
 .tile__pic--phone { width: 100%; max-width: 300px; }
@@ -283,6 +291,41 @@ html.js .reveal {
 /* components drawn in js/parts.js, dark versions of the product's own ones */
 .part { --part-bg: #26262c; font-family: var(--font-body); color: #f1f1f4; }
 .part svg { display: block; }
+.part--ring { position: relative; width: min(100%, 250px); color: #1c1a24; }
+.tile__pic:has(> .part--ring) { width: 100%; display: grid; place-items: center; }
+.part--ring svg { width: 100%; overflow: visible; }
+.part--ring p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.part--ring b { font-size: 26px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.part--ring small { font-size: 13px; color: #5d5a68; }
+.ring__bead { stroke-width: 0; opacity: 0; transition: stroke-width 700ms var(--ease-out), opacity 300ms; transition-delay: calc(var(--n, 0) * 90ms); }
+.ring__bead.is-done { stroke-width: var(--w); opacity: 1; }
+.ring__tip { transform: rotate(var(--turn, 23.6deg)); transition: transform 900ms var(--ease-out), opacity 300ms; }
+.ring__dot { fill: #fff; stroke: #5b45a8; stroke-width: 2; }
+.is-full .ring__tip { opacity: 0; }
+.ring__mark text { font-size: 12px; font-weight: 500; fill: #5b45a8; transition: opacity 300ms; }
+.ring__mark path { fill: none; stroke: #2b1a5e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 400ms 250ms var(--ease-out); }
+.ring__mark.is-done text { opacity: 0; }
+.ring__mark.is-done path { stroke-dashoffset: 0; }
+.tile__pic:has(> .part--path) { width: 100%; align-self: stretch; }
+.part--path { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 12px 0 4px; }
+.part--path span { position: relative; padding-left: 30px; font-size: clamp(15px, 7cqw, 19px); font-weight: 500; line-height: 1.3; color: rgb(255 255 255 / 0.72); transition: color 400ms; }
+.part--path span::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6); transition: background 400ms, box-shadow 400ms; }
+.part--path .is-done::before { background: #fff; }
+.part--path .is-on { color: #fff; }
+.part--path .is-on::before { background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.28); }
+.tile__pic:has(> .part--formats) { width: 100%; }
+.part--formats { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #fff; color: #1b1d22; }
+.part--formats span, .part--formats small { font-size: 12px; line-height: 1.3; color: #62656e; }
+.part--formats p { display: flex; gap: 6px; }
+.part--formats i { padding: 6px 12px; border-radius: 9px; background: #eef1f5; font-style: normal; font-size: 14px; font-weight: 500; line-height: 1.3; transition: background 300ms, color 300ms; }
+.part--formats .is-on { background: #1b1d22; color: #fff; }
+@container (max-width: 220px) {
+  .part--formats { padding: 12px 10px; }
+  .part--formats span, .part--formats small { display: none; }
+  .part--formats p { justify-content: space-between; gap: 4px; }
+  .part--formats i { padding: 6px 8px; font-size: 12px; }
+}
+@media (min-width: 861px) { .tile--screen .tile__body { position: absolute; z-index: 1; } }
 .part--ion { padding: 8cqw 7cqw; border-radius: 8cqw; background: linear-gradient(160deg, #1f62e0, #1749b4); font-family: "Ubuntu", var(--font-body); }
 .part--ion span { font-size: 6cqw; color: rgba(255, 255, 255, 0.82); }
 .part--ion p { display: flex; gap: 2cqw; margin: 2cqw 0 3cqw; }
@@ -384,9 +427,13 @@ html.js .reveal {
   html.js .bio.is-in .bio__photo:hover { transform: rotate(-4deg) scale(1.05); transition-delay: 0s; }
 
   .tile__inner { transition: --x 700ms var(--ease-out), --y 700ms var(--ease-out); }
+  .tile { transition: --spot-share 500ms var(--ease-out), --tint-share 500ms var(--ease-out); }
+  .tile--top .tile__text::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; animation: glow-breathe 1.6s ease-in-out infinite; }
   .tile__inner:hover { transition-duration: 320ms; }
   .tile__media { transition: scale 600ms var(--ease-out); transform-origin: 50% 100%; }
   @media (hover: hover) {
+    .tile:hover { --spot-share: 95%; --tint-share: 44%; }
+    .tile--art:hover .tile__media::after { opacity: 1; }
     .tile:has(.tile__link):hover .tile__media { scale: 1.02; }
     .tile__cta { scale: 0.9; transition: opacity 200ms ease, scale 260ms var(--ease-out); }
     .tile:hover .tile__cta { opacity: 1; scale: 1; }

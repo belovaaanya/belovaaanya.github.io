@@ -1,6 +1,7 @@
 import { bio, cases, en as EN } from "./data.js";
 import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
+import { runLive } from "./live.js";
 import { buildPart } from "./parts.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
@@ -60,7 +61,7 @@ function reveal(el, i) {
   return el;
 }
 
-function buildPicture({ as, src, light, part, focus, alt }) {
+function buildPicture({ as, src, light, frames, part, focus, alt }) {
   const box = document.createElement("div");
   box.className = `tile__pic tile__pic--${as}`;
   const image = (path, theme) => {
@@ -71,6 +72,10 @@ function buildPicture({ as, src, light, part, focus, alt }) {
     return img;
   };
   if (src) box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));
+  if (frames) {
+    box.classList.add("tile__pic--frames");
+    box.append(...frames.map((path, i) => { const img = image(path); if (i) img.alt = ""; return img; }));
+  }
   if (part) box.append(buildPart(part, LANG, alt));
   return box;
 }
@@ -145,8 +150,8 @@ function caseLink(href, name) {
 
 function renderTile(t, href, caseName) {
   const tile = document.createElement("article");
-  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft", t.fill && "tile--fill", t.ink === "light" && "tile--ink-light"].filter(Boolean).join(" ");
-  if (t.fill) tile.style.setProperty("--fill", t.fill);
+  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft", t.fill && "tile--fill"].filter(Boolean).join(" ");
+  for (const name of ["fill", "ink", "spot"]) if (t[name]) tile.style.setProperty(`--${name}`, t[name]);
 
   const body = document.createElement("div");
   body.className = "tile__body";
@@ -170,7 +175,7 @@ function renderTile(t, href, caseName) {
 
 function renderCase(c) {
   const group = document.createElement("section");
-  group.className = "group";
+  group.className = c.live ? "group group--live" : "group";
   group.style.setProperty("--tint", c.tint);
 
   const texts = document.createElement("div");
@@ -247,6 +252,7 @@ if (reduce) {
 }
 
 initTheme();
+runLive(app);
 
 // The glow and the label of a tile follow the pointer, CSS eases them; on leaving, the glow goes back to its corner.
 let lit = null;

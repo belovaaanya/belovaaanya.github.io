@@ -8,11 +8,12 @@
 //             "wide" (3 columns) with "top" and "rest" beside it | "art".
 //             A case is uneven: "hero", "half", "one", "one"; "screen", "one", two "stack"; or "wide", "top", "rest".
 //    tinted:  true gives the tile a deep tone of the case colour, one per case.
-//    fill:    a bright background for a tile with a light interface, the text on it is dark; ink: "light" makes it white.
+//    fill:    a bright background for a tile with a light interface, the text on it is dark; ink is another text colour, spot is the glow under the pointer.
 //    soft:    true dims a picture of a light interface, so it does not glare on the dark page.
 //    title, text, number are optional.
-//    media[]: { as, src?, light?, part?, focus?, alt };
-//             as: "window" | "card" | "screen" | "phone" | "island" | "part" | "cover" | "art",
+//    live:    true on a case makes its frames and components go through their steps together (js/live.js).
+//    media[]: { as, src?, frames?, light?, part?, focus?, alt };
+//             as: "window" | "card" | "screen" | "phone" | "island" | "body" | "part" | "cover" | "art",
 //             light = the picture for the light theme, focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //
@@ -48,24 +49,24 @@ export const cases = [
     ],
   },
   {
-    id: "desktop", tint: "#7a5cf0",
+    id: "desktop", tint: "#7a5cf0", live: true,
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     tiles: [
-      { id: "desktop-page", size: "wide", fill: "#c9bcff", media: [{ as: "window", src: "assets/desktop/main-page.webp", alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
-      { id: "desktop-progress", size: "top", fill: "#d7f75b", text: "In progress" },
-      { id: "desktop-tasks", size: "rest", fill: "#b3a1ff", media: [{ as: "card", src: "assets/desktop/tasks.webp", alt: "Блок «Дела в работе» со счётчиками и одной рекомендацией" }] },
+      { id: "desktop-page", size: "wide", fill: "#c9bcff", spot: "#ffc2ea", media: [{ as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
+      { id: "desktop-progress", size: "top", fill: "#ffb9e4", spot: "#fff", text: "In progress" },
+      { id: "desktop-ring", size: "rest", fill: "#f3ecff", spot: "#ffc2ea", media: [{ as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" }] },
     ],
   },
   {
-    id: "statement", tint: "#1f9d63",
+    id: "statement", tint: "#2f7bff", live: true,
     title: "Экспорт выписки",
     text: "Короткий путь от счёта до готового файла",
     tiles: [
-      { id: "statement-formats", size: "stack", fill: "#d9f2e3", title: "Несколько форматов сразу", media: [{ as: "card", src: "assets/statement/formats-ru.webp", alt: "Выбор формата, отмечены PDF и 1С" }] },
-      { id: "statement-banks", size: "stack", fill: "#8fe3b4", number: "4", text: "банка, чьи сценарии я сравнила" },
-      { id: "statement-ready", size: "one", fill: "#4fc98a", title: "Готовые выписки рядом", media: [{ as: "screen", src: "assets/statement/hub-ru.webp", alt: "Готовые выписки стоят над формой новой" }] },
-      { id: "statement-phone", size: "screen", fill: "#b4ebcb", media: [{ as: "phone", src: "assets/statement/preview-ru.webp", alt: "Предпросмотр выписки перед сохранением и отправкой" }] },
+      { id: "statement-formats", size: "stack", fill: "#d3e6ff", spot: "#fff", title: "Несколько форматов сразу", media: [{ as: "part", part: "formats", alt: "Выбор формата, отмечены PDF и 1С" }] },
+      { id: "statement-banks", size: "stack", fill: "#0b2a6b", ink: "#fff", spot: "#2f7bff", number: "4", text: "банка, чьи сценарии я сравнила" },
+      { id: "statement-path", size: "one", fill: "#2468f2", ink: "#fff", spot: "#6fb1ff", title: "Путь целиком", media: [{ as: "part", part: "path", alt: "Счёт и период, форматы, проверка, отправка" }] },
+      { id: "statement-phone", size: "screen", fill: "#a9cfff", spot: "#fff", media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], alt: "Путь выписки в приложении, от выбора счёта до отправки" }] },
     ],
   },
   {
@@ -73,8 +74,8 @@ export const cases = [
     title: "Снятие наличных по QR",
     text: "Тестовое задание за 2 рабочих дня",
     tiles: [
-      { id: "qr-phone", size: "screen", media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }] },
-      { id: "qr-atm", size: "one", tinted: true, title: "Экран банкомата", media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }] },
+      { id: "qr-phone", size: "screen", fill: "#ff7a3d", spot: "#ffd0a8", title: "QR в приложении", media: [{ as: "phone", src: "assets/cash-qr/qr-light.webp", alt: "QR на $1,000 в приложении" }] },
+      { id: "qr-atm", size: "one", fill: "linear-gradient(#d9dce1, #b4b8c0)", spot: "#fff", title: "Сканер банкомата", media: [{ as: "body", src: "assets/cash-qr/atm-body.webp", alt: "Банкомат просит поднести QR, сканер под экраном светится" }] },
       { id: "qr-island", size: "stack", title: "Срок виден вне приложения", media: [{ as: "island", src: "assets/cash-qr/island-card.webp", alt: "Dynamic Island: QR на $1,000, осталось 22:51" }] },
       { id: "qr-paths", size: "stack", number: "25", text: "путей клиента можно прокликать в прототипе" },
     ],
@@ -84,21 +85,21 @@ export const cases = [
     title: "Squeven, приложение для общих трат",
     text: "Делит траты в поездке и считает пару одним участником",
     tiles: [
-      { id: "squeven-categories", size: "one", fill: "#c9bcff", title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
-      { id: "squeven-phone", size: "screen", fill: "#d7f75b", media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
-      { id: "squeven-pair", size: "stack", fill: "#c9bcff", title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
-      { id: "squeven-research", size: "stack", fill: "#eef0e6", number: "7", text: "похожих сервисов мы сравнили" },
+      { id: "squeven-categories", size: "one", fill: "#b4e33d", spot: "#f2ff9e", title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
+      { id: "squeven-phone", size: "screen", fill: "#d7f75b", spot: "#fffbb0", media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
+      { id: "squeven-pair", size: "stack", fill: "#eef7b8", spot: "#d7f75b", title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
+      { id: "squeven-research", size: "stack", fill: "#1b1d12", ink: "#d7f75b", spot: "#5d6f17", number: "7", text: "похожих сервисов мы сравнили" },
     ],
   },
   {
     id: "drawings", tint: "#b04fd0",
     title: "Иллюстрации",
     tiles: [
-      { id: "stickers", size: "art", fill: "#2b14ff", ink: "light", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { id: "stickers", size: "art", fill: "#2b14ff", ink: "#fff", spot: "#8a5cff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
       { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
       { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
       { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
-      { id: "followers", size: "art", fill: "#ff7a3d", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { id: "followers", size: "art", fill: "linear-gradient(#ffc9ad, #f4926e 38%, #cb5536 68%, #c04a2e)", ink: "#fff", spot: "#ffd9c2", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
       { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
       { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },
@@ -114,15 +115,20 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
+  "Путь целиком": "The whole way",
+  "Счёт и период, форматы, проверка, отправка": "Account and period, formats, check, send",
+  "Путь выписки в приложении, от выбора счёта до отправки": "The statement flow in the app, from the account to sending",
+  "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
+  "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
+  "QR в приложении": "QR in the app",
+  "Сканер банкомата": "ATM scanner",
+  "Банкомат просит поднести QR, сканер под экраном светится": "The ATM asks for the QR, the scanner below the screen glows",
   "Экспорт выписки": "Statement export",
   "Короткий путь от счёта до готового файла": "A short way from the account to the finished file",
   "Несколько форматов сразу": "Several formats at once",
   "Выбор формата, отмечены PDF и 1С": "Format choice, PDF and 1C are selected",
   "банка, чьи сценарии я сравнила": "banks whose flows I compared",
-  "Готовые выписки рядом": "Ready statements at hand",
-  "Готовые выписки стоят над формой новой": "Ready statements sit above the form for a new one",
-  "Предпросмотр выписки перед сохранением и отправкой": "Statement preview before saving and sending",
-  "assets/statement/formats-ru.webp": "assets/statement/formats-en.webp",
   "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
   "assets/statement/preview-ru.webp": "assets/statement/preview-en.webp",
   "Squeven, приложение для общих трат": "Squeven, an app for shared costs",
@@ -135,7 +141,6 @@ export const en = {
   "похожих сервисов мы сравнили": "similar services we compared",
   "Просадка подсвечена": "A drop lights up",
   "Карточка метрики ниже плана, оценка упала на 0,04": "Metric card below plan, the score fell by 0.04",
-  "Блок «Дела в работе» со счётчиками и одной рекомендацией": "“Pending tasks” block with counters and one recommendation",
   "Срок виден вне приложения": "Time left shows outside the app",
   "Dynamic Island: QR на $1,000, осталось 22:51": "Dynamic Island: a $1,000 QR, 22:51 left",
   "Редизайн главной страницы": "Home page redesign",
@@ -162,8 +167,6 @@ export const en = {
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
   "QR на $1,000 в приложении": "A $1,000 QR in the app",
-  "Экран банкомата": "ATM screen",
-  "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
   "Портрет в профиль, белое каре на розовом фоне": "Profile portrait, a white bob on a pink background",
   "Портрет в оранжевых тонах с блёстками на коже": "Portrait in orange tones with glitter on the skin",
   "Девушка в чёрном платье на синем фоне": "A girl in a black dress on a blue background",
