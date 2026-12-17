@@ -16,7 +16,7 @@ const SAD = face("#6f8dff", "M8.5 16.5c1.600-2.200 5.400-2.200 7 0");
 
 const BUILD = {
   ion: ({ ion: [name, value, delta, state] }) => `<span>${name}</span><p><b>${value}</b><em>${delta}</em></p><small>${state}</small>`,
-  reactions: () => `<div class="rx-picker">${[HEART, FIRE, SMILE, GREEN, SAD].join("")}</div><div class="rx-row"><i class="is-on">${HEART}9</i><i>${FIRE}4</i><i>${SMILE}2</i></div>`,
+  reactions: () => [[HEART, 12], [FIRE, 11], [SMILE, 11], [GREEN, 9], [SAD, 12]].map(([icon, count], i) => `<i${i ? "" : ' class="is-on"'}>${icon}${count}</i>`).join(""),
   undo: (t) => `<span class="undo-ring">${svg('<circle cx="17" cy="17" r="15"/><circle cx="17" cy="17" r="15" pathLength="3"/>', "0 0 34 34")}3</span><span>${t.deleted}</span><b>${t.undo}</b>`,
 };
 

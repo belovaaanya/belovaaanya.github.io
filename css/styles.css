@@ -270,14 +270,10 @@ html.js .reveal {
 .part--ion b { font-size: 18cqw; line-height: 1; font-weight: 700; }
 .part--ion em { font-style: normal; font-size: 5.6cqw; }
 .part--ion small { font-size: 5.6cqw; font-weight: 700; }
-.part--reactions { display: flex; flex-direction: column; align-items: center; gap: 5cqw; }
-.rx-picker, .rx-row { display: flex; align-items: center; }
-.rx-picker { gap: 3.4cqw; padding: 4.5cqw 5.5cqw; border-radius: 999px; background: var(--part-bg); }
-.rx-picker svg { width: 10.5cqw; }
-.rx-row { gap: 2cqw; }
-.rx-row i { display: flex; align-items: center; gap: 1.6cqw; height: 11cqw; padding: 0 4cqw; border-radius: 999px; background: var(--part-bg); font-style: normal; font-size: 5.4cqw; font-weight: 500; }
-.rx-row svg { width: 6cqw; }
-.rx-row .is-on { background: #4150f5; }
+.part--reactions { display: flex; flex-wrap: wrap; justify-content: center; gap: 3cqw; }
+.part--reactions i { display: flex; align-items: center; gap: 2cqw; height: 15cqw; padding: 0 5cqw; border-radius: 999px; background: var(--part-bg); font-style: normal; font-size: 7cqw; font-weight: 500; }
+.part--reactions svg { width: 8.5cqw; }
+.part--reactions .is-on { background: #4150f5; }
 .part--undo { display: flex; align-items: center; gap: 3cqw; padding: 5cqw; border-radius: 6cqw; background: var(--part-bg); font-size: 5cqw; line-height: 1.25; font-weight: 500; }
 .part--undo > b { font-weight: 600; color: #98a0ff; }
 .undo-ring { position: relative; flex: none; display: grid; place-items: center; width: 11cqw; height: 11cqw; }

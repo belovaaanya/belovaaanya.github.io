@@ -70,7 +70,7 @@ export const cases = [
     text: "Написать, исправить, удалить и передумать",
     tiles: [
       { id: "kefir-screen", size: "screen", media: [{ as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Комментарии с ответами, реакциями и полем ввода" }] },
-      { id: "kefir-reactions", size: "one", tinted: true, title: "Пять реакций", media: [{ as: "part", part: "reactions", alt: "Пять реакций и счётчики под комментарием" }] },
+      { id: "kefir-reactions", size: "one", tinted: true, title: "Пять реакций", media: [{ as: "part", part: "reactions", alt: "Пять реакций со счётчиками, одна выбрана" }] },
       { id: "kefir-undo", size: "one", title: "Удаление можно отменить", media: [{ as: "part", part: "undo", alt: "Уведомление об удалённом комментарии с обратным отсчётом и кнопкой отмены" }] },
     ],
   },
@@ -125,7 +125,7 @@ export const en = {
   "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
   "Отчёт IonTrack, индекс здоровья и четыре показателя": "IonTrack report with a health index and four readings",
   "Комментарии с ответами, реакциями и полем ввода": "Comments with replies, reactions and an input field",
-  "Пять реакций и счётчики под комментарием": "Five reactions and the counters under a comment",
+  "Пять реакций со счётчиками, одна выбрана": "Five reactions with counters, one is selected",
   "От пробы слюны до отчёта и рациона": "From a saliva sample to a report and a diet plan",
   "Комментарии в приложении для сотрудников Kefir": "Comments in the Kefir employee app",
   "Написать, исправить, удалить и передумать": "Write, edit, delete and change your mind",
