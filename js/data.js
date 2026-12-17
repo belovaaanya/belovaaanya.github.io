@@ -10,8 +10,8 @@
 //             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
-//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the second state.
-//    shots[]: the steps of a live screen, { frame?, lift?, tap? } in pixels of `size`. The lifted part flies out of the screen, then the finger taps.
+//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the state "down".
+//    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
 //             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //
@@ -30,24 +30,24 @@ export const bio = {
     { label: "Написать по почте", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
-  text: "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Веду продукт от интервью до релиза",
+  text: "5+ лет в UX, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
 };
 
 export const cases = [
   {
     id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/", live: true,
     title: "Спроектировала дашборд для принятия решений",
-    text: "Продакт получает ответ за день вместо недели. Данные на картинке синтетические",
+    text: "Продакт получает ответ за день вместо недели\nДанные на картинке синтетические",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",
     media: [{ as: "window", frames: ["assets/alfa/dashboard.webp"], size: [2160, 1755], shots: [
-        { frame: 0, lift: [1187, 278, 444, 292], tap: [1409, 424] },
-        { frame: 0, lift: [1643, 596, 444, 288], tap: [1865, 740] },
-        { frame: 0, lift: [208, 278, 510, 604], tap: [460, 700] },
+        { frame: 0, lift: [1187, 278, 444, 292], note: "Просадка", tap: [1409, 424] },
+        { frame: 0, lift: [1643, 596, 444, 288], note: "И её причина" },
       ], alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
     extras: [
       { label: "VOC СБ", states: [
-        { tone: "up", state: "Выше плана", value: "4,90", note: "985 оценок" },
+        { tone: "plan", state: "В плане", value: "4,90", note: "985 оценок" },
         { tone: "down", state: "Ниже плана", value: "4,86", delta: "−0,04", note: "985 оценок" },
+        { tone: "up", state: "Выше плана", value: "4,96", delta: "+0,10", note: "985 оценок" },
       ] },
       { tone: "reason", label: "Главный вывод", state: "Вывод без LLM", lead: "VOC снизился, причина", reason: "Экспорт выписки из раздела", note: "Android, авария 21.05.26" },
       { by: "Продакт B2B", quotes: [
@@ -66,9 +66,9 @@ export const cases = [
     number: "7", fact: "шагов знакомства с банком",
     media: [
       { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], size: [1800, 1264], shots: [
-        { lift: [337, 754, 455, 452], tap: [428, 1147] },
-        { lift: [1054, 195, 327, 425], tap: [1291, 583] },
-        { lift: [335, 757, 455, 450], tap: [440, 1148] },
+        { lift: [337, 754, 455, 452], note: "Точка входа", tap: [428, 1147] },
+        { lift: [1054, 195, 327, 425], note: "Что ждёт решения", tap: [1291, 583] },
+        { tap: [440, 1148] },
         {},
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
       { as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" },
@@ -80,10 +80,10 @@ export const cases = [
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
     media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
-        { lift: [40, 298, 671, 355], tap: [375, 1512] },
-        { lift: [16, 544, 718, 232], tap: [375, 1512] },
-        { lift: [40, 266, 670, 486], tap: [547, 1512] },
-        { lift: [40, 757, 671, 232], tap: [375, 1512] },
+        { lift: [40, 298, 671, 355], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [16, 544, 718, 232], note: "Форматы сразу", tap: [375, 1512] },
+        { tap: [547, 1512] },
+        { tap: [375, 1512] },
       ], alt: "Путь выписки в приложении, от выбора счёта до отправки" }],
   },
   {
@@ -93,11 +93,11 @@ export const cases = [
     number: "25", fact: "путей клиента в прототипе",
     media: [
       { as: "phone", frames: ["assets/cash-qr/cover/home.webp", "assets/cash-qr/cover/amount.webp", "assets/cash-qr/cover/qr.webp", "assets/cash-qr/cover/confirm.webp", "assets/cash-qr/cover/receipt.webp"], size: [804, 1748], shots: [
-        { lift: [39, 614, 725, 169], tap: [400, 700] },
+        { lift: [39, 614, 725, 169], note: "Точка входа", tap: [400, 700] },
         { tap: [402, 1585] },
-        { lift: [160, 520, 484, 484] },
-        { lift: [39, 963, 725, 392], tap: [402, 1467] },
-        { lift: [39, 457, 727, 566] },
+        { lift: [256, 1046, 292, 74], zoom: 2, note: "Срок кода" },
+        { tap: [402, 1467] },
+        {},
       ], alt: "Путь в приложении, от суммы до QR, подтверждения и чека" },
       { as: "atm", frames: ["assets/cash-qr/cover/atm-home.webp", "assets/cash-qr/cover/atm-scan.webp", "assets/cash-qr/cover/atm-confirm.webp", "assets/cash-qr/cover/atm-cash.webp"], shots: [{ frame: 0 }, { frame: 0 }, { frame: 1 }, { frame: 2 }, { frame: 3 }], alt: "Экран банкомата идёт по тем же шагам" },
     ],
@@ -108,9 +108,9 @@ export const cases = [
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
     media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
-        { lift: [34, 301, 712, 464], tap: [390, 670] },
-        { lift: [34, 1010, 712, 634], tap: [390, 1543] },
-        { lift: [34, 392, 712, 660], tap: [390, 1583] },
+        { tap: [390, 1583] },
+        { lift: [34, 1010, 712, 634], note: "Трата не на всех", tap: [390, 1543] },
+        { lift: [34, 392, 712, 170], note: "Пара как один участник", tap: [390, 1583] },
       ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
   },
   {
@@ -135,15 +135,26 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
-  "VOC ММБ": "VOC, segment 2",
-  "VOC КИБ": "VOC, segment 3",
+  "VOC ММБ": "Segment 2",
+  "VOC КИБ": "Segment 3",
   "В плане": "On plan",
   "5,00": "5.00",
   "+0,33": "+0.33",
   "1 459 оценок": "1,459 ratings",
   "2 оценки, данных мало": "2 ratings, too few to judge",
-  "VOC СБ": "VOC, segment 1",
+  "VOC СБ": "Segment 1",
   "Выше плана": "Above plan",
+  "4,96": "4.96",
+  "+0,10": "+0.10",
+  "Просадка": "A drop",
+  "И её причина": "And the reason",
+  "Точка входа": "Entry point",
+  "Что ждёт решения": "Waiting for you",
+  "Готовые рядом": "Ready ones first",
+  "Форматы сразу": "Several formats",
+  "Срок кода": "Code lifetime",
+  "Трата не на всех": "Not for everyone",
+  "Пара как один участник": "A couple counts as one",
   "Ниже плана": "Below plan",
   "4,90": "4.90",
   "4,86": "4.86",
@@ -169,7 +180,7 @@ export const en = {
   "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
-  "Продакт получает ответ за день вместо недели. Данные на картинке синтетические": "Product managers get answers in a day instead of a week. The data in the picture is synthetic",
+  "Продакт получает ответ за день вместо недели\nДанные на картинке синтетические": "Product managers get answers in a day instead of a week\nThe data in the picture is synthetic",
   "отчёты собраны в одном окне": "reports brought into one view",
   "Редизайн главной страницы": "Home page redesign",
   "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
@@ -197,7 +208,7 @@ export const en = {
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
-  [bio.text]: "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I take products from interviews to release",
+  [bio.text]: "5+ years in UX, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",

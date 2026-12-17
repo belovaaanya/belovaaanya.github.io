@@ -68,6 +68,16 @@ function buildLift([x, y, w, h], [width, height], src) {
   return lift;
 }
 
+// Says in a word or two why this part flew out, stands right above it.
+function buildNote({ note, zoom, lift: [x, y, w, h] }, [width, height]) {
+  const el = textEl("span", "lift-note", note);
+  el.style.setProperty("--left", `${(x + w / 2) / width * 100}%`);
+  el.style.setProperty("--top", `${y / height * 100}%`);
+  el.style.setProperty("--half", `${h / height * 50}%`);
+  if (zoom) el.style.setProperty("--lift", zoom);
+  return el;
+}
+
 function buildPicture({ as, src, frames, shots, size, part, focus, alt }) {
   const box = document.createElement("div");
   box.className = `pic pic--${as}`;
@@ -85,8 +95,10 @@ function buildPicture({ as, src, frames, shots, size, part, focus, alt }) {
       const tap = shot.tap && document.createElement("i");
       if (tap) Object.assign(tap.style, { left: `${shot.tap[0] / size[0] * 100}%`, top: `${shot.tap[1] / size[1] * 100}%` });
       if (tap) tap.className = "tap";
-      box.append(...[lift, tap].filter(Boolean));
-      return { frame, lift, tap };
+      const note = lift && shot.note && buildNote(shot, size);
+      if (lift && shot.zoom) lift.style.setProperty("--lift", shot.zoom);
+      box.append(...[lift, note, tap].filter(Boolean));
+      return { frame, lift, note, tap };
     });
   }
   if (part) box.append(buildPart(part, LANG, alt));
@@ -183,7 +195,7 @@ function renderExtra(x, c) {
     tone = `metric tone--${x.states[0].tone}`;
     inner = box("div", "tile__inner extra", textEl("span", "extra__label", x.label), ...x.states.map((m, i) => {
       const face = box("div", `extra__face${i ? "" : " is-on"}`, textEl("span", "extra__state", m.state),
-        box("p", "extra__value", textEl("b", "", m.value), m.delta && textEl("span", "", m.delta)), textEl("p", "extra__note", m.note));
+        box("p", "extra__value", textEl("b", "", m.value), m.delta && textEl("span", m.delta.startsWith("+") ? "is-rise" : "is-fall", m.delta)), textEl("p", "extra__note", m.note));
       face.dataset.tone = m.tone;
       return face;
     }));

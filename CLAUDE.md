@@ -33,14 +33,16 @@ There is no build, lint, or test step — it's static files served as-is.
 to touch to change content.** `main.js` renders everything from `bio` and
 `cases[]`. Each case is one big card: the interface is the illustration and is shown whole, a title, one line, one number and the link
 stand under it. Only the dashboard is cropped and melts into a blur. `extras[]` adds small cards under a case:
-a metric that changes its state, the finding that answers to it, and a deck of quotes. The fields are described at the top of `data.js`. The grid: the dashboard
+a metric that changes its state, the finding that answers to it, and a deck of quotes. The metric cards repeat the dark card of the dashboard
+(gradients, badge, arrows are taken from its computed styles), the quotes repeat the black cards with a lit edge of the «Итоги» page: measure the source, do not restyle by eye. The fields are described at the top of `data.js`. The grid: the dashboard
 takes the full row, the desktop redesign stands beside the statement, then three columns (QR, where the phone and the ATM screen go through the same steps, Squeven, square drawings from `tiles[]`). Cards sit almost flush and part only at the rounded corners
 (`--gap`, `--corner`). Every phone has the same width, `--phone`.
 A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
 `spot` is the glow that follows the pointer. `live: true` starts the steps of a card (`js/live.js`): the screen is shown whole, a part of it flies
-out (`shots[].lift`), the finger taps, the next screen comes. `stepPart` in `js/parts.js` moves the drawn components along. `lift` and `tap` are
-pixels of the screenshot, so measure them again when a screenshot changes. With reduced motion one still step stays. The `bio` object (`role` is an array,
-joined in the `h1`; then photo, name, text; all of it stays small, so the first case shows on the first screen) has `actions[]` (the contact buttons:
+out (`shots[].lift`) with a two or three word `note`, the finger taps, the next screen comes. Lift only what carries the idea of the case (an entry point, a timer,
+the key feature), the other steps just change. The cards take turns, one story at a time, the card under the pointer goes first. `stepPart` in `js/parts.js` moves the drawn components along. `lift` and `tap` are
+pixels of the screenshot, so measure them again when a screenshot changes. Between turns and with reduced motion one `still` step stays. The `bio` object (`role` is an array,
+joined in the `h1`; then photo, name, text; the header stays compact, so the first case shows on the first screen) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
 

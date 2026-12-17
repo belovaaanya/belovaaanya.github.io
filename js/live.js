@@ -1,9 +1,10 @@
-// Cases that move by themselves: the pictures and the drawn components of one card go through the same steps together.
-// Within a step the screen is shown whole, a part of it flies out, the finger taps, and the next step begins.
+// Cases that move by themselves. They take turns: one card in view tells its whole story, then the next one does,
+// so only one thing moves at a time. The card under the pointer goes first.
+// Within a step the screen is shown whole, the part that matters flies out with its note, the finger taps, and the next step begins.
 import { stepPart } from "./parts.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const STEP = 3600, LIFT = 700, LAND = 2600, TAP = 2750, DECK_LEAVE = 420;
+const LIFT = 600, LAND = 2900, TAP = 2950, LONG = 3700, SHORT = 1700, SHORT_TAP = 1000, REACT = 3000, PAUSE = 700, DECK_LATER = 1300, DECK_LEAVE = 420;
 
 // Phones show a wide screen cropped, a part outside the card stays where it is.
 const inside = (lift, card) => {
@@ -17,24 +18,28 @@ function rest(card) {
   card.querySelectorAll(".is-lifted, .is-up, .is-tapped").forEach((el) => el.classList.remove("is-lifted", "is-up", "is-tapped"));
 }
 
-function play(card, box, { lift, tap }) {
+function play(card, box, { lift, note, tap }) {
   const at = (ms, run) => card.timers.push(setTimeout(run, ms));
-  if (lift && inside(lift, card)) {
-    at(LIFT, () => { box.classList.add("is-lifted"); lift.classList.add("is-up"); });
-    at(LAND, () => { box.classList.remove("is-lifted"); lift.classList.remove("is-up"); });
+  const up = lift && inside(lift, card);
+  if (up) {
+    at(LIFT, () => { box.classList.add("is-lifted"); [lift, note].forEach((el) => el?.classList.add("is-up")); });
+    at(LAND, () => { box.classList.remove("is-lifted"); [lift, note].forEach((el) => el?.classList.remove("is-up")); });
   }
-  if (tap && inside(tap, card)) at(TAP, () => tap.classList.add("is-tapped"));
+  if (tap && inside(tap, card)) at(up ? TAP : SHORT_TAP, () => tap.classList.add("is-tapped"));
 }
 
-function stepDeck(deck, step) {
-  const cards = [...deck.children], place = () => cards.forEach((c, i) => { c.dataset.place = (i - step % cards.length + cards.length) % cards.length; });
-  if (!step || calm.matches) return place();
-  const front = deck.querySelector('[data-place="0"]');
-  front.dataset.place = "out";
-  setTimeout(place, DECK_LEAVE);
+function placeDeck(deck) {
+  const cards = [...deck.children];
+  cards.forEach((c, i) => { c.dataset.place = (i - deck.turn % cards.length + cards.length) % cards.length; });
 }
 
-function show(card, step) {
+function stepDeck(deck) {
+  deck.querySelector('[data-place="0"]').dataset.place = "out";
+  deck.turn += 1;
+  setTimeout(() => placeDeck(deck), DECK_LEAVE);
+}
+
+function show(card, step, moving = true) {
   rest(card);
   let now = step;
   card.querySelectorAll(".pic--frames").forEach((box) => {
@@ -42,10 +47,10 @@ function show(card, step) {
     const shot = box.shots?.[step % box.shots.length];
     if (shot) now = shot.frame;
     images.forEach((img, i) => img.classList.toggle("is-on", i === (shot ? shot.frame : step % images.length)));
-    if (shot && !calm.matches) play(card, box, shot);
+    if (shot && moving) play(card, box, shot);
   });
   card.querySelectorAll(".part[data-steps]").forEach((part) => stepPart(part, now % part.dataset.steps, calm.matches));
-  card.querySelectorAll(".deck").forEach((deck) => stepDeck(deck, step));
+  if (moving) card.querySelectorAll(".deck").forEach((deck) => card.timers.push(setTimeout(() => stepDeck(deck), DECK_LATER)));
   card.querySelectorAll(".extra-card--metric").forEach((metric) => {
     const faces = [...metric.querySelectorAll(".extra__face")];
     if (faces.length < 2) return;
@@ -56,17 +61,62 @@ function show(card, step) {
   });
 }
 
+// How long each step of a card lasts.
+function story(card) {
+  const shots = [...card.querySelectorAll(".pic--frames")].find((box) => box.shots)?.shots;
+  if (shots) return shots.map(({ lift }) => (lift && inside(lift, card) ? LONG : SHORT));
+  const faces = card.querySelector(".extra-card--metric")?.querySelectorAll(".extra__face").length;
+  return Array(faces || 1).fill(REACT);
+}
+
 export function runLive(root) {
-  const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-    clearInterval(target.timer);
-    if (calm.matches) return;
-    if (!isIntersecting) return rest(target);
-    show(target, target.step);
-    target.timer = setInterval(() => show(target, ++target.step), STEP);
-  }), { threshold: 0.35 });
-  root.querySelectorAll(".is-live").forEach((card) => {
-    card.step = calm.matches ? Number(card.dataset.still || 1) : 0;
-    show(card, card.step);
+  const cards = [...root.querySelectorAll(".is-live")], seen = new Set();
+  let active = null, timer;
+
+  const still = (card) => show(card, Number(card.dataset.still || 1), false);
+
+  const next = () => {
+    clearTimeout(timer);
+    const from = cards.indexOf(active), order = [...cards.slice(from + 1), ...cards.slice(0, from + 1)];
+    active = cards.find((card) => seen.has(card) && card.matches(":hover")) || order.find((card) => seen.has(card)) || null;
+    if (active) tell(active);
+  };
+
+  const tell = (card) => {
+    const steps = story(card), single = steps.length === 1;
+    const run = (i) => {
+      if (i === steps.length) {
+        if (!single) still(card);
+        timer = setTimeout(next, PAUSE);
+        return;
+      }
+      card.step = single ? (card.step || 0) + 1 : i;
+      show(card, card.step);
+      timer = setTimeout(() => run(i + 1), steps[i]);
+    };
+    run(0);
+  };
+
+  const leave = (card) => { clearTimeout(timer); still(card); active = card; };
+
+  cards.forEach((card) => {
+    card.querySelectorAll(".deck").forEach((deck) => { deck.turn = 0; placeDeck(deck); });
+    still(card);
+  });
+  if (calm.matches) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => (isIntersecting ? seen.add(target) : seen.delete(target)));
+    if (active && seen.has(active)) return;
+    if (active) leave(active);
+    next();
+  }, { threshold: window.matchMedia("(max-width: 720px)").matches ? 0.55 : 0.35 });
+  cards.forEach((card) => {
     io.observe(card);
+    card.addEventListener("pointerenter", ({ pointerType }) => {
+      if (pointerType !== "mouse" || card === active || !seen.has(card)) return;
+      if (active) leave(active);
+      next();
+    });
   });
 }
