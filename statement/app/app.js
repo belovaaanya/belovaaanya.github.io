@@ -7,6 +7,7 @@ const t = TEXT[lang];
 document.documentElement.lang = lang;
 document.title = t.title;
 document.documentElement.classList.toggle("shot", params.has("shot"));
+document.documentElement.classList.toggle("is-play", params.has("play"));
 
 const $ = (id) => document.getElementById(id);
 const guide = $("guide"), view = $("view"), sheet = $("sheet"), toast = $("toast");
@@ -32,7 +33,7 @@ const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
-  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", up: "M12 19V5M6 11l6-6 6 6",
+  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", up: "M12 19V5M6 11l6-6 6 6",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5", cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7", save: "M12 4v11M7 11l5 5 5-5M5 20h14", offline: "M3 3l18 18M8.5 15.5a5 5 0 017 0M5 12a10 10 0 014-2.4M19 12a10 10 0 00-5-2.7M12 19h.01", clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
 };
@@ -50,8 +51,8 @@ const EARLIER = [
   { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
 ];
 let nextId = 1;
-const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
-let s = fresh(), scenario = "happy", createTimer, sendTimer; // a background statement keeps its own timer in doc.timer
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
+let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer; // a background statement keeps its own timer in doc.timer
 const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 
@@ -59,6 +60,7 @@ const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
 const totals = (d) => { const p = contents(d); return `<br><span class="in">${signed(p.incoming)}</span>${NB}${NB} ${money(p.outgoing)}`; };
+const unsentRow = () => (s.unsent ? `<button class="row row--field unsent" data-act="resume" data-key="resume"><span class="row__text"><b>${t.unsent}</b><small>${range(s.unsent.from, s.unsent.to)}<br>${accsName(s.unsent.accs)}, ${formatNames(s.unsent)}</small></span>${icon("next")}</button>` : "");
 const DOC_STATE = {
   ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${filters(d) && `, ${filters(d)}`}${totals(d)}`, icon("next")],
   pending: (d) => ["", "clock", `${accsName(d.accs)}, ${t.pending}`, '<i class="spin"></i>'],
@@ -72,7 +74,7 @@ const turnover = (p, kind = "all") => {
   const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${sum}</dd></div>`;
   return `<dl class="turnover">${p.isFull ? line(t.opening, money(p.opening)) : ""}${kind === "out" ? "" : line(t.incoming, signed(p.incoming), "in")}${kind === "in" ? "" : line(t.outgoing, money(p.outgoing))}${p.isFull ? line(t.closing, money(p.closing), "", ' class="turnover__end"') : ""}</dl>`;
 };
-const docList = (keep) => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="list">${rows}</ul>`; };
+const docList = (keep) => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="docs">${rows}</ul>`; };
 const made = (d) => !d.made; // created during this visit
 const chips = (name, items, current) => `<div class="chips">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
@@ -80,35 +82,35 @@ const SCREENS = {
   home: () => `<div class="scroll home">
       <h1 class="home__name" tabindex="-1">${accName("main")}</h1>
       <p class="home__label">${t.balance}</p><p class="home__sum">${money(balance("main"))}</p>
-      <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}">${icon(i)}${label}</button>`).join("")}</div>
-      ${s.docs.some(made) ? `<section><h2>${t.ready}</h2>${docList(made)}</section>` : ""}
+      <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}"><i>${icon(i)}</i>${label}</button>`).join("")}</div>
+      ${s.unsent || s.docs.some(made) ? `<section><h2>${t.ready}</h2>${unsentRow()}${docList(made)}</section>` : ""}
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
     const people = peopleOf(s.accs);
     return `${bar(t.statement)}<div class="scroll">
-      <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${docList((d, i) => i < 2)}</section>
+      <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2)}</section>
       <div class="form"><h2>${t.newTitle}</h2>
-      <section><h3>${t.account}</h3><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accsName(s.accs)}</b><small>${one && ACCOUNTS[one].isClosed ? t.closedOn : money(s.accs.reduce((sum, id) => sum + balance(id), 0))}</small></span>${icon("next")}</button></section>
-      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button>
+      <section><h3>${t.account}</h3><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text">${accsName(s.accs)}</span>${icon("down")}</button><p class="under">${one && ACCOUNTS[one].isClosed ? t.closedOn : money(s.accs.reduce((sum, id) => sum + balance(id), 0))}</p></section>
+      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${icon("cal")}</button>
         ${p.ops.length ? "" : `<div class="notice"><b>${p.isFull ? t.emptyTitle : t.emptyFilter}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilterText}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
       <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
-      <section><h3>${t.format}</h3><p class="formats__lead">${t.formatLead}</p><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}"><b>${name}<i class="check">${icon("check")}</i></b><small>${why}</small></button>`).join("")}</div></section>
+      <section><h3>${t.format}</h3><div class="chips formats">${Object.entries(t.formats).map(([k, name]) => `<button class="chip" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}">${name}</button>`).join("")}</div><p class="under">${t.formatLead}</p></section>
       <section class="more"><button class="row" data-act="more" data-key="more" aria-expanded="${s.more}"><span class="row__text"><b>${t.more_}</b><small>${extras(s) || t.moreLead}</small></span>${icon("next")}</button>
         ${s.more ? `<label class="pick"><span>${t.who}</span><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select></label>
         <button class="row" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text"><b>${t.fees}</b></span><i class="switch"></i></button>` : ""}</section>
-      ${p.ops.length ? `<section class="inside"><h3>${t.inside}</h3><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
-      <footer class="foot"><button class="btn" data-act="create" data-key="create">${t.create}</button></footer>`;
+      ${p.ops.length ? `<section class="inside"><h2>${t.inside}</h2><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
+      <footer class="foot">${s.offline ? `<p class="foot__note">${t.offlineNote}</p>` : ""}<button class="btn" data-act="create" data-key="create">${t.create}</button></footer>`;
   },
   archive: () => `${bar(t.all)}<div class="scroll">${docList(() => true)}</div>`,
   loading: () => {
     const n = contents(s).ops.length, slow = isSlow(s);
-    return `<div class="center"><div class="paper-load${slow ? " paper-load--slow" : ""}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    return `<div class="center"><i class="spin" aria-hidden="true"></i>
       <h1 tabindex="-1">${t.loading}</h1><p>${slow ? (n > SLOW_FROM ? t.slowText(n) : t.busyText) : t.loadingSub(n)}</p><p class="center__what">${accsName(s.accs)}<br>${range(s.from, s.to)}</p></div>
       <footer class="foot">${slow ? `<button class="btn" data-act="background">${t.background}</button>` : ""}<button class="btn btn--quiet" data-act="cancel">${t.cancel}</button></footer>`;
   },
   error: () => `<div class="center"><span class="badge">${icon("offline")}</span><h1 tabindex="-1">${t.errTitle}</h1><p>${t.errText}</p><p class="center__what">${accsName(s.doc.accs)}<br>${range(s.doc.from, s.doc.to)}, ${formatNames(s.doc)}</p></div>
-      <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="edit">${t.edit}</button></footer>`,
+      <footer class="foot"><button class="btn" data-act="retry">${t.retry}</button><button class="btn btn--quiet" data-act="later">${t.later}</button></footer>`,
   preview: () => `${bar(t.preview, `<button class="link bar__link" data-act="edit">${t.change}</button>`)}<div class="scroll scroll--paper">${paper(s.doc)}</div>
       <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save">${icon("save")}${t.save}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
@@ -121,7 +123,7 @@ const SCREENS = {
 
 const EXT = { pdf: "pdf", xlsx: "xlsx", onec: "txt" };
 const fileName = (d) => `${t.file}_${d.accs.map((id) => ACCOUNTS[id].mask).join("-")}_${d.from}_${d.to}${filters(d) && t.partFile}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
-const formatNames = (d) => d.formats.map((f) => t.formats[f][0]).join(", ");
+const formatNames = (d) => d.formats.map((f) => t.formats[f]).join(", ");
 const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accsName(d.accs)}<br>${range(d.from, d.to)}</small></div>`;
 
 const extras = (d) => [d.who !== "" && who({ who: /^\d/.test(d.who) ? Number(d.who) : d.who }), !d.fees && t.noFees].filter(Boolean).join(", ");
@@ -163,7 +165,7 @@ const SHEETS = {
 };
 
 /* ── rendering ──────────────────────────────────────────────────────── */
-const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => made(d) && d.state === "ready") ? "ready" : "") || (s.screen === "loading" && isSlow(s) ? "slow" : "") || (s.screen === "setup" && s.busy ? "busy" : s.screen);
+const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => made(d) && d.state === "ready") ? "ready" : "") || (s.screen === "loading" && isSlow(s) ? "slow" : "") || (s.screen === "setup" && s.offline ? "offline" : s.screen === "setup" && s.busy ? "busy" : s.screen === "home" && s.unsent ? "unsent" : s.screen);
 let shownScreen, shownSheet, returnKey;
 function render() {
   const key = document.activeElement?.dataset?.key, now = s.screen === "done" ? `done-${s.done}` : s.screen, newScreen = shownScreen !== now, newSheet = shownSheet !== s.sheet;
@@ -171,6 +173,11 @@ function render() {
   view.innerHTML = SCREENS[s.screen]();
   view.classList.toggle("is-new", newScreen);
   if (!newScreen && scroll) view.querySelector(".scroll").scrollTop = scroll;
+  const chip = view.querySelector('.chips [data-act="preset"][aria-pressed="true"]');
+  if (chip) {
+    const row = chip.parentElement, hidden = chip.offsetLeft - row.offsetLeft + chip.offsetWidth + 20 - row.clientWidth;
+    if (hidden > 0) row.scrollLeft = hidden;
+  }
   if (s.sheet) {
     const old = !newSheet;
     sheet.innerHTML = `<div class="scrim" data-act="close"></div><section class="sheet sheet--${s.sheet}${old ? " is-old" : ""}" role="dialog" aria-modal="true" aria-label="${{ accounts: t.chooseAccount, calendar: t.calendar, send: t.sendTitle }[s.sheet]}">${SHEETS[s.sheet]()}</section>`;
@@ -221,7 +228,7 @@ function say(text, act, label) {
 }
 
 /* ── actions ────────────────────────────────────────────────────────── */
-const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100;
+const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100, NETWORK_MS = 4000;
 const waitFor = (doc) => (isSlow(doc) ? SLOW_MS : NORMAL_MS);
 function addDoc(doc) {
   const key = (d) => JSON.stringify(settingsOf(d)), same = (d) => d !== doc && key(d) === key(doc) && (doc.state === "ready" || d.state !== "ready");
@@ -234,12 +241,14 @@ function create() {
   const doc = { ...settingsOf(s), id: nextId++, state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
   createTimer = setTimeout(() => {
-    if (s.offline) return set({ screen: "error" });
+    if (s.offline) return set({ screen: "error", unsent: settingsOf(doc) });
+    s.unsent = null;
     addDoc(doc);
     set({ screen: "preview", prev: "home" });
   }, waitFor(doc));
 }
 function leaveToBackground() {
+  s.unsent = null;
   clearTimeout(createTimer);
   runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt)));
 }
@@ -270,14 +279,30 @@ function submitMail() {
   }, SEND_MS);
 }
 
+const isDefault = () => JSON.stringify(settingsOf(s)) === JSON.stringify(SETTINGS);
+function waitForNetwork() {
+  clearTimeout(netTimer);
+  if (!s.offline || !s.unsent) return;
+  netTimer = setTimeout(() => {
+    set({ offline: false });
+    if (s.unsent) say(t.netBack, "resume", t.resume);
+  }, NETWORK_MS);
+}
+
 const ACTIONS = {
+  later: () => { set({ screen: "home" }); waitForNetwork(); },
+  resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), more: !!extras(s.unsent), screen: "setup" }); },
   soon: () => say(t.soon),
   new: () => set({ ...SETTINGS, preset: "month", more: false, screen: "setup" }),
   archive: () => set({ screen: "archive" }),
   more: () => set({ more: !s.more }),
   kind: (d) => set({ kind: d.v }),
   fees: () => set({ fees: !s.fees }),
-  back: () => set({ screen: s.screen === "archive" ? "setup" : s.screen === "preview" ? s.prev : "home" }),
+  back: () => {
+    if (s.screen === "setup" && s.offline && !isDefault()) s.unsent = settingsOf(s);
+    set({ screen: s.screen === "archive" ? "setup" : s.screen === "preview" ? s.prev : "home" });
+    waitForNetwork();
+  },
   home: () => set({ screen: "home", done: null }),
   accounts: () => set({ sheet: "accounts", draft: s.accs }),
   account: (d) => set({ draft: Object.keys(ACCOUNTS).filter((id) => (id === d.v) !== s.draft.includes(id)) }),
@@ -319,11 +344,11 @@ const SCENARIOS = {
   slow: () => ({ screen: "setup", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] }),
   busy: () => ({ busy: true }),
   empty: () => ({ screen: "setup", preset: "custom", from: "2026-11-01", to: "2026-11-08" }),
-  offline: () => ({ screen: "setup", offline: true }),
+  offline: () => ({ screen: "setup", offline: true, preset: "quarter", from: PRESETS.quarter[0], to: PRESETS.quarter[1] }),
   mail: () => { const doc = { ...SETTINGS, state: "ready" }; return { screen: "preview", doc, docs: [doc], sheet: "send", email: "buh@example.com", offline: true }; },
 };
 function start(name, patch = {}) {
-  [createTimer, sendTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
+  [createTimer, sendTimer, netTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
   hideToast();
   news = [];
   scenario = name;
@@ -358,14 +383,72 @@ window.addEventListener("storage", (e) => { if (e.key === "theme" && e.newValue)
 // The first render must not steal focus from the page that embeds the prototype.
 let booted = false;
 const sampleDoc = { ...SETTINGS, state: "ready" };
+const UNSENT = { ...SETTINGS, from: PRESETS.quarter[0], to: PRESETS.quarter[1] };
 const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-shots.mjs
   setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts", draft: ["main", "closed"] }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
   preview: { screen: "preview", doc: sampleDoc, docs: [sampleDoc] }, send: { screen: "preview", doc: sampleDoc, sheet: "send", email: "buh@example.com" },
-  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc, ...EARLIER] }, error: { screen: "error", doc: sampleDoc, offline: true },
-  busy: { screen: "setup" }, both: { screen: "setup" },
+  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc, ...EARLIER] },
+  busy: { screen: "setup" }, both: { screen: "setup" }, form: { screen: "setup" }, several: { screen: "setup", accs: ["main", "closed"], preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] },
+  closedEmpty: { screen: "setup", accs: ["closed"] }, closedOk: { screen: "setup", accs: ["closed"], preset: "custom", from: "2026-06-01", to: "2026-06-30" }, closedPreview: { screen: "preview", doc: { ...sampleDoc, accs: ["closed"], from: "2026-06-01", to: "2026-06-30" } },
+  archive: { screen: "archive" },
+  offline: { ...SCENARIOS.offline() }, unsent: { offline: true, unsent: UNSENT }, back: { unsent: UNSENT },
+  readyToast: { docs: [{ ...sampleDoc, from: PRESETS.year[0], id: 90 }] },
   slow: { screen: "loading", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1], doc: { ...sampleDoc, from: PRESETS.year[0] } },
 };
 const wanted = params.get("scenario");
 start(SCENARIOS[wanted] ? wanted : "happy", AT[params.get("at")]);
-if (params.get("at") === "both") showSection(".formats");
+const at = params.get("at"), SHOW = { both: ".formats", form: "[data-key=acc]", several: "[data-key=acc]", closedEmpty: "[data-key=acc]", closedOk: ".inside", offline: "[data-key=range]" };
+if (SHOW[at]) showSection(SHOW[at]);
+if (at === "back") say(t.netBack, "resume", t.resume);
+if (at === "readyToast") say(t.readyToast, "openReady", t.openIt);
 booted = true;
+
+/* ── the path plays by itself on the case page until somebody touches it ── */
+const PLAY = [["q-doc", 1600], [".formats", 1700], ["create", 1900], ["send", 3800], ["recent", 1300], ["submit", 1200], ["home", 3200]];
+const playButton = document.createElement("button"), finger = document.createElement("i");
+let playTimer, playStep = 0, isPlaying = false, isWanted = params.has("play") && !matchMedia("(prefers-reduced-motion: reduce)").matches, isSeen = false;
+function setPlaying(on) {
+  if (on === isPlaying) return;
+  isPlaying = on;
+  clearTimeout(playTimer);
+  finger.remove();
+  booted = !on; // while it plays by itself the prototype must not take focus from the page
+  guide.querySelector(".hint").setAttribute("aria-live", on ? "off" : "polite");
+  playButton.textContent = on ? t.pause : t.play;
+  if (on) playNext();
+}
+function playNext() {
+  const [target, pause] = PLAY[playStep];
+  playTimer = setTimeout(() => {
+    if (target.startsWith(".")) view.querySelector(".scroll")?.scrollTo({ top: 9999, behavior: "smooth" });
+    else {
+      const button = $("device").querySelector(`[data-key="${target}"], .btn[data-act="${target}"]`);
+      if (!button) { playStep = 0; start("happy"); return playNext(); }
+      const box = button.getBoundingClientRect(), phone = $("device").getBoundingClientRect();
+      finger.className = "finger";
+      finger.style.cssText = `left:${box.x - phone.x + box.width / 2}px;top:${box.y - phone.y + box.height / 2}px`;
+      $("device").append(finger);
+      playTimer = setTimeout(() => { finger.remove(); target === "submit" ? submitMail() : button.click(); step(); }, 520);
+      return;
+    }
+    step();
+  }, pause);
+}
+function step() {
+  playStep = (playStep + 1) % PLAY.length;
+  if (isPlaying) playNext();
+}
+if (params.has("play")) {
+  playButton.className = "play";
+  playButton.textContent = t.play;
+  playButton.addEventListener("click", () => {
+    isWanted = !isPlaying;
+    if (isWanted) { playStep = 0; start("happy"); }
+    setPlaying(isWanted);
+  });
+  guide.querySelector(".guide__list").prepend(playButton);
+  for (const type of ["pointerdown", "wheel", "keydown"]) {
+    document.addEventListener(type, (e) => { if (isPlaying && !playButton.contains(e.target)) { isWanted = false; setPlaying(false); } }, { capture: true, passive: true });
+  }
+  new IntersectionObserver(([e]) => { isSeen = e.isIntersecting; setPlaying(isWanted && isSeen); }, { threshold: 0.4 }).observe($("device"));
+}
