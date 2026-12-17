@@ -107,9 +107,9 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 
 ## Theming & motion
 
-- **Dark by default**; light kicks in from the OS (`prefers-color-scheme`) or the **toggle**
-  (top-right, next to the CV/TG buttons). The choice is persisted in `localStorage`, and an inline
-  script in `<head>` applies it before first paint (no flash).
+- **Dark only for now**: the light styles and the toggle code stay, but no page shows them. The QR prototype
+  follows the system theme by itself, so `js/dark-frame.js` switches its light rules off, both in the case page
+  and in `cash-qr/full/`, the full-screen view the page links to.
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.

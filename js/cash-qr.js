@@ -1,3 +1,4 @@
+import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp, buildActions, initTheme } from "./shared.js";
@@ -109,7 +110,7 @@ function build(lang) {
     <h1>${t.title} <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
     <iframe class="qr-proto" src="app/?embed&lang=${lang}" title="${t.title} ${t.accent}"></iframe>
-    <p class="qr-note">${nbsp(t.note)} <a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a> <a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></p>
+    <p class="qr-note">${nbsp(t.note)} <a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a> <a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></p>
   </header>
   <section class="case">${head(t.chaptersTitle)}
     ${t.chapters.map(([name, line, list], i) => `<div class="chapter"><h3><i>${i + 1}</i>${name}</h3><p>${nbsp(line)}</p>
@@ -141,12 +142,8 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
-// The prototype follows the visitor's system theme; the site is dark only, so its light rules are switched off.
 app.addEventListener("load", ({ target }) => {
-  if (!target.matches?.(".qr-proto")) return;
-  for (const sheet of target.contentDocument.styleSheets) for (const rule of sheet.cssRules)
-    if (rule.media?.mediaText.includes("prefers-color-scheme: light")) rule.media.mediaText = "not all";
-  target.classList.add("is-ready");
+  if (target.matches?.(".qr-proto")) darkenFrame(target);
 }, true);
 
 const toggle = document.getElementById("theme-toggle");
