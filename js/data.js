@@ -12,6 +12,7 @@
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
 //             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the state "down".
 //    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
+//    model: a .glb character that turns in 3D over the picture (js/model.js); src is the still picture shown before it loads and without motion.
 //             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //
@@ -103,15 +104,16 @@ export const cases = [
     ],
   },
   {
-    id: "squeven", fill: "#d7f75b", spot: "#fffbb0", live: true,
+    id: "squeven", fill: "#c8fa2e", spot: "#fffbb0", live: true,
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
     media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
         { tap: [390, 1583] },
-        { lift: [34, 1010, 712, 634], note: "Трата не на всех", tap: [390, 1543] },
-        { lift: [34, 392, 712, 170], note: "Пара как один участник", tap: [390, 1583] },
-      ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
+        { lift: [52, 716, 676, 306], note: "Трата не на всех", tap: [390, 1543] },
+        { lift: [32, 408, 716, 170], note: "Пара как один участник", tap: [390, 1583] },
+      ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" },
+      { as: "model", src: "assets/squeven/kitten.webp", model: "assets/squeven/kitten.glb", alt: "Котик, один из персонажей для аватарки" }],
   },
   {
     id: "drawings", title: "Иллюстрации",
@@ -153,7 +155,7 @@ export const en = {
   "Готовые рядом": "Ready ones first",
   "Форматы сразу": "Several formats",
   "Срок кода": "Code lifetime",
-  "Трата не на всех": "Not for everyone",
+  "Трата не на всех": "Split between some",
   "Пара как один участник": "A couple counts as one",
   "Ниже плана": "Below plan",
   "4,90": "4.90",
@@ -171,6 +173,7 @@ export const en = {
   "Это улучшение процесса работы с VOC для всех команд": "This improves how every team works with VOC",
   "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться": "The link opened right away, without a pile of logins. I’ll be using it",
   "Продакт B2B": "B2B product manager",
+  "Котик, один из персонажей для аватарки": "A kitten, one of the avatar characters",
   "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
   "Портрет в профиль, белое каре на розовом фоне": "Portrait in profile, a white bob on pink",
   "Портреты в оранжевых и синих тонах": "Portraits in orange and blue",

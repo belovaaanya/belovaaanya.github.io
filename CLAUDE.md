@@ -40,7 +40,7 @@ takes the full row, the desktop redesign stands beside the statement, then three
 A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
 `spot` is the glow that follows the pointer. `live: true` starts the steps of a card (`js/live.js`): the screen is shown whole, a part of it flies
 out (`shots[].lift`) with a two or three word `note`, the finger taps, the next screen comes. Lift only what carries the idea of the case (an entry point, a timer,
-the key feature), the other steps just change. The cards take turns, one story at a time, the card under the pointer goes first. `stepPart` in `js/parts.js` moves the drawn components along. `lift` and `tap` are
+the key feature), the other steps just change. The cards take turns, one story at a time, the card under the pointer goes first. `stepPart` in `js/parts.js` moves the drawn components along. `model` puts a turning 3D character on a card (`js/model.js`, three.js is vendored in `js/three/` and loads only when the card comes near the screen); without motion or WebGL its still picture stays. `lift` and `tap` are
 pixels of the screenshot, so measure them again when a screenshot changes. Between turns and with reduced motion one `still` step stays. The `bio` object (`role` is an array,
 joined in the `h1`; then photo, name, text; the header stays compact, so the first case shows on the first screen) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
