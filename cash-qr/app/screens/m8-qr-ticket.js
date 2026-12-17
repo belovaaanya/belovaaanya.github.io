@@ -1,5 +1,6 @@
 import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, ButtonGlass, notice } from "../components/index.js";
-import { dimmer, shareSheet } from "./_plain-words-overlays.js";
+import { dimmer } from "./_plain-words-overlays.js";
+import { shareSheet } from "./_share-sheet.js";
 import { whenSettled } from "./_motion.js";
 import { at, QR_PLACE } from "./_frame.js";
 
@@ -69,7 +70,7 @@ export function render(ctx) {
   screen.dataset.brightness = max ? "Max" : "Auto";
   screen.dataset.notice = brightnessLine(max);
   screen.dataset.qrTicket = "";
-  const share = shareSheet(screen, shareButton);
+  const share = shareSheet(screen, shareButton, `${money(ctx.state.amount ?? 1000)} cash QR`);
   setAuto = dimmer(screen);
   setAuto(!max);
   if (!ctx.preview) whenSettled(screen);
