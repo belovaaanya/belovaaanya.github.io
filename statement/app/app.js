@@ -51,7 +51,7 @@ const EARLIER = [
   { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
 ];
 let nextId = 1;
-const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
 let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer; // a background statement keeps its own timer in doc.timer
 const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
@@ -241,14 +241,17 @@ function create() {
   const doc = { ...settingsOf(s), id: nextId++, state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
   createTimer = setTimeout(() => {
-    if (s.offline) return set({ screen: "error", unsent: settingsOf(doc) });
-    s.unsent = null;
+    if (s.offline) return set({ screen: "error", unsent: settingsOf(doc), isFromDraft: true });
+    dropUsedDraft(doc);
     addDoc(doc);
     set({ screen: "preview", prev: "home" });
   }, waitFor(doc));
 }
+function dropUsedDraft(doc) {
+  if (s.isFromDraft || JSON.stringify(s.unsent) === JSON.stringify(settingsOf(doc))) Object.assign(s, { unsent: null, isFromDraft: false });
+}
 function leaveToBackground() {
-  s.unsent = null;
+  dropUsedDraft(s.doc);
   clearTimeout(createTimer);
   runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt)));
 }
@@ -285,21 +288,21 @@ function waitForNetwork() {
   if (!s.offline || !s.unsent) return;
   netTimer = setTimeout(() => {
     set({ offline: false });
-    if (s.unsent) say(t.netBack, "resume", t.resume);
+    if (s.unsent && s.screen === "home" && !s.sheet) say(t.netBack, "resume", t.resume);
   }, NETWORK_MS);
 }
 
 const ACTIONS = {
   later: () => { set({ screen: "home" }); waitForNetwork(); },
-  resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), more: !!extras(s.unsent), screen: "setup" }); },
+  resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), more: !!extras(s.unsent), screen: "setup", isFromDraft: true }); },
   soon: () => say(t.soon),
-  new: () => set({ ...SETTINGS, preset: "month", more: false, screen: "setup" }),
+  new: () => { if (toast.querySelector("[data-act=resume]")) hideToast(); set({ ...SETTINGS, preset: "month", more: false, screen: "setup", isFromDraft: false }); },
   archive: () => set({ screen: "archive" }),
   more: () => set({ more: !s.more }),
   kind: (d) => set({ kind: d.v }),
   fees: () => set({ fees: !s.fees }),
   back: () => {
-    if (s.screen === "setup" && s.offline && !isDefault()) s.unsent = settingsOf(s);
+    if (s.screen === "setup" && s.offline && !(s.unsent && isDefault())) s.unsent = settingsOf(s);
     set({ screen: s.screen === "archive" ? "setup" : s.screen === "preview" ? s.prev : "home" });
     waitForNetwork();
   },
@@ -323,7 +326,7 @@ const ACTIONS = {
   cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
   background: () => { leaveToBackground(); set({ screen: "home" }); },
   retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
-  edit: () => set({ ...settingsOf(s.doc), more: !!extras(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to) }),
+  edit: () => set({ ...settingsOf(s.doc), more: !!extras(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to), isFromDraft: false }),
   open: (d) => set({ prev: s.screen, screen: "preview", doc: s.docs[d.i] }),
   openReady: () => {
     if (s.screen === "loading") leaveToBackground();
@@ -387,34 +390,32 @@ const UNSENT = { ...SETTINGS, from: PRESETS.quarter[0], to: PRESETS.quarter[1] }
 const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-shots.mjs
   setup: { screen: "setup" }, accounts: { screen: "setup", sheet: "accounts", draft: ["main", "closed"] }, calendar: { screen: "setup", sheet: "calendar", pick: PRESETS.month },
   preview: { screen: "preview", doc: sampleDoc, docs: [sampleDoc] }, send: { screen: "preview", doc: sampleDoc, sheet: "send", email: "buh@example.com" },
-  done: { screen: "done", doc: sampleDoc, done: "mail", sentTo: "buh@example.com" }, saved: { docs: [sampleDoc, ...EARLIER] },
-  busy: { screen: "setup" }, both: { screen: "setup" }, form: { screen: "setup" }, several: { screen: "setup", accs: ["main", "closed"], preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] },
-  closedEmpty: { screen: "setup", accs: ["closed"] }, closedOk: { screen: "setup", accs: ["closed"], preset: "custom", from: "2026-06-01", to: "2026-06-30" }, closedPreview: { screen: "preview", doc: { ...sampleDoc, accs: ["closed"], from: "2026-06-01", to: "2026-06-30" } },
-  archive: { screen: "archive" },
-  offline: { ...SCENARIOS.offline() }, unsent: { offline: true, unsent: UNSENT }, back: { unsent: UNSENT },
+  saved: { docs: [sampleDoc, ...EARLIER] },
+  busy: { screen: "setup" }, both: { screen: "setup" }, several: { screen: "setup", accs: ["main", "closed"], preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] },
+  closedEmpty: { screen: "setup", accs: ["closed"] }, closedPreview: { screen: "preview", doc: { ...sampleDoc, accs: ["closed"], from: "2026-06-01", to: "2026-06-30" } },
+  offline: { ...SCENARIOS.offline() }, back: { unsent: UNSENT },
   readyToast: { docs: [{ ...sampleDoc, from: PRESETS.year[0], id: 90 }] },
-  slow: { screen: "loading", preset: "year", from: PRESETS.year[0], to: PRESETS.year[1], doc: { ...sampleDoc, from: PRESETS.year[0] } },
 };
 const wanted = params.get("scenario");
 start(SCENARIOS[wanted] ? wanted : "happy", AT[params.get("at")]);
-const at = params.get("at"), SHOW = { both: ".formats", form: "[data-key=acc]", several: "[data-key=acc]", closedEmpty: "[data-key=acc]", closedOk: ".inside", offline: "[data-key=range]" };
+const at = params.get("at"), SHOW = { both: ".formats", several: "[data-key=acc]", closedEmpty: "[data-key=acc]", offline: "[data-key=range]" };
 if (SHOW[at]) showSection(SHOW[at]);
 if (at === "back") say(t.netBack, "resume", t.resume);
 if (at === "readyToast") say(t.readyToast, "openReady", t.openIt);
-booted = true;
+booted = !params.has("play");
 
 /* ── the path plays by itself on the case page until somebody touches it ── */
 const PLAY = [["q-doc", 1600], [".formats", 1700], ["create", 1900], ["send", 3800], ["recent", 1300], ["submit", 1200], ["home", 3200]];
 const playButton = document.createElement("button"), finger = document.createElement("i");
-let playTimer, playStep = 0, isPlaying = false, isWanted = params.has("play") && !matchMedia("(prefers-reduced-motion: reduce)").matches, isSeen = false;
+let playTimer, playStep = 0, isPlaying = false, isWanted = params.has("play") && !matchMedia("(prefers-reduced-motion: reduce)").matches, isSeen = false, isTouched = true;
 function setPlaying(on) {
   if (on === isPlaying) return;
   isPlaying = on;
   clearTimeout(playTimer);
   finger.remove();
-  booted = !on; // while it plays by itself the prototype must not take focus from the page
+  if (on) booted = isTouched = false;
   guide.querySelector(".hint").setAttribute("aria-live", on ? "off" : "polite");
-  playButton.textContent = on ? t.pause : t.play;
+  playButton.textContent = on ? t.pause : isTouched ? t.play : t.resume;
   if (on) playNext();
 }
 function playNext() {
@@ -443,12 +444,18 @@ if (params.has("play")) {
   playButton.textContent = t.play;
   playButton.addEventListener("click", () => {
     isWanted = !isPlaying;
-    if (isWanted) { playStep = 0; start("happy"); }
+    if (isWanted && isTouched) { playStep = 0; start("happy"); }
     setPlaying(isWanted);
   });
   guide.querySelector(".guide__list").prepend(playButton);
-  for (const type of ["pointerdown", "wheel", "keydown"]) {
-    document.addEventListener(type, (e) => { if (isPlaying && !playButton.contains(e.target)) { isWanted = false; setPlaying(false); } }, { capture: true, passive: true });
+  for (const type of ["click", "keydown"]) {
+    document.addEventListener(type, (e) => {
+      if (!e.isTrusted || playButton.contains(e.target)) return;
+      booted = isTouched = true; // from here on the prototype may move focus
+      isWanted = false;
+      setPlaying(false);
+      playButton.textContent = t.play;
+    }, { capture: true });
   }
   new IntersectionObserver(([e]) => { isSeen = e.isIntersecting; setPlaying(isWanted && isSeen); }, { threshold: 0.4 }).observe($("device"));
 }

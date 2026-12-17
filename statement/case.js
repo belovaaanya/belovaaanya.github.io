@@ -6,7 +6,7 @@ import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 const T = {
   ru: {
     back: "Портфолио", title: "Собрала экспорт выписки", accent: "в один короткий путь", product: "Экспорт выписки в приложении банка",
-    hero: "Прототип сам проходит путь. Данные вымышленные", open: "Открыть прототип",
+    proto: "Прототип экспорта выписки", hero: "Прототип можно нажимать. Данные вымышленные", open: "Открыть прототип",
     brief: [
       ["Проблема", "Оценка клиентов после экспорта выписки медленно снижалась. Раздел было трудно найти, ради второго формата всё настраивали заново, готовую искали ещё раз"],
       ["Решение", "Разобрала путь от входа до экрана успеха, обратную связь и сценарии четырёх банков. Готовые выписки и форма новой теперь рядом, PDF и 1С создаются вместе"],
@@ -94,7 +94,7 @@ const T = {
   },
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
-    hero: "The prototype plays the path by itself. All data is made up", open: "Open the prototype",
+    proto: "Statement export prototype", hero: "You can tap through the prototype. All data is made up", open: "Open the prototype",
     brief: [
       ["Problem", "Customer ratings after a statement export were slowly falling. The section was hard to find, a second format meant starting over, and the finished statement had to be found again"],
       ["Solution", "I studied the path from the entry to the success screen, customer feedback and the flows of four banks. Ready statements now sit next to the form, PDF and 1C are created together"],
@@ -187,7 +187,7 @@ const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="a
 const screen = (name, alt) => ["ru", "en"].map((l) => `<img class="only-${l}" src="../assets/statement/${name}-${l}.webp" width="750" height="1624" alt="${alt}" loading="lazy" decoding="async">`).join("");
 const callout = (name, i, [title, text]) => `<li style="--ru:${MARKS[`${name}-ru`][i]}%;--en:${MARKS[`${name}-en`][i]}%"><b>${nbsp(title)}</b><p>${nbsp(text)}</p></li>`;
 const portion = ([name, thesis, screens]) => `<article class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(thesis)}</p></div>
-      <div class="portion__screens" tabindex="0" role="group" aria-label="${name}">${screens.map(([file, title, callouts]) => `<figure class="shot"><div class="phone">${screen(file, title)}</div><figcaption><ul class="callouts">${callouts.map((c, i) => callout(file, i, c)).join("")}</ul></figcaption></figure>`).join("")}</div></article>`;
+      <div class="portion__screens" role="group" aria-label="${name}">${screens.map(([file, title, callouts]) => `<figure class="shot"><div class="phone">${screen(file, title)}</div><figcaption><ul class="callouts">${callouts.map((c, i) => callout(file, i, c)).join("")}</ul></figcaption></figure>`).join("")}</div></article>`;
 const table = (head, rows) => `<table class="analogs"><thead><tr>${head.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 const texts = (rows) => rows.map(([a, ...rest]) => [a, ...rest.map(nbsp)]);
 const steps = (name, list) => `<div><h4>${name}</h4><ol>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
@@ -203,7 +203,7 @@ function build(lang) {
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <h1>${t.title} <span class="bio__role">${nbsp(t.accent)}</span></h1>
     <p class="bio__text">${nbsp(t.product)}</p>
-    <iframe class="st-proto" src="app/?play&lang=${lang}" title="${t.product}"></iframe>
+    <iframe class="st-proto" src="app/?play&lang=${lang}" title="${t.proto}"></iframe>
     <p class="st-note">${nbsp(t.hero)}</p>
   </header>
   <section class="block brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
@@ -244,3 +244,10 @@ onLanguageLink(app, (lang) => {
   toggle.dispatchEvent(new Event("langchange"));
   swapLanguage(app, build(lang));
 });
+
+// Rows of screens take keyboard focus only where they scroll.
+const rows = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+  if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+  else target.removeAttribute("tabindex");
+}));
+app.querySelectorAll(".portion__screens").forEach((row) => rows.observe(row));

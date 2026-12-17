@@ -14,7 +14,7 @@ const SCREENS = {
   accounts: ["at=accounts", ["[data-key=a-closed]"]],
   several: ["at=several", ["[data-key=acc]"]],
   setup: ["at=both", [".formats", ".inside .turnover"]],
-  preview: ["at=preview", [".paper-note", ".bar__link"]],
+  preview: ["at=preview", [".paper-note"]],
   send: ["at=send", [".file", ".send input"]],
   ready: ["at=saved", ["[data-act=open]"]],
   "closed-empty": ["at=closedEmpty", ["[data-key=acc]", "[data-key=near]"]],
