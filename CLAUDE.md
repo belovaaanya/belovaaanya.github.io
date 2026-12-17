@@ -114,10 +114,10 @@ the hiding so content is visible if JS fails. On load the page force-scrolls to 
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
 **Theming (light/dark).** CSS custom properties on `:root` (dark is the default); light overrides
-live under `:root[data-theme="light"]` and `@media (prefers-color-scheme: light)`. So the site
-follows the OS by default, and the toggle button (`#theme-toggle`, wired in `main.js`) sets an
-explicit `data-theme` persisted in `localStorage`. An **inline script in `index.html <head>`**
-applies the saved theme before first paint (avoids a flash) — keep it there. `index.html` also
+live under `:root[data-theme="light"]` and `@media (prefers-color-scheme: light)`. The light theme is
+hidden for now: every page has `data-theme="dark"` on `<html>` and a `hidden` `#theme-toggle`, and an
+inline script in `<head>` saves "dark" for the embedded prototypes that read `localStorage`. New pages do
+the same. To bring the light theme back, restore the saved-theme script, the `light dark` meta and the toggle. `index.html` also
 declares `<meta name="color-scheme">` and `<meta name="darkreader-lock">` so the Dark Reader
 extension leaves the site's own colors alone.
 

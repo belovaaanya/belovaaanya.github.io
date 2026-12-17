@@ -127,6 +127,7 @@ html.js .reveal {
 }
 .action--primary { background: var(--fg); color: var(--bg); box-shadow: none; }
 #theme-toggle { width: 44px; height: 44px; padding: 0; flex: none; display: grid; place-items: center; border-radius: 50%; cursor: pointer; }
+#theme-toggle[hidden] { display: none; }
 #theme-toggle svg { width: 18px; height: 18px; display: block; }
 .action:active, #theme-toggle:active { transform: scale(0.97); }
 
