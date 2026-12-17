@@ -1,5 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, buildActions, initTheme } from "../js/shared.js";
+import { SCREENS, DEMO } from "./screens.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const APP = "https://squeven.app/";
@@ -8,26 +9,43 @@ const IMG = "../assets/squeven/";
 // Screens come from the design canvas; names and amounts on them are made up
 const T = {
   ru: {
-    back: "Портфолио", title: "Squeven", accent: "без лишних долгов",
-    lead: "Приложение для поездок и компаний, где платят по очереди. Показывает, кто кому должен, и считает пару с общим бюджетом одним участником",
-    heroAlt: "Три экрана Squeven. Новый расход, группа «Грузия 2027» с балансом 41,20 € и балансы участников",
-    open: "Открыть squeven.app", note: "Первая версия работает, вход через Google. На странице экраны из макета, имена и суммы вымышленные",
+    back: "Портфолио", product: "Squeven, приложение для общих трат", title: "Предложила считать пару", accent: "одним участником",
     role: "Совместный проект. Я предложила считать пару вместе, описала функции, подобрала референсы и правила интерфейс. Каркас кода и вход через Google сделал соавтор",
-    flow: ["От расхода ", "до «ровно!»"], flowLead: "На экране одна главная цифра. Сначала видно, сколько тебе должны, детали лежат в плитках ниже",
-    steps: [
-      ["group", "Группа", "Баланс крупно, рядом люди и курс", "Экран группы «Грузия 2027», тебе должны 41,20 €"],
-      ["add", "Новый расход", "Лари сразу пересчитаны в евро", "Форма нового расхода, хинкали за 186 лари, около 64,10 €"],
-      ["balances", "Балансы", "Кто получит, кто отдаст и какие переводы закроют долги", "Балансы четырёх сторон и список из трёх переводов"],
-      ["settled", "Перевод", "Записали перевод, и у Кати больше нет долга", "Записанный перевод 163,50 € со стикером «ровно!»"],
+    open: "Открыть squeven.app", note: "Экраны из макета, имена и суммы вымышленные",
+    demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
+    demo: [["Группа", "Сразу видно, сколько тебе должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Ваня считаются вместе"], ["Перевод", "Долг Кати закрыт"]],
+    brief: [
+      ["Проблема", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"],
+      ["Решение", "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет"],
+      ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"],
     ],
-    pair: ["Аня и Ваня ", "считаются вместе"], pairLead: "У пары общий бюджет, поэтому долгов внутри неё нет. Остальные рассчитываются с ними как с одним участником",
-    pairSteps: [
-      ["pair-offer", 354, "Предложить", "Приложение сразу объясняет, что изменится", "Карточка с предложением вести общий бюджет, кнопки «Принять» и «Отклонить»"],
-      ["pair-balance", 304, "Посчитать", "У двоих один баланс", "Плитки балансов, Аня и Ваня вместе получат 184,60 €"],
-      ["pair-transfer", 290, "Рассчитаться", "Перевод записан на того, кто получил деньги", "Выбор получателя перевода, Аня или Ваня"],
+    parts: [["Как пришли ", "к решению"], ["Как это работает, ", "шаг за шагом"], ["Когда всё идёт ", "не по плану"]],
+    partLeads: ["Сравнение, правило расчёта и выбор стиля", "Цифры на экранах совпадают с номерами в комментариях", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
+    scenes: [
+      { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
+        ["group", "Группа", "Экран группы «Грузия 2027», тебе должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Балансы и люди рядом, чтобы было видно, из чего сложилась сумма", "Новый расход добавляют внизу, там, где лежит большой палец"]],
+        ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, как делим, дата и курс уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
+      ] },
+      { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
+        ["pair-offer", "Предложение", "Карточка с предложением вести общий бюджет, кнопки «Принять» и «Отклонить»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки стоят рядом"]],
+        ["balances", "Балансы", "Балансы четырёх сторон и список из трёх переводов", ["У Ани и Вани одна карточка и одна сумма, долга между ними нет", "Переводов стало меньше, и это отмечено у самого списка", "Кнопка стоит напротив каждого перевода, искать нужного человека не придётся"]],
+      ] },
+      { title: "Рассчитаться и увидеть, что всё ровно", lead: "Деньги переводят в банке, а здесь отмечают, что долг закрыт", shots: [
+        ["settled", "Перевод", "Записанный перевод 163,50 € со стикером «ровно!»", ["Кто отдаёт и кто получает, видно до суммы", "Пара считается вместе, но деньги приходят одному. Его выбирают здесь", "Итог написан словами, у Кати больше нет долга"]],
+        ["even-group", "Группа закрыта", "Плитка «ДР Бориса» со стикером «ровно!»", ["Стикер появляется только у закрытого долга. Пока вводят сумму, его нет, чтобы не мешал"]],
+      ] },
     ],
-    even: ["Стикер ", "появляется по делу"], evenLead: "Суммы, поля и клавиатура всегда стоят ровно. Наклейка «ровно!» отмечает закрытый долг, и этот момент легко заметить",
-    evenShots: [["even-group", 344, "Все в группе рассчитались", "Плитка «ДР Бориса» со стикером «ровно!»"], ["even-transfer", 272, "Перевод закрыл долг", "Сумма перевода 163,50 € со стикером «ровно!»"]],
+    edges: [
+      { title: "Пропал интернет", lead: "В поездке это обычное дело, поэтому расход сохраняется на телефоне", shots: [
+        ["edge-offline", "Расход без сети", "Группа без сети, расход на такси ждёт отправки", ["Сверху сказано, что записывать можно. Форму не блокируем", "Расход уже в списке, но с пометкой. После отправки у остальных он появится один раз"]],
+        ["edge-rate", "Курс неизвестен", "Расход 240 лир без курса, в балансах пока не учтён", ["Курс не придумываем, его подставит синхронизация", "Прямо сказано, что в балансы расход пока не вошёл"]],
+      ] },
+      { title: "Долг закрыт не до конца", lead: "Радоваться рано, пока запись не отправлена или условия поменялись", shots: [
+        ["edge-pending", "Перевод ждёт отправки", "Перевод 163,50 € записан без сети, стикера «ровно!» нет", ["Про связь сказано до суммы", "Перевод записан, но «ровно!» не показываем, пока его не увидят остальные"]],
+        ["edge-split", "Пара разделилась", "Балансы, где Аня и Ваня считаются отдельно", ["Объясняем, почему суммы изменились", "У каждого снова свой баланс. Прошлые расходы исправлять не нужно, они всегда делились по людям"]],
+      ] },
+    ],
+    end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат, в котором пара с общим бюджетом рассчитывается как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс"]],
     notes: ["Что узнали", "Что это изменило"],
     market: ["Семь сервисов ", "и одна пустая колонка"], marketLead: "Сравнение приложений для общих трат по открытым обзорам и страницам магазинов, декабрь 2026",
     marketCols: ["Сервис", "Без лимита расходов", "Главная валюта группы", "Пара как один участник"],
@@ -43,26 +61,43 @@ const T = {
     lookAlt: "Экран поездки, вариант",
   },
   en: {
-    back: "Portfolio", title: "Squeven", accent: "with fewer debts to chase",
-    lead: "An app for trips and groups where people take turns paying. It shows who owes whom and treats a couple with a shared budget as one member",
-    heroAlt: "Three Squeven screens. A new expense, the “Georgia 2027” group with a balance of €41.20, and everyone’s balances",
-    open: "Open squeven.app", note: "The first version is live, with Google sign-in. The screens here come from the mockup in Russian, names and amounts are made up",
+    back: "Portfolio", product: "Squeven, an app for shared expenses", title: "Suggested counting a couple", accent: "as one member",
     role: "A joint project. I suggested counting a couple as one, described the features, picked the references and gave edits on the interface. My co-author built the code base and Google sign-in",
-    flow: ["From an expense ", "to “all even”"], flowLead: "Each screen has one main number. You see what you are owed first, and the details sit in the tiles below",
-    steps: [
-      ["group", "Group", "A large balance, with people and the rate beside it", "The “Georgia 2027” group screen, you are owed €41.20"],
-      ["add", "New expense", "Lari convert to euros right away", "New expense form, khinkali for 186 lari, about €64.10"],
-      ["balances", "Balances", "Who gets money, who pays and which transfers clear the debts", "Balances of four parties and a list of three transfers"],
-      ["settled", "Transfer", "The transfer is recorded and Katya owes nothing", "A recorded transfer of €163.50 with an “even!” sticker"],
+    open: "Open squeven.app", note: "Screens come from the mockup in Russian, names and amounts are made up",
+    demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
+    demo: [["Group", "You see what you are owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Vanya count as one"], ["Transfer", "Katya’s debt is cleared"]],
+    brief: [
+      ["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"],
+      ["Solution", "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this"],
+      ["Result", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"],
     ],
-    pair: ["Anya and Vanya ", "count as one"], pairLead: "A couple shares a budget, so there are no debts inside it. Everyone else settles up with them as with one member",
-    pairSteps: [
-      ["pair-offer", 354, "Suggest", "The app says upfront what will change", "A card suggesting a shared budget, with Accept and Decline buttons"],
-      ["pair-balance", 304, "Count", "Two people, one balance", "Balance tiles, Anya and Vanya together get €184.60"],
-      ["pair-transfer", 290, "Settle up", "The transfer goes to whoever received the money", "Choosing who received the transfer, Anya or Vanya"],
+    parts: [["How we got ", "to the solution"], ["How it works, ", "step by step"], ["When things ", "go wrong"]],
+    partLeads: ["A comparison, a rule for the maths and a choice of style", "Numbers on the screens match the numbers in the comments", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
+    scenes: [
+      { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
+        ["group", "Group", "The “Georgia 2027” group screen, you are owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Balances and people sit next to it and show what the sum is made of", "You add an expense at the bottom, where your thumb already is"]],
+        ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split, date and rate are filled in. You change them only when needed", "One large button right under the keypad"]],
+      ] },
+      { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
+        ["pair-offer", "Suggestion", "A card suggesting a shared budget, with Accept and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit side by side"]],
+        ["balances", "Balances", "Balances of four parties and a list of three transfers", ["Anya and Vanya have one card and one sum, with no debt between them", "There are fewer transfers now, and the list itself says so", "Each transfer has its own button, so there is no one to search for"]],
+      ] },
+      { title: "Settle up and see that it’s even", lead: "The money moves in a bank app. Here you mark the debt as cleared", shots: [
+        ["settled", "Transfer", "A recorded transfer of €163.50 with an “even!” sticker", ["You see who pays and who receives before the amount", "A couple counts as one, but the money reaches one person. You choose them here", "The outcome is written in words, Katya owes nothing"]],
+        ["even-group", "Group settled", "The “Boris’s birthday” tile with an “even!” sticker", ["The sticker appears only on a cleared debt. It stays hidden while you type an amount, so it never gets in the way"]],
+      ] },
     ],
-    even: ["The sticker ", "has a reason to appear"], evenLead: "Amounts, fields and the keypad always stay straight. The “even!” sticker marks a cleared debt, so the moment is easy to notice",
-    evenShots: [["even-group", 344, "Everyone in the group is settled", "The “Boris’s birthday” tile with an “even!” sticker"], ["even-transfer", 272, "The transfer cleared the debt", "A €163.50 transfer with an “even!” sticker"]],
+    edges: [
+      { title: "The connection drops", lead: "This is normal on a trip, so the expense is saved on the phone", shots: [
+        ["edge-offline", "Expense offline", "The group offline, a taxi expense is waiting to be sent", ["The top line says you can keep adding. The form is not blocked", "The expense is already listed, with a label. Once sent, others will see it exactly once"]],
+        ["edge-rate", "Unknown rate", "An expense of 240 lira with no rate, not in the balances yet", ["We don’t make up a rate, it arrives with the sync", "It says plainly that the expense is not in the balances yet"]],
+      ] },
+      { title: "The debt isn’t quite cleared", lead: "It’s too early to celebrate while a record is unsent or the terms have changed", shots: [
+        ["edge-pending", "Transfer waiting", "A €163.50 transfer recorded offline, with no “even!” sticker", ["The connection is mentioned before the amount", "The transfer is recorded, but “even!” stays hidden until others can see it"]],
+        ["edge-split", "The couple splits", "Balances with Anya and Vanya counted separately", ["We explain why the sums have changed", "Each has their own balance again. Past expenses need no fixing, they were always split by person"]],
+      ] },
+    ],
+    end: ["Where it ", "landed"], endNotes: [["Done", "An app for shared expenses where a couple with a shared budget settles up as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance"]],
     notes: ["What we learned", "What it changed"],
     market: ["Seven services ", "and one empty column"], marketLead: "A comparison of expense-splitting apps, based on public reviews and store pages, December 2026",
     marketCols: ["Service", "No cap on expenses", "Main group currency", "Couple as one member"],
@@ -84,11 +119,20 @@ const SIGN = { y: "✓", n: "✕", p: "≈" };
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2><p class="case__summary">${nbsp(lead)}</p>`;
 const rv = (i) => `reveal" style="--i:${i}`;
 const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+const sub = ([a, b], lead) => `<h3 class="sq-sub">${nbsp(a + b)}</h3><p class="case__summary">${nbsp(lead)}</p>`;
 const caption = (name, text) => `<figcaption><b>${name}</b>${text ? `<span>${nbsp(text)}</span>` : ""}</figcaption>`;
 
 const notes = (labels, texts) => `<dl class="sq-notes">${labels.map((label, i) => `<div><dt>${label}</dt><dd>${nbsp(texts[i])}</dd></div>`).join("")}</dl>`;
+const at = ([x, y]) => `left:${x}%;top:${y}%`;
+const screen = (name, alt, eager) => img(name, SCREENS[name].w, SCREENS[name].h, alt, eager);
+const shot = ([name, title, alt, comments], i) => `<figure class="shot sq-shot ${rv(i)}"><span class="sq-view${SCREENS[name].h < SCREENS[name].w ? " is-crop" : ""}"><span class="sq-pinned">${screen(name, alt)}${comments.map((_, n) => `<i class="sq-pin" style="${at(SCREENS[name].pins[n])}" aria-hidden="true">${n + 1}</i>`).join("")}</span></span><figcaption><b>${title}</b><ol>${comments.map((c) => `<li>${nbsp(c)}</li>`).join("")}</ol></figcaption></figure>`;
+const scene = ({ title, lead, shots }) => `<section class="block case sq-scene"><h3 class="sq-sub">${nbsp(title)}</h3><p class="case__summary">${nbsp(lead)}</p><div class="sq-shots">${shots.map(shot).join("")}</div></section>`;
+const demo = (t) => `<div class="sq-demo ${rv(1)}" role="group" aria-label="${t.demoLabel}">
+      <div class="sq-phone"><div class="sq-stage">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div></div>
+      <div class="sq-side"><div class="sq-tabs">${t.demo.map(([name, text], i) => `<button class="sq-tab" type="button" aria-pressed="${!i}"><b>${name}</b><span>${nbsp(text)}</span></button>`).join("")}</div>
+      <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div></div>`;
 const market = (t) => `<table class="sq-market ${rv(0)}"><thead><tr>${t.marketCols.map((c) => `<th scope="col">${nbsp(c)}</th>`).join("")}</tr></thead><tbody>${MARKET.map(([name, marks]) => `<tr${name === "Squeven" ? ' class="is-ours"' : ""}><th scope="row">${name}</th>${[...marks].map((m) => `<td class="is-${m}"><span role="img" aria-label="${t.marks[m]}">${SIGN[m]}</span></td>`).join("")}</tr>`).join("")}</tbody></table><p class="sq-legend">≈ ${t.marks.p}</p>`;
-const split = (t) => `<div class="sq-split">${t.splitCases.map(([title, debts, result], i) => `<div class="sq-case ${rv(i)}"><h3>${title}</h3><ul>${debts.map(([from, to, sum]) => `<li><span>${from} → ${to}</span><b>${sum}</b></li>`).join("")}</ul><p>${nbsp(result)}</p></div>`).join("")}</div>`;
+const split = (t) => `<div class="sq-split">${t.splitCases.map(([title, debts, result], i) => `<div class="sq-case ${rv(i)}"><h4>${title}</h4><ul>${debts.map(([from, to, sum]) => `<li><span>${from} → ${to}</span><b>${sum}</b></li>`).join("")}</ul><p>${nbsp(result)}</p></div>`).join("")}</div>`;
 
 // The page in one language, as inert markup: images load only once it is on the page.
 function build(lang) {
@@ -99,31 +143,59 @@ function build(lang) {
   <header class="block bio voc-head">
     <div class="actions sq-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="sq-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    <h1><span class="bio__name">${t.title}</span> <span class="bio__role">${t.accent}</span></h1>
-    <p class="bio__text">${nbsp(t.lead)}</p>
-    <p class="sq-role">${nbsp(t.role)}</p>
-    <div class="sq-hero ${rv(1)}" role="img" aria-label="${t.heroAlt}">${["add", "group", "balances"].map((name) => `<span class="sq-phone">${img(name, 780, 1688, "", true)}</span>`).join("")}</div>
+    <p class="sq-product">${nbsp(t.product)}</p>
+    <h1><span class="bio__name">${nbsp(t.title)}</span> <span class="bio__role">${nbsp(t.accent)}</span></h1>
+    ${demo(t)}
     <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p>
+    <dl class="sq-brief">${t.brief.map(([label, text]) => `<div><dt>${label}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl>
+    <p class="sq-role">${nbsp(t.role)}</p>
   </header>
-  <section class="block case">${head(t.flow, t.flowLead)}
-    <div class="sq-steps">${t.steps.map(([name, title, text, alt], i) => `<figure class="shot ${rv(i)}"><span class="sq-screen">${img(name, 780, 1688, alt)}</span>${caption(title, text)}</figure>`).join("")}</div></section>
-  <section class="block case">${head(t.pair, t.pairLead)}
-    <div class="sq-crops">${t.pairSteps.map(([name, h, title, text, alt], i) => `<figure class="shot ${rv(i)}"><span class="sq-crop">${img(name, 716, h, alt)}</span>${caption(title, text)}</figure>`).join("")}</div></section>
-  <section class="block case">${head(t.even, t.evenLead)}
-    <div class="sq-crops sq-crops--two">${t.evenShots.map(([name, h, title, alt], i) => `<figure class="shot ${rv(i)}"><span class="sq-crop">${img(name, 764, h, alt)}</span>${caption(title)}</figure>`).join("")}</div></section>
-  <section class="block case">${head(t.market, t.marketLead)}${market(t)}${notes(t.notes, t.marketNotes)}</section>
-  <section class="block case">${head(t.split, t.splitLead)}${split(t)}${notes(t.splitLabels, t.splitNotes)}</section>
-  <section class="block case">${head(t.looks, t.looksLead)}
+  <section class="block case">${head(t.parts[0], t.partLeads[0])}</section>
+  <section class="block case sq-scene">${sub(t.market, t.marketLead)}${market(t)}${notes(t.notes, t.marketNotes)}</section>
+  <section class="block case sq-scene">${sub(t.split, t.splitLead)}${split(t)}${notes(t.splitLabels, t.splitNotes)}</section>
+  <section class="block case sq-scene">${sub(t.looks, t.looksLead)}
     <div class="sq-looks" tabindex="0" role="group" aria-label="${t.looks.join("")}">${t.lookList.map(([name, title], i) => `<figure class="shot ${rv(i % 4)}"><span class="sq-screen${name === "final" ? " is-final" : ""}">${img(`look-${name}`, 520, 1125, `${t.lookAlt} «${title}»`)}</span>${caption(title)}</figure>`).join("")}</div>${notes(t.notes, t.looksNotes)}</section>
+  <section class="block case">${head(t.parts[1], t.partLeads[1])}</section>
+  ${t.scenes.map(scene).join("")}
+  <section class="block case">${head(t.parts[2], t.partLeads[2])}</section>
+  ${t.edges.map(scene).join("")}
+  <section class="block case"><h2 class="case__title">${t.end[0]}<span class="accent">${t.end[1]}</span></h2>${notes(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
 }
 
+const HOLD = 3600, TAP = 700;
+// Plays only while on screen; with reduced motion it waits for a press.
+function runDemo(box) {
+  const frames = [...box.querySelectorAll(".sq-frame")], tabs = [...box.querySelectorAll(".sq-tab")];
+  let now = 0, timer, seen = false, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (i) => {
+    now = i;
+    frames.forEach((f, n) => { f.classList.toggle("is-on", n === i); f.classList.remove("is-tapped"); });
+    tabs.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  };
+  const plan = () => {
+    clearTimeout(timer);
+    frames[now].classList.remove("is-tapped");
+    box.classList.toggle("is-paused", paused);
+    if (paused || !seen || document.hidden) return;
+    timer = setTimeout(() => {
+      frames[now].classList.add("is-tapped");
+      timer = setTimeout(() => { show((now + 1) % frames.length); plan(); }, TAP);
+    }, HOLD - TAP);
+  };
+  tabs.forEach((b, i) => b.addEventListener("click", () => { show(i); paused = true; plan(); }));
+  box.querySelector(".sq-play").addEventListener("click", () => { paused = !paused; plan(); });
+  document.addEventListener("visibilitychange", plan);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; plan(); }, { threshold: 0.35 }).observe(box);
+  plan();
+}
+
 function setLanguage(lang) {
   try { localStorage.setItem("lang", lang); } catch (e) {}
   document.documentElement.lang = lang;
-  document.title = `${T[lang].title} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
+  document.title = `Squeven — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
 }
 
 const app = document.getElementById("app");
@@ -137,6 +209,8 @@ initTheme();
 document.documentElement.classList.add("js");
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
+
+runDemo(app.querySelector(".sq-demo"));
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
