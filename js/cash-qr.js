@@ -121,7 +121,7 @@ const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
 const PINS = {
   "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[38, 584]], "qr": [[104, 541]],
   "home-qr": [[2, 349], [2, 667]], "qr-list": [[2, 413]], "lock-screen": [[2, 329]], "island": [[201, 120]],
-  "map": [[74, 543], [50, 638]], "atm-card": [[50, 346], [150, 590]],
+  "map": [[74, 543], [2, 638]], "atm-card": [[50, 346], [150, 590]],
   "atm-home": [[326, 918]], "atm-scan": [[92, 850]], "confirm": [[2, 590], [2, 800]], "atm-code": [[76, 715]],
   "atm-cash": [[54, 739], [142, 799]], "receipt": [[2, 392], [50, 556]],
   "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "draft-offline": [[2, 373], [106, 734]], "draft-home": [[2, 349]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],

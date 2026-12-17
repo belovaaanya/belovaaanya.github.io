@@ -15,3 +15,5 @@
 .p-status-pill[data-size] { background: radial-gradient(90% 180% at 100% 100%, color-mix(in srgb, var(--tint) 42%, #fff), color-mix(in srgb, var(--tint) 22%, #fff) 80%); }
 .p-status-pill[data-status="Opens at 8:00"] { --tint: #a9b1bd; }
 .p-status-pill__dot { background: var(--status, var(--dot)); }
+.p-status-pill[data-status="Low on cash"] { color: #8a4e00; }
+.p-status-pill[data-status="Out of cash"] { color: #a01d1f; }
