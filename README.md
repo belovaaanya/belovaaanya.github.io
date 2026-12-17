@@ -46,15 +46,14 @@ content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` rend
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
     line; the round photo is beside it), then name and text
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
-  theme toggle). Keys are the exact Russian strings from `bio` / `tiles`, values their English
+  theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `tiles[]` — the home grid: 4 columns on desktop, 2 on a phone. Fields (size, tone, colour, texts, number, link,
-  pictures) are described at the top of `data.js`. Details belong on the case page, not here.
-  A case is one large tile with a screen and four equal single tiles beside or under it, a mix of numbers and single
-  components on dark, filled (`solid`) and pale (`tone: "light"`) backgrounds. Components (`part`) are drawn in
-  `js/parts.js`. Drawings (`as: "art"`) stand together at the end with their two numbers.
+- `cases[]` — the home page under the bio, one group per case: a heading, then one large screen, one component and one
+  number (4 columns on desktop, 2 on a phone). All tiles are dark, `tinted` adds a deep tone of the case colour, `soft` dims a
+  light screenshot. The fields are described at the top of `data.js`. Components (`part`) are drawn in `js/parts.js`.
+  Drawings are the last group.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
@@ -121,10 +120,10 @@ index.html          hidden theme toggle + #app + inline theme script; no content
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
 css/styles.css      all styles: fonts, buttons, home tiles, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
-js/data.js          ALL content — edit here (bio + tiles[] + en + cv)
+js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
 js/parts.js         components of the cases redrawn in HTML for the tiles, with their own RU / EN texts
-js/main.js          renders bio/tiles/footer from data.js,
+js/main.js          renders bio/cases/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle

@@ -9,9 +9,9 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 (ES modules), no build step, no framework, no dependencies**.
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
-the home grid follows its frame «1 · Ритм — 1441». The home page is a 1344px column: the role as a large
-`h1` with the round photo beside it (next to the name on narrow screens), then a grid of tiles of different
-sizes (interfaces, big numbers, drawings). Tiles of one case share a glow hue,
+the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
+`h1` with the round photo beside it (next to the name on narrow screens), then one group of tiles per case
+(interfaces, big numbers, drawings). Tiles of one case share a glow hue,
 green is used once, in the lead title. The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
@@ -32,18 +32,18 @@ There is no build, lint, or test step — it's static files served as-is.
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from `bio` and
-`tiles[]`. The fields of a tile are described at the top of `data.js`: `span` and `height` place it in the grid,
-`tint` is the case colour, `solid` fills the tile with it and `tone: "light"` makes it pale, `media[]` holds the pictures (`as` picks the
-frame: window, card, screen, phone, part, cover, art). Keep single-column tiles in pairs, a phone shows two in a row. Never put
-the same number on two tiles. A case is one large tile with a screen plus four equal single tiles (numbers and single components,
-mixing dark, filled and pale ones), its other screens belong on the case page. Components are drawn in `js/parts.js`, sized in `cqw` so
-they scale with the tile. Drawings (`as: "art"`) stand together after the cases, never between them. `href` opens the case from the
-whole tile, its «Смотреть кейс» label follows the pointer; tiles without a case page have no `href`. The `bio` object (`role` is an array,
+`cases[]`. Each case is a group with its heading above its tiles, wide gaps keep the cases apart. The fields are described at the top of
+`data.js`: `tint` is the case colour, `href` opens the case from every tile (its «Смотреть кейс» label follows the pointer, touch
+screens get a link under the heading), `media[]` holds the pictures (`as` picks the frame: window, card, screen, phone, part, cover, art).
+Keep a case to three tiles: one large screen, one component, one number; the rest belongs on the case page. No pale or white tiles, they
+glare on the dark page: `tinted` gives one tile a deep tone of the case colour, `soft` dims a screenshot of a light interface.
+Never put the same number on two tiles. Components are drawn in `js/parts.js`, sized in `cqw` so they scale with the tile.
+Drawings are the last group. The `bio` object (`role` is an array,
 one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
 
-**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `tiles` to
+**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
 silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
 an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
@@ -84,7 +84,7 @@ layout, update `README.md` (and this file) in the **same change** — don't let 
 ## Architecture (the parts that span multiple files)
 
 **Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio`,
-`renderTile` and `renderFooter` create nodes with `class="block …"` and append them
+`renderCase` and `renderFooter` create nodes with `class="block …"` and append them
 to `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
 built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions` and `initTheme` live in
 `js/shared.js`, used by both `main.js` and `cv.js`): the top-right header row shows only the ones flagged
@@ -97,8 +97,7 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Tile grid.** `.tiles` in `styles.css` uses fixed row units (`--unit`) with `grid-auto-flow: dense`; `height`
-maps to a row span, and an `xl` tile is pinned to the right half so the `l` and `s` tiles after it stack on its left.
+**Tile grid.** Each `.group` has its own `.tiles` grid, 4 columns on desktop and 2 on a phone; `size` sets the columns and the height.
 Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`. `assets/alfa/dashboard.webp` and
 `dashboard-light.webp` (`reason.webp` is a crop of the first) are the same screen of the public synthetic demo (repo `voc-dashboard-releases`, commit `89df7b1`,
 week 17–23.05.26, chart by weeks for May, 1440×1170 at 1.5x): reshoot both together.

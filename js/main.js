@@ -1,4 +1,4 @@
-import { bio, tiles, en as EN } from "./data.js";
+import { bio, cases, en as EN } from "./data.js";
 import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
 import { buildPart } from "./parts.js";
@@ -134,38 +134,24 @@ function ctaLabel(className) {
 }
 
 // Covers the whole tile; its label follows the pointer.
-function caseLink({ href, title, text }) {
+function caseLink(href, name) {
   const link = document.createElement("a");
   link.className = "tile__link";
   link.href = href;
-  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${(title || text).replaceAll("**", "")}`);
+  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${name}`);
   link.append(ctaLabel("tile__cta"));
   return link;
 }
 
-function renderTile(t) {
+function renderTile(t, href, caseName) {
   const tile = document.createElement("article");
-  tile.className = ["block tile", `tile--w${t.span}`, `tile--${t.height}`, t.number && "tile--number", t.side && `tile--${t.side}`, t.hang && "tile--hang", t.solid && "tile--solid"].filter(Boolean).join(" ");
-  if (t.tone) tile.dataset.tone = t.tone;
-  if (t.tint) tile.style.setProperty("--tint", t.tint);
+  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft"].filter(Boolean).join(" ");
 
   const body = document.createElement("div");
   body.className = "tile__body";
-  if (t.title) {
-    const title = document.createElement(t.number ? "p" : "h2"); // a number tile repeats the name of its case
-    title.className = "tile__title";
-    title.innerHTML = titleHTML(t.title);
-    body.append(title);
-  }
+  if (t.title) body.append(textEl("h3", "tile__title", t.title));
   if (t.number) body.append(textEl("p", "tile__number", t.number));
   if (t.text) body.append(textEl("p", "tile__text", t.text));
-  if (t.lead || t.note) {
-    const foot = document.createElement("p");
-    foot.className = "tile__foot";
-    if (t.lead) foot.append(ctaLabel("tile__open"));
-    if (t.note) foot.append(textEl("span", "tile__note", t.note));
-    body.append(foot);
-  }
 
   const inner = document.createElement("div");
   inner.className = "tile__inner";
@@ -176,9 +162,41 @@ function renderTile(t) {
     media.append(...t.media.map(buildPicture));
     inner.append(media);
   }
-  if (t.href) inner.append(caseLink(t));
+  if (href) inner.append(caseLink(href, t.title || t.text || caseName));
   tile.append(reveal(inner, 0));
   return tile;
+}
+
+function renderCase(c) {
+  const group = document.createElement("section");
+  group.className = "group";
+  group.style.setProperty("--tint", c.tint);
+
+  const texts = document.createElement("div");
+  texts.className = "group__texts";
+  const title = document.createElement("h2");
+  title.className = "group__title";
+  title.innerHTML = titleHTML(c.title);
+  texts.append(title);
+  if (c.text) texts.append(textEl("p", "group__text", c.text));
+  if (c.note) texts.append(textEl("p", "group__note", c.note));
+
+  const head = document.createElement("header");
+  head.className = "block group__head";
+  head.append(reveal(texts, 0));
+  if (c.href) { // touch screens have no hover, so the case gets a visible link there
+    const open = document.createElement("a");
+    open.className = "group__open";
+    open.href = c.href;
+    open.textContent = tr("Смотреть кейс");
+    texts.append(open);
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "tiles";
+  grid.append(...c.tiles.map((t) => renderTile(t, c.href, c.title.replaceAll("**", ""))));
+  group.append(head, grid);
+  return group;
 }
 
 function renderFooter(b) {
@@ -195,15 +213,12 @@ function renderFooter(b) {
 
 function buildPage() {
   const page = document.createElement("main");
-  const b = tr(bio), ts = tr(tiles);
+  const b = tr(bio), cs = tr(cases);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") ts.forEach((t) => { if (t.href) t.href += "?lang=en"; });
+  if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  const grid = document.createElement("section");
-  grid.className = "tiles";
-  grid.append(...ts.map(renderTile));
-  page.append(grid);
+  page.append(...cs.map(renderCase));
   page.appendChild(renderFooter(b));
   return page;
 }
@@ -239,16 +254,16 @@ function dim() {
   lit?.style.removeProperty("--y");
   lit = null;
 }
-app.querySelector(".tiles").addEventListener("pointermove", (e) => {
+app.addEventListener("pointermove", (e) => {
   const inner = e.pointerType === "mouse" && e.target.closest(".tile__inner");
-  if (!inner) return;
+  if (!inner) return dim();
   const box = inner.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
   inner.style.setProperty("--x", `${Math.round(x)}px`);
   inner.style.setProperty("--y", `${Math.round(y)}px`);
   if (lit !== inner) dim();
   lit = inner;
 });
-app.querySelector(".tiles").addEventListener("pointerleave", dim);
+app.addEventListener("pointerleave", dim);
 
 langBtn.addEventListener("click", (e) => {
   const opt = e.target.closest("button");
@@ -260,4 +275,4 @@ langBtn.addEventListener("click", (e) => {
   swapLanguage(app, buildPage());
 });
 
-console.log("[portfolio] rendered", tiles.length, "tiles");
+console.log("[portfolio] rendered", cases.length, "cases");

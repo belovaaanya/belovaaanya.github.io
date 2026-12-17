@@ -1,15 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
-//  tiles[] — the home grid, 4 columns on desktop and 2 on a phone, in reading order:
-//    span:    columns, 1 | 2 | 4. Keep single-column tiles in pairs, a phone shows two in a row.
-//    height:  "s" | "m" | "l" | "xl" | "hero". Four single "m" tiles after an "xl" one make a square beside it;
-//             the "xl" stands on the right, side: "left" puts it on the left.
-//    tint:    the case colour of the glow that follows the pointer; solid: true fills the tile with it,
-//             tone: "light" makes a pale tile of that colour. Mix dark, filled and pale tiles in every case.
-//    title, text, note, number are optional. href opens the case from the whole tile,
-//    lead: true also shows the «Смотреть кейс» label on touch screens, where there is no hover.
-//    hang:    true hangs the phone from the top edge and puts the texts under it.
+//  cases[] — the home page under the bio, one group per case: { id, title, text?, note?, href?, tint, tiles[] }.
+//    The heading stands above its tiles, groups are separated by a wide gap. href opens the case from every
+//    tile of the group, tint is its colour. Tiles stand on a grid of 4 columns on desktop and 2 on a phone:
+//    size:    "hero" (full row) | "screen" (2 columns) | "half" (2 columns, 1 on a phone) | "one" | "art".
+//             A case is one "screen" and two "one", or a "hero" and two "half".
+//    tinted:  true gives the tile a deep tone of the case colour, one per case. No pale or white tiles.
+//    soft:    true dims a picture of a light interface, so it does not glare on the dark page.
+//    title, text, number are optional.
 //    media[]: { as, src?, light?, part?, focus?, alt };
 //             as: "window" | "card" | "screen" | "phone" | "part" | "cover" | "art",
 //             light = the picture for the light theme, focus = object-position of a cropped drawing,
@@ -33,167 +32,67 @@ export const bio = {
   text: "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Веду продукт от интервью до релиза",
 };
 
-export const tiles = [
+export const cases = [
   {
-    id: "voc", span: 4, height: "hero", tint: "#c22a55",
+    id: "voc", tint: "#c22a55", href: "voc-dashboard/",
     title: "Дашборд клиентского опыта **для Альфа-Банка**",
     text: "Продакт получает ответ за день вместо недели",
     note: "Данные на картинке синтетические",
-    href: "voc-dashboard/", lead: true,
-    media: [{ as: "window", src: "assets/alfa/dashboard.webp", light: "assets/alfa/dashboard-light.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    tiles: [
+      { id: "voc-main", size: "hero", media: [{ as: "window", src: "assets/alfa/dashboard.webp", light: "assets/alfa/dashboard-light.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }] },
+      { id: "voc-reports", size: "half", number: "8+ → 1", text: "отчёты собраны в одном окне" },
+      { id: "voc-reason", size: "half", tinted: true, title: "Причина видна сразу", media: [{ as: "card", src: "assets/alfa/reason.webp", alt: "Карточка «Главный вывод» называет причину снижения" }] },
+    ],
   },
   {
-    id: "voc-reports", span: 1, height: "m", tint: "#c22a55",
-    title: "Одно окно",
-    number: "8+ → 1",
-    text: "вместо разрозненных отчётов",
-    href: "voc-dashboard/",
-  },
-  {
-    id: "voc-states", span: 1, height: "m", tint: "#c22a55", tone: "light",
-    title: "Цвет говорит, выполнен ли план",
-    href: "voc-dashboard/",
-    media: [{ as: "card", src: "assets/alfa/states/below-light.webp", alt: "Карточка метрики ниже плана, красный бейдж и снижение" }],
-  },
-  {
-    id: "voc-research", span: 1, height: "m", tint: "#c22a55",
-    title: "Исследование",
-    number: "19",
-    text: "продактов опросила, прежде чем проектировать",
-    href: "voc-dashboard/",
-  },
-  {
-    id: "voc-reason", span: 1, height: "m", tint: "#c22a55", solid: true,
-    title: "Причина видна сразу",
-    href: "voc-dashboard/",
-    media: [{ as: "card", src: "assets/alfa/reason.webp", alt: "Карточка «Главный вывод» называет причину снижения" }],
-  },
-  {
-    id: "qr-phone", span: 2, height: "xl", tint: "#e0701f",
+    id: "qr", tint: "#e0701f", href: "cash-qr/",
     title: "Снятие наличных по QR",
-    text: "Без карты, код на сумму в приложении",
-    href: "cash-qr/", lead: true,
-    media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }],
+    text: "Тестовое задание за 2 рабочих дня",
+    tiles: [
+      { id: "qr-phone", size: "screen", media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }] },
+      { id: "qr-atm", size: "one", tinted: true, title: "Экран банкомата", media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }] },
+      { id: "qr-paths", size: "one", number: "25", text: "путей клиента можно прокликать в прототипе" },
+    ],
   },
   {
-    id: "qr-atm", span: 1, height: "m", tint: "#e0701f", solid: true,
-    title: "Экран банкомата",
-    href: "cash-qr/",
-    media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }],
-  },
-  {
-    id: "qr-time", span: 1, height: "m", tint: "#e0701f",
-    title: "Тестовое задание",
-    number: "2 дня",
-    text: "от исследования до прототипа",
-    href: "cash-qr/",
-  },
-  {
-    id: "qr-paths", span: 1, height: "m", tint: "#e0701f",
-    title: "Прототип",
-    number: "25",
-    text: "путей клиента можно прокликать",
-    href: "cash-qr/",
-  },
-  {
-    id: "qr-confirm", span: 1, height: "m", tint: "#e0701f", tone: "light",
-    title: "Выдачу подтверждает владелец",
-    href: "cash-qr/",
-    media: [{ as: "part", part: "pay", alt: "Подтверждение снятия $1,000 по Face ID, на него 51 секунда" }],
-  },
-  {
-    id: "iontrack", span: 2, height: "xl", side: "left", tint: "#2f55ff",
+    id: "iontrack", tint: "#2f55ff",
     title: "IonTrack, приложение для теста здоровья",
     text: "От пробы слюны до отчёта и рациона",
-    media: [{ as: "phone", src: "assets/iontrack/report-summary.webp", alt: "Отчёт IonTrack, индекс здоровья и четыре показателя" }],
+    tiles: [
+      { id: "iontrack-report", size: "screen", soft: true, media: [{ as: "phone", src: "assets/iontrack/report-summary.webp", alt: "Отчёт IonTrack, индекс здоровья и четыре показателя" }] },
+      { id: "iontrack-ion", size: "one", tinted: true, title: "Показатель с оценкой", media: [{ as: "part", part: "ion", alt: "Карточка калия, показатель в норме" }] },
+      { id: "iontrack-grant", size: "one", number: "4 млн ₽", text: "гранта на научную разработку теста" },
+    ],
   },
   {
-    id: "iontrack-ion", span: 1, height: "m", tint: "#2f55ff", tone: "light",
-    title: "Показатели",
-    media: [{ as: "part", part: "ion", alt: "Карточка натрия, показатель выше нормы" }],
-  },
-  {
-    id: "iontrack-scan", span: 1, height: "m", tint: "#2f55ff",
-    media: [{ as: "art", src: "assets/iontrack/plate-scan.webp", focus: "50% 40%", alt: "Камера IonTrack наведена на пластину с пробой" }],
-  },
-  {
-    id: "iontrack-grant", span: 1, height: "m", tint: "#2f55ff",
-    title: "Гранты",
-    number: "4 млн ₽",
-    text: "на научную разработку теста",
-  },
-  {
-    id: "iontrack-meal", span: 1, height: "m", tint: "#2f55ff", solid: true,
-    title: "Рацион по результату",
-    media: [{ as: "card", src: "assets/iontrack/meal.webp", alt: "Карточка завтрака из рациона IonTrack" }],
-  },
-  {
-    id: "kefir", span: 2, height: "xl", tint: "#6a4df5", hang: true,
+    id: "kefir", tint: "#6a4df5",
     title: "Комментарии в приложении для сотрудников Kefir",
     text: "Написать, исправить, удалить и передумать",
-    media: [{ as: "phone", src: "assets/kefir/comments-light.webp", alt: "Комментарии с ответами, реакциями и полем ввода" }],
+    tiles: [
+      { id: "kefir-screen", size: "screen", media: [{ as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Комментарии с ответами, реакциями и полем ввода" }] },
+      { id: "kefir-reactions", size: "one", tinted: true, title: "Пять реакций", media: [{ as: "part", part: "reactions", alt: "Пять реакций и счётчики под комментарием" }] },
+      { id: "kefir-undo", size: "one", title: "Удаление можно отменить", media: [{ as: "part", part: "undo", alt: "Уведомление об удалённом комментарии с обратным отсчётом и кнопкой отмены" }] },
+    ],
   },
   {
-    id: "kefir-reactions", span: 1, height: "m", tint: "#6a4df5", tone: "light",
-    title: "Пять реакций",
-    media: [{ as: "part", part: "reactions", alt: "Пять реакций и счётчики под комментарием" }],
-  },
-  {
-    id: "kefir-menu", span: 1, height: "m", tint: "#6a4df5", solid: true,
-    title: "Правка и удаление",
-    media: [{ as: "part", part: "menu", alt: "Меню комментария, ответить, редактировать, удалить" }],
-  },
-  {
-    id: "kefir-undo", span: 1, height: "m", tint: "#6a4df5",
-    title: "Можно передумать",
-    media: [{ as: "part", part: "undo", alt: "Уведомление об удалённом комментарии с обратным отсчётом и кнопкой отмены" }],
-  },
-  {
-    id: "kefir-field", span: 1, height: "m", tint: "#6a4df5", tone: "light",
-    title: "Ответ с обращением",
-    media: [{ as: "part", part: "field", alt: "Поле ответа с именем собеседника и кнопкой отправки" }],
-  },
-  {
-    id: "stickers", span: 1, height: "m", tint: "#b04fd0",
-    title: "No Kids Stickers",
-    number: "с 2020",
-    text: "продаётся мой стикерпак, у бренда 400 000+ подписчиков",
-  },
-  {
-    id: "p254", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }],
-  },
-  {
-    id: "p258", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }],
-  },
-  {
-    id: "followers", span: 1, height: "m", tint: "#b04fd0",
+    id: "drawings", tint: "#b04fd0",
     title: "Иллюстрации",
-    number: "18 000",
-    text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году",
-  },
-  {
-    id: "p259", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }],
-  },
-  {
-    id: "p256", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }],
-  },
-  {
-    id: "p257", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }],
-  },
-  {
-    id: "p255", span: 1, height: "m",
-    media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }],
+    tiles: [
+      { id: "stickers", size: "art", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
+      { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
+      { id: "followers", size: "art", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
+      { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
+      { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
+      { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },
+    ],
   },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / tiles above, values are their
+//  Keys are the exact Russian strings from bio / cases above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
 //  the matching key here too. Titles keep the **accent** markers.
@@ -210,50 +109,23 @@ export const en = {
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
-  "Без карты, код на сумму в приложении": "No card, a code for the amount in the app",
   "Снятие наличных по QR": "Cash withdrawal by QR",
   "IonTrack, приложение для теста здоровья": "IonTrack, an app for a health test",
   "4 млн ₽": "₽4M",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",
-  "Одно окно": "One view",
-  "вместо разрозненных отчётов": "instead of scattered reports",
-  "Цвет говорит, выполнен ли план": "Colour shows if the plan is met",
   "Причина видна сразу": "The reason is right there",
   "Карточка «Главный вывод» называет причину снижения": "The key takeaway card names the reason for the drop",
-  "Тестовое задание": "Test task",
-  "2 дня": "2 days",
-  "от исследования до прототипа": "from research to a prototype",
-  "Прототип": "Prototype",
-  "путей клиента можно прокликать": "customer paths you can click through",
-  "Выдачу подтверждает владелец": "The owner confirms the cash",
-  "Подтверждение снятия $1,000 по Face ID, на него 51 секунда": "Confirming a $1,000 withdrawal with Face ID, 51 seconds left",
-  "Показатели": "Readings",
-  "Камера IonTrack наведена на пластину с пробой": "IonTrack camera pointed at the plate with the sample",
-  "Гранты": "Grants",
-  "на научную разработку теста": "for the test’s scientific development",
-  "Рацион по результату": "A diet based on the result",
-  "Карточка завтрака из рациона IonTrack": "A breakfast card from the IonTrack diet plan",
   "Пять реакций": "Five reactions",
-  "Правка и удаление": "Edit and delete",
-  "Меню комментария, ответить, редактировать, удалить": "Comment menu with reply, edit and delete",
-  "Можно передумать": "Change your mind",
-  "Ответ с обращением": "Reply by name",
-  "Поле ответа с именем собеседника и кнопкой отправки": "Reply field with the person’s name and a send button",
-  "продаётся мой стикерпак, у бренда 400 000+ подписчиков": "my sticker pack on sale ever since, the brand has 400,000+ followers",
   "Иллюстрации": "Illustrations",
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
-  "Карточка метрики ниже плана, красный бейдж и снижение": "Metric card below plan with a red badge and a drop",
   "QR на $1,000 в приложении": "A $1,000 QR in the app",
   "Экран банкомата": "ATM screen",
   "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
   "Отчёт IonTrack, индекс здоровья и четыре показателя": "IonTrack report with a health index and four readings",
-  "Карточка натрия, показатель выше нормы": "Sodium card, the reading is above normal",
   "Комментарии с ответами, реакциями и полем ввода": "Comments with replies, reactions and an input field",
   "Пять реакций и счётчики под комментарием": "Five reactions and the counters under a comment",
-  "Исследование": "Research",
-  "продактов опросила, прежде чем проектировать": "product managers surveyed before I started designing",
   "От пробы слюны до отчёта и рациона": "From a saliva sample to a report and a diet plan",
   "Комментарии в приложении для сотрудников Kefir": "Comments in the Kefir employee app",
   "Написать, исправить, удалить и передумать": "Write, edit, delete and change your mind",
@@ -264,6 +136,14 @@ export const en = {
   "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow tones on a light green background",
   "Портрет в синих тонах с мокрыми волосами": "Portrait in blue tones with wet hair",
   "Портрет в профиль в фиолетовых тонах": "Profile portrait in violet tones",
+  "отчёты собраны в одном окне": "reports brought into one view",
+  "Тестовое задание за 2 рабочих дня": "Test task done in 2 working days",
+  "путей клиента можно прокликать в прототипе": "customer paths to click through in the prototype",
+  "Показатель с оценкой": "A reading with a verdict",
+  "Карточка калия, показатель в норме": "Potassium card, the reading is normal",
+  "гранта на научную разработку теста": "grant for the test’s scientific development",
+  "Удаление можно отменить": "Deleting can be undone",
+  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
