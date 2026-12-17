@@ -7,6 +7,7 @@
 .voc-head h1 span { display: inline-block; }
 .sq-page .bio__role { background-image: var(--shine); }
 .voc-head .bio__text { margin: 20px 0 0; }
+.sq-role { margin-top: 12px; max-width: 60ch; font-weight: 500; }
 
 /* three phones, cut off by the bottom edge */
 .sq-hero { display: flex; justify-content: center; align-items: flex-start; gap: 3%; height: clamp(360px, 54vw, 580px); margin-top: 40px; padding: 48px 4% 0; border-radius: 28px; overflow: hidden; background: var(--sq-lime); }

@@ -12,6 +12,7 @@ const T = {
     lead: "Приложение для поездок и компаний, где платят по очереди. Показывает, кто кому должен, и считает пару с общим бюджетом одним участником",
     heroAlt: "Три экрана Squeven. Новый расход, группа «Грузия 2027» с балансом 41,20 € и балансы участников",
     open: "Открыть squeven.app", note: "Первая версия работает, вход через Google. На странице экраны из макета, имена и суммы вымышленные",
+    role: "Совместный проект. Я предложила считать пару вместе, описала функции, подобрала референсы и правила интерфейс. Каркас кода и вход через Google сделал соавтор",
     flow: ["От расхода ", "до «ровно!»"], flowLead: "На экране одна главная цифра. Сначала видно, сколько тебе должны, детали лежат в плитках ниже",
     steps: [
       ["group", "Группа", "Баланс крупно, рядом люди и курс", "Экран группы «Грузия 2027», тебе должны 41,20 €"],
@@ -46,6 +47,7 @@ const T = {
     lead: "An app for trips and groups where people take turns paying. It shows who owes whom and treats a couple with a shared budget as one member",
     heroAlt: "Three Squeven screens. A new expense, the “Georgia 2027” group with a balance of €41.20, and everyone’s balances",
     open: "Open squeven.app", note: "The first version is live, with Google sign-in. The screens here come from the mockup in Russian, names and amounts are made up",
+    role: "A joint project. I suggested counting a couple as one, described the features, picked the references and gave edits on the interface. My co-author built the code base and Google sign-in",
     flow: ["From an expense ", "to “all even”"], flowLead: "Each screen has one main number. You see what you are owed first, and the details sit in the tiles below",
     steps: [
       ["group", "Group", "A large balance, with people and the rate beside it", "The “Georgia 2027” group screen, you are owed €41.20"],
@@ -99,6 +101,7 @@ function build(lang) {
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <h1><span class="bio__name">${t.title}</span> <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
+    <p class="sq-role">${nbsp(t.role)}</p>
     <div class="sq-hero ${rv(1)}" role="img" aria-label="${t.heroAlt}">${["add", "group", "balances"].map((name) => `<span class="sq-phone">${img(name, 780, 1688, "", true)}</span>`).join("")}</div>
     <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p>
   </header>
