@@ -5,136 +5,243 @@ import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
   ru: {
-    back: "Портфолио", title: "Снятие наличных", accent: "без карты",
-    lead: "Карта дома, а нужны наличные. Приложение создаёт QR на сумму, банкомат его сканирует, владелец подтверждает выдачу на телефоне",
-    note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные", full: "Открыть все сценарии",
-    flow: ["От приложения ", "до наличных"], flowLead: "В QR нет денег: сумма в резерве, пока клиент не заберёт наличные, не отменит QR или не пройдут 24 часа",
-    lanes: ["Телефон · приложение Plata", "Банкомат Plata"],
-    flowLabels: ["отмена или прошло 24 часа: резерв снят", "нет", "пока обслуживает других"],
-    flowNodes: ["*Раздел Cash|Главная, счёт|или Payments", "*Счёт|*и сумма", "*Хватает|*денег?", "Нажимает|*Create QR", "*QR готов|24 часа, сумма|в резерве", "*Подносит QR|*к банкомату", "*Ждёт клиента", "Нажимает|*«No card?|*Use QR»", "*Скан|4 проверки", "*Подтверждает|Face ID или|код из SMS", "*Выдача|списание,|затем деньги", "*Успех|*и чек", "*Ждёт|*следующего"],
-    legend: ["основной путь", "назад или повтор", "с телефона на банкомат", "проверка", "шаг разобран ниже", "конец"],
-    checks: ["Куда ведёт ", "каждая проверка"], no: "нет",
-    groups: [["Скан и проверка QR", ["*Сканер ждёт|QR", ["*QR читается?", "Подсказка: ярче|экран, 10–15 см"], ["*QR действует?", "Истёк или отменён:|«Create a new QR»"], ["*Не занят другим|*банкоматом?", "«This QR is|already in use»"], ["*Нет другого|*снятия?", "«Finish at the|other ATM first»"], "!*Закреплён|*за банкоматом"]],
-      ["Подтверждение", ["*«Confirm on|*your phone»", ["*Телефон в сети?", "Код из SMS вводят|на банкомате"], ["*Это вы?", "«It wasn’t me»: QR в|блоке, резерв снят"], "*Face ID: 60 секунд|Код из SMS: 2 минуты", ["*Успели вовремя?", "Денег нет,|QR остаётся активным"], "!*Подтверждено"]],
-      ["Выдача", ["*Сервер разрешает|резерв → списание", "*«Take your cash»|30 секунд", ["*Вышли все деньги?", "Проверка, затем|чек или возврат"], ["*Забрали за 30 с?", "Купюры уходят назад,|деньги возвращаются"], "!*Чек в приложении|*Банкомат ждёт"]]],
-    chaptersTitle: ["Как это работает, ", "по главам"],
-    chapters: [
-      ["Точка входа", "Снятие лежит рядом с деньгами: на главной и во вкладке платежей", [["home", "Главная"], ["payments", "Платежи"]]],
-      ["Создание QR", "Сумма, комиссия и резерв видны до того, как появится QR", [["amount", "Сумма"], ["creating", "Создание"], ["qr", "QR готов"]]],
-      ["Где найти созданный QR", "Клиент уходит из приложения, а QR ждёт его на главной и на экране блокировки", [["home-qr", "Главная"], ["lock-screen", "Экран блокировки"], ["qr-list", "Все QR и банкоматы"]]],
-      ["Ближайший банкомат", "QR принимают только банкоматы Plata, карта показывает, где есть наличные", [["map", "Карта"], ["atm-card", "Банкомат"]]],
-      ["У банкомата", "Банкомат сканирует QR, владелец подтверждает на телефоне, банкомат выдаёт деньги", [["atm-home", "Банкомат"], ["atm-scan", "Скан"], ["confirm", "Телефон"], ["atm-cash", "Выдача"]]],
-      ["Готово", "Чек сразу в приложении", [["receipt", "Чек"]]],
-      ["Если что-то пошло не так", "Каждый сбой заканчивается понятным шагом, а деньги не зависают", [["no-internet", "Нет интернета: код по SMS"], ["not-me", "«Это не я»: QR заблокирован"], ["atm-checking", "Деньги не забрали: проверка и возврат"], ["refunded", "Деньги вернулись"]]],
+    back: "Портфолио", name: "Снятие наличных без карты", title: "Спроектировала снятие наличных", accent: "без карты",
+    lead: "QR вместо карты в приложении и банкомате Plata",
+    devices: { phone: "Телефон", atm: "Банкомат" }, pause: "Остановить показ", play: "Продолжить показ",
+    scene: ["На банкомате выбирают «No card? Use QR»", "Сканер под экраном читает QR с телефона", "Владелец подтверждает снятие по Face ID", "Банкомат выдаёт деньги", "Чек сразу приходит в приложение"],
+    sceneAlt: ["Телефон с QR на $1,000", "Банкомат просит поднести QR к сканеру под экраном"],
+    brief: [["Проблема", "Карта дома, а нужны наличные. Выдать их можно только владельцу счёта"],
+      ["Решение", "Разобрала 7 аналогов и собрала схему пути. Приложение создаёт QR на сумму, банкомат его сканирует, владелец подтверждает на телефоне"],
+      ["Результат", "Кликабельный прототип приложения и банкомата, 25 путей клиента и 50 компонентов в Figma. Это тестовое задание на 2 рабочих дня, запуска не было"]],
+    briefLabel: "Коротко о кейсе", tryIt: "Открыть прототип",
+    process: ["Как пришла ", "к решению"], processLead: "Сначала посмотрела, как снимают деньги без карты у других, потом связала телефон и банкомат в одну схему",
+    flowTitle: ["Сценарий ", "по шагам"], flowLead: "Номера на экранах ведут к комментариям рядом",
+    edgeTitle: ["Если что-то ", "пошло не так"], edgeLead: "Каждый сбой заканчивается понятным шагом, а деньги не зависают",
+    portions: [
+      ["Точка входа", "Снятие лежит рядом с деньгами", ["home", "payments"], ["Карточка стоит на главной над счетами. Нажатие сразу открывает сумму", "Та же карточка есть в платежах, где её тоже ищут"]],
+      ["Создание QR", "Условия видны до того, как появится QR", ["amount", "creating", "qr"], ["Счёт меняют здесь же, не уходя с экрана суммы", "Комиссия, итог и резерв стоят прямо над кнопкой", "Если ответ задержался, сумма всё равно резервируется один раз", "Срок QR идёт на самом экране, всего у клиента 24 часа"]],
+      ["Где найти созданный QR", "Клиент уходит из приложения, а QR его ждёт", ["home-qr", "lock-screen", "qr-list"], ["Карточка QR занимает место входа. На ней счёт, сумма и срок", "Зарезервированная сумма видна на счёте", "QR открывается с экрана блокировки", "Несколько QR собраны в одном списке, первым стоит тот, что раньше истечёт"]],
+      ["Ближайший банкомат", "Видно, где есть наличные, до того как идти", ["map", "atm-card"], ["Сразу сказано, что QR принимают только банкоматы Plata", "У каждого банкомата видно, есть ли в нём деньги", "Остаток, часы работы и купюры собраны под адресом", "Если денег мало, рядом предложен банкомат, где они есть"]],
+      ["У банкомата", "Карта не нужна с первого экрана", ["atm-home", "atm-scan"], ["Вход по QR стоит рядом с обычным снятием", "Экран подсказывает, что сканер прямо под ним"]],
+      ["Подтверждение", "Выдачу разрешает только владелец", ["confirm", "atm-code"], ["Банкомат, комиссия и итог видны до подтверждения", "«It wasn’t me» отменяет выдачу и блокирует QR", "Если на телефоне нет интернета, код приходит в SMS. Его набирают на клавиатуре банкомата"]],
+      ["Выдача", "Деньги на руках, чек в приложении", ["atm-cash", "receipt"], ["Сумма и купюры, которые сейчас выйдут", "Предупреждение, что через 30 секунд банкомат заберёт деньги обратно", "В чеке видно, какими купюрами выданы деньги", "Отсюда сообщают о проблеме со снятием"]],
     ],
+    edges: [
+      ["Сумма больше доступной", "Экран говорит, сколько снять можно", ["amount-over", "amount-limit"], ["Не хватает денег на счёте. Одно нажатие ставит сумму, которой хватит вместе с комиссией", "Превышен дневной лимит. Видно, сколько осталось на сегодня, и лимит можно изменить"]],
+      ["Снимает не владелец", "Без подтверждения деньги не выходят", ["not-me", "atm-locked"], ["Снятие отменено, QR заблокирован, сумма снова доступна", "Можно написать в службу безопасности", "После трёх неверных кодов банкомат прямо говорит, что деньги не выданы"]],
+      ["Деньги не забрали", "Сначала проверка, потом возврат", ["atm-checking", "refunded"], ["Пока идёт проверка, банкомат ничего не обещает и отправляет в приложение", "Выданная и возвращённая суммы стоят отдельными строками"]],
+    ],
+    shots: { "home": "Главная", "payments": "Платежи", "amount": "Сумма", "creating": "Создание", "qr": "QR готов", "home-qr": "Главная с QR", "lock-screen": "Экран блокировки", "qr-list": "Все QR", "map": "Карта", "atm-card": "Карточка банкомата", "atm-home": "Начало", "atm-scan": "Скан", "confirm": "Face ID", "atm-code": "Нет интернета, код из SMS", "atm-cash": "Деньги", "receipt": "Чек", "amount-over": "Не хватает денег", "amount-limit": "Дневной лимит", "not-me": "«Это не я»", "atm-locked": "Код не подошёл", "atm-checking": "Проверка", "refunded": "Возврат" },
+    learned: "Что узнала", changed: "Что изменила",
+    artifacts: {
+      analogs: ["Разбор 7 аналогов", "У Т-Банка снятие по QR уже есть, но вход спрятан в платежах", "Поставила снятие на главную рядом с деньгами, а в списке банкоматов показала, где есть наличные"],
+      variants: ["Варианты экрана с QR", "Приложение само включает полную яркость, отдельная кнопка для неё лишняя", "Яркость переключает нажатие на сам QR, а плашка под ним осталась светлой, чтобы сканер видел тёмное на светлом"],
+      path: ["Схема пути от приложения до наличных", "От QR до банкомата может пройти до 24 часов, а на месте телефон и банкомат работают вместе на трёх шагах", "В QR нет денег, сумма стоит в резерве. Сам QR ждёт клиента на главной и на экране блокировки"],
+      checks: ["Куда ведёт каждая проверка", "От скана до выдачи путь может прерваться в девяти местах", "У каждой проверки свой выход. Например, без интернета код из SMS вводят прямо на банкомате"],
+    },
+    analogsHead: ["Сервис", "Что увидела", "Что сделала"],
+    analogs: [["Т-Банк", "Снятие по QR есть, вход спрятан в платежах", "Вход рядом с деньгами, а сумма, счёт и срок сказаны одной фразой"], ["BBVA México", "Снятие без карты по коду из приложения", "Код по SMS остаётся запасным путём без интернета"], ["Revolut", "Тёмная карта банкоматов со шторкой списка", "Взяла шторку «рядом» под картой"], ["Альфа-Банк", "Фильтры «Снять» и «Работает сейчас», часы у каждой точки", "У точки видно ещё и наличие денег"], ["Сбер", "В шторке карты видно наличие валют", "У каждого банкомата видно, есть ли наличные и какие купюры"], ["ВТБ", "Список точек в радиусе под картой", "В списке сразу видно, что QR принимают только банкоматы Plata"], ["Drinkit", "Карта меняет вид с масштабом, кнопка «Рядом со мной» всегда внизу", "Под картой сразу список ближайших"]],
+    variants: [["variant-top", "Яркость кнопкой сверху"], ["variant-side", "Яркость кнопкой под QR"], ["variant-tap", "Яркость нажатием на QR"]], chosen: "Выбрала этот",
+    lanes: ["Телефон · приложение Plata", "Банкомат Plata"],
+    flowLabels: ["отмена или прошло 24 часа, резерв снят", "нет", "пока обслуживает других"],
+    flowNodes: ["*Раздел Cash|Главная, счёт|или Payments", "*Счёт|*и сумма", "*Хватает|*денег?", "Нажимает|*Create QR", "*QR готов|24 часа, сумма|в резерве", "*Подносит QR|*к банкомату", "*Ждёт клиента", "Нажимает|*«No card?|*Use QR»", "*Скан|4 проверки", "*Подтверждает|Face ID или|код из SMS", "*Выдача|списание,|затем деньги", "*Успех|*и чек", "*Ждёт|*следующего"],
+    legend: ["основной путь", "назад или повтор", "с телефона на банкомат", "проверка", "шаг разобран ниже", "конец"], no: "нет",
+    groups: [["Скан и проверка QR", ["*Сканер ждёт|QR", ["*QR читается?", "Подсказка про яркость|и 10–15 см"], ["*QR действует?", "Истёк или отменён,|«Create a new QR»"], ["*Не занят другим|*банкоматом?", "«This QR is|already in use»"], ["*Нет другого|*снятия?", "«Finish at the|other ATM first»"], "!*Закреплён|*за банкоматом"]],
+      ["Подтверждение", ["*«Confirm on|*your phone»", ["*Телефон в сети?", "Код из SMS вводят|на банкомате"], ["*Это вы?", "«It wasn’t me», QR в|блоке, резерв снят"], "*Face ID 60 секунд,|код из SMS 2 минуты", ["*Успели вовремя?", "Денег нет,|QR остаётся активным"], "!*Подтверждено"]],
+      ["Выдача", ["*Сервер разрешает|резерв → списание", "*«Take your cash»|30 секунд", ["*Вышли все деньги?", "Проверка, затем|чек или возврат"], ["*Забрали за 30 с?", "Купюры уходят назад,|деньги возвращаются"], "!*Чек в приложении|*Банкомат ждёт"]]],
     figma: "Открыть макеты в Figma",
-    behind: ["Что было ", "за кадром"], behindLead: "Перед макетами разобрала 7 аналогов, после собрала экраны из компонентов в Figma",
-    analogs: [["Т-Банк", "Снятие по QR: вход спрятан в платежах. У нас вход рядом с деньгами, а сумма, счёт и срок сказаны одной фразой"], ["BBVA México", "Снятие без карты по коду из приложения. У нас код по SMS остаётся запасным путём без интернета"], ["Revolut", "Банкоматы ищут на тёмной карте со шторкой списка. Взяли шторку «рядом» под картой"], ["Альфа-Банк", "Фильтры «Снять» и «Работает сейчас», часы у каждой точки. У нас у точки видно ещё и наличие денег"], ["Сбер", "В шторке карты видно наличие валют. У нас у каждого банкомата видно, есть ли наличные и какие купюры"], ["ВТБ", "Список точек в радиусе под картой. У нас в списке сразу видно, что QR принимают только банкоматы Plata"], ["Drinkit", "Карта меняет вид с масштабом, кнопка «Рядом со мной» всегда внизу. У нас под картой сразу список ближайших"]],
-    figmaCard: ["50 компонентов", "Кнопки, плашки QR, карточки банкоматов, поля кода с вариантами и состояниями: у плашки QR их шесть, от загрузки до истёкшего"],
-    ai: ["Как работала ", "с ИИ-агентами"], aiLead: "Несколько чатов Claude Code вели работу параллельно. Человек ставил задачи, смотрел результат и решал, что оставить",
-    team: [["Человек", "ставит задачу"], ["Координатор", "делит работу"], [["Логика", "отдельный чат"], ["Прототип", "отдельный чат"], ["Figma", "по очереди"]], ["Ревьюер", "проверяет и возвращает вердикт"], ["Человек", "правки, выбор, «да»"]],
-    folder: "Общая папка: бриф · правила · решения · статус · журнал. Её читают и пополняют все чаты",
+    outcome: ["Что получилось ", "и что дальше"],
+    outcomeText: ["Получился прототип, в котором телефон и банкомат отвечают друг другу. Его можно пройти самому",
+      "На настоящем банкомате и с клиентами решение не проверялось. Дальше дала бы прототип пяти людям и попросила снять $500 без карты, найти свой QR и выйти из сбоя у банкомата",
+      "Логику, правила и решения продумывала сама. Агенты Claude Code собирали прототип и макеты, я смотрела каждый результат и решала, что оставить"],
+    note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные", full: "Все сценарии на весь экран",
   },
   en: {
-    back: "Portfolio", title: "Cash withdrawal", accent: "without a card",
-    lead: "The card is at home, but you need cash. The app creates a QR for the amount, the ATM scans it, and the owner confirms on the phone",
-    note: "Tap the screens or Next. All data is fictional", full: "Open all scenarios",
-    flow: ["From the app ", "to cash"], flowLead: "The QR holds no money: the amount stays on hold until the cash is out, the QR is cancelled or 24 hours pass",
-    lanes: ["Phone · Plata app", "Plata ATM"],
-    flowLabels: ["cancelled, or 24 h passed: hold released", "no", "serves other customers meanwhile"],
-    flowNodes: ["*Opens Cash|Home, account|or Payments", "*Picks account|*and amount", "*Enough|*money?", "Taps|*Create QR", "*QR ready|24 h, amount|on hold", "*At the ATM,|*shows the QR", "*Waits for|*a customer", "Taps|*“No card?|*Use QR”", "*Scan|4 checks", "*Confirm|Face ID or|one-time code", "*Cash out|charge, then|dispense", "*Success|*and receipt", "*Waits for|*the next one"],
-    legend: ["main path", "back or retry", "phone to ATM", "decision", "step broken down below", "end"],
-    checks: ["Where each ", "check leads"], no: "no",
-    groups: [["Scan and QR check", ["*Scanner waits|for the QR", ["*Read the QR?", "Hint: brighter screen,|10–15 cm away"], ["*QR still valid?", "Expired or cancelled:|“Create a new QR”"], ["*Not in use at|*another ATM?", "“This QR is already|in use”"], ["*No other|*withdrawal?", "“Finish at the other|ATM first”"], "!*Locked to this ATM"]],
-      ["Confirm", ["*“Confirm on|*your phone”", ["*Phone online?", "On the ATM: “Text me|a code”, typed there"], ["*Is it you?", "“It wasn’t me”: QR|blocked, hold released"], "*Face ID: 60 s|One-time code: 2 min", ["*Confirmed in time?", "No cash,|the QR stays active"], "!*Confirmed"]],
-      ["Cash out", ["*Server allows it|hold becomes a charge", "*“Take your cash”|30 s to take it", ["*All cash out?", "A check, then a receipt|or a refund"], ["*Taken in 30 s?", "Bills retracted,|then a refund"], "!*Receipt in the app|*ATM waits again"]]],
-    chaptersTitle: ["How it works, ", "chapter by chapter"],
-    chapters: [
-      ["Entry points", "Cash sits next to the money: on Home and in the Payments tab", [["home", "Home"], ["payments", "Payments"]]],
-      ["Creating the QR", "The amount, the fee and the hold show up before the QR does", [["amount", "Amount"], ["creating", "Creating"], ["qr", "QR ready"]]],
-      ["Finding the QR later", "The customer leaves the app, and the QR waits on Home and on the lock screen", [["home-qr", "Home"], ["lock-screen", "Lock screen"], ["qr-list", "All QRs and ATMs"]]],
-      ["The nearest ATM", "Only Plata ATMs accept the QR, and the map shows where there is cash", [["map", "Map"], ["atm-card", "ATM details"]]],
-      ["At the ATM", "The ATM scans the QR, the owner confirms on the phone, the ATM gives out the cash", [["atm-home", "ATM"], ["atm-scan", "Scan"], ["confirm", "Phone"], ["atm-cash", "Cash out"]]],
-      ["Done", "The receipt is in the app right away", [["receipt", "Receipt"]]],
-      ["When something goes wrong", "Every failure ends in a clear next step, and the money never gets stuck", [["no-internet", "No internet: a code by SMS"], ["not-me", "“It wasn’t me”: QR blocked"], ["atm-checking", "Cash not taken: check and refund"], ["refunded", "Money is back"]]],
+    back: "Portfolio", name: "Cash withdrawal without a card", title: "Designed cash withdrawal", accent: "without a card",
+    lead: "A QR instead of a card in the Plata app and ATM",
+    devices: { phone: "Phone", atm: "ATM" }, pause: "Pause the demo", play: "Resume the demo",
+    scene: ["On the ATM the customer picks “No card? Use QR”", "The scanner below the screen reads the QR off the phone", "The owner confirms with Face ID", "The ATM gives out the cash", "The receipt lands in the app right away"],
+    sceneAlt: ["A phone with a QR for $1,000", "The ATM asks to show the QR to the scanner below the screen"],
+    brief: [["Problem", "The card is at home, but you need cash. Only the account owner may get it"],
+      ["Solution", "I reviewed 7 products and mapped the path. The app creates a QR for the amount, the ATM scans it, the owner confirms on the phone"],
+      ["Result", "A clickable prototype of the app and the ATM, 25 customer paths and 50 Figma components. This is a 2-day test assignment, it was not launched"]],
+    briefLabel: "The case in short", tryIt: "Open the prototype",
+    process: ["How I got ", "to this solution"], processLead: "First I looked at how others give out cash without a card, then tied the phone and the ATM into one scheme",
+    flowTitle: ["The flow, ", "step by step"], flowLead: "Numbers on the screens lead to the comments next to them",
+    edgeTitle: ["When something ", "goes wrong"], edgeLead: "Every failure ends in a clear next step, and the money never gets stuck",
+    portions: [
+      ["Entry points", "Cash sits next to the money", ["home", "payments"], ["The card sits on Home above the accounts. A tap opens the amount", "The same card is in Payments, where people look for it too"]],
+      ["Creating the QR", "The terms show up before the QR does", ["amount", "creating", "qr"], ["The account is changed right here, without leaving the amount", "The fee, the total and the hold sit right above the button", "If the answer is slow, the amount is still held only once", "The QR timer runs on the screen itself, the customer has 24 hours"]],
+      ["Finding the QR later", "The customer leaves the app, the QR waits", ["home-qr", "lock-screen", "qr-list"], ["The QR card takes the place of the entry. It shows the account, the amount and the time left", "The amount on hold is visible on the account", "The QR opens from the lock screen", "Several QRs live in one list, the first to expire comes first"]],
+      ["The nearest ATM", "You see where there is cash before you go", ["map", "atm-card"], ["It says right away that only Plata ATMs accept the QR", "Every ATM shows whether it has cash", "Cash level, opening hours and bills sit under the address", "If cash is low, a nearby ATM that has it is offered"]],
+      ["At the ATM", "No card needed from the first screen", ["atm-home", "atm-scan"], ["The QR entry sits next to the usual withdrawal", "The screen says the scanner is right below it"]],
+      ["Confirmation", "Only the owner can release the cash", ["confirm", "atm-code"], ["The ATM, the fee and the total are visible before confirming", "“It wasn’t me” cancels the withdrawal and blocks the QR", "If the phone is offline, a code comes by SMS. It is typed on the ATM keypad"]],
+      ["Cash out", "Cash in hand, receipt in the app", ["atm-cash", "receipt"], ["The amount and the bills about to come out", "A warning that the ATM takes the bills back in 30 seconds", "The receipt shows which bills were given out", "A problem with the withdrawal is reported from here"]],
     ],
+    edges: [
+      ["The amount is too big", "The screen says how much is possible", ["amount-over", "amount-limit"], ["Not enough money on the account. One tap sets an amount that fits together with the fee", "Over the daily limit. What is left for today is visible, and the limit can be changed"]],
+      ["It isn’t the owner", "No confirmation, no cash", ["not-me", "atm-locked"], ["The withdrawal is cancelled, the QR is blocked, the amount is available again", "The customer can write to security", "After three wrong codes the ATM says plainly that no cash was given out"]],
+      ["The cash was not taken", "First a check, then a refund", ["atm-checking", "refunded"], ["While the check runs, the ATM promises nothing and points to the app", "The withdrawn and the refunded amounts sit on separate lines"]],
+    ],
+    shots: { "home": "Home", "payments": "Payments", "amount": "Amount", "creating": "Creating", "qr": "QR ready", "home-qr": "Home with a QR", "lock-screen": "Lock screen", "qr-list": "All QRs", "map": "Map", "atm-card": "ATM details", "atm-home": "Start", "atm-scan": "Scan", "confirm": "Face ID", "atm-code": "No internet, a code by SMS", "atm-cash": "Cash", "receipt": "Receipt", "amount-over": "Not enough money", "amount-limit": "Daily limit", "not-me": "“It wasn’t me”", "atm-locked": "Wrong code", "atm-checking": "Checking", "refunded": "Refund" },
+    learned: "What I learned", changed: "What I changed",
+    artifacts: {
+      analogs: ["A review of 7 products", "T-Bank already has cash by QR, but the entry is buried in Payments", "I put cash on Home next to the money and showed in the ATM list where there is cash"],
+      variants: ["Options for the QR screen", "The app turns the brightness up by itself, so a separate button for it is redundant", "A tap on the QR itself switches the brightness, and the plate under it stayed light so the scanner sees dark on light"],
+      path: ["The path from the app to cash", "Up to 24 hours can pass between the QR and the ATM, and on the spot the phone and the ATM work together on three steps", "The QR holds no money, the amount stays on hold. The QR itself waits on Home and on the lock screen"],
+      checks: ["Where each check leads", "From the scan to the cash the path can break in nine places", "Every check has its own way out. For example, without internet the texted code is typed right on the ATM"],
+    },
+    analogsHead: ["Product", "What I saw", "What I did"],
+    analogs: [["T-Bank", "Cash by QR exists, the entry is buried in Payments", "The entry sits next to the money, and one sentence gives the amount, account and time"], ["BBVA México", "Cardless withdrawal by an in-app code", "An SMS code stays as the fallback without internet"], ["Revolut", "A dark ATM map with a list sheet", "Kept the “nearby” sheet under the map"], ["Alfa-Bank", "“Withdraw” and “Open now” filters, opening hours on every point", "Every point also shows whether there is cash"], ["Sber", "The map sheet shows which currencies are in stock", "Every ATM shows whether there is cash and which bills"], ["VTB", "A list of points within a radius under the map", "The list says right away that only Plata ATMs accept the QR"], ["Drinkit", "The map changes look with zoom, “Near me” always sits at the bottom", "The nearest ATMs are listed right under the map"]],
+    variants: [["variant-top", "Brightness button on top"], ["variant-side", "Brightness button under the QR"], ["variant-tap", "Brightness by tapping the QR"]], chosen: "My choice",
+    lanes: ["Phone · Plata app", "Plata ATM"],
+    flowLabels: ["cancelled, or 24 h passed, hold released", "no", "serves other customers meanwhile"],
+    flowNodes: ["*Opens Cash|Home, account|or Payments", "*Picks account|*and amount", "*Enough|*money?", "Taps|*Create QR", "*QR ready|24 h, amount|on hold", "*At the ATM,|*shows the QR", "*Waits for|*a customer", "Taps|*“No card?|*Use QR”", "*Scan|4 checks", "*Confirm|Face ID or|one-time code", "*Cash out|charge, then|dispense", "*Success|*and receipt", "*Waits for|*the next one"],
+    legend: ["main path", "back or retry", "phone to ATM", "decision", "step broken down below", "end"], no: "no",
+    groups: [["Scan and QR check", ["*Scanner waits|for the QR", ["*Read the QR?", "Hint on brightness|and 10–15 cm"], ["*QR still valid?", "Expired or cancelled,|“Create a new QR”"], ["*Not in use at|*another ATM?", "“This QR is already|in use”"], ["*No other|*withdrawal?", "“Finish at the other|ATM first”"], "!*Locked to this ATM"]],
+      ["Confirm", ["*“Confirm on|*your phone”", ["*Phone online?", "On the ATM “Text me|a code”, typed there"], ["*Is it you?", "“It wasn’t me”, QR|blocked, hold released"], "*Face ID 60 s,|one-time code 2 min", ["*Confirmed in time?", "No cash,|the QR stays active"], "!*Confirmed"]],
+      ["Cash out", ["*Server allows it|hold becomes a charge", "*“Take your cash”|30 s to take it", ["*All cash out?", "A check, then a receipt|or a refund"], ["*Taken in 30 s?", "Bills retracted,|then a refund"], "!*Receipt in the app|*ATM waits again"]]],
     figma: "Open the mockups in Figma",
-    behind: ["Behind ", "the scenes"], behindLead: "Before the mockups I reviewed 7 products; after them I built the screens from Figma components",
-    analogs: [["T-Bank", "Cash by QR, with the entry buried in Payments. Ours sits next to the money and says the amount, account and time in one sentence"], ["BBVA México", "Cardless withdrawal by an in-app code. Ours keeps an SMS code as the fallback without internet"], ["Revolut", "ATMs on a dark map with a list sheet. We kept the “nearby” sheet under the map"], ["Alfa-Bank", "“Withdraw” and “Open now” filters and opening hours on every point. Ours also shows whether there is cash"], ["Sber", "The map sheet shows which currencies are in stock. Ours shows for every ATM whether there is cash and which bills"], ["VTB", "A list of points within a radius under the map. Ours says right in the list that only Plata ATMs accept the QR"], ["Drinkit", "The map changes look with zoom, and “Near me” always sits at the bottom. Ours puts the nearest ATMs in a list under the map"]],
-    figmaCard: ["50 components", "Buttons, QR plates, ATM cards, code fields with variants and states: the QR plate alone has six, from loading to expired"],
-    ai: ["How I worked ", "with AI agents"], aiLead: "Several Claude Code chats worked in parallel. The human set tasks, reviewed results and decided what to keep",
-    team: [["Human", "sets the task"], ["Coordinator", "splits the work"], [["Logic", "own chat"], ["Prototype", "own chat"], ["Figma", "one at a time"]], ["Reviewer", "checks and returns a verdict"], ["Human", "edits, choices, “yes”"]],
-    folder: "Shared folder: brief · rules · decisions · status · log. Every chat reads it and adds to it",
+    outcome: ["What came out of it ", "and what is next"],
+    outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
+      "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
+      "The logic, the rules and the decisions are mine. Claude Code agents built the prototype and the mockups, and I reviewed every result and decided what to keep"],
+    note: "Tap the screens or Next. All data is fictional", full: "All scenarios full screen",
   },
 };
-const node = ([a, b]) => `<div class="node"><b>${a}</b><span>${nbsp(b)}</span></div>`;
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
 const FIGMA = "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27";
-const ATM = new Set(["atm-home", "atm-scan", "atm-cash", "atm-checking"]);
-// The part of a screen to keep sharp, in design px [x, y, w, h, radius]: the rest goes to blur and shade.
-const FOCUS = {
-  "home": [20, 306, 362, 86, 24], "payments": [20, 670, 362, 86, 24], "home-qr": [20, 306, 362, 111, 24],
-  "lock-screen": [20, 270, 362, 111, 24], "qr-list": [10, 371, 300, 111, 28], "map": [20, 764, 362, 56, 28],
-  "atm-card": [152, 728, 230, 56, 28], "atm-home": [344, 894, 166, 48, 24], "confirm": [20, 674, 362, 56, 28],
-  "no-internet": [56, 384, 290, 58, 12],
+const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
+// Where a comment points on its screen, design px [x, y] (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments.
+const PINS = {
+  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[66, 732]], "qr": [[234, 264]],
+  "home-qr": [[2, 361], [2, 705]], "lock-screen": [[2, 325]], "qr-list": [[2, 427]],
+  "map": [[98, 543], [50, 638]], "atm-card": [[50, 346], [150, 590]],
+  "atm-home": [[326, 918]], "atm-scan": [[118, 850]], "confirm": [[36, 635], [2, 768]], "atm-code": [[76, 715]],
+  "atm-cash": [[78, 739], [168, 799]], "receipt": [[2, 392], [64, 556]],
+  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[28, 724]],
+  "atm-checking": [[128, 752]], "refunded": [[2, 412]],
 };
-// The sharp part fades into the blur over FEATHER design px; the shade fades out wider, so the edge doesn't glow.
-const FEATHER = 14, SHADE_FEATHER = 40;
-const softRect = ([x, y, fw, fh, r], o, w, h) => {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><filter id='f' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='${o}'/></filter><rect x='${x - o}' y='${y - o}' width='${fw + 2 * o}' height='${fh + 2 * o}' rx='${r + o}' filter='url(#f)'/></svg>`;
-  return `url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;)`;
+const image = (name, alt, cls = "") => {
+  const [w, h] = isAtm(name) ? [540, 960] : [402, 874];
+  return `<img${cls && ` class="${cls}"`} src="../assets/cash-qr/${name}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}">`;
 };
-const focus = (name, w, h) => {
-  const f = FOCUS[name];
-  if (!f) return "";
-  const sharp = softRect(f, FEATHER, w, h), shade = `linear-gradient(#000, #000), ${softRect(f, SHADE_FEATHER, w, h)}`;
-  return `<img class="shot__focus" src="../assets/cash-qr/${name}.webp" alt="" aria-hidden="true" style="-webkit-mask-image:${sharp};mask-image:${sharp}">` +
-    `<i class="shot__shade" aria-hidden="true" style="-webkit-mask-image:${shade};mask-image:${shade}"></i>`;
+const phone = (inside) => `<div class="phone">${inside}</div>`;
+// The ATM is cropped at the top: the screen's lower half, the scanner, the keypad and the cash tray carry the step.
+const atm = (inside, step) => `<div class="atm" data-step="${step}"><div class="atm__screen"><div class="atm__view">${inside}</div></div>
+  <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__keys">${"<b></b>".repeat(12)}</i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
+
+// One portion of the flow: a short claim, its screens and comments tied to numbers on the screens.
+const portion = (t, [name, line, list, notes]) => {
+  let n = 0;
+  const mixed = list.some(isAtm);
+  const shots = list.map((id) => {
+    const [w, h] = isAtm(id) ? [540, 960] : [402, 874];
+    const inside = image(id, t.shots[id]) + PINS[id].map(([x, y]) => `<i class="pin" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${++n}</i>`).join("");
+    return `<figure class="shot shot--${isAtm(id) ? "atm" : "phone"}"><figcaption>${mixed ? `<span>${t.devices[isAtm(id) ? "atm" : "phone"]}</span>` : ""}<b>${nbsp(t.shots[id])}</b></figcaption>${isAtm(id) ? atm(inside, id.slice(4)) : phone(inside)}</figure>`;
+  }).join("");
+  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p></div>
+      <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${name}"><div class="shots">${shots}</div></div>
+      <ol class="portion__notes">${notes.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
 };
-const shot = ([name, title], n) => {
-  const [w, h] = ATM.has(name) ? [540, 960] : [402, 874];
-  return `<figure class="shot" style="--ratio:${(w / h).toFixed(3)}"><figcaption><b><i>${n}</i> ${nbsp(title)}</b></figcaption><div class="shot__frame${FOCUS[name] ? " shot__frame--focus" : ""}"><img src="../assets/cash-qr/${name}.webp" width="${w}" height="${h}" loading="lazy" alt="${title}">${focus(name, w, h)}</div></figure>`;
+const artifact = (t, key, body) => {
+  const [name, learned, changed] = t.artifacts[key];
+  return `<div class="artifact"><h3>${nbsp(name)}</h3>
+      <dl class="artifact__why"><div><dt>${t.learned}</dt><dd>${nbsp(learned)}</dd></div><div><dt>${t.changed}</dt><dd>${nbsp(changed)}</dd></div></dl>${body}</div>`;
 };
+
+// The first screen plays one withdrawal on both devices. STILL is the frame shown without motion.
+const SCENE = [["qr", "atm-home"], ["qr", "atm-scan"], ["confirm", "atm-confirm"], ["confirmed", "atm-cash"], ["receipt", "atm-home"]];
+const STILL = 1, STEP_MS = 2600;
+const layers = (device, alt) => {
+  const names = SCENE.map((pair) => pair[device]);
+  return [...new Set(names)].map((name) => image(name, name === names[STILL] ? alt : "", name === names[STILL] ? "is-on" : "").replace("<img", `<img data-name="${name}"`).replace(' loading="lazy"', "")).join("");
+};
+const scene = (t) => `<div class="scene">
+      <div class="scene__phone"><p class="scene__name">${t.devices.phone}</p>${phone(layers(0, t.sceneAlt[0]))}</div>
+      <div class="scene__atm"><p class="scene__name">${t.devices.atm}</p>${atm(layers(1, t.sceneAlt[1]), SCENE[STILL][1].slice(4))}</div>
+      <div class="scene__bar"><p class="scene__line">${t.scene.map((x, i) => `<span${i === STILL ? ' class="is-on"' : ""}>${nbsp(x)}</span>`).join("")}</p></div>
+    </div>`;
 
 // The page in one language, as inert markup: images and the prototype load only once it is on the page.
 function build(lang) {
   const t = T[lang];
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const page = document.createElement("template");
+  const analogs = `<table class="analogs"><thead><tr>${t.analogsHead.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
+    <tbody>${t.analogs.map(([n, saw, did]) => `<tr><th scope="row">${n}</th><td>${nbsp(saw)}</td><td>${nbsp(did)}</td></tr>`).join("")}</tbody></table>`;
+  const variants = `<div class="scroll-x" tabindex="0" role="group" aria-label="${t.artifacts.variants[0]}"><div class="shots">${t.variants.map(([name, title], i) => `<figure class="shot shot--phone"><figcaption><span>${i === t.variants.length - 1 ? t.chosen : "&nbsp;"}</span><b>${nbsp(title)}</b></figcaption>${phone(image(name, title))}</figure>`).join("")}</div></div>`;
+  const path = `<div class="scroll-x" tabindex="0" role="group" aria-label="${t.artifacts.path[0]}">${userFlow({ ...t, flow: [t.artifacts.path[0]] })}</div>
+    <ul class="legend">${t.legend.map((x, i) => `<li><i class="key key--${["main", "back", "qr", "ask", "step", "end"][i]}"></i>${x}</li>`).join("")}</ul>`;
+  const checks = `<div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h4><i>${i + 1}</i>${n}</h4>${checkFlow(rows, t.no, n)}</div>`).join("")}</div>`;
+  const portions = t.portions.map((x) => portion(t, x));
   page.innerHTML = `
   <header class="qr-head">
     <div class="actions qr-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="qr-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <h1>${t.title} <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    <iframe class="qr-proto" src="app/?embed&lang=${lang}" title="${t.title} ${t.accent}"></iframe>
-    <p class="qr-note">${nbsp(t.note)} <a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a> <a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></p>
+    ${scene(t)}
   </header>
-  <section class="case">${head(t.chaptersTitle)}
-    ${t.chapters.map(([name, line, list], i) => `<div class="chapter"><h3><i>${i + 1}</i>${name}</h3><p>${nbsp(line)}</p>
-      <div class="scroll-x" tabindex="0" role="group" aria-label="${name}"><div class="shots">${list.map((x, n) => shot(x, n + 1)).join("")}</div></div></div>`).join("")}
-    <div class="actions"><a class="action action--ghost" href="${FIGMA}" target="_blank" rel="noopener">${t.figma} ↗</a></div></section>
-  <section class="case">${head(t.flow, t.flowLead)}
-    <div class="scroll-x" tabindex="0" role="group" aria-label="${t.flow.join("")}">${userFlow(t)}</div>
-    <ul class="legend">${t.legend.map((x, i) => `<li><i class="key key--${["main", "back", "qr", "ask", "step", "end"][i]}"></i>${x}</li>`).join("")}</ul></section>
-  <section class="case">${head(t.checks)}
-    <div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h3><i>${i + 1}</i>${n}</h3>${checkFlow(rows, t.no, n)}</div>`).join("")}</div></section>
-  <section class="case">${head(t.behind, t.behindLead)}
-    <div class="behind"><ol class="analogs">${t.analogs.map(([n, x]) => `<li><b>${n}</b><span>${nbsp(x)}</span></li>`).join("")}</ol>
-      <a class="card figma-card" href="${FIGMA}" target="_blank" rel="noopener"><b>${t.figmaCard[0]}</b><span>${nbsp(t.figmaCard[1])}</span><em>${t.figma} ↗</em></a></div></section>
-  <section class="case">${head(t.ai, t.aiLead)}
-    <div class="team">${t.team.map((x) => (Array.isArray(x[0]) ? `<div class="node-stack">${x.map(node).join("")}</div>` : node(x))).join('<span class="arrow" aria-hidden="true">→</span>')}</div>
-    <p class="folder">${nbsp(t.folder)}</p></section>
+  <section class="brief" aria-label="${t.briefLabel}">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
+    <a class="action action--primary" href="#prototype">${t.tryIt}</a></section>
+  <section class="case">${head(t.process, t.processLead)}
+    ${artifact(t, "analogs", analogs)}${artifact(t, "path", path)}</section>
+  <section class="case">${head(t.flowTitle, t.flowLead)}
+    ${portions.slice(0, 2).join("")}${artifact(t, "variants", variants)}${portions.slice(2).join("")}</section>
+  <section class="case">${head(t.edgeTitle, t.edgeLead)}
+    ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "checks", checks)}</section>
+  <section class="case" id="prototype">${head(t.outcome)}
+    <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
+    <iframe class="qr-proto" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
+    <p class="qr-note">${nbsp(t.note)}</p>
+    <div class="case__links"><a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a><a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
 }
 
+// Plays the first screen while it is in view; the button stops it for good until pressed again.
+function playScene(root) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "scene__toggle";
+  button.dataset.live = "";
+  root.querySelector(".scene__bar").append(button);
+  let step = STILL, timer = 0, stopped = false, seen = false;
+  const show = (i) => {
+    step = i;
+    root.querySelectorAll(".phone img, .atm img").forEach((img) => img.classList.toggle("is-on", SCENE[i].includes(img.dataset.name)));
+    root.querySelector(".atm").dataset.step = SCENE[i][1].slice(4);
+    root.querySelectorAll(".scene__line span").forEach((line, n) => line.classList.toggle("is-on", n === i));
+  };
+  const label = () => {
+    const t = T[document.documentElement.lang];
+    button.setAttribute("aria-label", stopped ? t.play : t.pause);
+    button.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${stopped ? "M8 5v14l11-7z" : "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"}"/></svg>`;
+  };
+  const sync = () => {
+    clearInterval(timer);
+    button.hidden = calm.matches;
+    if (calm.matches) show(STILL);
+    else if (seen && !stopped && !document.hidden) timer = setInterval(() => show((step + 1) % SCENE.length), STEP_MS);
+  };
+  button.addEventListener("click", () => { stopped = !stopped; label(); sync(); });
+  button.addEventListener("langchange", label);
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
+  document.addEventListener("visibilitychange", sync);
+  calm.addEventListener("change", sync);
+  label();
+  sync();
+  return button;
+}
+
 function setLanguage(lang) {
   try { localStorage.setItem("lang", lang); } catch (e) {}
   document.documentElement.lang = lang;
-  document.title = `${T[lang].title} ${T[lang].accent} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
+  document.title = `${T[lang].name} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
 }
 
 const app = document.getElementById("app");
@@ -144,9 +251,11 @@ app.append(build(start));
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".qr-bar").append(toggle);
 initTheme();
+const sceneToggle = playScene(app.querySelector(".scene"));
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
   toggle.dispatchEvent(new Event("langchange"));
+  sceneToggle.dispatchEvent(new Event("langchange"));
   swapLanguage(app, build(lang));
 });
