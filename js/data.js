@@ -99,7 +99,7 @@ export const cases = [
       { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
       { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
       { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
-      { id: "followers", size: "art", fill: "linear-gradient(#ffc9ad, #f4926e 38%, #cb5536 68%, #c04a2e)", ink: "#fff", spot: "#ffd9c2", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { id: "followers", size: "art", fill: "linear-gradient(#ffcdb2, #f59a76 24%, #cd5738 50%, #c04a2e)", ink: "#fff", spot: "#ffd9c2", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
       { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
       { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
       { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },
