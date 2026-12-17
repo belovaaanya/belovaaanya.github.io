@@ -1,6 +1,6 @@
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
-import { nbsp, buildActions, initTheme } from "./shared.js";
+import { nbsp as joinShort, buildActions, initTheme } from "./shared.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
@@ -30,9 +30,10 @@ const T = {
       ["Сумма больше доступной", "Экран говорит, сколько снять можно", ["amount-over", "amount-limit"], ["Не хватает денег на счёте. Одно нажатие ставит сумму, которой хватит вместе с комиссией", "Превышен дневной лимит. Видно, сколько осталось на сегодня, и лимит можно изменить"]],
       ["Пропал интернет", "Заполненное остаётся черновиком", ["draft-offline", "draft-home"], ["Сумма и счёт сохранены. Кнопка ждёт, пока вернётся связь", "Запрос ещё не ушёл, поэтому деньги не в резерве. Если связь пропадёт после нажатия, сначала проверяется, создан ли QR", "Связь вернулась, черновик ждёт на главной и открывает ту же сумму"], "Этих экранов нет в прототипе, они сделаны для портфолио"],
       ["Снимает не владелец", "Без подтверждения деньги не выходят", ["not-me", "atm-locked"], ["Снятие отменено, QR заблокирован, сумма снова доступна", "Можно написать в службу безопасности", "После трёх неверных кодов банкомат прямо говорит, что деньги не выданы"]],
-      ["Деньги не забрали", "Сначала проверка, потом возврат", ["atm-checking", "refunded"], ["Пока идёт проверка, банкомат ничего не обещает и отправляет в приложение", "Выданная и возвращённая суммы стоят отдельными строками"]],
+      ["Деньги не забрали", "Сначала проверка, потом возврат", ["atm-checking", "refunded"], ["Пока идёт проверка, банкомат ничего не обещает и отправляет в приложение", "Пример, где часть денег забрали. Выданная и возвращённая суммы стоят отдельными строками"]],
     ],
     shots: { "home": "Главная", "payments": "Платежи", "amount": "Сумма", "creating": "Создание", "qr": "QR готов", "home-qr": "Главная с QR", "lock-screen": "Экран блокировки", "qr-list": "Все QR", "map": "Карта", "atm-card": "Карточка банкомата", "atm-home": "Начало", "atm-scan": "Скан", "confirm": "Face ID", "atm-code": "Нет интернета, код из SMS", "atm-cash": "Деньги", "receipt": "Чек", "amount-over": "Не хватает денег", "amount-limit": "Дневной лимит", "draft-offline": "Нет связи", "draft-home": "Черновик на главной", "not-me": "«Это не я»", "atm-locked": "Код не подошёл", "atm-checking": "Проверка", "refunded": "Возврат" },
+    alts: { "home": "Главная приложения, карточка снятия по QR стоит над счетами", "payments": "Раздел платежей, внизу такая же карточка снятия по QR", "amount": "Сумма $1,000, счёт, комиссия и кнопка Create QR", "creating": "QR ещё собирается, под ним сказано, что сумма резервируется один раз", "qr": "Готовый QR на $1,000 с обратным отсчётом", "home-qr": "Главная, на месте карточки снятия лежит готовый QR", "lock-screen": "Экран блокировки с карточкой QR", "qr-list": "Шторка со всеми QR и ближайшими банкоматами", "map": "Карта банкоматов и список ближайших с отметкой о наличных", "atm-card": "Карточка банкомата с остатком денег, часами и соседним банкоматом", "atm-home": "Первый экран банкомата, кнопка для снятия по QR рядом с Withdraw", "atm-scan": "Банкомат просит поднести QR к сканеру под экраном", "confirm": "Телефон просит подтвердить снятие по Face ID", "atm-code": "Банкомат просит код из SMS, работает клавиатура", "atm-cash": "Банкомат выдал $1,000, купюры лежат в лотке", "receipt": "Чек на $1,000 с банкоматом, временем и купюрами", "amount-over": "Сумма $10,000 больше остатка, экран предлагает $5,000", "amount-limit": "Сумма $10,000 больше дневного лимита, рядом кнопка Change limit", "draft-offline": "Сумма на месте, сообщение No internet, кнопка Create QR не нажимается", "draft-home": "На главной карточка Finish your cash QR с кнопкой Continue", "not-me": "Снятие остановлено, QR заблокирован, резерв снят", "atm-locked": "Банкомат не подтвердил снятие и деньги не выдал", "atm-checking": "Банкомат проверяет снятие и отправляет в приложение", "refunded": "Возвращено $400, снято $600" },
     learned: "Что узнала", changed: "Что изменила",
     artifacts: {
       analogs: ["Разбор 7 аналогов", "У Т-Банка снятие по QR уже есть, но вход спрятан в платежах", "Поставила снятие на главную рядом с деньгами, а в списке банкоматов показала, где есть наличные"],
@@ -83,9 +84,10 @@ const T = {
       ["The amount is too big", "The screen says how much is possible", ["amount-over", "amount-limit"], ["Not enough money on the account. One tap sets an amount that fits together with the fee", "Over the daily limit. What is left for today is visible, and the limit can be changed"]],
       ["The internet drops", "What was filled in stays as a draft", ["draft-offline", "draft-home"], ["The amount and the account are saved. The button waits for the connection", "The request has not been sent, so no money is on hold. If the connection drops after the tap, the app first checks whether the QR was created", "Back online, the draft waits on Home and opens the same amount"], "These screens are not in the prototype, they were made for the portfolio"],
       ["It isn’t the owner", "No confirmation, no cash", ["not-me", "atm-locked"], ["The withdrawal is cancelled, the QR is blocked, the amount is available again", "The customer can write to security", "After three wrong codes the ATM says plainly that no cash was given out"]],
-      ["The cash was not taken", "First a check, then a refund", ["atm-checking", "refunded"], ["While the check runs, the ATM promises nothing and points to the app", "The withdrawn and the refunded amounts sit on separate lines"]],
+      ["The cash was not taken", "First a check, then a refund", ["atm-checking", "refunded"], ["While the check runs, the ATM promises nothing and points to the app", "An example where part of the cash was taken. The withdrawn and the refunded amounts sit on separate lines"]],
     ],
     shots: { "home": "Home", "payments": "Payments", "amount": "Amount", "creating": "Creating", "qr": "QR ready", "home-qr": "Home with a QR", "lock-screen": "Lock screen", "qr-list": "All QRs", "map": "Map", "atm-card": "ATM details", "atm-home": "Start", "atm-scan": "Scan", "confirm": "Face ID", "atm-code": "No internet, a code by SMS", "atm-cash": "Cash", "receipt": "Receipt", "amount-over": "Not enough money", "amount-limit": "Daily limit", "draft-offline": "Offline", "draft-home": "Draft on Home", "not-me": "“It wasn’t me”", "atm-locked": "Wrong code", "atm-checking": "Checking", "refunded": "Refund" },
+    alts: { "home": "App home, the cash QR card sits above the accounts", "payments": "Payments, the same cash QR card at the bottom", "amount": "Amount of $1,000, the account, the fee and the Create QR button", "creating": "The QR is being built, a line says the amount is held only once", "qr": "A ready QR for $1,000 with a countdown", "home-qr": "Home, the ready QR takes the place of the withdrawal card", "lock-screen": "Lock screen with the QR card", "qr-list": "A sheet with all QRs and the nearest ATMs", "map": "ATM map and a list of the nearest ones with cash status", "atm-card": "ATM details with cash level, hours and a nearby ATM", "atm-home": "The ATM’s first screen, the QR button is next to Withdraw", "atm-scan": "The ATM asks to show the QR to the scanner below the screen", "confirm": "The phone asks to confirm the withdrawal with Face ID", "atm-code": "The ATM asks for the texted code, the keypad is active", "atm-cash": "The ATM gave out $1,000, the bills are in the tray", "receipt": "A $1,000 receipt with the ATM, the time and the bills", "amount-over": "$10,000 is more than the balance, the screen offers $5,000", "amount-limit": "$10,000 is over the daily limit, with a Change limit button", "draft-offline": "The amount is kept, a No internet message, Create QR is disabled", "draft-home": "Home with a Finish your cash QR card and a Continue button", "not-me": "The withdrawal is stopped, the QR is blocked, the hold is released", "atm-locked": "The ATM could not confirm the withdrawal and gave out no cash", "atm-checking": "The ATM is checking the withdrawal and points to the app", "refunded": "$400 refunded, $600 withdrawn" },
     learned: "What I learned", changed: "What I changed",
     artifacts: {
       analogs: ["A review of 7 products", "T-Bank already has cash by QR, but the entry is buried in Payments", "I put cash on Home next to the money and showed in the ATM list where there is cash"],
@@ -111,6 +113,8 @@ const T = {
     note: "Tap the screens or Next. All data is fictional", full: "All scenarios full screen",
   },
 };
+// A number stays on one line with the word it counts.
+const nbsp = (text) => joinShort(text).replace(/(\d) (?=[a-zа-яё])/gi, "$1\u00a0");
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
 const FIGMA = "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27";
@@ -140,7 +144,7 @@ const portion = (t, [name, line, list, notes, origin]) => {
   const mixed = list.some(isAtm);
   const shots = list.map((id) => {
     const [w, h] = isAtm(id) ? [540, 960] : [402, 874];
-    const inside = image(id, t.shots[id]) + PINS[id].map(([x, y]) => `<i class="pin" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${++n}</i>`).join("");
+    const inside = image(id, t.alts[id]) + PINS[id].map(([x, y]) => `<i class="pin" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${++n}</i>`).join("");
     return `<figure class="shot shot--${isAtm(id) ? "atm" : "phone"}"><figcaption>${mixed ? `<span>${t.devices[isAtm(id) ? "atm" : "phone"]}</span>` : ""}<b>${nbsp(t.shots[id])}</b></figcaption>${isAtm(id) ? atm(inside, id.slice(4)) : phone(inside)}</figure>`;
   }).join("");
   return `<div class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p>${origin ? `<p class="portion__origin">${nbsp(origin)}</p>` : ""}</div>
@@ -194,9 +198,9 @@ function build(lang) {
     ${portions.slice(0, 2).join("")}${artifact(t, "variants", variants)}${portions.slice(2).join("")}</section>
   <section class="case">${head(t.edgeTitle, t.edgeLead)}
     ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "checks", checks)}</section>
-  <section class="case" id="prototype">${head(t.outcome)}
+  <section class="case">${head(t.outcome)}
     <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
-    <iframe class="qr-proto" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
+    <iframe class="qr-proto" id="prototype" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
     <p class="qr-note">${nbsp(t.note)}</p>
     <div class="case__links"><a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a><a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
@@ -232,7 +236,7 @@ function playScene(root) {
   };
   button.addEventListener("click", () => { stopped = !stopped; label(); sync(); });
   button.addEventListener("langchange", label);
-  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
+  new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
   document.addEventListener("visibilitychange", sync);
   calm.addEventListener("change", sync);
   label();
