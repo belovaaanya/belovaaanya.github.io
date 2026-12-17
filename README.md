@@ -6,7 +6,7 @@ step, no framework, no dependencies**.
 
 - **Vertical scroll with reveal-on-enter:** every block stays on the page; each fades in + slides
   up once (small stagger across its title, image and text) as it scrolls into view.
-- **Light / dark theme** (dark by default), following the OS or an explicit toggle.
+- **Dark theme only for now.** Every page sets `data-theme="dark"` on `<html>` and hides `#theme-toggle`; the light styles stay in the CSS.
 - Content is **Russian and English** (RU | EN switch); the whole page is rendered from data at load — there is no
   content HTML in `index.html`.
 
@@ -107,9 +107,9 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 
 ## Theming & motion
 
-- **Dark by default**; light kicks in from the OS (`prefers-color-scheme`) or the **toggle**
-  (top-right, next to the CV/TG buttons). The choice is persisted in `localStorage`, and an inline
-  script in `<head>` applies it before first paint (no flash).
+- **Dark only for now**: the light styles and the toggle code stay, but no page shows them. The QR prototype
+  follows the system theme by itself, so `js/dark-frame.js` switches its light rules off, both in the case page
+  and in `cash-qr/full/`, the full-screen view the page links to.
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
@@ -123,7 +123,7 @@ loading; conversion preserves pixel dimensions, so `crop` geometry is unaffected
 ## Layout
 
 ```
-index.html          theme toggle + #app + inline pre-paint theme script; no content markup
+index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
 css/styles.css      all styles: fonts, buttons, showcase, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles

@@ -1,3 +1,4 @@
+import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, buildActions, initTheme } from "./shared.js";
@@ -199,7 +200,7 @@ function build(lang) {
     <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
     <iframe class="qr-proto" id="prototype" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
     <p class="qr-note">${nbsp(t.note)}</p>
-    <div class="case__links"><a class="text-link text-link--out" href="app/" target="_blank" rel="noopener">${t.full}</a><a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></div></section>
+    <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a><a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
@@ -252,12 +253,8 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
-// The prototype follows the visitor's system theme; the site is dark only, so its light rules are switched off.
 app.addEventListener("load", ({ target }) => {
-  if (!target.matches?.(".qr-proto")) return;
-  for (const sheet of target.contentDocument.styleSheets) for (const rule of sheet.cssRules)
-    if (rule.media?.mediaText.includes("prefers-color-scheme: light")) rule.media.mediaText = "not all";
-  target.classList.add("is-ready");
+  if (target.matches?.(".qr-proto")) darkenFrame(target);
 }, true);
 
 const toggle = document.getElementById("theme-toggle");
