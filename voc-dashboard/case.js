@@ -29,7 +29,7 @@ const T = {
     parts: [
       ["Заметить просадку", "Ответ на вопрос «всё ли в порядке» есть ещё до чтения цифр"],
       ["Проверить, с чем совпало", "График и события стоят рядом, чтобы не искать даты в другом отчёте"],
-      ["Дойти до слов клиента", "От темы к конкретной поломке и живым отзывам. Другой пример, тема «Вход в приложение»"],
+      ["Дойти до слов клиента", "От темы к конкретной поломке и отзывам. Другой пример, тема «Вход в приложение»"],
     ],
     notes: [
       [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата события, с которых стоит начать проверку"]],
@@ -99,7 +99,7 @@ const T = {
     parts: [
       ["Notice the drop", "You know whether things are fine before you read the numbers"],
       ["Check what it coincided with", "The chart and the events sit side by side, so nobody hunts for dates in another report"],
-      ["Get to the customer’s words", "From a topic to the exact failure and real reviews. A different example, the topic is signing in"],
+      ["Get to the customer’s words", "From a topic to the exact failure and the reviews. A different example, the topic is signing in"],
     ],
     notes: [
       [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the event date to start checking from"]],
