@@ -40,22 +40,29 @@
 .shot:last-child .callouts b::after { flex: none; width: 36px; background-position: 0 50%, 0 50%; }
 .shot:last-child .callouts p { padding: 0 0 0 66px; }
 
-/* ── process artifacts ── */
-.artifact { width: 100%; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
-.artifact > p { max-width: 68ch; color: var(--text-2); }
-.analogs { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.4; }
-.analogs :is(th, td) { padding: 12px 24px 12px 0; border-top: 1px solid var(--pill-line); vertical-align: top; }
-.analogs thead th { border: 0; padding-block: 0 8px; color: var(--text-2); font-size: 14px; font-weight: 400; }
-.analogs tbody th { width: 170px; font-weight: 600; }
-.analogs tbody th:empty { border-top-color: transparent; }
-.analogs td { width: 42%; }
-.analogs td:nth-child(3) { font-weight: 400; }
-.analogs small { display: block; margin-top: 2px; color: var(--text-2); font-size: 13px; }
-.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.paths h4 { margin: 0 0 8px; color: var(--text-2); font: 400 14px/1.4 var(--font-body); }
-.paths li { counter-increment: step; display: flex; padding: 10px 0; border-top: 1px solid var(--pill-line); font-size: 15px; }
-.paths ol { counter-reset: step; }
-.paths li::before { content: counter(step); flex: none; width: 32px; font-weight: 600; }
+/* ── process: lines and dots, no boxes ── */
+.artifact { width: 100%; padding-top: 48px; }
+.artifact h4 { margin: 0; font: 600 16px/1.4 var(--font-body); }
+.timeline, .track ol { --dot: 10px; display: grid; }
+.timeline { grid-template-columns: repeat(6, 1fr); margin-top: 32px !important; }
+.timeline li, .track li { position: relative; padding: 26px 24px 0 0; }
+.timeline li::before, .track li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--fg); }
+.timeline li:not(:last-child)::after, .track li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--dot) / 2 - 0.5px); left: 0; right: 0; height: 1px; background: var(--text-2); }
+.timeline b { font-weight: 600; }
+.timeline p { margin-top: 4px; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.lane { display: grid; grid-template-columns: 96px 1fr; margin-top: 40px; }
+.lane h4 { margin-top: -6px; }
+.lane:has(.track--loop) h4 { margin-top: 38px; }
+.track ol { grid-template-columns: repeat(6, 1fr); }
+.track li { min-height: 90px; padding-right: 16px; font-size: 15px; line-height: 1.4; }
+.lane:last-child li::before, .timeline li:last-child::before { background: var(--accent); }
+.track--loop { position: relative; padding-top: 44px; }
+.track__again { position: absolute; top: 12px; left: 5px; right: calc(100% / 6 - 5px); height: 26px; border: dashed var(--text-2); border-width: 1px 1px 0; border-radius: 14px 14px 0 0; color: var(--text-2); font-size: 14px; line-height: 20px; text-align: center; }
+.track__again::after { content: ""; position: absolute; left: -4px; bottom: -1px; width: 7px; height: 7px; border: solid var(--text-2); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.hyps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; margin-top: 32px; }
+.hyps ul { margin-top: 8px; }
+.hyps li { padding: 12px 0; border-top: 1px solid var(--pill-line); font-size: 15px; line-height: 1.4; }
+.hyps .hyps__left { color: var(--text-2); }
 
 @media (max-width: 1080px) {
   .portion__claim { margin: 0 0 24px; text-align: left; }
@@ -71,12 +78,15 @@
   .brief { grid-template-columns: 1fr; gap: 20px; }
   .portion { padding-top: 48px; }
   .st-proto { height: 900px; }
-  .analogs, .analogs tbody, .analogs tr, .analogs :is(td, tbody th) { display: block; width: auto; }
-  .analogs thead, .analogs tbody th:empty { display: none; }
-  .analogs tr { padding: 14px 0; border-top: 1px solid var(--pill-line); }
-  .analogs tr > * { padding: 2px 0 !important; border: 0; }
-  .analogs td:nth-child(2) { color: var(--text-2); }
-  .paths { grid-template-columns: 1fr; gap: 24px; }
+  .timeline, .track ol, .lane, .hyps { grid-template-columns: 1fr; }
+  .timeline li, .track li { min-height: 0; padding: 0 0 20px 28px; }
+  .timeline li::before, .track li::before { top: 7px; }
+  .timeline li:not(:last-child)::after, .track li:not(:last-child)::after { top: 12px; bottom: -12px; left: calc(var(--dot) / 2 - 0.5px); right: auto; width: 1px; height: auto; }
+  .lane h4, .lane:has(.track--loop) h4 { margin: 0 0 16px; }
+  .track--loop { display: flex; flex-direction: column-reverse; padding: 0; }
+  .track__again { position: static; height: auto; padding-left: 28px; border: 0; text-align: left; }
+  .track__again::after { display: none; }
+  .track__again::before { content: "↺"; display: inline-block; width: 28px; margin-left: -28px; }
 }
 @media (max-width: 560px) {
   .st-bar { margin-bottom: 32px; }

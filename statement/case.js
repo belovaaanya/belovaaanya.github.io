@@ -51,45 +51,25 @@ const T = {
       ]],
     ],
     process: ["Как я к этому ", "пришла"],
-    story: "С чего всё началось", storyHead: ["Шаг", "Что узнала", "Что сделала"],
+    story: "От сигнала до решения",
     storySteps: [
-      ["Сигнал", "Оценка клиентов после экспорта выписки снижалась медленно и постоянно. При сбоях она падает резко", "Предположила, что дело в неудобном интерфейсе"],
-      ["Весь путь", "Клиент ставит оценку, когда уже прошёл сценарий до конца", "Разобрала всё от точки входа до экрана успеха"],
-      ["Обратная связь", "В приложении и веб-версии просили выписку по закрытому счёту и несколько форматов сразу", "Добавила в прототип и то, и другое"],
-      ["Ориентиры", "Клиенты сами называли банки, где экспорт выписки удобнее", "Посмотрела, как этот путь устроен у них"],
+      ["Сигнал", "Оценка медленно снижалась"],
+      ["Предположение", "Дело в интерфейсе, а не в сбоях"],
+      ["Весь путь", "От входа до экрана успеха"],
+      ["Обратная связь", "Закрытый счёт и несколько форматов"],
+      ["Другие банки", "Где клиентам удобнее"],
+      ["Решение", "Готовые и новая на одном экране"],
     ],
-    hyp: "11 гипотез", hypHead: ["Этап", "Гипотеза и источник", "Что решила"], none: "Подтверждений не нашла",
-    from: ["Обратная связь", "Другие банки", "Моя оценка"],
+    hyp: "11 гипотез, 9 вошли в прототип",
     hypotheses: [
-      ["Вход", [
-        ["Клиенты не могут найти раздел выписки", "Кнопка рядом с оплатой", [0]],
-        ["Неудобно искать, где сделать регулярную", "Отложила, в прототипе только разовая", [1]],
-        ["Не находят в выписке нужные комиссии и операции", "Фильтр операций, комиссии можно отключить", [0]],
-      ]],
-      ["Создание", [
-        ["Неудобно выбирать период", "Готовые периоды и календарь", [0, 1]],
-        ["Нужно несколько форматов сразу", "PDF и 1С выбраны заранее", [0, 1]],
-        ["Неудобно настраивать счёт", "Можно отметить один или несколько", [0]],
-        ["Не получается сделать выписку по закрытому счёту", "Он в том же списке", [0, 1]],
-      ]],
-      ["Готовая выписка", [
-        ["Клиенты не могут найти созданную", "Готовые сверху, подписаны счётом и периодом", [1, 2]],
-        ["Неудобно делиться", "Адрес бухгалтера подставляется одним нажатием", [1, 2]],
-        ["Нужен предпросмотр", "Открывается сразу после создания", [1]],
-        ["Не нравится, как выглядит сам файл", "Оставила как есть", []],
-      ]],
+      ["Вход", ["Трудно найти раздел", "Не видно нужных операций"], "Регулярная выписка, отложила"],
+      ["Создание", ["Неудобно выбирать период", "Неудобно настраивать счёт", "Нет закрытых счетов", "Нужно несколько форматов"]],
+      ["Готовая выписка", ["Трудно найти созданную", "Неудобно делиться", "Нужен предпросмотр"], "Вид файла, подтверждений нет"],
     ],
-    bench: "Сценарии других банков", benchHead: ["Этап", "Что увидела", "Что сделала"],
-    finds: [
-      ["Вход", "Создание новой и история прошлых собраны на одном экране", "Готовые оставила сверху, форму показала сразу"],
-      ["Период", "Быстрый выбор сразу подсвечивает даты, в календаре видно несколько месяцев", "Добавила точки в днях с операциями"],
-      ["Форма", "Можно выбрать закрытый счёт и выгрузить несколько форматов сразу", "PDF и 1С выбраны заранее"],
-      ["Готовая выписка", "Её сразу можно посмотреть и отправить на почту или в мессенджер", "Вынесла отправку в главную кнопку"],
-    ],
-    path: "Было и стало", pathNote: "На одно и то же препятствие клиент натыкался дважды, по дороге к новой выписке и в поисках готовой. Теперь раздел искать не нужно",
-    was: "Было", now: "Стало",
-    wasSteps: ["Найти «Выписку» на экране счёта", "Разобраться, что за прошлая выписка", "Отказаться и перейти к новой", "Настроить счёт, период и один формат", "Снова найти раздел с выписками", "Понять, где нужная, и отправить", "Повторить всё для второго формата"],
-    nowSteps: ["Нажать «Выписка» рядом с оплатой", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
+    path: "Путь клиента до и после",
+    was: "Было", now: "Стало", again: "Для второго формата всё сначала",
+    wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
+    nowSteps: ["Нажать «Выписка»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
     end: ["Что ", "получилось"], endText: "В прототипе можно дойти от экрана счёта до отправленного письма и пройти через каждую ошибку. Это моё самостоятельное исследование, с релизом команды оно не связано. На клиентах прототип ещё не проверен", endNext: "Следующим шагом дала бы прототип клиентам и посмотрела, находят ли они вход с первой попытки, понимают ли состав выписки до создания и доходят ли до отправки без подсказок",
   },
   en: {
@@ -139,45 +119,25 @@ const T = {
       ]],
     ],
     process: ["How I ", "got here"],
-    story: "How it started", storyHead: ["Step", "What I learned", "What I did"],
+    story: "From the signal to the solution",
     storySteps: [
-      ["Signal", "Customer ratings after a statement export were falling slowly and steadily. Outages make them drop sharply", "I assumed the interface was the problem"],
-      ["The whole path", "Customers give the rating once they have gone through the entire flow", "I looked at everything from the entry point to the success screen"],
-      ["Feedback", "In the app and on the web, people asked for closed account statements and several formats at once", "Both are in the prototype"],
-      ["Reference points", "Customers themselves named banks where exporting a statement is easier", "I looked at how those banks handle it"],
+      ["Signal", "Ratings were slowly falling"],
+      ["Assumption", "It’s the interface, not outages"],
+      ["The whole path", "From the entry to the success screen"],
+      ["Feedback", "Closed accounts and several formats"],
+      ["Other banks", "Where customers find it easier"],
+      ["Solution", "Ready ones and a new one on one screen"],
     ],
-    hyp: "11 hypotheses", hypHead: ["Stage", "Hypothesis and source", "What I decided"], none: "Found no evidence",
-    from: ["Feedback", "Other banks", "My own review"],
+    hyp: "11 hypotheses, 9 made it into the prototype",
     hypotheses: [
-      ["Entry", [
-        ["People can’t find the statements section", "The button sits next to Pay", [0]],
-        ["It’s hard to see where to set up a recurring one", "Set aside, the prototype covers one-off statements", [1]],
-        ["People can’t find certain fees and transactions in a statement", "A transaction filter, and fees can be left out", [0]],
-      ]],
-      ["Creating", [
-        ["Choosing a period is awkward", "Ready-made periods and a calendar", [0, 1]],
-        ["People need several formats at once", "PDF and 1C are preselected", [0, 1]],
-        ["Setting the account is awkward", "Tick one or several", [0]],
-        ["There’s no way to get a closed account statement", "It is in the same list", [0, 1]],
-      ]],
-      ["Finished statement", [
-        ["People can’t find the one they created", "Ready ones on top, labelled with account and period", [1, 2]],
-        ["Sharing is awkward", "One tap fills in the accountant’s address", [1, 2]],
-        ["A preview is needed", "Opens as soon as the statement is created", [1]],
-        ["People don’t like how the file itself looks", "Left as is", []],
-      ]],
+      ["Entry", ["The section is hard to find", "Certain transactions are hard to see"], "Recurring statements, set aside"],
+      ["Creating", ["Choosing a period is awkward", "Setting the account is awkward", "No closed accounts", "Several formats are needed"]],
+      ["Finished statement", ["Hard to find the one you created", "Sharing is awkward", "A preview is needed"], "File design, no evidence found"],
     ],
-    bench: "Flows of other banks", benchHead: ["Stage", "What I saw", "What I did"],
-    finds: [
-      ["Entry", "Creating a new one and the history share one screen", "Kept ready ones on top and showed the form right away"],
-      ["Period", "Quick options highlight the dates at once, the calendar shows several months", "Added dots on days with transactions"],
-      ["Form", "You can pick a closed account and export several formats at once", "PDF and 1C are preselected"],
-      ["Finished statement", "You can view it at once and send it by email or messenger", "Made sending the main button"],
-    ],
-    path: "Before and after", pathNote: "People hit the same obstacle twice, on the way to a new statement and when looking for the finished one. Now there is no section to look for",
-    was: "Before", now: "After",
-    wasSteps: ["Find Statement on the account screen", "Work out what the previous statement is", "Decline it and go on to a new one", "Set the account, period and one format", "Find the statements section again", "Work out which one you need and send it", "Repeat it all for the second format"],
-    nowSteps: ["Tap Statement next to Pay", "Check the period, PDF and 1C are already selected", "View the finished statement", "Send both files"],
+    path: "The customer’s path before and after",
+    was: "Before", now: "After", again: "All over again for the second format",
+    wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
+    nowSteps: ["Tap Statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
     end: ["What ", "came out of it"], endText: "In the prototype you can get from the account screen to a sent email and go through every error. This is my own research, not tied to a team release. The prototype hasn’t been tested with customers yet", endNext: "Next I would give the prototype to customers and see whether they find the entry on the first try, understand what the statement includes before creating it, and get to sending without hints",
   },
 };
@@ -188,9 +148,7 @@ const screen = (name, alt) => ["ru", "en"].map((l) => `<img class="only-${l}" sr
 const callout = (name, i, [title, text]) => `<li style="--ru:${MARKS[`${name}-ru`][i]}%;--en:${MARKS[`${name}-en`][i]}%"><b>${nbsp(title)}</b><p>${nbsp(text)}</p></li>`;
 const portion = ([name, thesis, screens]) => `<article class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(thesis)}</p></div>
       <div class="portion__screens" role="group" aria-label="${name}">${screens.map(([file, title, callouts]) => `<figure class="shot"><div class="phone">${screen(file, title)}</div><figcaption><ul class="callouts">${callouts.map((c, i) => callout(file, i, c)).join("")}</ul></figcaption></figure>`).join("")}</div></article>`;
-const table = (head, rows) => `<table class="analogs"><thead><tr>${head.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-const texts = (rows) => rows.map(([a, ...rest]) => [a, ...rest.map(nbsp)]);
-const steps = (name, list) => `<div><h4>${name}</h4><ol>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
+const track = (list, again) => `<div class="track${again ? " track--loop" : ""}">${again ? `<p class="track__again">${nbsp(again)}</p>` : ""}<ol>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
 
 // The page in one language, as inert markup: images and the prototype load only once it is on the page.
 function build(lang) {
@@ -209,10 +167,11 @@ function build(lang) {
   <section class="block brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
     <a class="action action--primary" href="app/?lang=${lang}" target="_blank" rel="noopener">${t.open}</a></section>
   <section class="block case">${head(t.process)}
-    <div class="artifact"><h3>${t.story}</h3>${table(t.storyHead, texts(t.storySteps))}</div>
-    <div class="artifact"><h3>${t.bench}</h3>${table(t.benchHead, texts(t.finds))}</div>
-    <div class="artifact"><h3>${t.hyp}</h3>${table(t.hypHead, t.hypotheses.flatMap(([stage, list]) => list.map(([a, b, from], i) => [i ? "" : stage, `${nbsp(a)}<small>${from.map((k) => t.from[k]).join(", ") || t.none}</small>`, nbsp(b)])))}</div>
-    <div class="artifact"><h3>${t.path}</h3><p>${nbsp(t.pathNote)}</p><div class="paths">${steps(t.was, t.wasSteps)}${steps(t.now, t.nowSteps)}</div></div></section>
+    <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
+    <div class="artifact"><h3>${t.path}</h3>
+      <div class="lane"><h4>${t.was}</h4>${track(t.wasSteps, t.again)}</div>
+      <div class="lane"><h4>${t.now}</h4>${track(t.nowSteps)}</div></div>
+    <div class="artifact"><h3>${t.hyp}</h3><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="hyps__left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
   <section class="block case">${head(t.flow)}${t.portions.map(portion).join("")}</section>
   <section class="block case">${head(t.edge)}${t.edges.map(portion).join("")}</section>
   <section class="block case">${head(t.end)}<div class="case__summary"><p>${nbsp(t.endText)}</p><p>${nbsp(t.endNext)}</p></div></section>
