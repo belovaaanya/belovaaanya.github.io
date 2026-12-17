@@ -358,7 +358,7 @@ html.js .reveal {
   .tile__pic--phone { max-width: 150px; }
   .tile--xl .tile__pic--phone { max-width: 220px; }
 }
-@media (min-width: 561px) and (max-width: 860px) { .tiles { --unit: 82px; } }
+@media (min-width: 561px) and (max-width: 860px) { .tiles { --unit: 82px; } .tile--xl .tile__pic--phone { max-width: 340px; } }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
   .bio__actions, .cv-bar .actions { gap: 6px; flex-wrap: nowrap; }
