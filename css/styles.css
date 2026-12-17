@@ -310,7 +310,8 @@ html.js .reveal {
 .part--pay span { display: flex; align-items: center; gap: 2.6cqw; margin-top: 5cqw; padding: 4cqw 6.500cqw; border-radius: 999px; background: linear-gradient(#ff8136, #ff5a1f); color: #fff; font-size: 5cqw; font-weight: 600; white-space: nowrap; box-shadow: 0 6cqw 12cqw -6cqw rgba(224, 80, 10, 0.8); }
 .part--pay svg { width: 7cqw; }
 @container (max-width: 230px) {
-  .part--ion, .part--menu, .part--pay { zoom: 1.25; }
+  .part--ion, .part--menu { zoom: 1.25; }
+  .part--pay { zoom: 1.12; }
   .part--undo { gap: 3cqw; padding: 4cqw; font-size: 5.8cqw; line-height: 1.25; white-space: normal; }
   .part--undo .undo-ring { display: none; }
   .part--field { font-size: 6.6cqw; }
@@ -357,6 +358,7 @@ html.js .reveal {
   .tile__pic--phone { max-width: 150px; }
   .tile--xl .tile__pic--phone { max-width: 220px; }
 }
+@media (min-width: 561px) and (max-width: 860px) { .tiles { --unit: 82px; } }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
   .bio__actions, .cv-bar .actions { gap: 6px; flex-wrap: nowrap; }
