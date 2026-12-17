@@ -3,6 +3,7 @@ import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
 import { runLive } from "./live.js";
 import { buildPart } from "./parts.js";
+import { runModels } from "./model.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -68,10 +69,11 @@ function buildLift([x, y, w, h], [width, height], src) {
   return lift;
 }
 
-function buildPicture({ as, src, frames, shots, size, part, focus, alt }) {
+function buildPicture({ as, src, model, frames, shots, size, part, focus, alt }) {
   const box = document.createElement("div");
   box.className = `pic pic--${as}`;
   if (frames) box.classList.add("pic--frames");
+  if (model) box.dataset.model = model;
   (frames || [src]).filter(Boolean).forEach((path, i) => {
     const img = document.createElement("img");
     if (focus) img.style.objectPosition = focus;
@@ -263,6 +265,7 @@ if (reduce) {
 
 initTheme();
 runLive(app);
+runModels(app);
 
 // The glow of a tile follows the pointer, CSS eases it; on leaving, the glow goes back to its corner.
 let lit = null;

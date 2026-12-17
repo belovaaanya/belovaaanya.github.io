@@ -278,6 +278,14 @@ html.js .reveal {
 .pic .lift img { position: absolute; max-width: none; height: auto; opacity: 1; border-radius: 0; box-shadow: none; }
 .lift.is-up { opacity: 1; scale: var(--lift, 1.28); box-shadow: 0 30px 60px -14px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04); }
 .cover--squeven { --lift-corner: 22px; }
+/* the character stands in front of the phone, the canvas replaces the still picture */
+.cover--squeven .cover__scene { align-items: start; }
+.pic--model { position: absolute; z-index: 5; right: max(-18px, calc(50% - 217px)); bottom: -14px; width: 218px; aspect-ratio: 1; }
+.pic--model::before { content: ""; position: absolute; inset: auto 16% 5%; height: 9%; border-radius: 50%; background: rgb(20 30 0 / 0.34); filter: blur(9px); }
+.pic--model > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic--model canvas { cursor: grab; touch-action: pan-y; }
+.pic--model canvas:active { cursor: grabbing; }
+.pic--model.is-alive img { visibility: hidden; }
 .pic--window { --lift: 1.7; --lift-corner: 12px; }
 .cover--voc .pic--window { --lift: 1.5; }
 .pic--frames.is-lifted > .is-on { opacity: 0.32; }
@@ -387,6 +395,7 @@ html.js .reveal {
   .cover--voc .pic--window { top: 28px; }
   .cover__scene { padding-top: 28px; }
   .cover--desktop .cover__scene { padding-bottom: 96px; }
+  .cover--squeven .cover__scene { padding-bottom: 104px; }
   .cover--desktop .pic--window > img { border-radius: 10px; }
   .cover--desktop .pic--part { right: 12px; width: 148px; padding: 10px; border-radius: 22px; }
 }
