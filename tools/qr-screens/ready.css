@@ -2,4 +2,4 @@
 .ready { position: relative; width: var(--ready, 362px); height: 86px; padding: 20px; border-radius: 26px; background: #fff; color: #121416; text-align: left; font: 400 15px/20px -apple-system, system-ui; }
 .ready b { display: block; font-size: 19px; line-height: 24px; }
 .ready span { display: block; margin-top: 3px; color: #3c4146; }
-.ready img { position: absolute; right: 16px; top: 12px; width: 62px; height: 62px; }
+.ready img { position: absolute; right: 20px; top: 15px; width: 56px; height: 56px; }
