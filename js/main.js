@@ -143,7 +143,17 @@ function caseLink({ href, title, media }) {
   return link;
 }
 
+function renderDrawing(t) {
+  const picture = (t.src || t.frames) && buildPicture({ as: "art", ...t });
+  const words = t.number && box("div", "art__words", textEl("b", "", t.number), textEl("p", "", t.text));
+  const inner = box("div", "tile__inner", picture, words, t.badge && textEl("h2", "cover__badge", t.badge));
+  const tile = box("article", `block tile art${t.big ? " art--big" : ""}${t.live ? " is-live" : ""}`, reveal(inner, 0));
+  paint(tile, t);
+  return tile;
+}
+
 function renderCase(c) {
+  if (c.tiles) return box("div", `art-grid cover--${c.id}`, ...c.tiles.map(renderDrawing));
   const go = c.href && textEl("span", "cover__go", tr("Смотреть кейс"));
   if (go) go.setAttribute("aria-hidden", "true");
   const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);

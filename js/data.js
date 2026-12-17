@@ -9,6 +9,7 @@
 //    media[]: { as, src?, frames?, part?, focus?, alt };
 //             as: "window" | "phone" | "body" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
+//    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live?, badge? } or a number { number, text, fill, ink, spot }.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -69,28 +70,24 @@ export const cases = [
     media: [{ as: "body", src: "assets/cash-qr/atm-body.webp", alt: "Банкомат просит поднести QR, сканер под экраном светится" }],
   },
   {
-    id: "squeven", fill: "#d7f75b", spot: "#fffbb0",
+    id: "squeven", fill: "#d7f75b", spot: "#fffbb0", live: true,
     badge: "Свой проект",
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
-    media: [
-      { as: "phone", src: "assets/squeven/balances.webp", alt: "Балансы, пара с общим бюджетом стоит одной строкой" },
-      { as: "phone", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" },
-      { as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" },
+    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
+  },
+  {
+    id: "drawings",
+    tiles: [
+      { fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
+      { big: true, live: true, badge: "Иллюстрации", frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
+      { src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
+      { fill: "linear-gradient(#e2764f, #c04a2e)", ink: "#fff", spot: "#ffb08f", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
+      { src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
     ],
-  },
-  {
-    id: "drawings", fill: "#1a1230", ink: "#fff", spot: "#8a5cff", live: true,
-    badge: "Иллюстрации",
-    title: "Рисую портреты и стикеры",
-    number: "с 2020", fact: "мой стикерпак продаётся у No Kids Stickers",
-    media: [{ as: "art", frames: ["assets/illustrations/p254.webp", "assets/illustrations/p258.webp", "assets/illustrations/p256.webp"], focus: "72% 50%", alt: "Мои портреты, в розовых, оранжевых и жёлтых тонах" }],
-  },
-  {
-    id: "followers", fill: "#1a0f6b", ink: "#fff", spot: "#8a5cff", live: true,
-    number: "18 000", fact: "подписчиков ВКонтакте следили за моими рисунками в 2022 году",
-    media: [{ as: "art", frames: ["assets/illustrations/p259.webp", "assets/illustrations/p257.webp", "assets/illustrations/p255.webp"], focus: "50% 18%", alt: "Мои портреты, в синих и фиолетовых тонах" }],
   },
 ];
 
@@ -102,11 +99,13 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
-  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers",
-  "Рисую портреты и стикеры": "I draw portraits and stickers",
-  "Балансы, пара с общим бюджетом стоит одной строкой": "Balances, a couple with one budget takes one row",
-  "Мои портреты, в розовых, оранжевых и жёлтых тонах": "My portraits in pink, orange and yellow",
-  "Мои портреты, в синих и фиолетовых тонах": "My portraits in blue and violet",
+  "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
+  "Портрет в профиль, белое каре на розовом фоне": "Portrait in profile, a white bob on pink",
+  "Портреты в оранжевых и синих тонах": "Portraits in orange and blue",
+  "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow on light green",
+  "Портрет в профиль в фиолетовых тонах": "Portrait in profile in violet",
+  "Девушка в чёрном платье на синем фоне": "A girl in a black dress on blue",
+  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "Продакт получает ответ за день вместо недели. Данные на картинке синтетические": "Product managers get answers in a day instead of a week. The data in the picture is synthetic",
@@ -133,8 +132,6 @@ export const en = {
   "банка, чьи сценарии я сравнила": "banks whose flows I compared",
   "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
   "assets/statement/preview-ru.webp": "assets/statement/preview-en.webp",
-  "Категории трат стопкой карточек, на каждой видно участников": "Cost categories as a stack of cards, each shows its people",
-  "Экран поездки с суммой, которую мне должны": "Trip screen with the sum owed to me",
   "похожих сервисов мы сравнили": "similar services we compared",
   "Макет главной страницы интернет-банка для бизнеса, данные вымышленные": "Mockup of a business banking home page, the data is made up",
   "Анна Белова": "Anna Belova",
@@ -154,7 +151,6 @@ export const en = {
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
   "QR на $1,000 в приложении": "A $1,000 QR in the app",
-  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
