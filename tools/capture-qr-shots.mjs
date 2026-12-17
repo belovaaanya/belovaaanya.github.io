@@ -14,8 +14,6 @@ export const SHOTS = {
   "payments": ["payments-card/E3", "phone"],
   // creating the QR
   "amount": ["happy/S5", "phone"],
-  "qr-dark": ["happy/S7", "phone"],
-  "home-qr-dark": ["happy/S8", "phone"],
   // finding an ATM
   "map": ["atm-map/S2", "phone"],
   "atm-card": ["atm-map/S3", "phone"],
@@ -39,7 +37,7 @@ export const SHOTS = {
 export const LIGHT = ["qr", "creating", "confirm", "confirmed", "lock-screen", "island"];
 const CLEAR = ["qr", "creating", "confirm", "confirmed"];
 
-const APP = "../app/components/";
+const SCREENS = "../../tools/qr-screens/";
 // States the prototype does not have: [prototype step, prototype parts to hide, markup laid over the phone in its 402 px coordinates].
 const box = (style, html = "") => `<div style="position:absolute;box-sizing:border-box;${style}">${html}</div>`;
 export const DRAWN = {
@@ -50,12 +48,12 @@ export const DRAWN = {
     box("left:20px;top:706px;width:362px;height:50px;padding-top:14px;color:#6b6e76;font-size:13px;line-height:18px;text-align:center", "Nothing is on hold yet") +
     box("left:20px;top:765px;width:362px;height:56px;border-radius:28px;background:#e2e3e6;color:#9b9da3;font-size:17px;font-weight:600;line-height:56px;text-align:center", "Create QR")],
   "home-qr": ["happy/S1", ".p-cash-widget > *",
-    box("left:20px;top:306px", ready(APP)) +
+    box("left:20px;top:306px", ready(SCREENS)) +
     box("left:36px;top:636px;width:170px;height:62px;padding:8px 4px;background:#fff;color:#1f2226",
       `<b style="display:block;font-size:19px;line-height:24px;font-weight:700;letter-spacing:.02em">$14,104.57</b><span style="display:block;margin-top:2px;font-size:15px;line-height:20px;white-space:nowrap">Cuenta · $1,000 reserved</span>`)],
   "qr-list": ["several-qrs/V2", ".m37-carousel > *",
-    box("left:20px;top:370px;--ready:326px;filter:drop-shadow(0 4px 12px rgb(40 48 66 / .1))", ready(APP)) +
-    box("left:356px;top:370px;filter:drop-shadow(0 4px 12px rgb(40 48 66 / .1))", ready(APP, "$500", "Crédito · 23 h left"))],
+    box("left:20px;top:370px;--ready:326px;filter:drop-shadow(0 4px 12px rgb(40 48 66 / .1))", ready(SCREENS)) +
+    box("left:356px;top:370px;filter:drop-shadow(0 4px 12px rgb(40 48 66 / .1))", ready(SCREENS, "$500", "Crédito · 23 h left"))],
   "draft-home": ["happy/S1", ".p-cash-widget > *",
     box("left:20px;top:306px;width:362px;height:86px;padding:19px 20px;border-radius:26px;background:#fff;color:#111",
       `<b style="display:block;font-size:19px;line-height:24px;font-weight:600">Finish your cash QR</b><span style="display:block;margin-top:3px;font-size:15px;line-height:20px">Draft · $1,000 from Cuenta</span>

@@ -20,7 +20,7 @@ const T = {
     portions: [
       ["Точка входа", "Снятие лежит рядом с деньгами", ["home", "payments"], ["Карточка стоит на главной над счетами. Нажатие сразу открывает сумму", "Та же карточка есть в платежах, где её тоже ищут"]],
       ["Создание QR", "Условия видны до того, как появится QR", ["amount", "creating", "qr"], ["Счёт меняют здесь же, не уходя с экрана суммы", "Комиссия, итог и резерв стоят прямо над кнопкой", "Если ответ задержался, сумма всё равно резервируется один раз", "Срок QR идёт на самом экране, всего у клиента 24 часа"]],
-      ["Где найти созданный QR", "Карточка лежит там же, где начиналось снятие", ["home-qr", "qr-list"], ["Карточка QR занимает место входа. Монеты и маленький QR показывают, что здесь лежат наличные", "Зарезервированная сумма видна на счёте", "Несколько QR собраны в одном списке, первым стоит тот, что раньше истечёт"]],
+      ["Где найти созданный QR", "Карточка лежит там же, где начиналось снятие", ["home-qr", "qr-list"], ["Карточка QR занимает место входа. Монета в углу QR говорит, что это наличные", "Зарезервированная сумма видна на счёте", "Несколько QR собраны в одном списке, первым стоит тот, что раньше истечёт"]],
       ["QR вне приложения", "Срок виден, даже когда Plata закрыта", ["lock-screen", "island"], ["QR открывается с экрана блокировки", "Остаток срока идёт в Dynamic Island"]],
       ["Ближайший банкомат", "Видно, где есть наличные, до того как идти", ["map", "atm-card"], ["Сразу сказано, что QR принимают только банкоматы Plata", "У каждого банкомата видно, есть ли в нём деньги", "Остаток, часы работы и купюры собраны под адресом", "Если денег мало, рядом предложен банкомат, где они есть"]],
       ["У банкомата", "Карта не нужна с первого экрана", ["atm-home", "atm-scan"], ["Вход по QR стоит рядом с обычным снятием", "Экран подсказывает, что сканер прямо под ним"]],
@@ -38,13 +38,11 @@ const T = {
     learned: "Что узнала", changed: "Что изменила",
     artifacts: {
       analogs: ["Разбор 7 аналогов", "У Т-Банка снятие по QR уже есть, но вход спрятан в платежах", "Поставила снятие на главную рядом с деньгами, а в списке банкоматов показала, где есть наличные"],
-      variants: ["Экран с QR, было и стало", "Тёмный оранжевый экран повторял банкомат и выпадал из светлого приложения, а сумма спорила с QR. Карточка на главной выглядела как реклама", "Приложение целиком светлое, тёмным остался только банкомат. QR на экране главный, а карточка стала спокойной и показывает наличные"],
       path: ["Схема пути от приложения до наличных", "От QR до банкомата может пройти до 24 часов, а на месте телефон и банкомат работают вместе на трёх шагах", "В QR нет денег, сумма стоит в резерве. Сам QR ждёт клиента на главной и на экране блокировки"],
       checks: ["Куда ведёт каждая проверка", "От скана до выдачи путь может прерваться в девяти местах", "У каждой проверки свой выход. Например, без интернета код из SMS вводят прямо на банкомате"],
     },
     analogsHead: ["Сервис", "Что увидела", "Что сделала"],
     analogs: [["Т-Банк", "Снятие по QR есть, вход спрятан в платежах", "Вход рядом с деньгами, а сумма, счёт и срок сказаны одной фразой"], ["BBVA México", "Снятие без карты по коду из приложения", "Код по SMS остаётся запасным путём без интернета"], ["Revolut", "Тёмная карта банкоматов со шторкой списка", "Взяла шторку «рядом» под картой"], ["Альфа-Банк", "Фильтры «Снять» и «Работает сейчас», часы у каждой точки", "У точки видно ещё и наличие денег"], ["Сбер", "В шторке карты видно наличие валют", "У каждого банкомата видно, есть ли наличные и какие купюры"], ["ВТБ", "Список точек в радиусе под картой", "В списке сразу видно, что QR принимают только банкоматы Plata"], ["Drinkit", "Карта меняет вид с масштабом, кнопка «Рядом со мной» всегда внизу", "Под картой сразу список ближайших"]],
-    variants: [["qr-dark", "Было", "Экран QR"], ["qr", "Стало", "Экран QR"], ["home-qr-dark", "Было", "Карточка на главной"], ["home-qr", "Стало", "Карточка на главной"]],
     lanes: ["Телефон · приложение Plata", "Банкомат Plata"],
     flowLabels: ["отмена или прошло 24 часа, резерв снят", "нет", "пока обслуживает других"],
     flowNodes: ["*Раздел Cash|Главная, счёт|или Payments", "*Счёт|*и сумма", "*Хватает|*денег?", "Нажимает|*Create QR", "*QR готов|24 часа, сумма|в резерве", "*Подносит QR|*к банкомату", "*Ждёт клиента", "Нажимает|*«No card?|*Use QR»", "*Скан|4 проверки", "*Подтверждает|Face ID или|код из SMS", "*Выдача|списание,|затем деньги", "*Успех|*и чек", "*Ждёт|*следующего"],
@@ -57,7 +55,7 @@ const T = {
     outcomeText: ["Получился прототип, в котором телефон и банкомат отвечают друг другу. Его можно пройти самому",
       "На настоящем банкомате и с клиентами решение не проверялось. Дальше дала бы прототип пяти людям и попросила снять $500 без карты, найти свой QR и выйти из сбоя у банкомата",
       "Логику, правила и решения продумывала сама. Агенты Claude Code собирали прототип и макеты, я смотрела каждый результат и решала, что оставить"],
-    note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные. Светлых экранов с QR в прототипе пока нет", full: "Все сценарии на весь экран",
+    note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные", full: "Все сценарии на весь экран",
   },
   en: {
     back: "Portfolio", name: "Cash withdrawal without a card", title: "Designed cash withdrawal", accent: "without a card",
@@ -75,7 +73,7 @@ const T = {
     portions: [
       ["Entry points", "Cash sits next to the money", ["home", "payments"], ["The card sits on Home above the accounts. A tap opens the amount", "The same card is in Payments, where people look for it too"]],
       ["Creating the QR", "The terms show up before the QR does", ["amount", "creating", "qr"], ["The account is changed right here, without leaving the amount", "The fee, the total and the hold sit right above the button", "If the answer is slow, the amount is still held only once", "The QR timer runs on the screen itself, the customer has 24 hours"]],
-      ["Finding the QR later", "The card sits where the withdrawal began", ["home-qr", "qr-list"], ["The QR card takes the place of the entry. Coins and a small QR show that this is cash", "The amount on hold is visible on the account", "Several QRs live in one list, the first to expire comes first"]],
+      ["Finding the QR later", "The card sits where the withdrawal began", ["home-qr", "qr-list"], ["The QR card takes the place of the entry. A coin in the corner of the QR says this is cash", "The amount on hold is visible on the account", "Several QRs live in one list, the first to expire comes first"]],
       ["The QR outside the app", "The time left is visible even when Plata is closed", ["lock-screen", "island"], ["The QR opens from the lock screen", "The time left runs in the Dynamic Island"]],
       ["The nearest ATM", "You see where there is cash before you go", ["map", "atm-card"], ["It says right away that only Plata ATMs accept the QR", "Every ATM shows whether it has cash", "Cash level, opening hours and bills sit under the address", "If cash is low, a nearby ATM that has it is offered"]],
       ["At the ATM", "No card needed from the first screen", ["atm-home", "atm-scan"], ["The QR entry sits next to the usual withdrawal", "The screen says the scanner is right below it"]],
@@ -93,13 +91,11 @@ const T = {
     learned: "What I learned", changed: "What I changed",
     artifacts: {
       analogs: ["A review of 7 products", "T-Bank already has cash by QR, but the entry is buried in Payments", "I put cash on Home next to the money and showed in the ATM list where there is cash"],
-      variants: ["The QR screen, before and after", "The dark orange screen echoed the ATM and fell out of the light app, and the amount competed with the QR. The card on Home looked like an ad", "The whole app is light, only the ATM stays dark. The QR leads its screen, and the card is calm and shows cash"],
       path: ["The path from the app to cash", "Up to 24 hours can pass between the QR and the ATM, and on the spot the phone and the ATM work together on three steps", "The QR holds no money, the amount stays on hold. The QR itself waits on Home and on the lock screen"],
       checks: ["Where each check leads", "From the scan to the cash the path can break in nine places", "Every check has its own way out. For example, without internet the texted code is typed right on the ATM"],
     },
     analogsHead: ["Product", "What I saw", "What I did"],
     analogs: [["T-Bank", "Cash by QR exists, the entry is buried in Payments", "The entry sits next to the money, and one sentence gives the amount, account and time"], ["BBVA México", "Cardless withdrawal by an in-app code", "An SMS code stays as the fallback without internet"], ["Revolut", "A dark ATM map with a list sheet", "Kept the “nearby” sheet under the map"], ["Alfa-Bank", "“Withdraw” and “Open now” filters, opening hours on every point", "Every point also shows whether there is cash"], ["Sber", "The map sheet shows which currencies are in stock", "Every ATM shows whether there is cash and which bills"], ["VTB", "A list of points within a radius under the map", "The list says right away that only Plata ATMs accept the QR"], ["Drinkit", "The map changes look with zoom, “Near me” always sits at the bottom", "The nearest ATMs are listed right under the map"]],
-    variants: [["qr-dark", "Before", "QR screen"], ["qr", "After", "QR screen"], ["home-qr-dark", "Before", "Card on Home"], ["home-qr", "After", "Card on Home"]],
     lanes: ["Phone · Plata app", "Plata ATM"],
     flowLabels: ["cancelled, or 24 h passed, hold released", "no", "serves other customers meanwhile"],
     flowNodes: ["*Opens Cash|Home, account|or Payments", "*Picks account|*and amount", "*Enough|*money?", "Taps|*Create QR", "*QR ready|24 h, amount|on hold", "*At the ATM,|*shows the QR", "*Waits for|*a customer", "Taps|*“No card?|*Use QR”", "*Scan|4 checks", "*Confirm|Face ID or|one-time code", "*Cash out|charge, then|dispense", "*Success|*and receipt", "*Waits for|*the next one"],
@@ -112,7 +108,7 @@ const T = {
     outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
       "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
       "The logic, the rules and the decisions are mine. Claude Code agents built the prototype and the mockups, and I reviewed every result and decided what to keep"],
-    note: "Tap the screens or Next. All data is fictional. The light QR screens are not in the prototype yet", full: "All scenarios full screen",
+    note: "Tap the screens or Next. All data is fictional", full: "All scenarios full screen",
   },
 };
 // A number stays on one line with the word it counts.
@@ -179,7 +175,6 @@ function build(lang) {
   const page = document.createElement("template");
   const analogs = `<table class="analogs"><thead><tr>${t.analogsHead.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
     <tbody>${t.analogs.map(([n, saw, did]) => `<tr><th scope="row">${n}</th><td>${nbsp(saw)}</td><td>${nbsp(did)}</td></tr>`).join("")}</tbody></table>`;
-  const variants = `<div class="scroll-x" tabindex="0" role="group" aria-label="${t.artifacts.variants[0]}"><div class="shots">${t.variants.map(([name, when, title]) => `<figure class="shot shot--phone"><figcaption><span>${when}</span><b>${nbsp(title)}</b></figcaption>${phone(image(name, `${title}, ${when.toLowerCase()}`))}</figure>`).join("")}</div></div>`;
   const path = `<div class="scroll-x" tabindex="0" role="group" aria-label="${t.artifacts.path[0]}">${userFlow({ ...t, flow: [t.artifacts.path[0]] })}</div>
     <ul class="legend">${t.legend.map((x, i) => `<li><i class="key key--${["main", "back", "qr", "ask", "step", "end"][i]}"></i>${x}</li>`).join("")}</ul>`;
   const checks = `<div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h4><i>${i + 1}</i>${n}</h4>${checkFlow(rows, t.no, n)}</div>`).join("")}</div>`;
@@ -197,7 +192,7 @@ function build(lang) {
   <section class="case">${head(t.process, t.processLead)}
     ${artifact(t, "analogs", analogs)}${artifact(t, "path", path)}</section>
   <section class="case">${head(t.flowTitle, t.flowLead)}
-    ${portions.slice(0, 2).join("")}${artifact(t, "variants", variants)}${portions.slice(2).join("")}</section>
+    ${portions.join("")}</section>
   <section class="case">${head(t.edgeTitle, t.edgeLead)}
     ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "checks", checks)}</section>
   <section class="case">${head(t.outcome)}

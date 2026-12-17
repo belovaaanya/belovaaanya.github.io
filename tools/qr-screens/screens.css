@@ -44,7 +44,7 @@ b { font-weight: 600; }
 .lock-card .ready { background: rgb(246 247 250 / 0.94); }
 .tool { position: absolute; bottom: 44px; width: 54px; height: 54px; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
 .live { top: 11px; width: 378px; height: 92px; border-radius: 44px; display: flex; align-items: center; gap: 12px; padding: 0 24px 0 20px; }
-.live i { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff center / 100% no-repeat; }
+.live i { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff center / 78% no-repeat; }
 .live p { flex: 1; margin: 0; font-size: 16px; line-height: 21px; font-weight: 600; }
 .live p span { display: block; color: #a5a9b0; font-size: 14px; line-height: 18px; font-weight: 400; }
 .live b { color: #ff8a5b; font-size: 20px; font-variant-numeric: tabular-nums; }
