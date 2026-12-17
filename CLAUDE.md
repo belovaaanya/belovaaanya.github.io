@@ -35,7 +35,7 @@ to touch to change content.** `main.js` renders everything from `bio`, `tiles[]`
 `playground`. The fields of a tile are described at the top of `data.js`: `span` and `height` place it in the grid,
 `tone` fixes its colours in both themes, `tint` is the case colour, `media[]` holds the pictures (`as` picks the
 frame: window, card, screen, phone, cover). Keep single-column tiles in pairs, a phone shows two in a row. Never put
-the same number on two tiles. `playground.works` takes any number of drawings. The `bio` object (`role` is an array,
+the same number on two tiles. A case takes at most three or four tiles, its other screens belong on the case page. `playground.works` takes any number of drawings. The `bio` object (`role` is an array,
 one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
