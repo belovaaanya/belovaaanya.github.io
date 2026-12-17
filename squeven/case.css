@@ -1,0 +1,47 @@
+/* Squeven case page, builds on styles.css. Lime and the screen grey are the product's own colours */
+.sq-page { --sq-lime: #D7F75B; --sq-paper: #EFEFEC; --edge: 0 0 0 1px var(--pill-line); }
+.sq-bar { margin-bottom: 56px; }
+.sq-space { flex: 1; }
+.voc-head { gap: 0; }
+.voc-head h1 { font-size: clamp(36px, 6.4vw, 72px); line-height: 1.1; letter-spacing: -0.015em; }
+.voc-head h1 span { display: inline-block; }
+.sq-page .bio__role { background-image: var(--shine); }
+.voc-head .bio__text { margin: 20px 0 0; }
+
+/* three phones, cut off by the bottom edge */
+.sq-hero { display: flex; justify-content: center; align-items: flex-start; gap: 3%; height: clamp(360px, 54vw, 580px); margin-top: 40px; padding: 48px 4% 0; border-radius: 28px; overflow: hidden; background: var(--sq-lime); }
+.sq-phone { flex: 0 1 300px; min-width: 0; padding: 8px; border-radius: 44px; background: #1C1C1C; }
+.sq-phone img { width: 100%; height: auto; border-radius: 36px; }
+.sq-phone:not(:nth-child(2)) { margin-top: 56px; }
+.sq-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 20px; }
+.sq-links span { color: var(--text-2); font-size: 14px; }
+
+.sq-page .shot { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.sq-page figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.4; }
+.sq-page figcaption b { font-weight: 600; }
+.sq-page figcaption span { color: var(--text-2); }
+.sq-steps, .sq-looks, .sq-crops { width: 100%; display: grid; gap: 32px 16px; margin-top: 16px; }
+.sq-steps, .sq-looks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sq-screen { display: block; overflow: hidden; border-radius: 24px; box-shadow: var(--edge); }
+.sq-screen img { width: 100%; height: auto; aspect-ratio: 390 / 724; object-fit: cover; object-position: top; }
+.sq-screen.is-final { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--sq-lime); }
+
+.sq-crops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sq-crops--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sq-crop { display: grid; place-items: center; flex: 1; padding: 24px 16px; border-radius: 24px; background: var(--sq-paper); box-shadow: var(--edge); }
+.sq-crop img { width: 100%; max-width: 382px; height: auto; }
+
+@media (max-width: 860px) {
+  .sq-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sq-crops, .sq-crops--two { grid-template-columns: minmax(0, 1fr); }
+  .sq-looks { display: flex; gap: 12px; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); padding: 8px var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .sq-looks .shot { flex: 0 0 min(220px, 58vw); scroll-snap-align: start; }
+}
+@media (max-width: 560px) {
+  .sq-bar { margin-bottom: 32px; }
+  .sq-hero { height: 400px; margin-top: 28px; padding: 28px 0 0; gap: 10px; border-radius: 20px; }
+  .sq-phone { flex: 0 0 224px; padding: 6px; border-radius: 34px; }
+  .sq-phone img { border-radius: 28px; }
+  .sq-phone:not(:nth-child(2)) { margin-top: 40px; }
+  .sq-screen { border-radius: 16px; }
+}
