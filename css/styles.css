@@ -252,6 +252,9 @@ html.js .reveal {
 .tile__media:has(> .tile__pic--cover) { padding: 18px 0 0; }
 .tile__pic--cover { width: 100%; }
 .tile__pic--cover img { height: 100%; object-fit: cover; object-position: 60% 50%; }
+.tile__media:has(> .tile__pic--art) { padding: 0; }
+.tile__pic--art { width: 100%; }
+.tile__pic--art img { height: 100%; object-fit: cover; border-radius: 20px; outline: 1px solid rgba(255, 255, 255, 0.12); outline-offset: -1px; }
 .tile--hero { --pad: 32px; }
 .tile--hero .tile__title { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; }
 .tile--hero .accent { background: linear-gradient(180deg, light-dark(#148f5b, #7df0bc) 25%, light-dark(#0f6e47, #2fa872) 135%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -273,20 +276,6 @@ html.js .reveal {
   :root:not([data-theme="dark"]) .on-light { display: block !important; }
   :root:not([data-theme="dark"]) .on-dark { display: none !important; }
 }
-
-/* ── playground: a loose pile of drawings ────────────────────────────── */
-.playground__title { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.14; letter-spacing: -0.01em; }
-.playground__text { margin-top: 12px; max-width: 56ch; font-size: 17px; color: var(--text-2); }
-.pile { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 48px; padding: 0 24px; }
-.pile img {
-  width: 18%; aspect-ratio: 4 / 5; object-fit: cover; margin: -12px -1%; border-radius: 16px;
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55); transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
-}
-.pile img:nth-child(5n + 1) { --r: -5deg; }
-.pile img:nth-child(5n + 2) { --r: 3deg; --y: 22px; }
-.pile img:nth-child(5n + 3) { --r: -2deg; --y: -10px; }
-.pile img:nth-child(5n + 4) { --r: 5deg; --y: 14px; }
-.pile img:nth-child(5n) { --r: -3deg; --y: 26px; }
 
 /* ── footer (contact): a glowing stat card of the «Итоги 2026» page, dark in both themes ── */
 .footer {
@@ -319,13 +308,11 @@ html.js .reveal {
   .tile__media { padding-top: 14px; }
   .tile__pic--phone { max-width: 150px; }
   .tile--xl .tile__pic--phone { max-width: 220px; }
-  .pile { padding: 0 12px; margin-top: 36px; }
-  .pile img { width: 38%; margin: -10px -2.4%; }
 }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
   .bio__actions, .cv-bar .actions { gap: 6px; flex-wrap: nowrap; }
-  .bio__actions { justify-content: space-between; }
+  .bio__actions .lang-switch { margin-left: auto; }
   .action { padding: 0 14px; font-size: 14px; }
   .bio__actions .action, .cv-bar .action { padding: 0 11px; font-size: 13px; }
   .lang-switch::before, .lang-switch__opt { width: 32px; }
@@ -338,7 +325,7 @@ html.js .reveal {
 }
 
 /* ── micro-interactions ──────────────────────────────────────────────── */
-/* Only clickable things react to the pointer; the photo and the drawings are the playful exceptions. */
+/* Only clickable things react to the pointer; the photo is the playful exception. */
 @media (prefers-reduced-motion: no-preference) {
   .bio__photo { transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1); }
   html.js .bio__words, html.js .voc-head h1 span { opacity: 0; filter: blur(8px); transform: translateY(0.3em); transition: opacity 0.8s var(--ease-out), filter 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
@@ -350,11 +337,9 @@ html.js .reveal {
   html.js .bio.is-in .bio__photo:hover { transform: rotate(-4deg) scale(1.05); transition-delay: 0s; }
 
   .tile__media { transition: scale 600ms var(--ease-out); transform-origin: 50% 100%; }
-  .pile img { transition: transform 450ms var(--ease-out); }
   @media (hover: hover) {
     .tile:has(.tile__link):hover .tile__media { scale: 1.02; }
     .tile:has(.tile__link):hover .tile__link::before { transform: translateX(3px); }
-    .pile img:hover { z-index: 1; transform: translateY(-8px) scale(1.06); }
   }
 }
 

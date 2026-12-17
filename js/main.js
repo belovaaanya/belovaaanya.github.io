@@ -1,4 +1,4 @@
-import { bio, tiles, playground, en as EN } from "./data.js";
+import { bio, tiles, en as EN } from "./data.js";
 import { nbsp, makeLink, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
 
@@ -59,12 +59,13 @@ function reveal(el, i) {
   return el;
 }
 
-function buildPicture({ as, src, light, alt }) {
+function buildPicture({ as, src, light, focus, alt }) {
   const box = document.createElement("div");
   box.className = `tile__pic tile__pic--${as}`;
   const image = (path, theme) => {
     const img = document.createElement("img");
     if (theme) img.className = `on-${theme}`;
+    if (focus) img.style.objectPosition = focus;
     Object.assign(img, { loading: light ? "eager" : "lazy", decoding: "async", src: path, alt }); // the other theme must be ready before the toggle
     return img;
   };
@@ -150,7 +151,7 @@ function renderTile(t) {
 
   const inner = document.createElement("div");
   inner.className = "tile__inner";
-  inner.append(body);
+  if (body.hasChildNodes()) inner.append(body);
   if (t.media) {
     const media = document.createElement("div");
     media.className = "tile__media";
@@ -159,16 +160,6 @@ function renderTile(t) {
   }
   tile.append(reveal(inner, 0));
   return tile;
-}
-
-function renderPlayground(p) {
-  const s = document.createElement("section");
-  s.className = "block playground";
-  const pile = document.createElement("div");
-  pile.className = "pile";
-  pile.append(...p.works.map((src) => Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", src, alt: "" })));
-  s.append(reveal(textEl("h2", "playground__title", p.title), 0), reveal(textEl("p", "playground__text", p.text), 1), reveal(pile, 2));
-  return s;
 }
 
 function renderFooter(b) {
@@ -193,7 +184,7 @@ function buildPage() {
   const grid = document.createElement("section");
   grid.className = "tiles";
   grid.append(...ts.map(renderTile));
-  page.append(grid, renderPlayground(tr(playground)));
+  page.append(grid);
   page.appendChild(renderFooter(b));
   return page;
 }

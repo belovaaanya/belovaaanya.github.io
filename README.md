@@ -35,7 +35,7 @@ You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 ## Edit the content
 
 All copy, links and images live in **`js/data.js`** — the only file to touch to change
-content. `js/main.js` renders the bio, tiles, playground and footer from it; `js/cv.js` renders the CV page.
+content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` renders the CV page.
 
 - `bio`:
   - `name`, `role`, `photo`
@@ -46,13 +46,13 @@ content. `js/main.js` renders the bio, tiles, playground and footer from it; `js
   - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
     line; the round photo is beside it), then name and text
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
-  theme toggle). Keys are the exact Russian strings from `bio` / `tiles` / `playground`, values their English
+  theme toggle). Keys are the exact Russian strings from `bio` / `tiles`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
 - `tiles[]` — the home grid: 4 columns on desktop, 2 on a phone. Fields (size, tone, colour, texts, number, link,
   pictures) are described at the top of `data.js`. Details belong on the case page, not here.
-- `playground` — `title`, `text` and `works[]`, the drawings shown as a loose pile; add a path to add a drawing.
+  Drawings are tiles too (`as: "art"`), placed between the cases; their text is the `drawings` tile.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
@@ -117,11 +117,11 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 ```
 index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
-css/styles.css      all styles: fonts, buttons, home tiles, playground, reveal, theming, responsive
+css/styles.css      all styles: fonts, buttons, home tiles, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
-js/data.js          ALL content — edit here (bio + tiles[] + playground + en + cv)
+js/data.js          ALL content — edit here (bio + tiles[] + en + cv)
 js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
-js/main.js          renders bio/tiles/playground/footer from data.js,
+js/main.js          renders bio/tiles/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle

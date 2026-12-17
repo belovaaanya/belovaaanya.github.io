@@ -8,7 +8,8 @@
 //             which is the default: use a tone only when the picture has its own background.
 //    tint:    the case colour of the background glow.
 //    title, text, note, number, link { label, href } are optional; a link opens from the whole tile.
-//    media[]: { as, src, light?, alt }; as: "window" | "card" | "screen" | "phone" | "cover",
+//    media[]: { as, src, light?, alt }; as: "window" | "card" | "screen" | "phone" | "cover" | "art",
+//             "art" = a drawing that fills a tile without texts, focus = its object-position when cropped,
 //             light = the picture for the light theme.
 //    layout:  "side" puts the text beside the media on desktop.
 //
@@ -93,6 +94,20 @@ export const tiles = [
     text: "институт YEDI одобрил бизнес-план и дал письмо поддержки",
   },
   {
+    id: "drawings", span: 2, height: "m", tint: "#b04fd0",
+    title: "Иллюстрации и стикерпаки",
+    number: "Рисую",
+    text: "Выпустила работы вместе с No Kids Stickers, у бренда 400 000+ подписчиков",
+  },
+  {
+    id: "p254", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }],
+  },
+  {
+    id: "p258", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }],
+  },
+  {
     id: "kefir", span: 4, height: "l", tint: "#4150f5", layout: "side",
     title: "Блок комментариев для приложения сотрудников Kefir",
     text: "6 сценариев, светлая и тёмная тема на переменных",
@@ -101,18 +116,27 @@ export const tiles = [
       { as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Те же комментарии в тёмной теме" },
     ],
   },
+  {
+    id: "p259", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }],
+  },
+  {
+    id: "p256", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }],
+  },
+  {
+    id: "p257", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }],
+  },
+  {
+    id: "p255", span: 1, height: "m",
+    media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }],
+  },
 ];
-
-// Drawings shown as a loose pile; add a path and it takes its place.
-export const playground = {
-  title: "Playground",
-  text: "Рисую иллюстрации и стикерпаки. Выпустила работы вместе с No Kids Stickers, у бренда 400 000+ подписчиков",
-  works: ["p258", "p259", "p254", "p257", "p256", "p255"].map((name) => `assets/illustrations/${name}.webp`),
-};
 
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / tiles / playground above, values are their
+//  Keys are the exact Russian strings from bio / tiles above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
 //  the matching key here too. Titles keep the **accent** markers.
@@ -154,7 +178,15 @@ export const en = {
   "6 сценариев, светлая и тёмная тема на переменных": "6 scenarios, light and dark themes built on variables",
   "Комментарии в светлой теме: ответы, реакции, поле ввода": "Comments in the light theme: replies, reactions, input field",
   "Те же комментарии в тёмной теме": "The same comments in the dark theme",
-  [playground.text]: "I draw illustrations and sticker packs. Some were released with No Kids Stickers, a brand with 400,000+ followers",
+  "Иллюстрации и стикерпаки": "Illustrations and sticker packs",
+  "Рисую": "I draw",
+  "Выпустила работы вместе с No Kids Stickers, у бренда 400 000+ подписчиков": "Some of my work was released with No Kids Stickers, a brand with 400,000+ followers",
+  "Портрет в профиль, белое каре на розовом фоне": "Profile portrait, a white bob on a pink background",
+  "Портрет в оранжевых тонах с блёстками на коже": "Portrait in orange tones with glitter on the skin",
+  "Девушка в чёрном платье на синем фоне": "A girl in a black dress on a blue background",
+  "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow tones on a light green background",
+  "Портрет в синих тонах с мокрыми волосами": "Portrait in blue tones with wet hair",
+  "Портрет в профиль в фиолетовых тонах": "Profile portrait in violet tones",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
