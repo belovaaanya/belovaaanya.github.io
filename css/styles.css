@@ -254,7 +254,7 @@ html.js .reveal {
 .tile__pic--window img { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px light-dark(rgba(11, 11, 15, 0.1), rgba(255, 255, 255, 0.08)); }
 .tile__pic--phone { width: 100%; max-width: 300px; }
 .tile__pic--phone img { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 6px #050506, 0 0 0 7px rgba(255, 255, 255, 0.14); }
-.tile--soft .tile__pic img { filter: brightness(0.8) saturate(0.9); }
+.tile--soft .tile__pic img { filter: brightness(0.9); }
 .tile__media:has(> .tile__pic--screen) { padding-top: 24px; }
 .tile__pic--screen { height: 100%; padding-bottom: var(--pad); }
 .tile__pic--screen img { width: auto; height: 100%; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
@@ -262,7 +262,7 @@ html.js .reveal {
 .tile__media:has(> .tile__pic--island) { align-items: center; padding: 8px var(--pad) var(--pad); }
 .tile__pic--island img { border-radius: 999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 32px -8px color-mix(in srgb, var(--tint) 45%, transparent); }
 .tile--wide .tile__pic--window img { height: 100%; object-fit: cover; object-position: 0 0; }
-.tile--rest .tile__pic--card img { border-radius: 24px; }
+.tile--rest .tile__pic--card img { border-radius: 6.4% / 4.9%; }
 .tile__pic--card { max-width: 290px; }
 .tile__pic--card img { border-radius: 7.5% / 11.4%; }
 .tile__media:has(> .tile__pic--cover) { padding: 18px 0 0; }
@@ -332,7 +332,11 @@ html.js .reveal {
   .tile--half, .tile--wide { grid-column: 1 / -1; }
   .tile--half { height: clamp(150px, 38vw, 240px); }
   .tile--wide { height: auto; aspect-ratio: 1200 / 760; grid-row: auto; }
-  .group:has(.tile--hero) .tile--one, .tile--top, .tile--rest { height: clamp(190px, 50vw, 320px); }
+  .group:has(.tile--hero) .tile--one { height: clamp(190px, 50vw, 320px); }
+  .tile--top, .tile--rest { grid-column: 1 / -1; height: auto; }
+  .tile--top .tile__body { padding-bottom: var(--pad); }
+  .tile--rest .tile__media { padding: 24px var(--pad); }
+  .tile--rest .tile__pic--card { max-width: 240px; }
   .tiles:has(> .tile--stack) > .tile--screen { grid-row: auto; }
   .tile--stack { height: clamp(170px, 43vw, 240px); }
   .tiles:has(> .tile--stack) > .tile--one { height: calc(2 * clamp(170px, 43vw, 240px) + 10px); }

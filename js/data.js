@@ -51,9 +51,9 @@ export const cases = [
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     tiles: [
-      { id: "desktop-page", size: "wide", soft: true, media: [{ as: "window", src: "assets/desktop/in-progress.webp", alt: "Размытый макет главной страницы, работа ещё идёт" }] },
+      { id: "desktop-page", size: "wide", soft: true, media: [{ as: "window", src: "assets/desktop/main-page.webp", alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
       { id: "desktop-progress", size: "top", text: "In progress" },
-      { id: "desktop-ring", size: "rest", tinted: true, soft: true, media: [{ as: "card", src: "assets/desktop/ring.webp", alt: "Размытый фрагмент, кольцо прогресса" }] },
+      { id: "desktop-tasks", size: "rest", tinted: true, soft: true, media: [{ as: "card", src: "assets/desktop/tasks.webp", alt: "Блок «Дела в работе» со счётчиками и одной рекомендацией" }] },
     ],
   },
   {
@@ -93,12 +93,12 @@ export const cases = [
 export const en = {
   "Просадка подсвечена": "A drop lights up",
   "Карточка метрики ниже плана, оценка упала на 0,04": "Metric card below plan, the score fell by 0.04",
-  "Размытый фрагмент, кольцо прогресса": "Blurred fragment, a progress ring",
+  "Блок «Дела в работе» со счётчиками и одной рекомендацией": "“Pending tasks” block with counters and one recommendation",
   "Срок виден вне приложения": "Time left shows outside the app",
   "Dynamic Island: QR на $1,000, осталось 22:51": "Dynamic Island: a $1,000 QR, 22:51 left",
   "Редизайн главной страницы": "Home page redesign",
   "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
-  "Размытый макет главной страницы, работа ещё идёт": "Blurred mockup of the home page, work in progress",
+  "Макет главной страницы интернет-банка для бизнеса, данные вымышленные": "Mockup of a business banking home page, the data is made up",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
