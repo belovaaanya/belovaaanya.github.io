@@ -1,6 +1,6 @@
 // Shoot the cash QR case screens straight from the hosted prototype (cash-qr/app), at 2x, into assets/cash-qr/:
 //   python3 serve.py 5555 &   then   node tools/capture-qr-shots.mjs [http://localhost:5555] [name …]
-// Every shot is `name: [prototype step, device, buttons to press first]`; VARIANTS come from cash-qr/qr-screen. Rerun after copying a new prototype build. Needs Google Chrome and cwebp.
+// Every shot is `name: [prototype step, device, buttons to press first]`; VARIANTS come from cash-qr/qr-screen, DRAWN are states made for the page only. Rerun after copying a new prototype build. Needs Google Chrome and cwebp.
 import { spawn, execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -45,6 +45,21 @@ export const VARIANTS = {
   "variant-top": "plate=white&bri=top&share=top",
   "variant-side": "plate=white&bri=side&share=bottom",
   "variant-tap": "plate=glass&bri=qr&share=top",
+};
+
+// States the prototype does not have: [prototype step, prototype parts to hide, markup laid over the phone in its 402 px coordinates].
+const box = (style, html = "") => `<div style="position:absolute;box-sizing:border-box;${style}">${html}</div>`;
+export const DRAWN = {
+  "draft-offline": ["happy/S5", ".plata-text-footnote, .p-chip, .p-btn-primary",
+    box("left:286px;top:20px;width:56px;height:26px;background:#f5f6fa") +
+    box("left:20px;top:322px;width:362px;height:102px;padding:18px 24px;border-radius:24px;background:#e6e8ee;color:#111",
+      `<b style="display:block;font-size:17px;line-height:22px;font-weight:600">No internet</b><span style="display:block;margin-top:6px;font-size:14px;line-height:19px">Your amount and account are saved.<br>Create the QR when you’re back online</span>`) +
+    box("left:20px;top:706px;width:362px;height:50px;padding-top:14px;color:#6b6e76;font-size:13px;line-height:18px;text-align:center", "Nothing is on hold yet") +
+    box("left:20px;top:765px;width:362px;height:56px;border-radius:28px;background:#e2e3e6;color:#9b9da3;font-size:17px;font-weight:600;line-height:56px;text-align:center", "Create QR")],
+  "draft-home": ["happy/S1", ".p-cash-widget > *",
+    box("left:20px;top:306px;width:362px;height:86px;padding:19px 20px;border-radius:26px;background:#fff;color:#111",
+      `<b style="display:block;font-size:19px;line-height:24px;font-weight:600">Finish your cash QR</b><span style="display:block;margin-top:3px;font-size:15px;line-height:20px">Draft · $1,000 from Cuenta</span>
+      <span style="position:absolute;right:18px;top:25px;padding:0 15px;border-radius:19px;background:#111;color:#fff;font-size:14px;font-weight:600;line-height:38px">Continue</span>`)],
 };
 
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -108,6 +123,13 @@ for (const [name, [step, device, press]] of Object.entries(SHOTS)) {
     await wait(1500);
   }
   await shoot(name, `.device--${device}`, device === "atm" ? 540 : 402);
+}
+for (const [name, [step, hide, markup]] of Object.entries(DRAWN)) {
+  if (only.length && !only.includes(name)) continue;
+  await open(step);
+  await evaluate(`document.head.append(Object.assign(document.createElement("style"), { textContent: ${JSON.stringify(`:is(${hide}) { visibility: hidden !important; }`)} }))`);
+  await evaluate(`document.querySelector(".device--phone").insertAdjacentHTML("beforeend", ${JSON.stringify(`<div style="position:absolute;inset:0;z-index:99;font-family:-apple-system,system-ui,sans-serif">${markup}</div>`)})`);
+  await shoot(name, ".device--phone", 402);
 }
 for (const [name, query] of Object.entries(VARIANTS)) {
   if (only.length && !only.includes(name)) continue;

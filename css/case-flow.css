@@ -13,6 +13,7 @@
 }
 .portion__claim { grid-area: claim; }
 .portion__claim p { margin-top: 8px; font-size: 17px; font-weight: 400; line-height: 1.4; }
+.portion__claim .portion__origin { color: var(--text-2); font-size: 15px; }
 .portion__screens { grid-area: screens; }
 .portion__notes { grid-area: notes; display: grid; align-content: start; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: note; }
 .portion__notes li { position: relative; counter-increment: note; padding-left: 34px; color: var(--text-2); font-size: 15px; line-height: 1.4; }

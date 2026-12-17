@@ -28,10 +28,11 @@ const T = {
     ],
     edges: [
       ["Сумма больше доступной", "Экран говорит, сколько снять можно", ["amount-over", "amount-limit"], ["Не хватает денег на счёте. Одно нажатие ставит сумму, которой хватит вместе с комиссией", "Превышен дневной лимит. Видно, сколько осталось на сегодня, и лимит можно изменить"]],
+      ["Пропал интернет", "Заполненное остаётся черновиком", ["draft-offline", "draft-home"], ["Сумма и счёт сохранены. Кнопка ждёт, пока вернётся связь", "Запрос ещё не ушёл, поэтому деньги не в резерве. Если связь пропадёт после нажатия, сначала проверяется, создан ли QR", "Связь вернулась, черновик ждёт на главной и открывает ту же сумму"], "Этих экранов нет в прототипе, они сделаны для портфолио"],
       ["Снимает не владелец", "Без подтверждения деньги не выходят", ["not-me", "atm-locked"], ["Снятие отменено, QR заблокирован, сумма снова доступна", "Можно написать в службу безопасности", "После трёх неверных кодов банкомат прямо говорит, что деньги не выданы"]],
       ["Деньги не забрали", "Сначала проверка, потом возврат", ["atm-checking", "refunded"], ["Пока идёт проверка, банкомат ничего не обещает и отправляет в приложение", "Выданная и возвращённая суммы стоят отдельными строками"]],
     ],
-    shots: { "home": "Главная", "payments": "Платежи", "amount": "Сумма", "creating": "Создание", "qr": "QR готов", "home-qr": "Главная с QR", "lock-screen": "Экран блокировки", "qr-list": "Все QR", "map": "Карта", "atm-card": "Карточка банкомата", "atm-home": "Начало", "atm-scan": "Скан", "confirm": "Face ID", "atm-code": "Нет интернета, код из SMS", "atm-cash": "Деньги", "receipt": "Чек", "amount-over": "Не хватает денег", "amount-limit": "Дневной лимит", "not-me": "«Это не я»", "atm-locked": "Код не подошёл", "atm-checking": "Проверка", "refunded": "Возврат" },
+    shots: { "home": "Главная", "payments": "Платежи", "amount": "Сумма", "creating": "Создание", "qr": "QR готов", "home-qr": "Главная с QR", "lock-screen": "Экран блокировки", "qr-list": "Все QR", "map": "Карта", "atm-card": "Карточка банкомата", "atm-home": "Начало", "atm-scan": "Скан", "confirm": "Face ID", "atm-code": "Нет интернета, код из SMS", "atm-cash": "Деньги", "receipt": "Чек", "amount-over": "Не хватает денег", "amount-limit": "Дневной лимит", "draft-offline": "Нет связи", "draft-home": "Черновик на главной", "not-me": "«Это не я»", "atm-locked": "Код не подошёл", "atm-checking": "Проверка", "refunded": "Возврат" },
     learned: "Что узнала", changed: "Что изменила",
     artifacts: {
       analogs: ["Разбор 7 аналогов", "У Т-Банка снятие по QR уже есть, но вход спрятан в платежах", "Поставила снятие на главную рядом с деньгами, а в списке банкоматов показала, где есть наличные"],
@@ -80,10 +81,11 @@ const T = {
     ],
     edges: [
       ["The amount is too big", "The screen says how much is possible", ["amount-over", "amount-limit"], ["Not enough money on the account. One tap sets an amount that fits together with the fee", "Over the daily limit. What is left for today is visible, and the limit can be changed"]],
+      ["The internet drops", "What was filled in stays as a draft", ["draft-offline", "draft-home"], ["The amount and the account are saved. The button waits for the connection", "The request has not been sent, so no money is on hold. If the connection drops after the tap, the app first checks whether the QR was created", "Back online, the draft waits on Home and opens the same amount"], "These screens are not in the prototype, they were made for the portfolio"],
       ["It isn’t the owner", "No confirmation, no cash", ["not-me", "atm-locked"], ["The withdrawal is cancelled, the QR is blocked, the amount is available again", "The customer can write to security", "After three wrong codes the ATM says plainly that no cash was given out"]],
       ["The cash was not taken", "First a check, then a refund", ["atm-checking", "refunded"], ["While the check runs, the ATM promises nothing and points to the app", "The withdrawn and the refunded amounts sit on separate lines"]],
     ],
-    shots: { "home": "Home", "payments": "Payments", "amount": "Amount", "creating": "Creating", "qr": "QR ready", "home-qr": "Home with a QR", "lock-screen": "Lock screen", "qr-list": "All QRs", "map": "Map", "atm-card": "ATM details", "atm-home": "Start", "atm-scan": "Scan", "confirm": "Face ID", "atm-code": "No internet, a code by SMS", "atm-cash": "Cash", "receipt": "Receipt", "amount-over": "Not enough money", "amount-limit": "Daily limit", "not-me": "“It wasn’t me”", "atm-locked": "Wrong code", "atm-checking": "Checking", "refunded": "Refund" },
+    shots: { "home": "Home", "payments": "Payments", "amount": "Amount", "creating": "Creating", "qr": "QR ready", "home-qr": "Home with a QR", "lock-screen": "Lock screen", "qr-list": "All QRs", "map": "Map", "atm-card": "ATM details", "atm-home": "Start", "atm-scan": "Scan", "confirm": "Face ID", "atm-code": "No internet, a code by SMS", "atm-cash": "Cash", "receipt": "Receipt", "amount-over": "Not enough money", "amount-limit": "Daily limit", "draft-offline": "Offline", "draft-home": "Draft on Home", "not-me": "“It wasn’t me”", "atm-locked": "Wrong code", "atm-checking": "Checking", "refunded": "Refund" },
     learned: "What I learned", changed: "What I changed",
     artifacts: {
       analogs: ["A review of 7 products", "T-Bank already has cash by QR, but the entry is buried in Payments", "I put cash on Home next to the money and showed in the ATM list where there is cash"],
@@ -120,7 +122,7 @@ const PINS = {
   "map": [[74, 543], [50, 638]], "atm-card": [[50, 346], [150, 590]],
   "atm-home": [[326, 918]], "atm-scan": [[92, 850]], "confirm": [[36, 635], [2, 768]], "atm-code": [[76, 715]],
   "atm-cash": [[54, 739], [142, 799]], "receipt": [[2, 392], [50, 556]],
-  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],
+  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "draft-offline": [[2, 373], [106, 734]], "draft-home": [[2, 349]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],
   "atm-checking": [[100, 752]], "refunded": [[2, 412]],
 };
 const image = (name, alt, cls = "") => {
@@ -133,7 +135,7 @@ const atm = (inside, step) => `<div class="atm" data-step="${step}"><div class="
   <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__keys">${"<b></b>".repeat(12)}</i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
 
 // One portion of the flow: a short claim, its screens and comments tied to numbers on the screens.
-const portion = (t, [name, line, list, notes]) => {
+const portion = (t, [name, line, list, notes, origin]) => {
   let n = 0;
   const mixed = list.some(isAtm);
   const shots = list.map((id) => {
@@ -141,7 +143,7 @@ const portion = (t, [name, line, list, notes]) => {
     const inside = image(id, t.shots[id]) + PINS[id].map(([x, y]) => `<i class="pin" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${++n}</i>`).join("");
     return `<figure class="shot shot--${isAtm(id) ? "atm" : "phone"}"><figcaption>${mixed ? `<span>${t.devices[isAtm(id) ? "atm" : "phone"]}</span>` : ""}<b>${nbsp(t.shots[id])}</b></figcaption>${isAtm(id) ? atm(inside, id.slice(4)) : phone(inside)}</figure>`;
   }).join("");
-  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p></div>
+  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p>${origin ? `<p class="portion__origin">${nbsp(origin)}</p>` : ""}</div>
       <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${name}"><div class="shots">${shots}</div></div>
       <ol class="portion__notes">${notes.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
 };
