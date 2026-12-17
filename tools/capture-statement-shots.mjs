@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 // name: [query, elements the callouts on the case page point at, in the order of those callouts]
 const SCREENS = {
   home: ["", ["[data-key=q-doc]"]],
-  hub: ["at=setup", [".docs", ".form > h2"]],
+  hub: ["at=setup", [".past h2", ".form > h2"]],
   accounts: ["at=accounts", ["[data-key=a-closed]"]],
   several: ["at=several", ["[data-key=acc]"]],
   setup: ["at=both", [".formats", ".inside .turnover"]],

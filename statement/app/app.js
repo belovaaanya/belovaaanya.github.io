@@ -16,6 +16,7 @@ const guide = $("guide"), view = $("view"), sheet = $("sheet"), toast = $("toast
 const NB = " ";
 const number = new Intl.NumberFormat(t.locale, { minimumFractionDigits: 2 });
 const money = (k) => `${k < 0 ? "−" : ""}${number.format(Math.abs(k) / 100)}${NB}₽`;
+const rich = (sum) => sum.replace(/^(\D?[\d\s,]*)([.,]\d\d)/, "<b>$1</b>$2");
 const signed = (k) => (k > 0 ? `+${money(k)}` : money(k));
 const dateOf = (iso) => new Date(`${iso}T00:00Z`);
 const fmt = (iso, o) => new Intl.DateTimeFormat(t.locale, { timeZone: "UTC", ...o }).format(dateOf(iso));
@@ -33,10 +34,18 @@ const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
-  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", up: "M12 19V5M6 11l6-6 6 6",
-  doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5", cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", add: "M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6", plus: "M12 5v14M5 12h14",
+  doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7", save: "M12 4v11M7 11l5 5 5-5M5 20h14", offline: "M3 3l18 18M8.5 15.5a5 5 0 017 0M5 12a10 10 0 014-2.4M19 12a10 10 0 00-5-2.7M12 19h.01", clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
 };
+const SOLID = {
+  receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8v2h6V8zM9 12v2h4v-2z", firm: "M9 3l10 4v14H9zM4 10h3v11H4zM12 10v2h2v-2zM12 14v2h2v-2zM15.500 10v2h2v-2zM15.500 14v2h2v-2z",
+  person: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c0-4 3.500-6 8-6s8 2 8 6z", qr: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM6 6v3h3V6zM15 6v3h3V6zM6 15v3h3v-3zM13 13h3v3h-3zM17 17h3v3h-3zM17 13h3v2h-3zM13 17h2v3h-2z",
+  bell: "M12 3a6 6 0 016 6v5l2 3H4l2-3V9a6 6 0 016-6zM9.500 18.500h5a2.500 2.500 0 01-5 0z", cal: "M4 5h3V3h2v2h6V3h2v2h3v16H4zM6 10v9h12v-9zM8 12h2v2H8zM11 12h2v2h-2zM14 12h2v2h-2zM8 15h2v2H8zM11 15h2v2h-2z",
+  main: "M4 11l8-7 8 7v9h-6v-6h-4v6H4z", history: "M12 3a9 9 0 100 18 9 9 0 000-18zM11 7h2v5l3 2-1 1.700-4-2.700z", pay: "M3 5h18v4H3zM3 11h18v8H3zM6 14v2h4v-2z",
+  services: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z", chat: "M12 4c5 0 9 3 9 7s-4 7-9 7l-4 3v-3.600C5 16 3 14 3 11c0-4 4-7 9-7zM8 9v1.500h8V9zM8 12v1.500h5V12z",
+};
+const solid = (name) => `<svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${SOLID[name]}"/></svg>`;
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
 
 /* ── state ──────────────────────────────────────────────────────────── */
@@ -51,7 +60,7 @@ const EARLIER = [
   { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
 ];
 let nextId = 1;
-const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null, isSaving: false });
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null, isSaving: false });
 let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer, saveTimer; // a background statement keeps its own timer in doc.timer
 const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
@@ -71,34 +80,35 @@ const docRow = (d, i) => {
   return `<li><button class="row" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${i}" data-key="doc${d.id}"><span class="row__icon row__icon--${mark}">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
 };
 const turnover = (p, kind = "all") => {
-  const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${sum}</dd></div>`;
+  const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${rich(sum)}</dd></div>`;
   return `<dl class="turnover">${p.isFull ? line(t.opening, money(p.opening)) : ""}${kind === "out" ? "" : line(t.incoming, signed(p.incoming), "in")}${kind === "in" ? "" : line(t.outgoing, money(p.outgoing))}${p.isFull ? line(t.closing, money(p.closing), "", ' class="turnover__end"') : ""}</dl>`;
 };
-const docList = (keep) => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="docs">${rows}</ul>`; };
+const docList = (keep, look = "") => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="docs ${look}">${rows}</ul>`; };
 const made = (d) => !d.made; // created during this visit
 const chips = (name, items, current) => `<div class="chips">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
 const SCREENS = {
-  home: () => `<div class="scroll home">
-      <h1 class="home__name" tabindex="-1">${accName("main")}</h1>
-      <div class="card card--sum"><p class="home__label">${t.balance}</p><p class="home__sum">${money(balance("main"))}</p>
-      <div class="quick">${[["plus", t.topup, "soon"], ["up", t.pay, "soon"], ["doc", t.statement, "new"]].map(([i, label, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${i}"><i>${icon(i)}</i>${label}</button>`).join("")}</div></div>
+  home: () => `<header class="bar bar--home"><i class="avatar" aria-hidden="true">${t.owner.match(/[«“"]?(\p{L})/u)[1]}</i><h1 tabindex="-1">${t.owner}</h1>
+        <button class="round" data-act="soon" data-key="profile" aria-label="${t.profile}">${solid("person")}</button><button class="round" data-act="soon" data-key="alerts" aria-label="${t.alerts}">${solid("bell")}</button></header>
+      <div class="scroll home"><ul class="accs">${["main", "deposit"].map((id) => `<li class="row"><i class="coin">₽</i><span class="row__text"><b>${rich(money(balance(id)))}</b><small>${accName(id)}</small></span></li>`).join("")}</ul>
+      <div class="home__sheet"><div class="quick">${[["doc", "receipt", "new"], ["firm", "firm", "soon"], ["person", "person", "soon"], ["qr", "qr", "soon"]].map(([key, mark, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${key}"><i>${solid(mark)}</i>${t.quick[key]}</button>`).join("")}</div>
       ${s.unsent || s.docs.some(made) ? `<section><h2>${t.ready}</h2>${unsentRow()}${docList(made)}</section>` : ""}
-      <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
+      <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div></div>
+      <nav class="tabs" aria-label="${t.tabsName}">${Object.entries(t.tabs).map(([key, name], i) => `<button data-act="soon" data-key="t-${key}"${i ? "" : ' aria-current="page" disabled'}>${solid(key)}${name}</button>`).join("")}</nav>`,
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
     const people = peopleOf(s.accs);
     return `${bar(t.statement)}<div class="scroll">
-      <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2)}</section>
+      <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2, "docs--cards")}</section>
       <div class="form"><h2>${t.newTitle}</h2>
-      <section><h3>${t.account}</h3><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text">${accsName(s.accs)}</span>${icon("down")}</button><p class="under">${one && ACCOUNTS[one].isClosed ? t.closedOn : money(s.accs.reduce((sum, id) => sum + balance(id), 0))}</p></section>
-      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${icon("cal")}</button>
+      <section><h3>${t.account}</h3><button class="row row--field row--acc" data-act="accounts" data-key="acc"><i class="coin coin--ink" aria-hidden="true">₽</i><span class="row__text">${one && ACCOUNTS[one].isClosed ? `<b>${accName(one)}</b><small>${t.closedOn}</small>` : `<b>${rich(money(s.accs.reduce((sum, id) => sum + balance(id), 0)))}</b><small>${accsName(s.accs)}</small>`}</span>${icon("down")}</button></section>
+      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${solid("cal")}</button>
         ${p.ops.length ? "" : `<div class="notice"><b>${p.isFull ? t.emptyTitle : t.emptyFilter}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilterText}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
-      <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
       <section><h3>${t.format}</h3><div class="chips formats">${Object.entries(t.formats).map(([k, name]) => `<button class="chip" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}">${name}</button>`).join("")}</div><p class="under">${t.formatLead}</p></section>
-      <section class="more"><button class="row" data-act="more" data-key="more" aria-expanded="${s.more}"><span class="row__text"><b>${t.more_}</b><small>${extras(s) || t.moreLead}</small></span>${icon("next")}</button>
-        ${s.more ? `<label class="pick"><span>${t.who}</span><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select></label>
-        <button class="row" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text"><b>${t.fees}</b></span><i class="switch"></i></button>` : ""}</section>
+      <h2>${t.include}</h2>
+      <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
+      <section class="pick"><h3><label for="who">${t.who}</label></h3><div class="pick__field"><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select>${icon("down")}</div><p class="under">${t.optional}</p></section>
+      <button class="row row--switch" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text">${t.fees}</span><i class="switch"></i></button>
       ${p.ops.length ? `<section class="inside"><h2>${t.inside}</h2><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
       <footer class="foot">${s.offline ? `<p class="foot__note">${t.offlineNote}</p>` : ""}<button class="btn" data-act="create" data-key="create">${t.create}</button></footer>`;
   },
@@ -115,9 +125,13 @@ const SCREENS = {
       <footer class="foot foot--pair"><button class="btn btn--quiet" data-act="save" data-key="save"${s.isSaving ? ' aria-disabled="true"' : ""}>${s.isSaving ? `${t.saving}…` : `${icon("save")}${t.save}`}</button><button class="btn" data-act="send" data-key="send">${icon("mail")}${t.send}</button></footer>`,
   done: () => {
     const mail = s.done !== "file";
-    return `<div class="center"><span class="badge badge--ok">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent[s.done] : t.saved}</h1><p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p>
-      ${fileCard(s.doc)}</div>
-      <footer class="foot"><button class="btn" data-act="home">${t.done}</button><button class="btn btn--quiet" data-act="${mail ? "save" : "send"}" data-key="more"${s.isSaving ? ' aria-disabled="true"' : ""}>${s.isSaving ? `${t.saving}…` : mail ? t.saveToo : t.sendToo}</button></footer>`;
+    const actions = [["new", "add", t.another, "another"], mail ? ["save", "save", s.isSaving ? `${t.saving}…` : t.save, "save"] : ["view", "doc", t.openFile, "openFile"], ["send", "mail", t.sendToo, "send"]];
+    return `<div class="result"><button class="result__close" data-act="home" data-key="home" aria-label="${t.close}">${icon("close")}</button>
+      <div class="result__box"><div class="result__card"><span class="result__mark">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent[s.done] : t.saved}</h1>
+        <p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p><p>${range(s.doc.from, s.doc.to)}<br>${accsName(s.doc.accs)}</p>
+        <div class="result__acts">${actions.map(([act, mark, label, key]) => `<button class="quick__btn" data-act="${act}" data-key="${key}"${act === "save" && s.isSaving ? ' aria-disabled="true"' : ""}><i>${icon(mark)}</i>${label}</button>`).join("")}</div></div>
+        <button class="result__file file" data-act="view" data-key="view"><span><b>${fileName(s.doc)}</b>${s.doc.formats.length > 1 ? `<small>${formatNames(s.doc)}</small>` : ""}</span>${icon("next")}</button></div>
+      <button class="btn result__all" data-act="archive" data-key="all">${t.toReady}</button></div>`;
   },
 };
 
@@ -222,7 +236,7 @@ function tellNews() {
 }
 function say(text, act, label) {
   clearTimeout(toastTimer);
-  toast.style.bottom = `${(view.querySelector(".foot")?.offsetHeight || 12) + 12}px`;
+  toast.style.bottom = `${(view.querySelector(".foot, .tabs")?.offsetHeight || 12) + 12}px`;
   toast.innerHTML = `<div class="toast"><span>${text}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
   toastDoc = null;
   toastTimer = setTimeout(() => { hideToast(); tellNews(); }, act ? 8000 : 3200);
@@ -309,11 +323,10 @@ function waitForNetwork() {
 
 const ACTIONS = {
   later: () => { set({ screen: "home" }); waitForNetwork(); },
-  resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), more: !!extras(s.unsent), screen: "setup", isFromDraft: true }); },
+  resume: () => { const { from, to } = s.unsent; hideToast(); set({ ...s.unsent, preset: presetOf(from, to), screen: "setup", isFromDraft: true }); },
   soon: () => say(t.soon),
-  new: () => { if (toast.querySelector("[data-act=resume]")) hideToast(); set({ ...SETTINGS, preset: "month", more: false, screen: "setup", isFromDraft: false }); },
+  new: () => { if (toast.querySelector("[data-act=resume]")) hideToast(); set({ ...SETTINGS, preset: "month", screen: "setup", isFromDraft: false }); },
   archive: () => set({ screen: "archive" }),
-  more: () => set({ more: !s.more }),
   kind: (d) => set({ kind: d.v }),
   fees: () => set({ fees: !s.fees }),
   back: () => {
@@ -341,8 +354,9 @@ const ACTIONS = {
   cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
   background: () => { leaveToBackground(); set({ screen: "home" }); },
   retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
-  edit: () => set({ ...settingsOf(s.doc), more: !!extras(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to), isFromDraft: false }),
+  edit: () => set({ ...settingsOf(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to), isFromDraft: false }),
   open: (d) => set({ prev: s.screen, screen: "preview", doc: s.docs[d.i] }),
+  view: () => set({ screen: "preview" }),
   openReady: () => {
     if (s.screen === "loading") leaveToBackground();
     const doc = toastDoc, prev = s.screen === "preview" ? s.prev : ["setup", "archive"].includes(s.screen) ? s.screen : "home";

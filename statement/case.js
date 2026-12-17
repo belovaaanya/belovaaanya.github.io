@@ -21,7 +21,7 @@ const T = {
     flow: ["Путь клиента ", "по шагам"],
     portions: [
       ["Переход к выписке с главной", "Раньше вход вёл к старой выписке, и до новой было ещё несколько экранов", [
-        ["home", "Экран счёта", [["Вход", "Выписка стоит среди частых действий, искать раздел не нужно"]]],
+        ["home", "Главная", [["Вход", "Кнопка первая среди частых действий, искать раздел не нужно"]]],
         ["hub", "Выписка", [["Готовые", "Период, счёт и суммы видны без открытия"], ["Новая", "Форма начинается здесь же, до неё не нужно идти"]]],
       ]],
       ["Выбор счёта", "Клиенты просили выписку по закрытому счёту, а в форме его не было", [
@@ -75,7 +75,7 @@ const T = {
     path: ["Путь к выписке ", "до и после"],
     was: "As is", now: "To be", again: "Для второго формата всё сначала",
     wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
-    nowSteps: ["Нажать «Выписка»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
+    nowSteps: ["Нажать «Создать выписку»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
   },
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
@@ -94,8 +94,8 @@ const T = {
     flow: ["The customer’s path, ", "step by step"],
     portions: [
       ["From the home screen to the statement", "The entry used to lead to an old statement, with several more screens before a new one", [
-        ["home", "Account screen", [["Entry", "Statement is among the frequent actions, there is no section to look for"]]],
-        ["hub", "Statement", [["Ready ones", "Period, account and totals show without opening"], ["New one", "The form starts right here"]]],
+        ["home", "Home", [["Entry", "The button comes first among frequent actions, there is no section to look for"]]],
+        ["hub", "Statement", [["Ready ones", "Period, account and totals at a glance"], ["New one", "The form starts right here"]]],
       ]],
       ["Choosing the account", "Customers asked for closed account statements, but the form didn’t list those accounts", [
         ["accounts", "List of accounts", [["Closed account", "In the same list, next to its closing date"]]],
@@ -148,7 +148,7 @@ const T = {
     path: ["Getting a statement ", "before and after"],
     was: "As is", now: "To be", again: "All over again for the second format",
     wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
-    nowSteps: ["Tap Statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
+    nowSteps: ["Tap New statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
   },
 };
 
