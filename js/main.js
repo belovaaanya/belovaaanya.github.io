@@ -1,6 +1,7 @@
 import { bio, tiles, en as EN } from "./data.js";
-import { nbsp, makeLink, buildActions, initTheme } from "./shared.js";
+import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
+import { buildPart } from "./parts.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -59,7 +60,7 @@ function reveal(el, i) {
   return el;
 }
 
-function buildPicture({ as, src, light, focus, alt }) {
+function buildPicture({ as, src, light, part, focus, alt }) {
   const box = document.createElement("div");
   box.className = `tile__pic tile__pic--${as}`;
   const image = (path, theme) => {
@@ -69,7 +70,8 @@ function buildPicture({ as, src, light, focus, alt }) {
     Object.assign(img, { loading: light ? "eager" : "lazy", decoding: "async", src: path, alt }); // the other theme must be ready before the toggle
     return img;
   };
-  box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));
+  if (src) box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));
+  if (part) box.append(buildPart(part, LANG, alt));
   return box;
 }
 
@@ -125,9 +127,25 @@ function renderBio(b) {
   return s;
 }
 
+function ctaLabel(className) {
+  const label = textEl("span", className, tr("Смотреть кейс"));
+  label.setAttribute("aria-hidden", "true");
+  return label;
+}
+
+// Covers the whole tile; its label follows the pointer.
+function caseLink({ href, title, text }) {
+  const link = document.createElement("a");
+  link.className = "tile__link";
+  link.href = href;
+  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${(title || text).replaceAll("**", "")}`);
+  link.append(ctaLabel("tile__cta"));
+  return link;
+}
+
 function renderTile(t) {
   const tile = document.createElement("article");
-  tile.className = ["block tile", `tile--w${t.span}`, `tile--${t.height}`, t.number && "tile--number", t.layout && `tile--${t.layout}`].filter(Boolean).join(" ");
+  tile.className = ["block tile", `tile--w${t.span}`, `tile--${t.height}`, t.number && "tile--number", t.side && `tile--${t.side}`, t.hang && "tile--hang", t.solid && "tile--solid"].filter(Boolean).join(" ");
   if (t.tone) tile.dataset.tone = t.tone;
   if (t.tint) tile.style.setProperty("--tint", t.tint);
 
@@ -141,10 +159,10 @@ function renderTile(t) {
   }
   if (t.number) body.append(textEl("p", "tile__number", t.number));
   if (t.text) body.append(textEl("p", "tile__text", t.text));
-  if (t.link || t.note) {
+  if (t.lead || t.note) {
     const foot = document.createElement("p");
     foot.className = "tile__foot";
-    if (t.link) foot.append(makeLink(t.link, "tile__link"));
+    if (t.lead) foot.append(ctaLabel("tile__open"));
     if (t.note) foot.append(textEl("span", "tile__note", t.note));
     body.append(foot);
   }
@@ -158,6 +176,7 @@ function renderTile(t) {
     media.append(...t.media.map(buildPicture));
     inner.append(media);
   }
+  if (t.href) inner.append(caseLink(t));
   tile.append(reveal(inner, 0));
   return tile;
 }
@@ -179,7 +198,7 @@ function buildPage() {
   const b = tr(bio), ts = tr(tiles);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") ts.forEach((t) => { if (t.link) t.link.href += "?lang=en"; });
+  if (LANG === "en") ts.forEach((t) => { if (t.href) t.href += "?lang=en"; });
   page.appendChild(renderBio(b));
   const grid = document.createElement("section");
   grid.className = "tiles";
@@ -212,6 +231,24 @@ if (reduce) {
 }
 
 initTheme();
+
+// The glow and the label of a tile follow the pointer, CSS eases them; on leaving, the glow goes back to its corner.
+let lit = null;
+function dim() {
+  lit?.style.removeProperty("--x");
+  lit?.style.removeProperty("--y");
+  lit = null;
+}
+app.querySelector(".tiles").addEventListener("pointermove", (e) => {
+  const inner = e.pointerType === "mouse" && e.target.closest(".tile__inner");
+  if (!inner) return;
+  const box = inner.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  inner.style.setProperty("--x", `${Math.round(x)}px`);
+  inner.style.setProperty("--y", `${Math.round(y)}px`);
+  if (lit !== inner) dim();
+  lit = inner;
+});
+app.querySelector(".tiles").addEventListener("pointerleave", dim);
 
 langBtn.addEventListener("click", (e) => {
   const opt = e.target.closest("button");

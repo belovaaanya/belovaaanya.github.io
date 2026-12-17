@@ -52,7 +52,9 @@ content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` rend
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
 - `tiles[]` — the home grid: 4 columns on desktop, 2 on a phone. Fields (size, tone, colour, texts, number, link,
   pictures) are described at the top of `data.js`. Details belong on the case page, not here.
-  Drawings are tiles too (`as: "art"`), placed between the cases; their text is the `drawings` tile.
+  A case is one large tile with a screen and four equal single tiles beside or under it, a mix of numbers and single
+  components on dark, filled (`solid`) and pale (`tone: "light"`) backgrounds. Components (`part`) are drawn in
+  `js/parts.js`. Drawings (`as: "art"`) stand together at the end with their two numbers.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
@@ -121,6 +123,7 @@ css/styles.css      all styles: fonts, buttons, home tiles, reveal, theming, res
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + tiles[] + en + cv)
 js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
+js/parts.js         components of the cases redrawn in HTML for the tiles, with their own RU / EN texts
 js/main.js          renders bio/tiles/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page
