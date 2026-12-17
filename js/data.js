@@ -57,6 +57,17 @@ export const cases = [
     ],
   },
   {
+    id: "statement", tint: "#1f9d63",
+    title: "Экспорт выписки",
+    text: "Короткий путь от счёта до готового файла",
+    tiles: [
+      { id: "statement-formats", size: "stack", soft: true, title: "Несколько форматов сразу", media: [{ as: "card", src: "assets/statement/formats-ru.webp", alt: "Выбор формата, отмечены PDF и 1С" }] },
+      { id: "statement-banks", size: "stack", number: "4", text: "банка, чьи сценарии я сравнила" },
+      { id: "statement-ready", size: "one", tinted: true, soft: true, title: "Готовые выписки рядом", media: [{ as: "screen", src: "assets/statement/hub-ru.webp", alt: "Готовые выписки стоят над формой новой" }] },
+      { id: "statement-phone", size: "screen", soft: true, media: [{ as: "phone", src: "assets/statement/preview-ru.webp", alt: "Предпросмотр выписки перед сохранением и отправкой" }] },
+    ],
+  },
+  {
     id: "qr", tint: "#e0701f", href: "cash-qr/",
     title: "Снятие наличных по QR",
     text: "Тестовое задание за 2 рабочих дня",
@@ -65,6 +76,17 @@ export const cases = [
       { id: "qr-atm", size: "one", tinted: true, title: "Экран банкомата", media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }] },
       { id: "qr-island", size: "stack", title: "Срок виден вне приложения", media: [{ as: "island", src: "assets/cash-qr/island-card.webp", alt: "Dynamic Island: QR на $1,000, осталось 22:51" }] },
       { id: "qr-paths", size: "stack", number: "25", text: "путей клиента можно прокликать в прототипе" },
+    ],
+  },
+  {
+    id: "squeven", tint: "#a9c832",
+    title: "Squeven, приложение для общих трат",
+    text: "Делит траты в поездке и считает пару одним участником",
+    tiles: [
+      { id: "squeven-categories", size: "one", tinted: true, soft: true, title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
+      { id: "squeven-phone", size: "screen", soft: true, media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
+      { id: "squeven-pair", size: "stack", soft: true, title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
+      { id: "squeven-research", size: "stack", number: "7", text: "похожих сервисов мы сравнили" },
     ],
   },
   {
@@ -91,6 +113,25 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Экспорт выписки": "Statement export",
+  "Короткий путь от счёта до готового файла": "A short way from the account to the finished file",
+  "Несколько форматов сразу": "Several formats at once",
+  "Выбор формата, отмечены PDF и 1С": "Format choice, PDF and 1C are selected",
+  "банка, чьи сценарии я сравнила": "banks whose flows I compared",
+  "Готовые выписки рядом": "Ready statements at hand",
+  "Готовые выписки стоят над формой новой": "Ready statements sit above the form for a new one",
+  "Предпросмотр выписки перед сохранением и отправкой": "Statement preview before saving and sending",
+  "assets/statement/formats-ru.webp": "assets/statement/formats-en.webp",
+  "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
+  "assets/statement/preview-ru.webp": "assets/statement/preview-en.webp",
+  "Squeven, приложение для общих трат": "Squeven, an app for shared costs",
+  "Делит траты в поездке и считает пару одним участником": "Splits trip costs and counts a couple as one",
+  "Кто за что скидывается": "Who chips in for what",
+  "Категории трат стопкой карточек, на каждой видно участников": "Cost categories as a stack of cards, each shows its people",
+  "Экран поездки с суммой, которую мне должны": "Trip screen with the sum owed to me",
+  "Пара с общим бюджетом": "A couple with one budget",
+  "Аня и Дима стоят в балансах одной строкой": "Anya and Dima share one row in the balances",
+  "похожих сервисов мы сравнили": "similar services we compared",
   "Просадка подсвечена": "A drop lights up",
   "Карточка метрики ниже плана, оценка упала на 0,04": "Metric card below plan, the score fell by 0.04",
   "Блок «Дела в работе» со счётчиками и одной рекомендацией": "“Pending tasks” block with counters and one recommendation",

@@ -218,6 +218,8 @@ html.js .reveal {
 .tile--art { height: auto; aspect-ratio: 1; }
 .tiles:has(> .tile--stack) > :is(.tile--screen, .tile--one) { grid-row: span 2; }
 .tile--stack { height: 212px; }
+.tiles:has(> .tile--stack:first-child) > .tile--stack { grid-column: 1; }
+.tiles:has(> .tile--stack) { grid-auto-flow: dense; }
 .tile--wide { grid-column: span 3; grid-row: span 2; height: 560px; }
 .tile--top { height: 160px; }
 .tile--rest { height: 384px; }
@@ -263,6 +265,7 @@ html.js .reveal {
 .tile__pic--island img { border-radius: 999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 32px -8px color-mix(in srgb, var(--tint) 45%, transparent); }
 .tile--wide .tile__pic--window img { height: 100%; object-fit: cover; object-position: 0 0; }
 .tile--rest .tile__pic--card img { border-radius: 6.4% / 4.9%; }
+.tile--stack .tile__pic--card img { border-radius: 16px; }
 .tile__pic--card { max-width: 290px; }
 .tile__pic--card img { border-radius: 7.5% / 11.4%; }
 .tile__media:has(> .tile__pic--cover) { padding: 18px 0 0; }
