@@ -65,7 +65,7 @@ function buildPicture({ as, src, light, alt }) {
   const image = (path, theme) => {
     const img = document.createElement("img");
     if (theme) img.className = `on-${theme}`;
-    Object.assign(img, { loading: "lazy", decoding: "async", src: path, alt });
+    Object.assign(img, { loading: light ? "eager" : "lazy", decoding: "async", src: path, alt }); // the other theme must be ready before the toggle
     return img;
   };
   box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));

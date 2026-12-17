@@ -214,7 +214,7 @@ html.js .reveal {
   background: radial-gradient(90% 130% at 100% 0, color-mix(in srgb, var(--tint, transparent) var(--tint-share), transparent), transparent), var(--tile-bg);
 }
 .tiles { --tile-bg: light-dark(#fff, #131316); --tint-share: 34%; }
-.tile[data-tone="dark"] { --fg: #f4f4f6; --text-2: #c3c3c3; --pill-line: rgba(255, 255, 255, 0.2); --tile-bg: #111113; --tint-share: 55%; --shine-accent: linear-gradient(180deg, #7df0bc 25%, #2fa872 135%); }
+.tile[data-tone="dark"] { --fg: #f4f4f6; --text-2: #c3c3c3; --pill-line: rgba(255, 255, 255, 0.2); --tile-bg: #111113; --tint-share: 55%; }
 .tile[data-tone="light"] { --fg: #08080a; --text-2: #4a4a55; --tile-bg: #fbf1ef; --tint-share: 70%; }
 .tile__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--pad) var(--pad) 0; }
 .tile__title { font-size: 22px; line-height: 1.25; letter-spacing: -0.005em; font-weight: var(--display-weight); }
@@ -240,7 +240,7 @@ html.js .reveal {
 .tile__pic { min-width: 0; }
 .tile__pic img { width: 100%; }
 .tile__pic--window { width: 100%; }
-.tile__pic--window img { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.tile__pic--window img { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px light-dark(rgba(11, 11, 15, 0.1), rgba(255, 255, 255, 0.1)); }
 .tile__pic--phone { width: 100%; max-width: 190px; }
 .tile--xl .tile__pic--phone { max-width: 360px; }
 .tile__pic--phone img { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 6px #050506, 0 0 0 7px rgba(255, 255, 255, 0.16); }
@@ -253,7 +253,7 @@ html.js .reveal {
 .tile__pic--cover img { height: 100%; object-fit: cover; object-position: 60% 50%; }
 .tile--hero { --pad: 32px; }
 .tile--hero .tile__title { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; }
-.tile--hero .accent { background: var(--shine-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tile--hero .accent { background: linear-gradient(180deg, light-dark(#148f5b, #7df0bc) 25%, light-dark(#0f6e47, #2fa872) 135%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tile--hero .tile__text { font-size: 17px; }
 @media (min-width: 861px) {
   .tile--side .tile__inner { flex-direction: row; }

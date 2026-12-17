@@ -33,7 +33,7 @@ There is no build, lint, or test step — it's static files served as-is.
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from `bio`, `tiles[]` and
 `playground`. The fields of a tile are described at the top of `data.js`: `span` and `height` place it in the grid,
-`tone` fixes its colours in both themes, `tint` is the case colour, `media[]` holds the pictures (`as` picks the
+`tone` fixes its colours in both themes (only for a picture with its own background, otherwise a dark tile looks foreign on the light page), `tint` is the case colour, `media[]` holds the pictures (`as` picks the
 frame: window, card, screen, phone, cover). Keep single-column tiles in pairs, a phone shows two in a row. Never put
 the same number on two tiles. A case takes at most three or four tiles, its other screens belong on the case page. `playground.works` takes any number of drawings. The `bio` object (`role` is an array,
 one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
@@ -96,7 +96,9 @@ and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
 **Tile grid.** `.tiles` in `styles.css` uses fixed row units (`--unit`) with `grid-auto-flow: dense`; `height`
 maps to a row span, and an `xl` tile is pinned to the right half so the `l` and `s` tiles after it stack on its left.
-Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`.
+Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`. `assets/alfa/dashboard.webp` and
+`dashboard-light.webp` are the same screen of the public synthetic demo (repo `voc-dashboard-releases`, commit `89df7b1`,
+week 17–23.05.26, chart by weeks for May, 1440×1170 at 1.5x): reshoot both together.
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical
 scroll; every block stays visible. Animatable elements get `class="reveal"` + `style="--i:<n>"`

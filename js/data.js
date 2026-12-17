@@ -4,7 +4,8 @@
 //  tiles[] — the home grid, 4 columns on desktop and 2 on a phone, in reading order:
 //    span:    columns, 1 | 2 | 4. Keep single-column tiles in pairs, a phone shows two in a row.
 //    height:  "s" | "m" | "l" | "xl" | "hero". An "xl" tile stands on the right, the "l" and "s" after it stack on its left.
-//    tone:    "dark" | "light" fixes the tile's colours in both themes; without it they follow the theme.
+//    tone:    "dark" | "light" fixes the tile's colours in both themes; without it they follow the theme,
+//             which is the default: use a tone only when the picture has its own background.
 //    tint:    the case colour of the background glow.
 //    title, text, note, number, link { label, href } are optional; a link opens from the whole tile.
 //    media[]: { as, src, light?, alt }; as: "window" | "card" | "screen" | "phone" | "cover",
@@ -31,12 +32,12 @@ export const bio = {
 
 export const tiles = [
   {
-    id: "voc", span: 4, height: "hero", tone: "dark", tint: "#7d1f3a",
+    id: "voc", span: 4, height: "hero", tint: "#c22a55",
     title: "Дашборд клиентского опыта **для Альфа-Банка**",
     text: "Продакт получает ответ за день вместо недели",
     note: "Данные на картинке синтетические",
     link: { label: "Читать кейс", href: "voc-dashboard/" },
-    media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    media: [{ as: "window", src: "assets/alfa/dashboard.webp", light: "assets/alfa/dashboard-light.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
   },
   {
     id: "voc-reports", span: 2, height: "m", tint: "#c22a55",
@@ -56,7 +57,7 @@ export const tiles = [
     media: [{ as: "card", src: "assets/alfa/states/below-dark.webp", light: "assets/alfa/states/below-light.webp", alt: "Карточка метрики ниже плана, красный бейдж и снижение" }],
   },
   {
-    id: "qr-phone", span: 2, height: "xl", tone: "dark", tint: "#b4531a",
+    id: "qr-phone", span: 2, height: "xl", tint: "#e0701f",
     title: "Снятие наличных по QR",
     text: "Без карты, код на сумму в приложении",
     note: "Тестовое задание за 2 рабочих дня",
@@ -64,7 +65,7 @@ export const tiles = [
     media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }],
   },
   {
-    id: "qr-atm", span: 2, height: "l", tone: "dark", tint: "#7a3a12",
+    id: "qr-atm", span: 2, height: "l", tint: "#e0701f",
     title: "Экран банкомата",
     media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }],
   },
@@ -75,7 +76,7 @@ export const tiles = [
     text: "крайних случая продумано в сценарии",
   },
   {
-    id: "iontrack", span: 2, height: "l", tone: "dark", tint: "#233cd7",
+    id: "iontrack", span: 2, height: "l", tint: "#2f55ff",
     title: "IonTrack, приложение для теста здоровья",
     media: [{ as: "cover", src: "assets/iontrack/main.webp", alt: "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья" }],
   },
@@ -92,7 +93,7 @@ export const tiles = [
     text: "институт YEDI одобрил бизнес-план и дал письмо поддержки",
   },
   {
-    id: "kefir", span: 4, height: "l", tone: "dark", tint: "#4150f5", layout: "side",
+    id: "kefir", span: 4, height: "l", tint: "#4150f5", layout: "side",
     title: "Блок комментариев для приложения сотрудников Kefir",
     text: "6 сценариев, светлая и тёмная тема на переменных",
     media: [
