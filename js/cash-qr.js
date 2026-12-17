@@ -252,6 +252,14 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
+// The prototype follows the visitor's system theme; the site is dark only, so its light rules are switched off.
+app.addEventListener("load", ({ target }) => {
+  if (!target.matches?.(".qr-proto")) return;
+  for (const sheet of target.contentDocument.styleSheets) for (const rule of sheet.cssRules)
+    if (rule.media?.mediaText.includes("prefers-color-scheme: light")) rule.media.mediaText = "not all";
+  target.classList.add("is-ready");
+}, true);
+
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".qr-bar").append(toggle);
 initTheme();
