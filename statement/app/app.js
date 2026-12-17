@@ -49,8 +49,10 @@ const EARLIER = [
   { ...SETTINGS, accs: ["closed"], from: "2026-01-01", to: "2026-06-30", state: "ready", made: "2026-07-01" },
   { ...SETTINGS, accs: ["deposit"], from: "2026-04-01", to: "2026-06-30", formats: ["pdf"], state: "ready", made: "2026-07-01" },
 ];
-const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, docs: EARLIER.map((d) => ({ ...d })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
+let nextId = 1;
+const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", more: false, draft: null, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null });
 let s = fresh(), scenario = "happy", createTimer, sendTimer; // a background statement keeps its own timer in doc.timer
+const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 
 /* ── screens ────────────────────────────────────────────────────────── */
@@ -58,13 +60,13 @@ const bar = (title, right = "") => `<header class="bar"><button class="icon-btn"
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
 const totals = (d) => { const p = contents(d); return `<br><span class="in">${signed(p.incoming)}</span>${NB}${NB} ${money(p.outgoing)}`; };
 const DOC_STATE = {
-  ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${d.made ? totals(d) : ""}`, icon("next")],
+  ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${filters(d) && `, ${filters(d)}`}${totals(d)}`, icon("next")],
   pending: (d) => ["", "clock", `${accsName(d.accs)}, ${t.pending}`, '<i class="spin"></i>'],
   failed: (d) => ["retryDoc", "offline", `${accsName(d.accs)}, ${t.failed}`, `<span class="row__act">${t.retry}</span>`],
 };
 const docRow = (d, i) => {
   const [act, mark, note, end] = DOC_STATE[d.state](d);
-  return `<li><button class="row" data-act="${act}" data-i="${i}" data-key="doc${i}"${act ? "" : " disabled"}><span class="row__icon">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
+  return `<li><button class="row" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${i}" data-key="doc${d.id}"><span class="row__icon">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
 };
 const turnover = (p, kind = "all") => {
   const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${sum}</dd></div>`;
@@ -83,16 +85,16 @@ const SCREENS = {
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>`,
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
-    const people = [...new Set(s.accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
+    const people = peopleOf(s.accs);
     return `${bar(t.statement)}<div class="scroll">
       <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${docList((d, i) => i < 2)}</section>
       <div class="form"><h2>${t.newTitle}</h2>
       <section><h3>${t.account}</h3><button class="row row--field" data-act="accounts" data-key="acc"><span class="row__text"><b>${accsName(s.accs)}</b><small>${one && ACCOUNTS[one].isClosed ? t.closedOn : money(s.accs.reduce((sum, id) => sum + balance(id), 0))}</small></span>${icon("next")}</button></section>
       <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text"><b>${range(s.from, s.to)}</b></span>${icon("cal")}</button>
-        ${p.ops.length ? "" : `<div class="notice"><b>${t.emptyTitle}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilter}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
+        ${p.ops.length ? "" : `<div class="notice"><b>${p.isFull ? t.emptyTitle : t.emptyFilter}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilterText}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
       <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
       <section><h3>${t.format}</h3><p class="formats__lead">${t.formatLead}</p><div class="formats">${Object.entries(t.formats).map(([k, [name, why]]) => `<button class="format" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}"><b>${name}<i class="check">${icon("check")}</i></b><small>${why}</small></button>`).join("")}</div></section>
-      <section class="more"><button class="row" data-act="more" data-key="more" aria-expanded="${s.more}"><span class="row__text"><b>${t.more_}</b><small>${t.moreLead}</small></span>${icon("next")}</button>
+      <section class="more"><button class="row" data-act="more" data-key="more" aria-expanded="${s.more}"><span class="row__text"><b>${t.more_}</b><small>${extras(s) || t.moreLead}</small></span>${icon("next")}</button>
         ${s.more ? `<label class="pick"><span>${t.who}</span><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select></label>
         <button class="row" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text"><b>${t.fees}</b></span><i class="switch"></i></button>` : ""}</section>
       ${p.ops.length ? `<section class="inside"><h3>${t.inside}</h3><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
@@ -118,18 +120,19 @@ const SCREENS = {
 };
 
 const EXT = { pdf: "pdf", xlsx: "xlsx", onec: "txt" };
-const fileName = (d) => `${t.file}_${d.accs.map((id) => ACCOUNTS[id].mask).join("-")}_${d.from}_${d.to}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
+const fileName = (d) => `${t.file}_${d.accs.map((id) => ACCOUNTS[id].mask).join("-")}_${d.from}_${d.to}${filters(d) && t.partFile}${d.formats.length > 1 ? "" : `.${EXT[d.formats[0]]}`}`;
 const formatNames = (d) => d.formats.map((f) => t.formats[f][0]).join(", ");
 const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accsName(d.accs)}<br>${range(d.from, d.to)}</small></div>`;
 
-const filters = (d) => [d.kind !== "all" && t.kinds[d.kind], d.who !== "" && who({ who: /^\d/.test(d.who) ? Number(d.who) : d.who }), !d.fees && t.noFees].filter(Boolean).join(", ");
+const extras = (d) => [d.who !== "" && who({ who: /^\d/.test(d.who) ? Number(d.who) : d.who }), !d.fees && t.noFees].filter(Boolean).join(", ");
+const filters = (d) => [d.kind !== "all" && t.kinds[d.kind].toLowerCase(), extras(d)].filter(Boolean).join(", ");
 const PAPER_ROWS = 12;
 function paper(d) {
   const p = contents(d), rows = p.ops.slice().reverse().slice(0, PAPER_ROWS), rest = p.ops.length - rows.length;
   const many = d.formats.length > 1, note = many ? t.filesNote(formatNames(d)) : d.formats[0] === "onec" ? t.onecNote : "";
   return `${note ? `<p class="paper-note">${note}</p>` : ""}<article class="paper paper--${d.formats[0]}">
     <header><h2>${t.docTitle}</h2><p><b>${range(d.from, d.to)}</b></p><p>${accsName(d.accs)}</p><p>${t.owner}</p>${p.isFull ? "" : `<p>${filters(d)}</p>`}</header>${turnover(p, d.kind)}
-    ${rows.length ? `<table><thead><tr><th>${t.date}</th><th>${t.who}</th><th>${t.sum}</th></tr></thead><tbody>${rows.map((o) => `<tr><td>${short(o.day)}</td><td>${who(o)}</td><td class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</td></tr>`).join("")}</tbody></table>` : `<p class="paper__none">${t.none}</p>`}
+    ${rows.length ? `<table><thead><tr><th>${t.date}</th><th>${t.who}</th><th>${t.sum}</th></tr></thead><tbody>${rows.map((o) => `<tr><td>${short(o.day)}</td><td>${who(o)}</td><td class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</td></tr>`).join("")}</tbody></table>` : `<p class="paper__none">${p.isFull ? t.none : t.noneFilter}</p>`}
     ${rest > 0 ? `<p class="paper__more">${t.more(rest)}</p>` : ""}</article>`;
 }
 
@@ -163,7 +166,7 @@ const SHEETS = {
 const hintKey = () => s.sheet || (s.screen === "home" && s.docs.some((d) => made(d) && d.state === "ready") ? "ready" : "") || (s.screen === "loading" && isSlow(s) ? "slow" : "") || (s.screen === "setup" && s.busy ? "busy" : s.screen);
 let shownScreen, shownSheet, returnKey;
 function render() {
-  const key = document.activeElement?.dataset?.key, newScreen = shownScreen !== s.screen, newSheet = shownSheet !== s.sheet;
+  const key = document.activeElement?.dataset?.key, now = s.screen === "done" ? `done-${s.done}` : s.screen, newScreen = shownScreen !== now, newSheet = shownSheet !== s.sheet;
   const scroll = view.querySelector(".scroll")?.scrollTop, sheetScroll = sheet.querySelector(".sheet__body")?.scrollTop;
   view.innerHTML = SCREENS[s.screen]();
   view.classList.toggle("is-new", newScreen);
@@ -191,42 +194,44 @@ function render() {
     else again?.focus({ preventScroll: true });
   }
   if (newSheet && s.sheet) returnKey = key;
-  shownScreen = s.screen; shownSheet = s.sheet;
+  shownScreen = now; shownSheet = s.sheet;
 }
 function set(patch) {
   Object.assign(s, patch);
   render();
-  if (readyDoc && !s.sheet) announceReady(readyDoc);
+  tellNews();
 }
 
-let toastTimer, toastDoc, readyDoc;
-function hideToast() { clearTimeout(toastTimer); toast.innerHTML = ""; }
-// Over an open sheet the news waits until the sheet is closed.
-function announceReady(doc) {
-  readyDoc = s.sheet ? doc : null;
-  if (s.sheet) return;
+let toastTimer, toastDoc, news = [];
+function hideToast() { clearTimeout(toastTimer); toast.innerHTML = ""; toastDoc = null; }
+// Finished background statements are announced one by one, and never over an open sheet.
+function tellNews() {
+  if (s.sheet || toastDoc || !news.length) return;
+  const doc = news.shift();
+  if (doc.state === "ready") say(t.readyToast, "openReady", t.openIt);
+  else say(t.failedToast);
   toastDoc = doc;
-  say(t.readyToast, "openReady", t.openIt);
 }
 function say(text, act, label) {
   clearTimeout(toastTimer);
   toast.style.bottom = `${(view.querySelector(".foot")?.offsetHeight || 12) + 12}px`;
   toast.innerHTML = `<div class="toast"><span>${text}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
-  toastTimer = setTimeout(hideToast, act ? 8000 : 3200);
+  toastDoc = null;
+  toastTimer = setTimeout(() => { hideToast(); tellNews(); }, act ? 8000 : 3200);
 }
 
 /* ── actions ────────────────────────────────────────────────────────── */
 const NORMAL_MS = 1600, SLOW_MS = 7000, SEND_MS = 1100;
 const waitFor = (doc) => (isSlow(doc) ? SLOW_MS : NORMAL_MS);
 function addDoc(doc) {
-  const key = (d) => JSON.stringify(settingsOf(d)), same = (d) => d !== doc && key(d) === key(doc);
+  const key = (d) => JSON.stringify(settingsOf(d)), same = (d) => d !== doc && key(d) === key(doc) && (doc.state === "ready" || d.state !== "ready");
   s.docs.filter(same).forEach((d) => clearTimeout(d.timer));
   s.docs = [doc, ...s.docs.filter((d) => d !== doc && !same(d))];
 }
 function create() {
   clearTimeout(createTimer);
   hideToast();
-  const doc = { ...settingsOf(s), state: "ready", startedAt: Date.now() };
+  const doc = { ...settingsOf(s), id: nextId++, state: "ready", startedAt: Date.now() };
   set({ screen: "loading", doc });
   createTimer = setTimeout(() => {
     if (s.offline) return set({ screen: "error" });
@@ -234,15 +239,20 @@ function create() {
     set({ screen: "preview", prev: "home" });
   }, waitFor(doc));
 }
+function leaveToBackground() {
+  clearTimeout(createTimer);
+  runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt)));
+}
 function runInBackground(doc, ms) {
   doc.state = "pending";
   addDoc(doc);
   doc.timer = setTimeout(() => {
     doc.state = s.offline ? "failed" : "ready";
     s.offline = false;
-    if (s.screen === "home") render();
-    if (doc.state === "ready") announceReady(doc);
-    else if (!s.sheet) say(t.failedToast);
+    if (doc.state === "ready") addDoc(doc);
+    news.push(doc);
+    if (["home", "setup", "archive"].includes(s.screen)) render();
+    tellNews();
   }, ms);
 }
 const choose = (from, to, preset) => set({ from, to, preset, sheet: null, pick: null });
@@ -271,7 +281,7 @@ const ACTIONS = {
   home: () => set({ screen: "home", done: null }),
   accounts: () => set({ sheet: "accounts", draft: s.accs }),
   account: (d) => set({ draft: Object.keys(ACCOUNTS).filter((id) => (id === d.v) !== s.draft.includes(id)) }),
-  applyAccs: () => set({ accs: s.draft, who: "", sheet: null }),
+  applyAccs: () => set({ accs: s.draft, who: peopleOf(s.draft).includes(s.who) ? s.who : "", sheet: null }),
   preset: (d) => (d.v === "custom" ? ACTIONS.calendar() : choose(...PRESETS[d.v], d.v)),
   calendar: () => set({ sheet: "calendar", pick: [s.from, s.to] }),
   day: (d) => { const [a, b] = s.pick; set({ pick: !a || b ? [d.v, null] : d.v < a ? [d.v, a] : [a, d.v] }); },
@@ -286,11 +296,16 @@ const ACTIONS = {
   create,
   retry: () => { s.offline = false; create(); },
   cancel: () => { clearTimeout(createTimer); set({ screen: "setup" }); say(t.cancelled); },
-  background: () => { clearTimeout(createTimer); runInBackground(s.doc, Math.max(0, waitFor(s.doc) - (Date.now() - s.doc.startedAt))); set({ screen: "home" }); },
+  background: () => { leaveToBackground(); set({ screen: "home" }); },
   retryDoc: (d) => { runInBackground(s.docs[d.i], waitFor(s.docs[d.i])); render(); },
-  edit: () => set({ ...settingsOf(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to) }),
+  edit: () => set({ ...settingsOf(s.doc), more: !!extras(s.doc), screen: "setup", preset: presetOf(s.doc.from, s.doc.to) }),
   open: (d) => set({ prev: s.screen, screen: "preview", doc: s.docs[d.i] }),
-  openReady: () => { clearTimeout(createTimer); hideToast(); set({ screen: "preview", prev: "home", doc: toastDoc }); },
+  openReady: () => {
+    if (s.screen === "loading") leaveToBackground();
+    const doc = toastDoc, prev = s.screen === "preview" ? s.prev : ["setup", "archive"].includes(s.screen) ? s.screen : "home";
+    hideToast();
+    set({ screen: "preview", prev, doc });
+  },
   send: () => set({ sheet: "send", error: "" }),
   via: (d) => set({ via: d.v, error: "" }),
   chat: (d) => set({ chat: Number(d.v), error: "" }),
@@ -310,7 +325,7 @@ const SCENARIOS = {
 function start(name, patch = {}) {
   [createTimer, sendTimer, ...s.docs.map((d) => d.timer)].forEach(clearTimeout);
   hideToast();
-  readyDoc = null;
+  news = [];
   scenario = name;
   shownScreen = shownSheet = undefined;
   s = { ...fresh(), ...SCENARIOS[name](), ...patch };
