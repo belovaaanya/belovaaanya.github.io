@@ -3,13 +3,16 @@
 //
 //  cases[] — the home page under the bio, one big card per case: { id, title, text, number, fact, fill, ink?, spot, href?, live?, media[] }.
 //    The interface fills the card like an illustration, its words stand under it. Screens are shown whole, only the dashboard melts into a blur.
-//    Only media is required, a card without words is a close-up beside its case. id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
+//    id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
 //    media[]: { as, src?, frames?, part?, focus?, alt };
-//             as: "window" | "phone" | "body" | "part" | "art", focus = object-position of a cropped drawing,
+//             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
-//    quotes[] + quotesBy: a row of quote cards under the case, the words stay exactly as people said them.
+//    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
+//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the second state.
+//    shots[]: the steps of a live screen, { frame?, lift?, tap? } in pixels of `size`. The lifted part flies out of the screen, then the finger taps.
+//             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
@@ -32,17 +35,29 @@ export const bio = {
 
 export const cases = [
   {
-    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
+    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/", live: true,
     title: "Спроектировала дашборд для принятия решений",
     text: "Продакт получает ответ за день вместо недели. Данные на картинке синтетические",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",
-    media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
-    quotes: [
-      "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента",
-      "Это улучшение процесса работы с VOC для всех команд",
-      "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться",
+    media: [{ as: "window", frames: ["assets/alfa/dashboard.webp"], size: [2160, 1755], shots: [
+        { frame: 0, lift: [1187, 278, 444, 292], tap: [1409, 424] },
+        { frame: 0, lift: [1643, 596, 444, 288], tap: [1865, 740] },
+        { frame: 0, lift: [208, 278, 510, 604], tap: [460, 700] },
+      ], alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    extras: [
+      { label: "VOC СБ", states: [
+        { tone: "up", state: "Выше плана", value: "4,90", note: "985 оценок" },
+        { tone: "down", state: "Ниже плана", value: "4,86", delta: "−0,04", note: "985 оценок" },
+      ] },
+      { tone: "reason", label: "Главный вывод", state: "Вывод без LLM", lead: "VOC снизился, причина", reason: "Экспорт выписки из раздела", note: "Android, авария 21.05.26" },
+      { by: "Продакт B2B", quotes: [
+        "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента",
+        "Это улучшение процесса работы с VOC для всех команд",
+        "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться",
+      ] },
+      { label: "VOC ММБ", states: [{ tone: "plan", state: "В плане", value: "4,90", delta: "−0,04", note: "1 459 оценок" }] },
+      { label: "VOC КИБ", states: [{ tone: "few", state: "Выше плана", value: "5,00", delta: "+0,33", note: "2 оценки, данных мало" }] },
     ],
-    quotesBy: "Продакт B2B",
   },
   {
     id: "desktop", fill: "#c9bcff", spot: "#ffc2ea", live: true,
@@ -50,7 +65,12 @@ export const cases = [
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     number: "7", fact: "шагов знакомства с банком",
     media: [
-      { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
+      { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], size: [1800, 1264], shots: [
+        { lift: [337, 754, 455, 452], tap: [428, 1147] },
+        { lift: [1054, 195, 327, 425], tap: [1291, 583] },
+        { lift: [335, 757, 455, 450], tap: [440, 1148] },
+        {},
+      ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
       { as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" },
     ],
   },
@@ -59,25 +79,39 @@ export const cases = [
     title: "Собрала экспорт выписки в один короткий путь",
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
-    media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], alt: "Путь выписки в приложении, от выбора счёта до отправки" }],
+    media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
+        { lift: [40, 298, 671, 355], tap: [375, 1512] },
+        { lift: [16, 544, 718, 232], tap: [375, 1512] },
+        { lift: [40, 266, 670, 486], tap: [547, 1512] },
+        { lift: [40, 757, 671, 232], tap: [375, 1512] },
+      ], alt: "Путь выписки в приложении, от выбора счёта до отправки" }],
   },
   {
-    id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/",
+    id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/", live: true, still: 2,
     title: "Спроектировала снятие наличных по QR",
     text: "От приложения до банкомата за 2 рабочих дня",
     number: "25", fact: "путей клиента в прототипе",
-    media: [{ as: "phone", src: "assets/cash-qr/qr-light.webp", alt: "QR на $1,000 в приложении" }],
-  },
-  {
-    id: "atm", fill: "#c3c7ce", spot: "#fff", href: "cash-qr/",
-    media: [{ as: "body", src: "assets/cash-qr/atm-body.webp", alt: "Банкомат просит поднести QR, сканер под экраном светится" }],
+    media: [
+      { as: "phone", frames: ["assets/cash-qr/cover/home.webp", "assets/cash-qr/cover/amount.webp", "assets/cash-qr/cover/qr.webp", "assets/cash-qr/cover/confirm.webp", "assets/cash-qr/cover/receipt.webp"], size: [804, 1748], shots: [
+        { lift: [39, 614, 725, 169], tap: [400, 700] },
+        { tap: [402, 1585] },
+        { lift: [160, 520, 484, 484] },
+        { lift: [39, 963, 725, 392], tap: [402, 1467] },
+        { lift: [39, 457, 727, 566] },
+      ], alt: "Путь в приложении, от суммы до QR, подтверждения и чека" },
+      { as: "atm", frames: ["assets/cash-qr/cover/atm-home.webp", "assets/cash-qr/cover/atm-scan.webp", "assets/cash-qr/cover/atm-confirm.webp", "assets/cash-qr/cover/atm-cash.webp"], shots: [{ frame: 0 }, { frame: 0 }, { frame: 1 }, { frame: 2 }, { frame: 3 }], alt: "Экран банкомата идёт по тем же шагам" },
+    ],
   },
   {
     id: "squeven", fill: "#d7f75b", spot: "#fffbb0", live: true,
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
-    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
+    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
+        { lift: [34, 301, 712, 464], tap: [390, 670] },
+        { lift: [34, 1010, 712, 634], tap: [390, 1543] },
+        { lift: [34, 392, 712, 660], tap: [390, 1583] },
+      ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" }],
   },
   {
     id: "drawings", title: "Иллюстрации",
@@ -101,6 +135,27 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "VOC ММБ": "VOC, segment 2",
+  "VOC КИБ": "VOC, segment 3",
+  "В плане": "On plan",
+  "5,00": "5.00",
+  "+0,33": "+0.33",
+  "1 459 оценок": "1,459 ratings",
+  "2 оценки, данных мало": "2 ratings, too few to judge",
+  "VOC СБ": "VOC, segment 1",
+  "Выше плана": "Above plan",
+  "Ниже плана": "Below plan",
+  "4,90": "4.90",
+  "4,86": "4.86",
+  "−0,04": "−0.04",
+  "985 оценок": "985 ratings",
+  "Главный вывод": "Main finding",
+  "Вывод без LLM": "No LLM used",
+  "VOC снизился, причина": "VOC went down because of",
+  "Экспорт выписки из раздела": "Statement export from the section",
+  "Android, авария 21.05.26": "Android, outage on 21.05.26",
+  "Путь в приложении, от суммы до QR, подтверждения и чека": "The path in the app, from the amount to the QR, confirmation and receipt",
+  "Экран банкомата идёт по тем же шагам": "The ATM screen goes through the same steps",
   "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента": "You pushed through something seriously tough. 9999999 in usefulness and comfort compared to the previous tool",
   "Это улучшение процесса работы с VOC для всех команд": "This improves how every team works with VOC",
   "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться": "The link opened right away, without a pile of logins. I’ll be using it",
@@ -130,7 +185,6 @@ export const en = {
   "Путь выписки в приложении, от выбора счёта до отправки": "The statement flow in the app, from the account to sending",
   "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
   "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
-  "Банкомат просит поднести QR, сканер под экраном светится": "The ATM asks for the QR, the scanner below the screen glows",
   "Несколько форматов сразу": "Several formats at once",
   "банка, чьи сценарии я сравнила": "banks whose flows I compared",
   "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
@@ -153,7 +207,6 @@ export const en = {
   "Иллюстрации": "Illustrations",
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
-  "QR на $1,000 в приложении": "A $1,000 QR in the app",
 };
 
 // ─────────────────────────────────────────────────────────────────────────

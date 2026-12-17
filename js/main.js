@@ -57,7 +57,18 @@ function reveal(el, i) {
   return el;
 }
 
-function buildPicture({ as, src, frames, part, focus, alt }) {
+// A part of the screen that flies out of it: the same picture seen through a window of its own size.
+function buildLift([x, y, w, h], [width, height], src) {
+  const lift = document.createElement("span"), img = document.createElement("img");
+  lift.className = "lift";
+  Object.assign(lift.style, { left: `${x / width * 100}%`, top: `${y / height * 100}%`, width: `${w / width * 100}%`, height: `${h / height * 100}%` });
+  Object.assign(img.style, { width: `${width / w * 100}%`, left: `${-x / w * 100}%`, top: `${-y / h * 100}%` });
+  Object.assign(img, { loading: "lazy", decoding: "async", src, alt: "" });
+  lift.append(img);
+  return lift;
+}
+
+function buildPicture({ as, src, frames, shots, size, part, focus, alt }) {
   const box = document.createElement("div");
   box.className = `pic pic--${as}`;
   if (frames) box.classList.add("pic--frames");
@@ -67,6 +78,17 @@ function buildPicture({ as, src, frames, part, focus, alt }) {
     Object.assign(img, { loading: "lazy", decoding: "async", src: path, alt: i ? "" : alt });
     box.append(img);
   });
+  if (shots) {
+    box.shots = shots.map((shot, i) => {
+      const frame = shot.frame ?? i;
+      const lift = shot.lift && buildLift(shot.lift, size, frames[frame]);
+      const tap = shot.tap && document.createElement("i");
+      if (tap) Object.assign(tap.style, { left: `${shot.tap[0] / size[0] * 100}%`, top: `${shot.tap[1] / size[1] * 100}%` });
+      if (tap) tap.className = "tap";
+      box.append(...[lift, tap].filter(Boolean));
+      return { frame, lift, tap };
+    });
+  }
   if (part) box.append(buildPart(part, LANG, alt));
   return box;
 }
@@ -152,10 +174,27 @@ function renderDrawing(t) {
   return tile;
 }
 
-function renderQuote(text, c) {
-  const inner = box("figure", "tile__inner quote", textEl("blockquote", "quote__text", `«${text}»`), textEl("figcaption", "quote__by", c.quotesBy));
-  const card = box("div", "block tile quote-card", reveal(inner, 0));
-  paint(card, c);
+function renderExtra(x, c) {
+  let inner, tone = x.tone || "";
+  if (x.quotes) {
+    tone = "deck";
+    inner = box("div", "tile__inner deck", ...x.quotes.map((q) => box("figure", "deck__card", textEl("figcaption", "", x.by), textEl("blockquote", "", `«${q}»`))));
+  } else if (x.states) {
+    tone = `metric tone--${x.states[0].tone}`;
+    inner = box("div", "tile__inner extra", textEl("span", "extra__label", x.label), ...x.states.map((m, i) => {
+      const face = box("div", `extra__face${i ? "" : " is-on"}`, textEl("span", "extra__state", m.state),
+        box("p", "extra__value", textEl("b", "", m.value), m.delta && textEl("span", "", m.delta)), textEl("p", "extra__note", m.note));
+      face.dataset.tone = m.tone;
+      return face;
+    }));
+  } else {
+    inner = box("div", "tile__inner extra",
+      box("div", "extra__head", textEl("span", "extra__label", x.label), textEl("span", "extra__state", x.state)),
+      box("p", "extra__reason", textEl("span", "", x.lead), textEl("b", "", x.reason)),
+      textEl("p", "extra__note", x.note));
+  }
+  const card = box("div", `block tile extra-card extra-card--${tone}`, reveal(inner, 0));
+  paint(card, { ink: c.ink });
   return card;
 }
 
@@ -171,6 +210,7 @@ function renderCase(c) {
   const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && textEl("p", "cover__text", c.text), row);
   const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), words, c.href && caseLink(c));
   const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
+  if (c.still) card.dataset.still = c.still;
   paint(card, c);
   return card;
 }
@@ -194,7 +234,7 @@ function buildPage() {
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), ...(c.quotes || []).map((q) => renderQuote(q, c))])));
+  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))])));
   page.appendChild(renderFooter(b));
   return page;
 }
