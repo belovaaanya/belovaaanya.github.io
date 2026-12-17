@@ -51,7 +51,6 @@ const T = {
     groups: [["Скан и проверка QR", ["*Сканер ждёт|QR", ["*QR читается?", "Подсказка про яркость|и 10–15 см"], ["*QR действует?", "Истёк или отменён,|«Create a new QR»"], ["*Не занят другим|*банкоматом?", "«This QR is|already in use»"], ["*Нет другого|*снятия?", "«Finish at the|other ATM first»"], "!*Закреплён|*за банкоматом"]],
       ["Подтверждение", ["*«Confirm on|*your phone»", ["*Телефон в сети?", "Код из SMS вводят|на банкомате"], ["*Это вы?", "«It wasn’t me», QR в|блоке, резерв снят"], "*Face ID 60 секунд,|код из SMS 2 минуты", ["*Успели вовремя?", "Денег нет,|QR остаётся активным"], "!*Подтверждено"]],
       ["Выдача", ["*Сервер разрешает|резерв → списание", "*«Take your cash»|30 секунд", ["*Вышли все деньги?", "Проверка, затем|чек или возврат"], ["*Забрали за 30 с?", "Купюры уходят назад,|деньги возвращаются"], "!*Чек в приложении|*Банкомат ждёт"]]],
-    figma: "Открыть макеты в Figma",
     outcome: ["Что получилось ", "и что дальше"],
     outcomeText: ["Получился прототип, в котором телефон и банкомат отвечают друг другу. Его можно пройти самому",
       "На настоящем банкомате и с клиентами решение не проверялось. Дальше дала бы прототип пяти людям и попросила снять $500 без карты, найти свой QR и выйти из сбоя у банкомата",
@@ -104,7 +103,6 @@ const T = {
     groups: [["Scan and QR check", ["*Scanner waits|for the QR", ["*Read the QR?", "Hint on brightness|and 10–15 cm"], ["*QR still valid?", "Expired or cancelled,|“Create a new QR”"], ["*Not in use at|*another ATM?", "“This QR is already|in use”"], ["*No other|*withdrawal?", "“Finish at the other|ATM first”"], "!*Locked to this ATM"]],
       ["Confirm", ["*“Confirm on|*your phone”", ["*Phone online?", "On the ATM “Text me|a code”, typed there"], ["*Is it you?", "“It wasn’t me”, QR|blocked, hold released"], "*Face ID 60 s,|one-time code 2 min", ["*Confirmed in time?", "No cash,|the QR stays active"], "!*Confirmed"]],
       ["Cash out", ["*Server allows it|hold becomes a charge", "*“Take your cash”|30 s to take it", ["*All cash out?", "A check, then a receipt|or a refund"], ["*Taken in 30 s?", "Bills retracted,|then a refund"], "!*Receipt in the app|*ATM waits again"]]],
-    figma: "Open the mockups in Figma",
     outcome: ["The outcome ", "and what is next"],
     outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
       "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
@@ -116,7 +114,6 @@ const T = {
 const nbsp = (text) => joinShort(text).replace(/(\d) (?=[a-zа-яё])/gi, "$1\u00a0");
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
-const FIGMA = "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Test-Task.-Anna-Belova--Copy-?node-id=2112-27";
 const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
 // Where a comment points on its screen, design px [x, y] (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments.
 const PINS = {
@@ -200,7 +197,7 @@ function build(lang) {
     <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
     <iframe class="qr-proto" id="prototype" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
     <p class="qr-note">${nbsp(t.note)}</p>
-    <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a><a class="text-link text-link--out" href="${FIGMA}" target="_blank" rel="noopener">${t.figma}</a></div></section>
+    <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
