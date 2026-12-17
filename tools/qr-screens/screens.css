@@ -33,7 +33,7 @@ b { font-weight: 600; }
 .rows p { display: flex; justify-content: space-between; margin: 0; padding: 13px 0; border-top: 1px solid #eef0f2; }
 .rows p:first-child { border: 0; }
 .rows span { color: #5b6167; }
-.done { position: absolute; left: 50%; top: 268px; width: 88px; height: 88px; translate: -50%; display: grid; place-items: center; border-radius: 28px; background: #1fc95b; color: #fff; }
+.done { position: absolute; left: 50%; top: 268px; width: 88px; height: 88px; translate: -50%; display: grid; place-items: center; border-radius: 28px; background: radial-gradient(88.6% 88.6% at 50% 25%, #1abe50, #1af175 74%); color: #fff; }
 .done .icon { width: 44px; height: 44px; }
 
 .wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

@@ -1,0 +1,17 @@
+/* ATM signs over the prototype's: no white rims, status in soft gradients, the green of the receipt's check */
+.p-atm-pin__bg { border-radius: 12px; background: none; box-shadow: 0 4px 10px rgb(40 48 66 / 0.16); }
+.p-atm-pin .p-atm-pin__bg .p-atm-pin__shape { inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: var(--tile); }
+.p-atm-pin { --tile: radial-gradient(110% 110% at 20% 100%, #ff5a1f, #ff8a45 70%); }
+.p-atm-pin[data-owner=Partner] { --tile: linear-gradient(#fff, #f1f3f7); }
+.p-atm-pin[data-cash=None] { --tile: linear-gradient(#b9c0ca, #a3abb7); }
+.p-atm-pin[data-owner=Partner][data-cash=None] { --tile: linear-gradient(#eef0f4, #e2e5ea); }
+.p-atm-pin .p-atm-pin__dot { top: 0; left: 31px; width: 13px; height: 13px; background: var(--status); box-shadow: 0 2px 5px var(--glow); }
+.p-atm-pin[data-selected=Yes] .p-atm-pin__dot { left: 40px; width: 16px; height: 16px; }
+.p-atm-pin[data-cash=Available], .p-status-pill[data-status="Cash available"] { --status: radial-gradient(88.6% 88.6% at 50% 25%, #1abe50, #1af175 74%); --glow: rgb(26 200 90 / 0.45); --tint: #1af175; }
+.p-atm-pin[data-cash=Low], .p-status-pill[data-status="Low on cash"] { --status: radial-gradient(88.6% 88.6% at 50% 25%, #ffb300, #ffd84d 74%); --glow: rgb(240 170 0 / 0.45); --tint: #ffc93d; }
+.p-atm-pin[data-cash=None], .p-status-pill[data-status="Out of cash"] { --status: radial-gradient(88.6% 88.6% at 50% 25%, #e5383b, #ff7a73 74%); --glow: rgb(229 56 59 / 0.35); --tint: #ff7a73; }
+/* The word already stands next to the sign's dot, a second dot inside it repeats the first */
+.p-atm-row .p-status-pill__dot { display: none; }
+.p-status-pill[data-size] { background: radial-gradient(90% 180% at 100% 100%, color-mix(in srgb, var(--tint) 42%, #fff), color-mix(in srgb, var(--tint) 22%, #fff) 80%); }
+.p-status-pill[data-status="Opens at 8:00"] { --tint: #a9b1bd; }
+.p-status-pill__dot { background: var(--status, var(--dot)); }

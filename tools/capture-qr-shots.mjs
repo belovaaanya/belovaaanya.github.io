@@ -106,7 +106,7 @@ const open = async (step) => {
   await page("Page.navigate", { url: `${base}/cash-qr/app/?embed#/${step}` });
   await wait(4000);
   // Focus rings belong to the keyboard, not to the shots.
-  await evaluate(`document.head.append(Object.assign(document.createElement("style"), { textContent: "*, *::before, *::after { outline: none !important; } .p-sheet__home { visibility: hidden; }" }), Object.assign(document.createElement("link"), { rel: "stylesheet", href: "${base}/tools/qr-screens/ready.css" }))`);
+  await evaluate(`document.head.append(Object.assign(document.createElement("style"), { textContent: "*, *::before, *::after { outline: none !important; } .p-sheet__home { visibility: hidden; }" }), ...["ready", "atm"].map((x) => Object.assign(document.createElement("link"), { rel: "stylesheet", href: "${base}/tools/qr-screens/" + x + ".css" })))`);
   await evaluate(ISLAND);
 };
 
