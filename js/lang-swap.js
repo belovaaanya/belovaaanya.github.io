@@ -12,9 +12,9 @@ const sameShape = (a, b) => a.length === b.length && a.every((n, i) => n.nodeNam
 
 // Walks both trees and returns what has to change: { at: element to animate, apply }.
 function diff(live, fresh, out = []) {
-  for (const name of ATTRS) {
-    const value = fresh.getAttribute?.(name);
-    if (live.nodeType !== 1 || live.getAttribute(name) === value) continue;
+  for (const name of fresh.nodeType === 1 ? ATTRS : []) { // a page may pass a fragment, it has no attributes
+    const value = fresh.getAttribute(name);
+    if (live.getAttribute(name) === value) continue;
     out.push({ apply: () => (value === null ? live.removeAttribute(name) : live.setAttribute(name, value)) });
   }
   if (live.nodeName === "IFRAME" && live.getAttribute("src") !== fresh.getAttribute("src")) {
