@@ -90,7 +90,8 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 The screens are shot from the hosted prototype with `node tools/capture-qr-shots.mjs` (server on 5555 running, the list is `SHOTS`
 in the script). Two drafts are drawn over it (`DRAWN`), and the Dynamic Island timer is the page in `tools/qr-screens/`, because the prototype has no
-such steps. The QR, creation and confirmation screens are shot without a background: the case page puts its own moving silver under them.
+such steps. The case page puts its own moving silver under the QR, creation and confirmation
+screens, so it uses shots without a background (`*-clear.webp`). Elsewhere take `qr.webp` and `confirm.webp`, the clear ones vanish on dark.
 
 **`cash-qr/app/` has diverged from its source, do not refresh it by plain copying.** It began as a copy of `prototype/app` from the
 private `plata-qr-withdrawal` repo, and the light phone screens, the QR sign with a coin, the ATM pins and statuses exist only here.

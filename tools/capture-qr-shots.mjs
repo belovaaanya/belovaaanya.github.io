@@ -13,8 +13,9 @@ export const SHOTS = {
   "payments": ["payments-card/E3", "phone"],
   // creating the QR
   "amount": ["happy/S5", "phone"],
-  "creating": ["happy/S6", "phone", [], 1500],
+  "creating-clear": ["happy/S6", "phone", [], 1500],
   "qr": ["happy/S7", "phone"],
+  "qr-clear": ["happy/S7", "phone"],
   // finding it later
   "home-qr": ["happy/S8", "phone"],
   "qr-list": ["several-qrs/V2", "phone"],
@@ -28,7 +29,8 @@ export const SHOTS = {
   "atm-code": ["bank-code/K1", "atm", ["Enter code on ATM"]],
   "atm-confirm": ["happy/S11", "atm"],
   "confirm": ["happy/S11", "phone"],
-  "confirmed": ["happy/S12", "phone"],
+  "confirm-clear": ["happy/S11", "phone"],
+  "confirmed-clear": ["happy/S12", "phone"],
   "atm-cash": ["happy/S12", "atm"],
   "receipt": ["happy/S13", "phone"],
   // when something goes wrong
@@ -40,8 +42,8 @@ export const SHOTS = {
   "refunded": ["not-taken/T3", "phone"],
 };
 
-// The page puts its own moving silver under these screens, so they are shot without the prototype's.
-const CLEAR = ["qr", "creating", "confirm", "confirmed"];
+// The case page puts its own moving silver under these screens; the home page uses the ones with a background.
+const isClear = (name) => name.endsWith("-clear");
 
 // States the prototype does not have: [prototype step, prototype parts to hide, markup laid over the phone in its 402 px coordinates].
 const box = (style, html = "") => `<div style="position:absolute;box-sizing:border-box;${style}">${html}</div>`;
@@ -127,7 +129,7 @@ for (const [name, [step, device, press, ms]] of Object.entries(SHOTS)) {
     if (!pressed) throw new Error(`${name}: no button "${label}" on ${step}`);
     await wait(1500);
   }
-  if (CLEAR.includes(name)) await clear();
+  if (isClear(name)) await clear();
   await shoot(name, `.device--${device}`, device === "atm" ? 540 : 402);
   await page("Emulation.setDefaultBackgroundColorOverride", {});
 }

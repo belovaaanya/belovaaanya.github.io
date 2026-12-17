@@ -125,9 +125,11 @@ const PINS = {
   "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "draft-offline": [[2, 373], [106, 734]], "draft-home": [[2, 349]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],
   "atm-checking": [[100, 752]], "refunded": [[2, 412]],
 };
+// Shot without a background: the page's silver moves under them.
+const CLEAR = ["qr", "creating", "confirm", "confirmed"];
 const image = (name, alt, cls = "") => {
   const [w, h] = isAtm(name) ? [540, 960] : [402, 874];
-  return `<img${cls && ` class="${cls}"`} src="../assets/cash-qr/${name}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}">`;
+  return `<img${cls && ` class="${cls}"`} src="../assets/cash-qr/${name}${CLEAR.includes(name) ? "-clear" : ""}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}">`;
 };
 const phone = (inside) => `<div class="phone">${inside}</div>`;
 // The ATM is cropped at the top: the screen's lower half, the scanner, the keypad and the cash tray carry the step.
