@@ -121,7 +121,7 @@ cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for
 css/styles.css      all styles: fonts, buttons, home tiles, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
-js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
+js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
 js/parts.js         components of the cases redrawn in HTML for the tiles, with their own RU / EN texts
 js/main.js          renders bio/cases/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
