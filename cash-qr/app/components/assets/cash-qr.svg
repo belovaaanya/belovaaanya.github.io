@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<g mask="url(#gap)">
+<rect x="4.75" y="4.75" width="21.5" height="21.5" rx="6.25" stroke="#a7b0bf" stroke-width="3.5"/><rect x="12.25" y="12.25" width="6.5" height="6.5" rx="2" fill="#a7b0bf"/>
+<rect x="34.75" y="4.75" width="21.5" height="21.5" rx="6.25" stroke="#a7b0bf" stroke-width="3.5"/><rect x="42.25" y="12.25" width="6.5" height="6.5" rx="2" fill="#a7b0bf"/>
+<rect x="4.75" y="34.75" width="21.5" height="21.5" rx="6.25" stroke="#a7b0bf" stroke-width="3.5"/><rect x="12.25" y="42.25" width="6.5" height="6.5" rx="2" fill="#a7b0bf"/>
+</g>
+<circle cx="45" cy="46.6" r="16" fill="#9aa5b7"/>
+<circle cx="45" cy="45" r="16" fill="url(#coin)"/>
+<g transform="translate(45 45) scale(0.9411764705882353)" stroke="#6b7689" stroke-width="3.71875" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5.2 -4.4C4.4 -6 2.6 -6.8 0 -6.8C-3 -6.8 -5.2 -5.5 -5.2 -3.4C-5.2 -1 -2.9 -.5 0 0C2.9 .5 5.4 1.1 5.4 3.5C5.4 5.6 3 6.8 0 6.8C-2.7 6.8 -4.7 5.9 -5.5 4.2M0 -9.6V-6.8M0 6.8V9.6"/></g>
+<defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0h64v64H0z"/><circle cx="45" cy="45" r="18.5" fill="#000"/></mask><linearGradient id="coin" x1="35.4" y1="29" x2="54.6" y2="61" gradientUnits="userSpaceOnUse"><stop stop-color="#eef1f6"/><stop offset="1" stop-color="#c3cbd8"/></linearGradient></defs>
+</svg>

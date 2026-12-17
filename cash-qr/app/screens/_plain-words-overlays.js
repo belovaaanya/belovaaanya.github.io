@@ -1,20 +1,20 @@
 // Layers of the Plain Words QR screen that have no library component: Auto dimming and share sheet M75 (ADR-0041, ADR-0046); the brightness word lives in the shell above the phone (ADR-0071).
-// Values outside the motion tokens — 24 % dim, scrim 250 ms, sheet from 110 % over 380 ms with blur 40 px — are the artifact's, ADR-0041.
+// Values outside the motion tokens — 14 % dim, scrim 250 ms, sheet from 110 % over 380 ms with blur 40 px — are the artifact's, ADR-0041.
 
 const STYLE = `
 .pw-dimmer { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: var(--plata-dark-bg); opacity: 0;
   transition: opacity var(--motion-base) var(--ease-out); }
-.pw-dimmer[data-on] { opacity: .24; }
+.pw-dimmer[data-on] { opacity: .14; }
 .pw-scrim { position: absolute; inset: 0; z-index: 20; background: var(--plata-scrim); opacity: 0; pointer-events: none;
   transition: opacity 250ms var(--ease-in); }
 .pw-scrim[data-open] { opacity: 1; pointer-events: auto; transition-timing-function: var(--ease-out); }
 .pw-sheet { position: absolute; left: 8px; bottom: 8px; width: 386px; height: 346px; transform: translateY(110%);
-  border-radius: 40px; -webkit-backdrop-filter: blur(40px) saturate(1.6); backdrop-filter: blur(40px) saturate(1.6); box-shadow: 0 -20px 60px rgb(0 0 0 / .4);
+  border-radius: 40px; -webkit-backdrop-filter: blur(40px) saturate(1.6); backdrop-filter: blur(40px) saturate(1.6); box-shadow: 0 -20px 60px rgb(40 48 66 / .2);
   transition: transform 380ms var(--ease-swift); }
 .pw-scrim[data-open] .pw-sheet { transform: none; }
 .pw-sheet img { display: block; width: 100%; height: 100%; }
 .pw-hit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 16px; }
-.pw-hit:active { background: var(--plata-glass-white-8); }
+.pw-hit:active { background: rgb(0 0 0 / .05); }
 .pw-hit:focus-visible { outline: 2px solid var(--plata-orange-500); }
 @media (prefers-reduced-motion: reduce) {
   .pw-scrim { transition-duration: var(--motion-quick); }

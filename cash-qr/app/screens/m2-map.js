@@ -371,8 +371,7 @@ export function render(ctx) {
     chrome(strip),
     wrapper,
     chrome(el("div", { position: "absolute", left: "0", top: "726px", width: "100%", height: "148px", background: "linear-gradient(rgb(255 255 255 / 0), var(--plata-white))", pointerEvents: "none" })),
-    chrome(el("div", { position: "absolute", left: "20px", top: "764px", width: "362px" }, ButtonPrimary({ size: "Large", label: "Create cash QR", showIcon: false, onClick: () => ctx.emit("amount.opened", { atm: null, account: "Cuenta", amount: null }) }))),
-    el("div", { position: "absolute", left: "131px", top: "861px", width: "140px", height: "5px", borderRadius: "3px", background: "var(--plata-ink)", pointerEvents: "none" }));
+    chrome(el("div", { position: "absolute", left: "20px", top: "764px", width: "362px" }, ButtonPrimary({ size: "Large", label: "Create cash QR", showIcon: false, onClick: () => ctx.emit("amount.opened", { atm: null, account: "Cuenta", amount: null }) }))));
   root.classList.add("m2-root");
 
   const pick = id => { for (const node of [...pins.values(), ...rows.values()]) node.toggleAttribute("data-picked", node === pins.get(id) || node === rows.get(id)); };

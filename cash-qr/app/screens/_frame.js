@@ -13,13 +13,17 @@ export const screen = (...children) => el("div", { position: "relative", width: 
 // A Home export has the live card baked in: a patch of the backdrop's grey under the live one hides the copy, so a pressed card shows no second edge.
 export const overBakedCopy = (style, card) => el("div", { ...style, isolation: "isolate" },
   el("div", { position: "absolute", inset: "-10px", zIndex: "-1", borderRadius: "36px", background: "rgb(205 210 217)", filter: "blur(6px)" }), card);
-export const homeIndicator = () => el("div", { ...box(131, 861, 140, 5), borderRadius: "3px", background: "var(--plata-ink)" });
 
 // Figma glow vectors as blurred ellipses around the vector's centre, as Atoms/Backdrop approximates them.
 export const glow = (cx, cy, width, height, color, { rotate = 0, blur = 0, blend = "normal" } = {}) => el("div", {
   ...box(cx - width / 2, cy - height / 2, width, height), borderRadius: "50%", pointerEvents: "none",
   background: `radial-gradient(closest-side, ${color}, transparent)`, transform: `rotate(${rotate}deg)`, filter: `blur(${blur}px)`, mixBlendMode: blend,
 });
+
+// The QR screens: the plate is centred at `cy`, its art leaves 12 % of air around the modules; the bottom actions end at 828.
+export const platePlace = (size, cy) => ({ position: "absolute", left: px((402 - size) / 2), top: px(cy - size / 2), width: px(size) });
+export const QR_PLACE = platePlace(289, 382);
+export const bottomActions = (...buttons) => el("div", { position: "absolute", left: "20px", right: "20px", bottom: "46px", display: "grid", gap: "10px" }, ...buttons);
 
 // The refund frames' backdrop: a white light from the top right, grey haze at the bottom corners.
 export const refundGlows = () => [

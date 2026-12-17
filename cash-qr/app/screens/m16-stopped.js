@@ -1,12 +1,12 @@
 import { StatusBar, TextTitle, TextBody, TextCaption, Icon, IconTile, ButtonDark, ButtonSecondary } from "../components/index.js";
-import { el, box, at, screen, homeIndicator, glow, primary, actions, stateIcon, stateTitle, stateBody } from "./_frame.js";
+import { el, box, at, screen, glow, primary, actions, stateIcon, stateTitle, stateBody } from "./_frame.js";
 
 const DONE_ITEMS = ["ATM session cancelled", "QR blocked for good", "Hold released · $1,000 is available again"];
 
 // Chat with security is the step's primary action; Create a new QR starts over from Home, as on M22.
 export function render(ctx) {
   // The next QR starts its own clock, as on M22.
-  const fresh = { qrExpiresAt: undefined, qrScreen: undefined, qrShimmerSince: undefined };
+  const fresh = { qrExpiresAt: undefined, qrScreen: undefined };
   const shield = stateIcon(IconTile({ icon: "Coral shield" }), 82);
   const items = DONE_ITEMS.flatMap((text, i) => [
     el("div", { ...box(40, 416 + i * 50, 26, 26), display: "grid", placeItems: "center", borderRadius: "8px",
@@ -30,6 +30,5 @@ export function render(ctx) {
     el("div", at(40, 639, 322), TextCaption({ style: "Footnote", tone: "Primary", color: "var(--plata-gray-700)", text: "Security will message you in the chat." })),
     actions(ctx,
       primary(ctx, onClick => ButtonDark({ size: "Large", label: "Chat with security", onClick })),
-      ButtonSecondary({ size: "Medium", label: "Create a new QR", onClick: () => ctx.emit("amount.opened", fresh) })),
-    homeIndicator());
+      ButtonSecondary({ size: "Medium", label: "Create a new QR", onClick: () => ctx.emit("amount.opened", fresh) })));
 }

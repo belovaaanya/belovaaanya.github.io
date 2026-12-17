@@ -27,7 +27,6 @@ ${pressFeedback('.p-sheet__close')}
 .p-sheet[data-type=Modal] .p-sheet__content { gap: var(--plata-space-m); }
 .p-sheet__actions { gap: var(--plata-space-m); padding-bottom: var(--plata-space-card); }
 .p-sheet__home { display: flex; align-items: center; justify-content: center; width: 100%; height: 34px; }
-.p-sheet__home::before { content: ''; width: 140px; height: 5px; border-radius: var(--plata-radius-full); background: var(--plata-ink); }
 .p-sheet__card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--plata-radius-card); background: var(--plata-white); }
 .p-sheet__card--rows { padding: var(--plata-space-m) 0; }
 .p-sheet__card--details { padding: var(--plata-space-s) var(--plata-space-card); }

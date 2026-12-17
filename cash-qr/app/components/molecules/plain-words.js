@@ -1,20 +1,21 @@
 import { h, css, component } from '../lib/core.js';
 import { motionMs, reducedMotion } from '../lib/motion.js';
 
+// Light look of the portfolio copy: the amount stands over the QR, the state under it; both lie on the 402 × 874 screen, so the QR keeps its place.
 css('plain-words', `
-.p-plain-words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--plata-space-s); width: 100%; color: var(--plata-white); }
-.p-plain-words__amount { white-space: nowrap; font: var(--plata-text-amount-entry); letter-spacing: var(--plata-text-amount-entry-tracking); }
-.p-plain-words__lines { display: flex; flex-direction: column; align-items: flex-start; width: 100%; overflow: hidden;
-  font: var(--plata-text-title-large); letter-spacing: var(--plata-text-title-large-tracking); }
-.p-plain-words__row { display: flex; gap: var(--plata-space-s); white-space: nowrap; overflow: hidden; }
-.p-plain-words__dim { color: var(--plata-on-dark-tertiary); }
-.p-plain-words[data-time-line=Countdown] .p-plain-words__time { color: var(--plata-orange-500); }
+.p-plain-words { color: var(--plata-ink); text-align: center; }
+.p-plain-words__sum { position: absolute; left: 20px; right: 20px; top: 148px; }
+.p-plain-words__lead { display: block; color: var(--plata-gray-650); font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }
+.p-plain-words__amount { display: block; margin-top: 4px; white-space: nowrap; font: 600 34px/40px var(--plata-font-sf); letter-spacing: -0.02em; }
+.p-plain-words__lines { white-space: pre-line; position: absolute; left: 20px; right: 20px; top: var(--state-top, 528px); display: grid; gap: 6px; justify-items: center;
+  color: var(--plata-gray-650); font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }
+.p-plain-words__title { color: var(--plata-ink); font: 600 20px/26px var(--plata-font-sf); letter-spacing: -0.01em; }
 `);
 
 // Status line change of Plain Words: the old line leaves 6 px up with blur 4, the new one enters from 6 px below 130 ms later; shift and blur 320 ms — motion.md, scene 3.
 css('plain-words-motion', `
 .p-plain-words__time { font-variant-numeric: tabular-nums; }
-.p-plain-words__status { display: grid; }
+.p-plain-words__status { display: grid; justify-items: center; }
 .p-plain-words__status > span { grid-area: 1 / 1; white-space: nowrap;
   transition: opacity var(--motion-quick) var(--ease-out), transform 320ms var(--ease-swift), filter 320ms var(--ease-out); }
 .p-plain-words__status > [data-leaving] { opacity: 0; transform: translateY(-6px); filter: blur(4px); transition-timing-function: var(--ease-in), var(--ease-swift), var(--ease-out); }
@@ -71,26 +72,28 @@ function tick(node, timeEl) {
   setTimeout(step, 1000);
 }
 
+// `lead: 'time'` puts the countdown first and the status under it, `'status'` the other way round; `note` is plain text under both.
 export const PlainWords = component('Molecules/Plain words', {
-  variants: [{ 'Time line': 'Countdown' }, { 'Time line': 'Plain' }],
+  variants: [{ Lead: 'time' }, { Lead: 'status' }],
   defaults: {
-    amount: '$1,000', lead: 'from', account: 'Cuenta.', time: '23:41:07', timeTail: 'left.', status: 'Ready when you are.',
-    showTimeLine: true, showStatus: true, ticking: false,
+    amount: '$1,000', account: 'Cuenta', time: '23:41:07', timeTail: 'left', status: 'Show it to the scanner on any Plata ATM', note: '',
+    showTimeLine: true, ticking: false, top: 528,
   },
-}, ({ timeLine, amount, lead, account, time, timeTail, status, showTimeLine, showStatus, statusFrom, onStatusShown, ticking }) => {
+}, ({ lead, amount, account, time, timeTail, status, note, showTimeLine, statusFrom, onStatusShown, ticking, top }) => {
   const timeEl = h('span', { class: 'p-plain-words__time' }, time);
   const changing = statusFrom && statusFrom !== status;
   const current = h('span', { 'data-current': !changing, 'data-waiting': changing, 'aria-hidden': changing && 'true' }, status);
   const before = changing && h('span', { 'data-current': true }, statusFrom);
-  const node = h('div', { class: 'p-plain-words', 'data-time-line': timeLine },
-    h('span', { class: 'p-plain-words__amount' }, amount),
-    h('span', { class: 'p-plain-words__lines' },
-      h('span', { class: 'p-plain-words__row' }, h('span', { class: 'p-plain-words__dim' }, lead), h('span', {}, account)),
-      showTimeLine && h('span', { class: 'p-plain-words__row' },
-        timeEl,
-        timeLine === 'Countdown' && h('span', { class: 'p-plain-words__dim' }, timeTail)),
-      showStatus && h('span', { class: 'p-plain-words__status' }, before, current)));
-  if (changing && showStatus) whenShown(node, () => changeStatus(before, current, onStatusShown));
+  const timeRow = showTimeLine && h('span', { class: lead === 'time' && 'p-plain-words__title' }, timeEl, ` ${timeTail}`);
+  const statusRow = h('span', { class: ['p-plain-words__status', lead === 'status' && 'p-plain-words__title'] }, before, current);
+  const node = h('div', { class: 'p-plain-words' },
+    h('div', { class: 'p-plain-words__sum' },
+      h('span', { class: 'p-plain-words__lead' }, `Cash from ${account}`),
+      h('span', { class: 'p-plain-words__amount' }, amount)),
+    h('div', { class: 'p-plain-words__lines', style: { '--state-top': `${top}px` } },
+      ...(lead === 'time' ? [timeRow, statusRow] : [statusRow, timeRow]),
+      note && h('span', {}, note)));
+  if (changing) whenShown(node, () => changeStatus(before, current, onStatusShown));
   if (ticking && showTimeLine) tick(node, timeEl);
   return node;
 });

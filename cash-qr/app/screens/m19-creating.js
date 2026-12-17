@@ -1,5 +1,6 @@
-import { Backdrop, StatusBar, PlainWords, QrPlate, TextBody, TextCaption, haptic, motionMs, reducedMotion } from "../components/index.js";
+import { Backdrop, StatusBar, PlainWords, QrPlate, haptic, motionMs, reducedMotion } from "../components/index.js";
 import { whenSettled } from "./_motion.js";
+import { QR_PLACE } from "./_frame.js";
 
 const el = (tag, style, ...children) => {
   const node = document.createElement(tag);
@@ -82,26 +83,19 @@ function buildWave(cells) {
 }
 
 // M19 from Agent Research 2828:8085: the answer to Create QR is late (ADR-0049, C-12). Modules of the QR pop in and fade over the plate without a percent until the server answers,
-// ANSWER_MS after the screen settles or at a tap. The time line of the ready ticket (M8) is reserved, hidden, so the plate does not move at the hand-off.
+// ANSWER_MS after the screen settles or at a tap. The plate stands where the ready ticket (M8) has it, so it does not move at the hand-off.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;
   const plate = QrPlate({ state: "Loading" });
-  const plateBox = el("div", { position: "relative", width: "330px" }, plate);
+  const plateBox = el("div", QR_PLACE, plate);
   let answer = null, wait = () => {};
-  const words = PlainWords({ timeLine: "Countdown", amount: money(amount), account: `${ctx.state.account ?? "Cuenta"}.`, status: "Creating your QR…" });
-  const timeRow = words.querySelector(".p-plain-words__lines").children[1];
-  timeRow.style.visibility = "hidden";
-  timeRow.setAttribute("aria-hidden", "true");
-  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-dark-bg)", color: "var(--plata-white)" },
-    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Shimmer" })),
-    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Dark" })),
-    el("div", { position: "absolute", left: "20px", top: "126px", width: "362px", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--plata-space-xl)" },
-      words,
-      plateBox,
-      el("div", { width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--plata-space-s)" },
-        TextBody({ style: "Body", tone: "On dark secondary", text: "Taking longer than usual", align: "center" }),
-        TextCaption({ style: "Footnote", tone: "On dark secondary", text: `Your ${money(amount)} will only be held once`, align: "center" }))),
-    el("div", { position: "absolute", left: "131px", top: "861px", width: "140px", height: "5px", borderRadius: "3px", background: "var(--plata-white)" }));
+  const words = PlainWords({ lead: "status", showTimeLine: false, amount: money(amount), account: ctx.state.account ?? "Cuenta", status: "Creating your QR",
+    note: `Taking longer than usual.\nYour ${money(amount)} will only be held once` });
+  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
+    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Silver" })),
+    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Light" })),
+    words,
+    plateBox);
   if (ctx.preview) return screen;
 
   waveCss();

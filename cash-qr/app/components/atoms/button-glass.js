@@ -1,18 +1,17 @@
 import { h, css, component } from '../lib/core.js';
-import { buttonBase, glassSurface } from '../lib/button.js';
-import { Icon } from './icon.js';
+import { buttonBase } from '../lib/button.js';
 
 css('button-glass', `
-.p-btn-glass { height: 56px; gap: 12px; padding: 0 20px 0 16px; justify-content: flex-start; border-radius: var(--plata-radius-full); --p-press-scale: 0.98; color: var(--plata-white); }
-${glassSurface('.p-btn-glass')}
-.p-btn-glass__label { flex: 1; text-align: left; }
-.p-btn-glass__chevron { color: var(--plata-on-dark-muted); }
+.p-btn-glass { height: 56px; padding: 0 16px; border-radius: var(--plata-radius-full); --p-press-scale: 0.98; background: var(--plata-white); box-shadow: 0 6px 20px rgb(40 48 66 / 0.09); color: var(--plata-ink); }
+.p-btn-glass[data-tone=Danger] { color: #d92d20; }
 `);
 
-// Full-width row button on a dark screen (Find a Plata ATM, M70–M75): the glass of Button/Icon Tone=Glass, as in the Plain Words artifact.
+// The white control of the light QR screens: no glass, no rim.
 export const ButtonGlass = component('Atoms/Button/Glass', {
-  defaults: { label: 'Find a Plata ATM', icon: 'Pin', showIcon: true, showChevron: true },
-}, ({ label, icon, showIcon, showChevron, onClick }) => buttonBase({ className: 'p-btn-glass', block: true, onClick },
-  showIcon && Icon({ name: icon }),
-  h('span', { class: 'p-btn-glass__label' }, label),
-  showChevron && h('span', { class: 'p-btn-glass__chevron' }, Icon({ name: 'Chevron right', size: 20 }))));
+  variants: [{ Tone: 'Default' }, { Tone: 'Danger' }],
+  defaults: { label: 'Find a Plata ATM' },
+}, ({ label, tone, onClick }) => {
+  const el = buttonBase({ className: 'p-btn-glass', block: true, onClick }, h('span', {}, label));
+  el.dataset.tone = tone;
+  return el;
+});
