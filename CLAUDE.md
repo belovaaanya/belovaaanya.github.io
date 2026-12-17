@@ -10,9 +10,8 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
-`h1` with the round photo beside it (next to the name on narrow screens), then one group of tiles per case
-(interfaces, big numbers, drawings). Tiles of one case share a glow hue,
-green is used once, in the lead title. The case and CV pages keep the 1080px column. Details belong on the case pages.
+`h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
+and the white contact footer (the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -32,15 +31,12 @@ There is no build, lint, or test step — it's static files served as-is.
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from `bio` and
-`cases[]`. Each case is a group with its heading above its tiles, wide gaps keep the cases apart. The fields are described at the top of
-`data.js`: `tint` is the case colour, `href` opens the case from every tile (its «Смотреть кейс» label follows the pointer, touch
-screens get a link under the heading), `media[]` holds the pictures (`as` picks the frame: window, card, screen, phone, part, cover, art).
-Keep a case to three or four tiles on an uneven grid: one large screen, one or two components, one number; the rest belongs on the case page.
-A dark interface stands on a dark tile, `tinted` gives one of them a deep tone of the case colour. A light interface stands on a bright
-`fill`, on a dark tile it looks too contrasty. Each case keeps its own palette, neighbours do not repeat it. `spot` is the glow that follows
-the pointer. `live: true` on a case makes its `frames` and components (`stepPart` in `js/parts.js`) go through four steps together, see `js/live.js`. The number tiles of the drawings take a bright colour from the drawings.
-Never put the same number on two tiles. Components are drawn in `js/parts.js`, sized in `cqw` so they scale with the tile.
-Drawings are the last group. The `bio` object (`role` is an array,
+`cases[]`. Each case is one big card: the interface fills it like an illustration, a badge stands in the upper left corner, the lower part
+melts into a blur with a title, one line, one number and the link. The fields are described at the top of `data.js`. The grid: the dashboard
+takes the full row, the desktop redesign stands beside the statement, then three columns of uneven cards (QR with the ATM, Squeven, drawings).
+A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
+`spot` is the glow that follows the pointer. `live: true` makes the `frames` and components of a card (`stepPart` in `js/parts.js`) change
+together, see `js/live.js`; with reduced motion the second step stays. The `bio` object (`role` is an array,
 one item per line of the `h1`; then photo, name, text) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
@@ -99,7 +95,7 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Tile grid.** Each `.group` has its own `.tiles` grid, 4 columns on desktop and 2 on a phone; `size` sets the columns and the height. `stack` halves the column beside a `screen`, `top` and `rest` share the column beside a `wide`.
+**Card grid.** `.covers` has 6 columns and five rows of fixed height; `.cover--<id>` places a card and its pictures. On a phone the cards go one under another, each with its own height.
 Pictures with a `light` version swap by theme through `.on-dark` / `.on-light`. `assets/alfa/dashboard.webp` and
 `dashboard-light.webp` (`reason.webp` is a crop of the first) are the same screen of the public synthetic demo (repo `voc-dashboard-releases`, commit `89df7b1`,
 week 17–23.05.26, chart by weeks for May, 1440×1170 at 1.5x): reshoot both together.
@@ -109,7 +105,7 @@ scroll; every block stays visible. Animatable elements get `class="reveal"` + `s
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
 them in with a per-element delay from `--i`. Hover micro-interactions live in a
-`prefers-reduced-motion: no-preference` block in `styles.css`; among tiles only those with a link react to the pointer, the photo moves too. `document.documentElement.classList.add("js")` gates
+`prefers-reduced-motion: no-preference` block in `styles.css`; the glow of every home card follows the pointer, the photo moves too. `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
@@ -137,4 +133,4 @@ photo; every page shell links them, so replace them together with `photo.webp`.
 ## Where the design intent is recorded
 
 `docs/superpowers/` holds the original spec (`specs/`), the implementation plan (`plans/`) and `asset-manifest.md`
-(Figma node ids of the first version). They describe the first version of the home page, not the tiles.
+(Figma node ids of the first version). They describe the first version of the home page, not the cards.

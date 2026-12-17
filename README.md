@@ -35,7 +35,7 @@ You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 ## Edit the content
 
 All copy, links and images live in **`js/data.js`** — the only file to touch to change
-content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` renders the CV page.
+content. `js/main.js` renders the bio, cards and footer from it; `js/cv.js` renders the CV page.
 
 - `bio`:
   - `name`, `role`, `photo`
@@ -50,10 +50,9 @@ content. `js/main.js` renders the bio, tiles and footer from it; `js/cv.js` rend
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `cases[]` — the home page under the bio, one group per case: a heading, then one large screen, one component and one
-  number (4 columns on desktop, 2 on a phone). Dark interfaces stand on dark tiles, `tinted` adds a deep tone of the case colour;
-  light interfaces stand on a bright `fill`. The fields are described at the top of `data.js`. Components (`part`) are drawn in `js/parts.js`.
-  Drawings are the last group.
+- `cases[]` — the home page under the bio, one big card per case: the interface as an illustration, a badge, and a title, a line
+  and a number over the blurred lower part. `fill` is the card colour, `live` makes its pictures change. The fields are described
+  at the top of `data.js`, the grid and the places of the pictures are in `.covers` and `.cover--<id>` in `styles.css`.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
 
@@ -109,7 +108,7 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
   focus on load, drawings straighten under the pointer, the RU | EN thumb slides while
   the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
-  with a circular reveal (View Transitions API, `initTheme`). Among tiles only those with a link react to the pointer.
+  with a circular reveal (View Transitions API, `initTheme`). The glow of every home card follows the pointer.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 
@@ -118,12 +117,12 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 ```
 index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
-css/styles.css      all styles: fonts, buttons, home tiles, reveal, theming, responsive
+css/styles.css      all styles: fonts, buttons, home cards, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
-js/live.js          moves the pictures and components of one home case through the same steps
+js/live.js          moves the pictures and components of one home card through the same steps
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
-js/parts.js         components of the cases redrawn in HTML for the tiles, with their own RU / EN texts
+js/parts.js         components of the cases redrawn in HTML for the cards, with their own RU / EN texts
 js/main.js          renders bio/cases/footer from data.js,
                     reveal-on-scroll (IntersectionObserver)
 js/cv.js            renders the CV page

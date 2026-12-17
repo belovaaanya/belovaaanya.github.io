@@ -50,10 +50,6 @@ function renderLangBtn() {
 /* ── helpers ─────────────────────────────────────────────────────────── */
 
 // Wrap **fragment** of the title in an accent span (after binding hanging prepositions).
-function titleHTML(title) {
-  return nbsp(title).replace(/\*\*(.+?)\*\*/g, '<span class="accent">$1</span>');
-}
-
 // Mark an element as reveal-on-scroll with its stagger index.
 function reveal(el, i) {
   el.classList.add("reveal");
@@ -61,21 +57,16 @@ function reveal(el, i) {
   return el;
 }
 
-function buildPicture({ as, src, light, frames, part, focus, alt }) {
+function buildPicture({ as, src, frames, part, focus, alt }) {
   const box = document.createElement("div");
-  box.className = `tile__pic tile__pic--${as}`;
-  const image = (path, theme) => {
+  box.className = `pic pic--${as}`;
+  if (frames) box.classList.add("pic--frames");
+  (frames || [src]).filter(Boolean).forEach((path, i) => {
     const img = document.createElement("img");
-    if (theme) img.className = `on-${theme}`;
     if (focus) img.style.objectPosition = focus;
-    Object.assign(img, { loading: light ? "eager" : "lazy", decoding: "async", src: path, alt }); // the other theme must be ready before the toggle
-    return img;
-  };
-  if (src) box.append(...(light ? [image(src, "dark"), image(light, "light")] : [image(src)]));
-  if (frames) {
-    box.classList.add("tile__pic--frames");
-    box.append(...frames.map((path, i) => { const img = image(path); if (i) img.alt = ""; return img; }));
-  }
+    Object.assign(img, { loading: "lazy", decoding: "async", src: path, alt: i ? "" : alt });
+    box.append(img);
+  });
   if (part) box.append(buildPart(part, LANG, alt));
   return box;
 }
@@ -132,82 +123,40 @@ function renderBio(b) {
   return s;
 }
 
-function ctaLabel(className) {
-  const label = textEl("span", className, tr("Смотреть кейс"));
-  label.setAttribute("aria-hidden", "true");
-  return label;
+function paint(el, { fill, ink, spot }) {
+  for (const [name, value] of Object.entries({ fill, ink, spot })) if (value) el.style.setProperty(`--${name}`, value);
 }
 
-// Covers the whole tile; its label follows the pointer.
-function caseLink(href, name) {
+function box(tag, className, ...children) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.append(...children.filter(Boolean));
+  return el;
+}
+
+// The link covers the whole card, the pill in the corner only shows it.
+function caseLink({ href, title, media }) {
   const link = document.createElement("a");
-  link.className = "tile__link";
+  link.className = "cover__link";
   link.href = href;
-  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${name}`);
-  link.append(ctaLabel("tile__cta"));
+  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${title || media[0].alt}`);
   return link;
 }
 
-function renderTile(t, href, caseName) {
-  const tile = document.createElement("article");
-  tile.className = ["block tile", `tile--${t.size}`, t.number && "tile--number", t.tinted && "tile--tinted", t.soft && "tile--soft", t.fill && "tile--fill"].filter(Boolean).join(" ");
-  for (const name of ["fill", "ink", "spot"]) if (t[name]) tile.style.setProperty(`--${name}`, t[name]);
-
-  const body = document.createElement("div");
-  body.className = "tile__body";
-  if (t.title) body.append(textEl("h3", "tile__title", t.title));
-  if (t.number) body.append(textEl("p", "tile__number", t.number));
-  if (t.text) body.append(textEl("p", "tile__text", t.text));
-
-  const inner = document.createElement("div");
-  inner.className = "tile__inner";
-  if (body.hasChildNodes()) inner.append(body);
-  if (t.media) {
-    const media = document.createElement("div");
-    media.className = "tile__media";
-    media.append(...t.media.map(buildPicture));
-    inner.append(media);
-  }
-  if (href) inner.append(caseLink(href, t.title || t.text || caseName));
-  tile.append(reveal(inner, 0));
-  return tile;
-}
-
 function renderCase(c) {
-  const group = document.createElement("section");
-  group.className = c.live ? "group group--live" : "group";
-  group.style.setProperty("--tint", c.tint);
-
-  const texts = document.createElement("div");
-  texts.className = "group__texts";
-  const title = document.createElement("h2");
-  title.className = "group__title";
-  title.innerHTML = titleHTML(c.title);
-  texts.append(title);
-  if (c.text) texts.append(textEl("p", "group__text", c.text));
-  if (c.note) texts.append(textEl("p", "group__note", c.note));
-
-  const head = document.createElement("header");
-  head.className = "block group__head";
-  head.append(reveal(texts, 0));
-  if (c.href) { // touch screens have no hover, so the case gets a visible link there
-    const open = document.createElement("a");
-    open.className = "group__open";
-    open.href = c.href;
-    open.textContent = tr("Смотреть кейс");
-    texts.append(open);
-  }
-
-  const grid = document.createElement("div");
-  grid.className = "tiles";
-  grid.append(...c.tiles.map((t) => renderTile(t, c.href, c.title.replaceAll("**", ""))));
-  group.append(head, grid);
-  return group;
+  const go = c.href && textEl("span", "cover__go", tr("Смотреть кейс"));
+  if (go) go.setAttribute("aria-hidden", "true");
+  const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);
+  const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && textEl("p", "cover__text", c.text), row);
+  const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), c.badge && textEl("p", "cover__badge", c.badge), words, c.href && caseLink(c));
+  const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
+  paint(card, c);
+  return card;
 }
 
 function renderFooter(b) {
   const f = document.createElement("footer");
-  f.className = "block footer";
+  f.className = "block footer footer--light";
   const title = document.createElement("h2");
   title.className = "footer__title";
   title.textContent = nbsp(b.contactTitle);
@@ -224,7 +173,7 @@ function buildPage() {
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  page.append(...cs.map(renderCase));
+  page.append(box("div", "covers", ...cs.map(renderCase)));
   page.appendChild(renderFooter(b));
   return page;
 }
@@ -254,7 +203,7 @@ if (reduce) {
 initTheme();
 runLive(app);
 
-// The glow and the label of a tile follow the pointer, CSS eases them; on leaving, the glow goes back to its corner.
+// The glow of a tile follows the pointer, CSS eases it; on leaving, the glow goes back to its corner.
 let lit = null;
 function dim() {
   lit?.style.removeProperty("--x");

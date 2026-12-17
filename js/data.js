@@ -1,20 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
-//  cases[] — the home page under the bio, one group per case: { id, title, text?, note?, href?, tint, tiles[] }.
-//    The heading stands above its tiles, groups are separated by a wide gap. href opens the case from every
-//    tile of the group, tint is its colour. Tiles stand on a grid of 4 columns on desktop and 2 on a phone:
-//    size:    "hero" (full row) | "screen", "half" (2 columns) | "one" | "stack" (half the height of "one") |
-//             "wide" (3 columns) with "top" and "rest" beside it | "art".
-//             A case is uneven: "hero", "half", "one", "one"; "screen", "one", two "stack"; or "wide", "top", "rest".
-//    tinted:  true gives the tile a deep tone of the case colour, one per case.
-//    fill:    a bright background for a tile with a light interface, the text on it is dark; ink is another text colour, spot is the glow under the pointer.
-//    soft:    true dims a picture of a light interface, so it does not glare on the dark page.
-//    title, text, number are optional.
-//    live:    true on a case makes its frames and components go through their steps together (js/live.js).
-//    media[]: { as, src?, frames?, light?, part?, focus?, alt };
-//             as: "window" | "card" | "screen" | "phone" | "island" | "body" | "part" | "cover" | "art",
-//             light = the picture for the light theme, focus = object-position of a cropped drawing,
+//  cases[] — the home page under the bio, one big card per case: { id, badge, title, text, number, fact, fill, ink?, spot, href?, live?, media[] }.
+//    The interface fills the card like an illustration, its lower part melts into a blur with the words on top.
+//    Only media is required, a card without words is a close-up beside its case. id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
+//    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
+//    live: true makes the frames and components of the card go through their steps together (js/live.js).
+//    media[]: { as, src?, frames?, part?, focus?, alt };
+//             as: "window" | "phone" | "body" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
@@ -37,73 +30,67 @@ export const bio = {
 
 export const cases = [
   {
-    id: "voc", tint: "#c22a55", href: "voc-dashboard/",
-    title: "Дашборд клиентского опыта **для Альфа-Банка**",
-    text: "Продакт получает ответ за день вместо недели",
-    note: "Данные на картинке синтетические",
-    tiles: [
-      { id: "voc-main", size: "hero", media: [{ as: "window", src: "assets/alfa/dashboard.webp", light: "assets/alfa/dashboard-light.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }] },
-      { id: "voc-reports", size: "half", number: "8+ → 1", text: "отчёты собраны в одном окне" },
-      { id: "voc-reason", size: "one", tinted: true, title: "Причина видна сразу", media: [{ as: "card", src: "assets/alfa/reason.webp", alt: "Карточка «Главный вывод» называет причину снижения" }] },
-      { id: "voc-state", size: "one", title: "Просадка подсвечена", media: [{ as: "card", src: "assets/alfa/below-plan.webp", alt: "Карточка метрики ниже плана, оценка упала на 0,04" }] },
-    ],
+    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
+    badge: "Альфа-Банк",
+    title: "Спроектировала дашборд для принятия решений",
+    text: "Продакт получает ответ за день вместо недели. Данные на картинке синтетические",
+    number: "8+ → 1", fact: "отчёты собраны в одном окне",
+    media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
   },
   {
-    id: "desktop", tint: "#7a5cf0", live: true,
+    id: "desktop", fill: "#c9bcff", spot: "#ffc2ea", live: true,
+    badge: "In progress",
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
-    tiles: [
-      { id: "desktop-page", size: "wide", fill: "#c9bcff", spot: "#ffc2ea", media: [{ as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" }] },
-      { id: "desktop-progress", size: "top", fill: "#ffb9e4", spot: "#fff", text: "In progress" },
-      { id: "desktop-ring", size: "rest", fill: "#f3ecff", spot: "#ffc2ea", media: [{ as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" }] },
+    number: "7", fact: "шагов знакомства с банком",
+    media: [
+      { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
+      { as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" },
     ],
   },
   {
-    id: "statement", tint: "#2f7bff", live: true,
-    title: "Экспорт выписки",
-    text: "Короткий путь от счёта до готового файла",
-    tiles: [
-      { id: "statement-formats", size: "stack", fill: "#d3e6ff", spot: "#fff", title: "Несколько форматов сразу", media: [{ as: "part", part: "formats", alt: "Выбор формата, отмечены PDF и 1С" }] },
-      { id: "statement-banks", size: "stack", fill: "#0b2a6b", ink: "#fff", spot: "#2f7bff", number: "4", text: "банка, чьи сценарии я сравнила" },
-      { id: "statement-path", size: "one", fill: "#2468f2", ink: "#fff", spot: "#6fb1ff", title: "Путь целиком", media: [{ as: "part", part: "path", alt: "Счёт и период, форматы, проверка, отправка" }] },
-      { id: "statement-phone", size: "screen", fill: "#a9cfff", spot: "#fff", media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], alt: "Путь выписки в приложении, от выбора счёта до отправки" }] },
+    id: "statement", fill: "#a9cfff", spot: "#fff", live: true,
+    badge: "Концепт",
+    title: "Собрала экспорт выписки в один короткий путь",
+    text: "Несколько форматов сразу, готовые выписки рядом",
+    number: "4", fact: "банка, чьи сценарии я сравнила",
+    media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], alt: "Путь выписки в приложении, от выбора счёта до отправки" }],
+  },
+  {
+    id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/",
+    badge: "Тестовое задание",
+    title: "Спроектировала снятие наличных по QR",
+    text: "От приложения до банкомата за 2 рабочих дня",
+    number: "25", fact: "путей клиента в прототипе",
+    media: [{ as: "phone", src: "assets/cash-qr/qr-light.webp", alt: "QR на $1,000 в приложении" }],
+  },
+  {
+    id: "atm", fill: "#c3c7ce", spot: "#fff", href: "cash-qr/",
+    media: [{ as: "body", src: "assets/cash-qr/atm-body.webp", alt: "Банкомат просит поднести QR, сканер под экраном светится" }],
+  },
+  {
+    id: "squeven", fill: "#d7f75b", spot: "#fffbb0",
+    badge: "Свой проект",
+    title: "Спроектировала приложение для общих трат",
+    text: "Squeven делит траты в поездке и считает пару одним участником",
+    number: "7", fact: "похожих сервисов мы сравнили",
+    media: [
+      { as: "phone", src: "assets/squeven/balances.webp", alt: "Балансы, пара с общим бюджетом стоит одной строкой" },
+      { as: "phone", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" },
+      { as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" },
     ],
   },
   {
-    id: "qr", tint: "#e0701f", href: "cash-qr/",
-    title: "Снятие наличных по QR",
-    text: "Тестовое задание за 2 рабочих дня",
-    tiles: [
-      { id: "qr-phone", size: "screen", fill: "#ff7a3d", spot: "#ffd0a8", title: "QR в приложении", media: [{ as: "phone", src: "assets/cash-qr/qr-light.webp", alt: "QR на $1,000 в приложении" }] },
-      { id: "qr-atm", size: "one", fill: "linear-gradient(#d9dce1, #b4b8c0)", spot: "#fff", title: "Сканер банкомата", media: [{ as: "body", src: "assets/cash-qr/atm-body.webp", alt: "Банкомат просит поднести QR, сканер под экраном светится" }] },
-      { id: "qr-island", size: "stack", title: "Срок виден вне приложения", media: [{ as: "island", src: "assets/cash-qr/island-card.webp", alt: "Dynamic Island: QR на $1,000, осталось 22:51" }] },
-      { id: "qr-paths", size: "stack", number: "25", text: "путей клиента можно прокликать в прототипе" },
-    ],
+    id: "drawings", fill: "#1a1230", ink: "#fff", spot: "#8a5cff", live: true,
+    badge: "Иллюстрации",
+    title: "Рисую портреты и стикеры",
+    number: "с 2020", fact: "мой стикерпак продаётся у No Kids Stickers",
+    media: [{ as: "art", frames: ["assets/illustrations/p254.webp", "assets/illustrations/p258.webp", "assets/illustrations/p256.webp"], focus: "72% 50%", alt: "Мои портреты, в розовых, оранжевых и жёлтых тонах" }],
   },
   {
-    id: "squeven", tint: "#a9c832",
-    title: "Squeven, приложение для общих трат",
-    text: "Делит траты в поездке и считает пару одним участником",
-    tiles: [
-      { id: "squeven-categories", size: "one", fill: "#b4e33d", spot: "#f2ff9e", title: "Кто за что скидывается", media: [{ as: "screen", src: "assets/squeven/categories.webp", alt: "Категории трат стопкой карточек, на каждой видно участников" }] },
-      { id: "squeven-phone", size: "screen", fill: "#d7f75b", spot: "#fffbb0", media: [{ as: "phone", src: "assets/squeven/group.webp", alt: "Экран поездки с суммой, которую мне должны" }] },
-      { id: "squeven-pair", size: "stack", fill: "#eef7b8", spot: "#d7f75b", title: "Пара с общим бюджетом", media: [{ as: "card", src: "assets/squeven/pair.webp", alt: "Аня и Дима стоят в балансах одной строкой" }] },
-      { id: "squeven-research", size: "stack", fill: "#1b1d12", ink: "#d7f75b", spot: "#5d6f17", number: "7", text: "похожих сервисов мы сравнили" },
-    ],
-  },
-  {
-    id: "drawings", tint: "#b04fd0",
-    title: "Иллюстрации",
-    tiles: [
-      { id: "stickers", size: "art", fill: "#2b14ff", ink: "#fff", spot: "#8a5cff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
-      { id: "p254", size: "art", media: [{ as: "art", src: "assets/illustrations/p254.webp", focus: "78% 50%", alt: "Портрет в профиль, белое каре на розовом фоне" }] },
-      { id: "p258", size: "art", media: [{ as: "art", src: "assets/illustrations/p258.webp", focus: "62% 50%", alt: "Портрет в оранжевых тонах с блёстками на коже" }] },
-      { id: "p259", size: "art", media: [{ as: "art", src: "assets/illustrations/p259.webp", focus: "40% 12%", alt: "Девушка в чёрном платье на синем фоне" }] },
-      { id: "followers", size: "art", fill: "linear-gradient(#ffcdb2, #f59a76 24%, #cd5738 50%, #c04a2e)", ink: "#fff", spot: "#ffd9c2", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
-      { id: "p256", size: "art", media: [{ as: "art", src: "assets/illustrations/p256.webp", focus: "50% 50%", alt: "Портрет в жёлтых тонах на салатовом фоне" }] },
-      { id: "p257", size: "art", media: [{ as: "art", src: "assets/illustrations/p257.webp", focus: "30% 50%", alt: "Портрет в синих тонах с мокрыми волосами" }] },
-      { id: "p255", size: "art", media: [{ as: "art", src: "assets/illustrations/p255.webp", focus: "75% 50%", alt: "Портрет в профиль в фиолетовых тонах" }] },
-    ],
+    id: "followers", fill: "#1a0f6b", ink: "#fff", spot: "#8a5cff", live: true,
+    number: "18 000", fact: "подписчиков ВКонтакте следили за моими рисунками в 2022 году",
+    media: [{ as: "art", frames: ["assets/illustrations/p259.webp", "assets/illustrations/p257.webp", "assets/illustrations/p255.webp"], focus: "50% 18%", alt: "Мои портреты, в синих и фиолетовых тонах" }],
   },
 ];
 
@@ -115,36 +102,40 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers",
+  "Рисую портреты и стикеры": "I draw portraits and stickers",
+  "Балансы, пара с общим бюджетом стоит одной строкой": "Balances, a couple with one budget takes one row",
+  "Мои портреты, в розовых, оранжевых и жёлтых тонах": "My portraits in pink, orange and yellow",
+  "Мои портреты, в синих и фиолетовых тонах": "My portraits in blue and violet",
+  "Альфа-Банк": "Alfa-Bank",
+  "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
+  "Продакт получает ответ за день вместо недели. Данные на картинке синтетические": "Product managers get answers in a day instead of a week. The data in the picture is synthetic",
+  "отчёты собраны в одном окне": "reports brought into one view",
+  "Редизайн главной страницы": "Home page redesign",
+  "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
+  "шагов знакомства с банком": "steps to get to know the bank",
+  "Концепт": "Concept",
+  "Собрала экспорт выписки в один короткий путь": "Brought statement export into one short flow",
+  "Несколько форматов сразу, готовые выписки рядом": "Several formats at once, ready statements at hand",
+  "Тестовое задание": "Test task",
+  "Спроектировала снятие наличных по QR": "Designed cash withdrawal by QR",
+  "От приложения до банкомата за 2 рабочих дня": "From the app to the ATM in 2 working days",
+  "путей клиента в прототипе": "customer paths in the prototype",
+  "Свой проект": "Own project",
+  "Спроектировала приложение для общих трат": "Designed an app for shared costs",
+  "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
   "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
-  "Путь целиком": "The whole way",
-  "Счёт и период, форматы, проверка, отправка": "Account and period, formats, check, send",
   "Путь выписки в приложении, от выбора счёта до отправки": "The statement flow in the app, from the account to sending",
   "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
   "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
-  "QR в приложении": "QR in the app",
-  "Сканер банкомата": "ATM scanner",
   "Банкомат просит поднести QR, сканер под экраном светится": "The ATM asks for the QR, the scanner below the screen glows",
-  "Экспорт выписки": "Statement export",
-  "Короткий путь от счёта до готового файла": "A short way from the account to the finished file",
   "Несколько форматов сразу": "Several formats at once",
-  "Выбор формата, отмечены PDF и 1С": "Format choice, PDF and 1C are selected",
   "банка, чьи сценарии я сравнила": "banks whose flows I compared",
   "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
   "assets/statement/preview-ru.webp": "assets/statement/preview-en.webp",
-  "Squeven, приложение для общих трат": "Squeven, an app for shared costs",
-  "Делит траты в поездке и считает пару одним участником": "Splits trip costs and counts a couple as one",
-  "Кто за что скидывается": "Who chips in for what",
   "Категории трат стопкой карточек, на каждой видно участников": "Cost categories as a stack of cards, each shows its people",
   "Экран поездки с суммой, которую мне должны": "Trip screen with the sum owed to me",
-  "Пара с общим бюджетом": "A couple with one budget",
-  "Аня и Дима стоят в балансах одной строкой": "Anya and Dima share one row in the balances",
   "похожих сервисов мы сравнили": "similar services we compared",
-  "Просадка подсвечена": "A drop lights up",
-  "Карточка метрики ниже плана, оценка упала на 0,04": "Metric card below plan, the score fell by 0.04",
-  "Срок виден вне приложения": "Time left shows outside the app",
-  "Dynamic Island: QR на $1,000, осталось 22:51": "Dynamic Island: a $1,000 QR, 22:51 left",
-  "Редизайн главной страницы": "Home page redesign",
-  "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
   "Макет главной страницы интернет-банка для бизнеса, данные вымышленные": "Mockup of a business banking home page, the data is made up",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
@@ -153,29 +144,16 @@ export const en = {
   "Написать по почте": "Email me",
   "Написать в tg": "Message on tg",
   [bio.text]: "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I take products from interviews to release",
-  "Дашборд клиентского опыта **для Альфа-Банка**": "Customer experience dashboard **for Alfa-Bank**",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
-  "Снятие наличных по QR": "Cash withdrawal by QR",
   "4 млн ₽": "₽4M",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",
-  "Причина видна сразу": "The reason is right there",
-  "Карточка «Главный вывод» называет причину снижения": "The key takeaway card names the reason for the drop",
   "Иллюстрации": "Illustrations",
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
   "QR на $1,000 в приложении": "A $1,000 QR in the app",
-  "Портрет в профиль, белое каре на розовом фоне": "Profile portrait, a white bob on a pink background",
-  "Портрет в оранжевых тонах с блёстками на коже": "Portrait in orange tones with glitter on the skin",
-  "Девушка в чёрном платье на синем фоне": "A girl in a black dress on a blue background",
-  "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow tones on a light green background",
-  "Портрет в синих тонах с мокрыми волосами": "Portrait in blue tones with wet hair",
-  "Портрет в профиль в фиолетовых тонах": "Profile portrait in violet tones",
-  "отчёты собраны в одном окне": "reports brought into one view",
-  "Тестовое задание за 2 рабочих дня": "Test task done in 2 working days",
-  "путей клиента можно прокликать в прототипе": "customer paths to click through in the prototype",
   "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
 };
 
