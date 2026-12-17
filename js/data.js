@@ -45,6 +45,14 @@ export const cases = [
     ],
   },
   {
+    id: "desktop", tint: "#7a5cf0",
+    title: "Редизайн главной страницы",
+    text: "Блоки «Рекомендуем» и «Дела в работе»",
+    tiles: [
+      { id: "desktop-progress", size: "hero", soft: true, title: "In progress", media: [{ as: "window", src: "assets/desktop/in-progress.webp", alt: "Размытый макет главной страницы, работа ещё идёт" }] },
+    ],
+  },
+  {
     id: "qr", tint: "#e0701f", href: "cash-qr/",
     title: "Снятие наличных по QR",
     text: "Тестовое задание за 2 рабочих дня",
@@ -52,26 +60,6 @@ export const cases = [
       { id: "qr-phone", size: "screen", media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }] },
       { id: "qr-atm", size: "one", tinted: true, title: "Экран банкомата", media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }] },
       { id: "qr-paths", size: "one", number: "25", text: "путей клиента можно прокликать в прототипе" },
-    ],
-  },
-  {
-    id: "iontrack", tint: "#2f55ff",
-    title: "IonTrack, приложение для теста здоровья",
-    text: "От пробы слюны до отчёта и рациона",
-    tiles: [
-      { id: "iontrack-report", size: "screen", soft: true, media: [{ as: "phone", src: "assets/iontrack/report-summary.webp", alt: "Отчёт IonTrack, индекс здоровья и четыре показателя" }] },
-      { id: "iontrack-ion", size: "one", tinted: true, title: "Показатель с оценкой", media: [{ as: "part", part: "ion", alt: "Карточка калия, показатель в норме" }] },
-      { id: "iontrack-grant", size: "one", number: "4 млн ₽", text: "гранта на научную разработку теста" },
-    ],
-  },
-  {
-    id: "kefir", tint: "#6a4df5",
-    title: "Комментарии в приложении для сотрудников Kefir",
-    text: "Написать, исправить, удалить и передумать",
-    tiles: [
-      { id: "kefir-screen", size: "screen", media: [{ as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Комментарии с ответами, реакциями и полем ввода" }] },
-      { id: "kefir-reactions", size: "one", tinted: true, title: "Пять реакций", media: [{ as: "part", part: "reactions", alt: "Пять реакций со счётчиками, одна выбрана" }] },
-      { id: "kefir-undo", size: "one", title: "Удаление можно отменить", media: [{ as: "part", part: "undo", alt: "Уведомление об удалённом комментарии с обратным отсчётом и кнопкой отмены" }] },
     ],
   },
   {
@@ -98,6 +86,9 @@ export const cases = [
 //  the matching key here too. Titles keep the **accent** markers.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Редизайн главной страницы": "Home page redesign",
+  "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
+  "Размытый макет главной страницы, работа ещё идёт": "Blurred mockup of the home page, work in progress",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
@@ -110,26 +101,17 @@ export const en = {
   "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "Снятие наличных по QR": "Cash withdrawal by QR",
-  "IonTrack, приложение для теста здоровья": "IonTrack, an app for a health test",
   "4 млн ₽": "₽4M",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",
   "Причина видна сразу": "The reason is right there",
   "Карточка «Главный вывод» называет причину снижения": "The key takeaway card names the reason for the drop",
-  "Пять реакций": "Five reactions",
   "Иллюстрации": "Illustrations",
   "18 000": "18,000",
   "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
   "QR на $1,000 в приложении": "A $1,000 QR in the app",
   "Экран банкомата": "ATM screen",
   "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
-  "Отчёт IonTrack, индекс здоровья и четыре показателя": "IonTrack report with a health index and four readings",
-  "Комментарии с ответами, реакциями и полем ввода": "Comments with replies, reactions and an input field",
-  "Пять реакций со счётчиками, одна выбрана": "Five reactions with counters, one is selected",
-  "От пробы слюны до отчёта и рациона": "From a saliva sample to a report and a diet plan",
-  "Комментарии в приложении для сотрудников Kefir": "Comments in the Kefir employee app",
-  "Написать, исправить, удалить и передумать": "Write, edit, delete and change your mind",
-  "Уведомление об удалённом комментарии с обратным отсчётом и кнопкой отмены": "A notice about a deleted comment with a countdown and an undo button",
   "Портрет в профиль, белое каре на розовом фоне": "Profile portrait, a white bob on a pink background",
   "Портрет в оранжевых тонах с блёстками на коже": "Portrait in orange tones with glitter on the skin",
   "Девушка в чёрном платье на синем фоне": "A girl in a black dress on a blue background",
@@ -139,10 +121,6 @@ export const en = {
   "отчёты собраны в одном окне": "reports brought into one view",
   "Тестовое задание за 2 рабочих дня": "Test task done in 2 working days",
   "путей клиента можно прокликать в прототипе": "customer paths to click through in the prototype",
-  "Показатель с оценкой": "A reading with a verdict",
-  "Карточка калия, показатель в норме": "Potassium card, the reading is normal",
-  "гранта на научную разработку теста": "grant for the test’s scientific development",
-  "Удаление можно отменить": "Deleting can be undone",
   "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
 };
 
