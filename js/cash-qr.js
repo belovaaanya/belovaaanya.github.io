@@ -16,7 +16,7 @@ const T = {
     briefLabel: "Коротко о кейсе", tryIt: "Открыть прототип",
     process: ["Как пришла ", "к решению"], processLead: "Сначала посмотрела, как снимают деньги без карты у других, потом связала телефон и банкомат в одну схему",
     flowTitle: ["Сценарий ", "по шагам"], flowLead: "Номера на экранах ведут к комментариям рядом",
-    edgeTitle: ["Если что-то ", "пошло не так"], edgeLead: "Каждый сбой заканчивается понятным шагом, а деньги не зависают",
+    edgeTitle: ["Если что-то ", "пошло не так"], edgeLead: "У каждого сбоя есть понятный следующий шаг",
     portions: [
       ["Точка входа", "Снятие лежит рядом с деньгами", ["home", "payments"], ["Карточка стоит на главной над счетами. Нажатие сразу открывает сумму", "Та же карточка есть в платежах, где её тоже ищут"]],
       ["Создание QR", "Условия видны до того, как появится QR", ["amount", "creating", "qr"], ["Счёт меняют здесь же, не уходя с экрана суммы", "Комиссия, итог и резерв стоят прямо над кнопкой", "Если ответ задержался, сумма всё равно резервируется один раз", "Срок QR идёт на самом экране, всего у клиента 24 часа"]],
@@ -68,7 +68,7 @@ const T = {
     briefLabel: "The case in short", tryIt: "Open the prototype",
     process: ["How I got ", "to this solution"], processLead: "First I looked at how others give out cash without a card, then tied the phone and the ATM into one scheme",
     flowTitle: ["The flow, ", "step by step"], flowLead: "Numbers on the screens lead to the comments next to them",
-    edgeTitle: ["When something ", "goes wrong"], edgeLead: "Every failure ends in a clear next step, and the money never gets stuck",
+    edgeTitle: ["When something ", "goes wrong"], edgeLead: "Every failure has a clear next step",
     portions: [
       ["Entry points", "Cash sits next to the money", ["home", "payments"], ["The card sits on Home above the accounts. A tap opens the amount", "The same card is in Payments, where people look for it too"]],
       ["Creating the QR", "The terms show up before the QR does", ["amount", "creating", "qr"], ["The account is changed right here, without leaving the amount", "The fee, the total and the hold sit right above the button", "If the answer is slow, the amount is still held only once", "The QR timer runs on the screen itself, the customer has 24 hours"]],
@@ -102,7 +102,7 @@ const T = {
       ["Confirm", ["*“Confirm on|*your phone”", ["*Phone online?", "On the ATM “Text me|a code”, typed there"], ["*Is it you?", "“It wasn’t me”, QR|blocked, hold released"], "*Face ID 60 s,|one-time code 2 min", ["*Confirmed in time?", "No cash,|the QR stays active"], "!*Confirmed"]],
       ["Cash out", ["*Server allows it|hold becomes a charge", "*“Take your cash”|30 s to take it", ["*All cash out?", "A check, then a receipt|or a refund"], ["*Taken in 30 s?", "Bills retracted,|then a refund"], "!*Receipt in the app|*ATM waits again"]]],
     figma: "Open the mockups in Figma",
-    outcome: ["What came out of it ", "and what is next"],
+    outcome: ["The outcome ", "and what is next"],
     outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
       "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
       "The logic, the rules and the decisions are mine. Claude Code agents built the prototype and the mockups, and I reviewed every result and decided what to keep"],
@@ -115,13 +115,13 @@ const FIGMA = "https://www.figma.com/design/naQSvf5odornyTaLYG9TxJ/Payments.-Tes
 const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
 // Where a comment points on its screen, design px [x, y] (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments.
 const PINS = {
-  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[66, 732]], "qr": [[234, 264]],
+  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[42, 732]], "qr": [[234, 264]],
   "home-qr": [[2, 361], [2, 705]], "lock-screen": [[2, 325]], "qr-list": [[2, 427]],
-  "map": [[98, 543], [50, 638]], "atm-card": [[50, 346], [150, 590]],
-  "atm-home": [[326, 918]], "atm-scan": [[118, 850]], "confirm": [[36, 635], [2, 768]], "atm-code": [[76, 715]],
-  "atm-cash": [[78, 739], [168, 799]], "receipt": [[2, 392], [64, 556]],
-  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[28, 724]],
-  "atm-checking": [[128, 752]], "refunded": [[2, 412]],
+  "map": [[74, 543], [50, 638]], "atm-card": [[50, 346], [150, 590]],
+  "atm-home": [[326, 918]], "atm-scan": [[92, 850]], "confirm": [[36, 635], [2, 768]], "atm-code": [[76, 715]],
+  "atm-cash": [[54, 739], [142, 799]], "receipt": [[2, 392], [50, 556]],
+  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],
+  "atm-checking": [[100, 752]], "refunded": [[2, 412]],
 };
 const image = (name, alt, cls = "") => {
   const [w, h] = isAtm(name) ? [540, 960] : [402, 874];
