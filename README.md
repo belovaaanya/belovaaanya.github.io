@@ -6,7 +6,7 @@ step, no framework, no dependencies**.
 
 - **Vertical scroll with reveal-on-enter:** every block stays on the page; each fades in + slides
   up once (small stagger across its title, image and text) as it scrolls into view.
-- **Light / dark theme** (dark by default), following the OS or an explicit toggle.
+- **Dark theme only for now.** Every page sets `data-theme="dark"` on `<html>` and hides `#theme-toggle`; the light styles stay in the CSS.
 - Content is **Russian and English** (RU | EN switch); the whole page is rendered from data at load — there is no
   content HTML in `index.html`.
 
@@ -115,7 +115,7 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 ## Layout
 
 ```
-index.html          theme toggle + #app + inline pre-paint theme script; no content markup
+index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
 css/styles.css      all styles: fonts, buttons, home tiles, playground, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
