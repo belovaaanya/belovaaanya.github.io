@@ -51,7 +51,7 @@ const T = {
         ["empty", "Пустой период", [["Выход", "Подходящие даты подставляются одним нажатием"]]],
         ["calendar", "Свои даты", [["Точки", "Отмечают дни, когда были операции"]]],
       ]],
-      ["Запросов много", "Прошлую выписку предлагали не случайно, так снижали нагрузку. Теперь клиент видит это ограничение и выбирает сам", [
+      ["Высокая нагрузка", "Прошлую выписку предлагали не случайно, так снижали нагрузку. Теперь клиент видит это ограничение и выбирает сам", [
         ["busy", "Наплыв запросов", [["Выбор", "Открыть готовую сразу или подождать новую"]]],
         ["ready-toast", "Новая готова", [["Сообщение", "Открывает выписку. Пока она создаётся, экран можно закрыть"]]],
       ]],
@@ -124,7 +124,7 @@ const T = {
         ["empty", "Empty period", [["Way out", "One tap fills in dates that work"]]],
         ["calendar", "Custom dates", [["Dots", "Mark the days that had transactions"]]],
       ]],
-      ["Too many requests", "The previous statement was offered for a reason, it kept the load down. Now customers see the constraint and choose for themselves", [
+      ["High load", "The previous statement was offered for a reason, it kept the load down. Now customers see the constraint and choose for themselves", [
         ["busy", "High load", [["Choice", "Open a ready one now or wait for a new one"]]],
         ["ready-toast", "The new one is ready", [["Message", "Opens the statement. You can leave the screen while it is being created"]]],
       ]],
