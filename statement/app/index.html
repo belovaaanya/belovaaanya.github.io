@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="robots" content="noindex" />
+  <title>Прототип выписки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <aside class="guide" id="guide"></aside>
+  <main class="device" id="device">
+    <div class="status" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 68 13"><path d="M0 9.5a1 1 0 011-1h1a1 1 0 011 1V11a1 1 0 01-1 1H1a1 1 0 01-1-1zM4.7 7a1 1 0 011-1h1a1 1 0 011 1v4a1 1 0 01-1 1h-1a1 1 0 01-1-1zM9.4 4.3a1 1 0 011-1h1a1 1 0 011 1V11a1 1 0 01-1 1h-1a1 1 0 01-1-1zM14 1.5a1 1 0 011-1h1a1 1 0 011 1V11a1 1 0 01-1 1h-1a1 1 0 01-1-1zM30 3c2.2 0 4.200.9 5.700 2.300l1.200-1.200A10 10 0 0030 1.300a10 10 0 00-6.900 2.800l1.200 1.200A8.300 8.300 0 0130 3zm0 3.600c1.200 0 2.300.5 3.200 1.300l1.200-1.200a6.400 6.400 0 00-8.800 0l1.200 1.200A4.700 4.700 0 0130 6.600zm0 3.300c-.7 0-1.300.3-1.800.7l1.800 1.800 1.800-1.800c-.5-.4-1.100-.7-1.800-.7zM46 2.500h14a1.500 1.500 0 011.500 1.500v5a1.500 1.500 0 01-1.500 1.500H46A1.500 1.500 0 0144.500 9V4A1.500 1.500 0 0146 2.500zM65 4.700c.8.3 1.300 1 1.300 1.800S65.800 8 65 8.300z"/><rect x="42.500" y=".5" width="21" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".4"/></svg></div>
+    <div class="island" id="island" aria-hidden="true"></div>
+    <div class="view" id="view"></div>
+    <div class="sheet-root" id="sheet"></div>
+    <i class="home-bar" aria-hidden="true"></i>
+    <div class="toast-root" id="toast" role="status"></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
