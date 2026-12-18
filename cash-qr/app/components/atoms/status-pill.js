@@ -12,7 +12,7 @@ css('status-pill', `
 .p-status-pill[data-status="Opens at 8:00"] { --dot: var(--plata-gray-400); --tint: #a9b1bd; color: var(--plata-gray-650); }
 `);
 
-// The status sets the text, as in Figma; Out of cash (ADR-0033 level words) exists only in code.
+// The status sets the text, as in Figma; Out of cash exists only in code.
 export const StatusPill = component('Atoms/Status pill', {
   variants: product({ Status: ['Cash available', 'Low on cash', 'Opens at 8:00', 'Out of cash'], Size: ['Small', 'Large'] }),
   defaults: { showDot: true },

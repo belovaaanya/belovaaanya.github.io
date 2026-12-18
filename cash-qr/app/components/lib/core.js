@@ -37,7 +37,7 @@ export function product(options) {
   );
 }
 
-// Contract of figmaName, variants and defaults — prototype/app/components/README.md → «Метаданные».
+// Contract of figmaName, variants and defaults
 export function component(figmaName, { variants = [{}], defaults = {} }, render) {
   const propsOf = variant => Object.fromEntries(Object.entries(variant).map(([k, v]) => [camel(k), v]));
   const make = (props = {}) => {

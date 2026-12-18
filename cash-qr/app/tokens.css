@@ -248,7 +248,7 @@
 .plata-text-timer-large { font: var(--plata-text-timer-large); letter-spacing: var(--plata-text-timer-large-tracking); }
 .plata-text-atm-body { font: var(--plata-text-atm-body); letter-spacing: var(--plata-text-atm-body-tracking); }
 
-/* Motion tokens: values from docs/02-solution/motion.md → «Токены», Plain Words curves — exceptions of ADR-0041; ADR-0046. */
+/* Motion tokens; the Plain Words curves are its exceptions. */
 :root {
   --motion-instant: 100ms;
   --motion-quick: 200ms;
@@ -268,11 +268,11 @@
   --ease-swift: cubic-bezier(.32, .72, 0, 1);
   --ease-press: cubic-bezier(.2, .8, .2, 1);
   --ease-plate-return: cubic-bezier(.34, 1.45, .64, 1);
-  /* bounce: the release of a pressed control, one overshoot of about 1.6 times the travel: 0.94 → 1.03 → 1; ADR-0063. */
+  /* bounce: the release of a pressed control, one overshoot of about 1.6 times the travel: 0.94 → 1.03 → 1. */
   --ease-bounce: cubic-bezier(.3, 2.8, .5, 1);
 }
 
-/* Reduce Motion (motion.md, principle 5): moves become a fade over quick, nothing overshoots. */
+/* Reduce Motion: moves become a fade over quick, nothing overshoots. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-base: var(--motion-quick);

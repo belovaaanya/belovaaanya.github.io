@@ -17,10 +17,10 @@ const ANSWER_MS = 1000;
 const LIMIT_LEFT = 8000;
 const MAX_DIGITS = 9;
 const FIELD_WIDTH = 362;
-// Typing $1,500 passes $1, $15 and $150: the hundreds error waits for a pause in typing (C-08).
+// Typing $1,500 passes $1, $15 and $150: the hundreds error waits for a pause in typing.
 const PAUSE_MS = 800;
 
-// Rows of the screen on the spacing ladder (docs/design/spacing-ladder.md, Plata feedback P2, 02.11.2026):
+// Rows of the screen on the spacing ladder:
 // inside a group — related lines 4, a caption under the pill 8, elements 12; between groups without fill — 20;
 // the keypad steps 12 as on M52, so the total stays above Create QR without a scroll.
 // Groups: amount · pill · limit and hundreds | presets · keypad | fee · hold | Create QR.
@@ -48,7 +48,7 @@ function swapChips(host, was, now) {
   }
 }
 
-// Create QR waits for the server inside the button: the label gives way to a spinner, the button stays put (ADR-0049).
+// Create QR waits for the server inside the button: the label gives way to a spinner, the button stays put.
 function showBusy(button) {
   const label = button.querySelector("span");
   const ring = el("span", { display: "block", width: "100%", height: "100%", boxSizing: "border-box", borderRadius: "50%",
@@ -60,12 +60,12 @@ function showBusy(button) {
   const fade = (node, to, easing) => node.animate([{ opacity: 1 - to }, { opacity: to }], { duration: motionMs("--motion-quick"), easing: motionEase(easing), fill: "both" });
   fade(label, 0, "--ease-in");
   fade(spinner, 1, "--ease-out");
-  // Linear: the spinner is progress (motion.md, principle 7); Reduce Motion pulses instead of turning.
+  // Linear: the spinner is progress; Reduce Motion pulses instead of turning.
   ring.animate(reducedMotion() ? [{ opacity: 1 }, { opacity: 0.4 }, { opacity: 1 }] : [{ transform: "rotate(0turn)" }, { transform: "rotate(1turn)" }],
     { duration: motionMs("--motion-spin"), iterations: Infinity, easing: "linear" });
 }
 
-// M6 from board 05: the keypad sets the amount, and its errors show in place as it changes — M7a, M7b, M63 (C-08, C-09);
+// M6: the keypad sets the amount, and its errors show in place as it changes — M7a, M7b, M63;
 // a valid amount waits in Create QR and opens M76.
 export function render(ctx) {
   let account = ctx.state.account ?? "Cuenta";
@@ -104,7 +104,7 @@ export function render(ctx) {
       paint();
       return;
     }
-    // Crédito is a cash advance: the consent comes once the amount is known (ADR-0054).
+    // Crédito is a cash advance: the consent comes once the amount is known.
     if (account === "Crédito") return ctx.emit("consent.needed", { amount });
     busy = true;
     showBusy(button);
@@ -114,7 +114,7 @@ export function render(ctx) {
       ctx.emit("qr.requested", { amount });
     }, ANSWER_MS);
   };
-  // Presets and keypad change the amount with the numeric text transition, typing pairs digits from the left (ADR-0046).
+  // Presets and keypad change the amount with the numeric text transition, typing pairs digits from the left.
   const pick = label => { if (busy) return; edit(label.replace(/\D/g, "")); };
   // The state under the pill: M6 hint, presets and fee lines; M63 red hint and nearest amounts; M7a and M7b the limit card.
   const panelFor = (amount, fee, error) => {
@@ -158,7 +158,7 @@ export function render(ctx) {
     const kind = error?.kind ?? null;
     if (ctx.preview) return;
     if (kind === shown) return void (error || swapChips(live, was, picked));
-    // A new state fades in over the old one's place: opacity only, nothing under Reduce Motion (ADR-0046).
+    // A new state fades in over the old one's place: opacity only, nothing under Reduce Motion.
     if (!reducedMotion()) panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motionMs("--motion-quick"), easing: motionEase("--ease-out") });
     shown = kind;
   };
@@ -186,7 +186,7 @@ export function render(ctx) {
   paintPill();
   // The presenter's Next is a tap on Create QR, so an error and Crédito hold for it; during the wait it is the answer coming early.
   if (ctx.acts) ctx.onNext(() => busy ? ctx.emit("qr.requested", { amount: Number(digits) }) : Number(digits) && createQr(create));
-  // Back on this page, or the account sheet over it goes down: the wait is over and the account may have changed (ADR-0055).
+  // Back on this page, or the account sheet over it goes down: the wait is over and the account may have changed.
   root.addEventListener("resume", () => {
     clearTimeout(answer);
     busy = false;
@@ -200,7 +200,7 @@ export function render(ctx) {
   root.append(
     StatusBar({ theme: "Light" }),
     at(0, 62, 402, NavBar({ leading: "Back", title: "Withdraw cash", onLeading: () => ctx.back() })),
-    // The ATM chip only on the way from the map: from Home no ATM is chosen yet (ADR-0054).
+    // The ATM chip only on the way from the map: from Home no ATM is chosen yet.
     ...(ctx.state.atm ? [el("div", { position: "absolute", left: "0", right: "0", top: "138px", display: "flex", justifyContent: "center" }, Chip({ type: "Context", label: `Plata ATM · ${ctx.state.atm.name} · ${ctx.state.atm.distance}` }))] : []),
     pill,
     amountBox,

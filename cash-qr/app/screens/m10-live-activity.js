@@ -17,7 +17,7 @@ const LOCK = '<svg width="17" height="21" viewBox="0 0 17 21" fill="none" xmlns=
 const roundKey = left => el("div", { ...box(left, 776, 54, 54), borderRadius: "50%", background: "rgb(255 255 255 / 0.16)",
   backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" });
 
-// M10 from Agent Research 2021:90: the lock screen while walking to the ATM; a tap on the Live Activity opens the QR.
+// M10: the lock screen while walking to the ATM; a tap on the Live Activity opens the QR.
 export function render(ctx) {
   const card = QrCardAtmWindow({ onClick: ctx.acts ? () => ctx.emit("qr.opened") : undefined });
   card.style.background = "rgb(246 247 250 / 0.94)";

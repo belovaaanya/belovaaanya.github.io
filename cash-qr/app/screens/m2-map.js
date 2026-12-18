@@ -12,7 +12,7 @@ const el = (tag, style, ...children) => {
 const MAP = new URL("./assets/atm-map.svg", import.meta.url).href;
 
 const AMOUNT = "$1,000";
-// With an amount picked (ADR-0033, M18) the ATMs that may lack it shrink to dots and their rows say so.
+// With an amount picked the ATMs that may lack it shrink to dots and their rows say so.
 const likelyHas = atm => atm.cash === "Available";
 
 // A chip is on or off; `keep` leaves an ATM on the map and in the list, the amount chip keeps them all.
@@ -42,7 +42,7 @@ const FLICK = 0.4;
 const WHEEL_REST = 250;
 // The last row scrolls clear of the fade and of Create cash QR.
 const UNDER_FADE = 104;
-// Under the ATM card the map zooms in and centres the ATM between the status bar and the card's top (an assumption, prototype/README.md → «Упрощения»).
+// Under the ATM card the map zooms in and centres the ATM between the status bar and the card's top (an assumption).
 const FOCUS_ZOOM = 1.3;
 const STATUS_BAR = 54;
 const SCREEN = [402, 874];
@@ -108,11 +108,11 @@ function mapCss() {
   document.head.append(style);
 }
 
-// M2 draws no client dot, so the pin wave starts from the middle of the visible map (an assumption, prototype/README.md → «Упрощения»).
+// M2 draws no client dot, so the pin wave starts from the middle of the visible map (an assumption).
 const CLIENT = [201, 300];
 const PIN_CENTRE = 22;
 
-// Pins and their labels grow from the client outwards: nearest first, one stagger step per rank (motion.md → «Банкоматы на карте»), once the sheet is up; after a push the shell holds them until it ends.
+// Pins and their labels grow from the client outwards: nearest first, one stagger step per rank, once the sheet is up; after a push the shell holds them until it ends.
 function growPins(boxes) {
   const [from, to] = reducedMotion() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }];
   const rank = [...boxes].sort((a, b) => a.distance - b.distance);
@@ -175,7 +175,7 @@ function sheetGestures({ wrapper, sheet, state, snap }) {
   }, true);
 }
 
-// M2 from board 05 (ADR-0033, ADR-0036); a tap on the Antara pin is the step's primary action — M3 shows that ATM.
+// M2; a tap on the Antara pin is the step's primary action — M3 shows that ATM.
 export function render(ctx) {
   mapCss();
   motionCss();
@@ -183,7 +183,7 @@ export function render(ctx) {
   const arrived = ctx.preview || ctx.way === "back";
   const on = new Set();
   const at = ([left, top], node) => el("div", { position: "absolute", left: `${left}px`, top: `${top}px` }, node);
-  // Every ATM, by its pin or its row, is picked on both and opens its card: M3, or M3b for a partner. A map entry sets its own context (ADR-0055).
+  // Every ATM, by its pin or its row, is picked on both and opens its card: M3, or M3b for a partner. A map entry sets its own context.
   const select = atm => {
     pick(atm.id);
     ctx.emit("atm.selected", { atm: atmEvent(atm), account: "Cuenta", amount: null });
@@ -394,7 +394,7 @@ export function render(ctx) {
     pick(null);
     world.style.transform = "";
   }
-  // The ATM card (M3) is the shell's sheet layer over this page: while it stands, the map frames its ATM; as it goes, the same map comes back (ADR-0055).
+  // The ATM card (M3) is the shell's sheet layer over this page: while it stands, the map frames its ATM; as it goes, the same map comes back.
   const sync = () => {
     const card = root.closest(".device__page")?.querySelector(':scope > .device__sheet[data-screen="m3-atm-card"]:not([data-leaving]) .p-sheet[data-atm]:not([data-leaving])');
     if (card) { if (root.dataset.focus !== card.dataset.atm) focusOn(card.dataset.atm, card); }
@@ -412,7 +412,7 @@ export function render(ctx) {
     void root.offsetWidth;
     root.removeAttribute("data-still");
   });
-  // Back from the card drops the pick: the map names no ATM until the next tap (ADR-0055).
+  // Back from the card drops the pick: the map names no ATM until the next tap.
   root.addEventListener("resume", () => {
     ctx.state.atm = null;
     pick(null);

@@ -12,7 +12,7 @@ css('plain-words', `
 .p-plain-words__title { color: var(--plata-ink); font: 600 20px/26px var(--plata-font-sf); letter-spacing: -0.01em; }
 `);
 
-// Status line change of Plain Words: the old line leaves 6 px up with blur 4, the new one enters from 6 px below 130 ms later; shift and blur 320 ms — motion.md, scene 3.
+// Status line change of Plain Words: the old line leaves 6 px up with blur 4, the new one enters from 6 px below 130 ms later; shift and blur 320 ms
 css('plain-words-motion', `
 .p-plain-words__time { font-variant-numeric: tabular-nums; }
 .p-plain-words__status { display: grid; justify-items: center; }

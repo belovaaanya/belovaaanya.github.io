@@ -54,7 +54,7 @@ const T = {
     outcome: ["Что получилось ", "и что дальше"],
     outcomeText: ["Получился прототип, в котором телефон и банкомат отвечают друг другу. Его можно пройти самому",
       "На настоящем банкомате и с клиентами решение не проверялось. Дальше дала бы прототип пяти людям и попросила снять $500 без карты, найти свой QR и выйти из сбоя у банкомата",
-      "Логику, правила и решения продумывала сама. Агенты Claude Code собирали прототип и макеты, я смотрела каждый результат и решала, что оставить"],
+      "Логику, правила и решения продумывала сама. Многие элементы отрисовала вручную, например монетки, градиенты и иконки для экрана успеха. Агенты Claude Code затем обновляли UI kit и собирали прототип"],
     note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные", full: "Все сценарии на весь экран",
   },
   en: {
@@ -106,7 +106,7 @@ const T = {
     outcome: ["The outcome ", "and what is next"],
     outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
       "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
-      "The logic, the rules and the decisions are mine. Claude Code agents built the prototype and the mockups, and I reviewed every result and decided what to keep"],
+      "The logic, the rules and the decisions are mine. I drew many elements by hand, such as the coins, the gradients and the success screen icons. Claude Code agents then updated the UI kit and built the prototype"],
     note: "Tap the screens or Next. All data is fictional", full: "All scenarios full screen",
   },
 };

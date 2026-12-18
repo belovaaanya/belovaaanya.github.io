@@ -17,7 +17,7 @@ css('qr-plate', `
 .p-qr-plate__countdown { position: absolute; top: 63.81%; left: 16.85%; right: 16.85%; margin: 0; text-align: center; white-space: nowrap; color: var(--plata-gray-500); font: var(--plata-text-footnote); }
 `);
 
-// Plain Words press: tilt 7° in perspective 900 px, sink to .975, press 140 ms, return 550 ms — motion.md, scenes 1–2, and ADR-0041.
+// Plain Words press: tilt 7° in perspective 900 px, sink to .975, press 140 ms, return 550 ms.
 css('qr-plate-motion', `
 .p-qr-plate[data-pressable] { cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
@@ -34,7 +34,7 @@ const TILT_DEG = 7;
 const SINK = '.975';
 const clamp = n => Math.max(-1, Math.min(1, n));
 
-// Reduce Motion: the tilted plate replaces the flat one with a fade over quick, dimming to 60 % like a pressed button (ADR-0046).
+// Reduce Motion: the tilted plate replaces the flat one with a fade over quick, dimming to 60 % like a pressed button.
 function fadeSwap(plate) {
   if (reducedMotion()) plate.animate({ opacity: [.6, 1] }, { duration: motionMs('--motion-quick'), easing: motionEase('--ease-out') });
 }

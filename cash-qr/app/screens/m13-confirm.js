@@ -10,7 +10,7 @@ const el = (tag, style, ...children) => {
   return node;
 };
 
-// The phone sets the method (ADR-0020): Face ID on the board's iPhone, Touch ID on an iPhone with the sensor (C-43).
+// The phone sets the method: Face ID on the board's iPhone, Touch ID on an iPhone with the sensor.
 const METHODS = { face: { name: "Face ID", icon: "Face ID" }, touch: { name: "Touch ID", icon: "Fingerprint" } };
 const ASKING = "Is it you at the ATM?";
 const DONE = "Confirmed";
@@ -20,9 +20,9 @@ const money = n => `$${n.toLocaleString("en-US")}`;
 const cents = n => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-// M77 from the Plain Words pair of M13 (ADR-0031, ADR-0032, ADR-0020); It wasn't me is the app's own button on every confirm step: `withdrawal.declined` leads to `not-me`.
+// M77 from the Plain Words pair of M13; It wasn't me is the app's own button on every confirm step: `withdrawal.declined` leads to `not-me`.
 // The scanned QR is spent, so it stands small and pale; the view follows `ctx.state.request` of the steps' `given`: `new` opens it, `open` asks for biometrics, `confirmed` shows Done.
-// `ctx.state.biometry` picks the method, the step's own `given.biometricsMiss` opens the dialog on arrival with a miss first (C-45): read from the step, not the state, so it never outlives the step.
+// `ctx.state.biometry` picks the method, the step's own `given.biometricsMiss` opens the dialog on arrival with a miss first: read from the step, not the state, so it never outlives the step.
 export function render(ctx) {
   const acts = ctx.acts;
   const method = ctx.state.biometry === "touch" ? "touch" : "face";
@@ -51,13 +51,13 @@ export function render(ctx) {
       if (screen.isConnected) showDone(() => setTimeout(() => ctx.emit("withdrawal.confirmed"), motionMs("--motion-emphasis")));
     } });
   };
-  // Confirmed without a tap here, as by the presenter's Next: the phone still shows Done, at once, as the shell takes it away (ADR-0055 → events).
+  // Confirmed without a tap here, as by the presenter's Next: the phone still shows Done, at once, as the shell takes it away.
   const heard = e => {
     if (!screen.isConnected) return document.removeEventListener("app:event", heard);
     if (e.detail.event === "withdrawal.confirmed" && !screen.inert) { cancelBiometrics(); showDone(); }
   };
   if (!ctx.preview) document.addEventListener("app:event", heard);
-  // Back to M77 after biometrics: the request stands again, Confirm asks once more (ADR-0055 → resume).
+  // Back to M77 after biometrics: the request stands again, Confirm asks once more.
   const ask = () => {
     if (!screen.inert || confirmed()) return;
     screen.inert = false;

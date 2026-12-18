@@ -82,7 +82,7 @@ function buildWave(cells) {
     }));
 }
 
-// M19 from Agent Research 2828:8085: the answer to Create QR is late (ADR-0049, C-12). Modules of the QR pop in and fade over the plate without a percent until the server answers,
+// M19: the answer to Create QR is late. Modules of the QR pop in and fade over the plate without a percent until the server answers,
 // ANSWER_MS after the screen settles or at a tap. The plate stands where the ready ticket (M8) has it, so it does not move at the hand-off.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;

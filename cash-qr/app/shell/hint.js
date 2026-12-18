@@ -1,4 +1,4 @@
-// Prototype hint (ADR-0057): a dead-end button says what it would do and that it is out of scope; one at a time, never in the layout.
+// Prototype hint: a dead-end button says what it would do and that it is out of scope; one at a time, never in the layout.
 import { HINT_EVENT } from "../components/lib/hint.js";
 import { motionMs } from "../components/lib/motion.js";
 

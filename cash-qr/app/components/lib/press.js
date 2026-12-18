@@ -3,7 +3,7 @@ import { motionMs } from './motion.js';
 
 const selectors = new Set();
 
-// Press response of a control (ADR-0063): sinks to --p-press-scale over instant, springs back over base with one overshoot; under Reduce Motion it dims instead.
+// Press response of a control: sinks to --p-press-scale over instant, springs back over base with one overshoot; under Reduce Motion it dims instead.
 export function pressFeedback(selector) {
   selectors.add(selector);
   return `

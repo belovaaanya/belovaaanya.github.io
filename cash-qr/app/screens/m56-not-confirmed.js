@@ -1,7 +1,7 @@
 import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, ButtonPrimary } from "../components/index.js";
 import { el, at, primary, QR_PLACE, bottomActions } from "./_frame.js";
 
-// M56 from board 05: M76's QR after the third wrong code.
+// M56: M76's QR after the third wrong code.
 export function render(ctx) {
   const show = primary(ctx, onClick => ButtonPrimary({ size: "Large", showIcon: false, label: "Show my QR", onClick }));
   return el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },

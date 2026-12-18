@@ -18,10 +18,10 @@ const CSS = `
 
 const detailsOf = atm => [atm.distance, atm.hours, atm.extra].filter(Boolean).join(" · ");
 
-// The page this sheet step stands over: Home with the stacked card (ADR-0055).
+// The page this sheet step stands over: Home with the stacked card.
 export const over = "m36-home-qrs";
 
-// M37 from Agent Research 2828:7988 (ADR-0016, ADR-0025, ADR-0042) as a bottom sheet over Home M36: the carousel of live QRs, the first to expire first, and the Plata ATMs below it; a card opens its ticket, a row opens the ATM card.
+// M37 as a bottom sheet over Home M36: the carousel of live QRs, the first to expire first, and the Plata ATMs below it; a card opens its ticket, a row opens the ATM card.
 export function render(ctx) {
   if (!document.querySelector("style[data-m37]")) {
     const style = Object.assign(document.createElement("style"), { textContent: CSS });

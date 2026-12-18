@@ -4,7 +4,7 @@ import { whenSettled } from "./_motion.js";
 
 const cents = n => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// M23 from Agent Research 2163:2326: the payout result is unknown, so no refund promise and no retry (C-39); the shell's Next brings the check's answer.
+// M23: the payout result is unknown, so no refund promise and no retry; the shell's Next brings the check's answer.
 export function render(ctx) {
   const clock = stateIcon(IconTile({ icon: "Grey clock" }));
 

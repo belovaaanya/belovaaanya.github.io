@@ -13,7 +13,7 @@ const historyRow = (avatar, name, kind, amount, color) => el("div", { display: "
     TextBody({ style: "Headline", tone: "Primary", text: name }), TextCaption({ style: "Footnote", tone: "Secondary", text: kind })),
   el("div", { flex: "none" }, tinted(TextBody({ style: "Headline", tone: "Primary", text: amount, align: "right" }), color)));
 
-// M40 from Agent Research 2373:6047: the account with nothing in progress; Cash QR withdrawal at the bottom opens the amount with that account (route B).
+// M40: the account with nothing in progress; Cash QR withdrawal at the bottom opens the amount with that account (route B).
 // The frame exists for Cuenta only: another account (ctx.state.account from Home) changes the title and balance, the rest is the Cuenta frame.
 export function render(ctx) {
   const account = ctx.state.account ?? "Cuenta";

@@ -1,7 +1,7 @@
 // Scenario graph over the manifest: lookup, Next/Back, the parent fork of a branch and the validator.
 // Pure module: the shell and check-scenarios.cjs use the same code.
 export const DEVICES = ["phone", "atm"];
-// How a step's phone screen comes in and, on Back, goes; without `enter` it is pushed from the right (ADR-0046).
+// How a step's phone screen comes in and, on Back, goes; without `enter` it is pushed from the right.
 export const ENTERS = ["up", "fade", "none"];
 
 export function createModel(manifest) {
@@ -38,7 +38,7 @@ export function createModel(manifest) {
     return i > 0 ? { scenario: sid, step: s.steps[i - 1].id } : parentOf(sid);
   }
 
-  // Steps left to the end of the journey along Next; a rejoin costs nothing, the branch stands where it comes back (ADR-0070).
+  // Steps left to the end of the journey along Next; a rejoin costs nothing, the branch stands where it comes back.
   function remaining(sid, stepId) {
     const s = scenario(sid);
     const left = s.steps.length - 1 - s.steps.findIndex(st => st.id === stepId);
@@ -70,7 +70,7 @@ export function createModel(manifest) {
     return storyIndex(p.scenario, p.step, seen);
   }
 
-  // Devices on the stage: the step's own screens, plus the ATM on its idle screen where the step has none (manifest.atm, ADR-0058).
+  // Devices on the stage: the step's own screens, plus the ATM on its idle screen where the step has none (manifest.atm).
   function devicesAt(sid, stepId) {
     const st = step(sid, stepId);
     const list = DEVICES.filter(d => st.screens[d]).map(device => ({ device, screenId: st.screens[device], idle: false }));
@@ -78,7 +78,7 @@ export function createModel(manifest) {
     return list;
   }
 
-  // Steps the flow passes from the start to this one: the parent's path to the fork, then the branch's own steps (a map jump replays them, ADR-0055).
+  // Steps the flow passes from the start to this one: the parent's path to the fork, then the branch's own steps (a map jump replays them).
   function pathTo(sid, stepId, seen = new Set()) {
     const s = scenario(sid);
     const own = s.steps.slice(0, s.steps.findIndex(st => st.id === stepId) + 1).map(st => ({ scenario: sid, step: st.id }));
@@ -111,7 +111,7 @@ export function createModel(manifest) {
     return { steps: s.steps.map(st => st.id), exit: s.rejoin ? { rejoin: { ...s.rejoin } } : { end: s.end } };
   }
 
-  // Ways to start a withdrawal (ADR-0060): the start step, then the forks from it that carry an `entry` line, each opening its own first step.
+  // Ways to start a withdrawal: the start step, then the forks from it that carry an `entry` line, each opening its own first step.
   function entries() {
     const home = first(manifest.start), st = step(home.scenario, home.step);
     return [{ at: home, title: st.title, line: st.entry },
@@ -167,7 +167,7 @@ export function validate(manifest, screenIds = null) {
       if ("enter" in st && !ENTERS.includes(st.enter)) err(`${at}: enter "${st.enter}" is not one of ${ENTERS.join(", ")}`);
       if ("enter" in st && !st.screens?.phone) err(`${at}: enter without a phone screen, the ATM always fades`);
       if ("given" in st && (typeof st.given !== "object" || !st.given || Array.isArray(st.given))) err(`${at}: given must be an object of ctx.state values`);
-      // A domain event leads one way from a step (ADR-0055): the step's `done`, a fork's `on` or a key of the step's `on`.
+      // A domain event leads one way from a step: the step's `done`, a fork's `on` or a key of the step's `on`.
       const events = [st.done, ...(st.forks || []).map(f => f.on), ...Object.keys(st.on || {})].filter(e => e !== undefined);
       if ("ok" in st && (typeof st.ok !== "string" || !st.ok || st.done === undefined)) err(`${at}: ok is the label of a chip that says the step's done event, so it needs a label and a done`);
       for (const e of events) if (typeof e !== "string" || !e) err(`${at}: event ${JSON.stringify(e)} is not a name`);
@@ -177,7 +177,7 @@ export function validate(manifest, screenIds = null) {
         const [to, step, extra] = String(target).split("/");
         if (extra !== undefined || !hasStep(to, step)) err(`${at}: on "${e}" to dangling step "${target}"`);
       }
-      // `by`: events of the app that doesn't act on the step, as the idle ATM starting a scan (ADR-0055).
+      // `by`: events of the app that doesn't act on the step, as the idle ATM starting a scan.
       for (const [device, edges] of Object.entries(st.by || {})) {
         if (!DEVICES.includes(device)) { err(`${at}: by "${device}" is not a device`); continue; }
         for (const [e, target] of Object.entries(edges || {})) {

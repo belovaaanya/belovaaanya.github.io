@@ -30,7 +30,7 @@ const grain = () => {
   return canvas;
 };
 
-// K5 off air (ADR-0024, docs/ideas/inactive-qr.html): thin bands of the art tear sideways, an orange and a cyan copy split away, grain builds; the same picture, cut up.
+// K5 off air: thin bands of the art tear sideways, an orange and a cyan copy split away, grain builds; the same picture, cut up.
 function glitchArt(plate) {
   const art = plate.querySelector(".p-qr-plate__art");
   const copy = className => { const img = art.cloneNode(); img.className = className; return img; };
@@ -55,7 +55,7 @@ function glitchArt(plate) {
   art.replaceWith(pic, beam);
 }
 
-// M78 from Agent Research 3242:610: the QR goes off air while Plata confirms the cancel, the plate runs K5 until the server answers, a tap or ANSWER_MS after the screen settles, then collapses to a line and a dot (ADR-0024); the frame's loose plate is Atoms/QR plate Cancelling.
+// M78: the QR goes off air while Plata confirms the cancel, the plate runs K5 until the server answers, a tap or ANSWER_MS after the screen settles, then collapses to a line and a dot; the frame's loose plate is Atoms/QR plate Cancelling.
 export function render(ctx) {
   const plate = el("div", QR_PLACE, QrPlate({ state: "Cancelling" }));
   let answer = null;
@@ -90,7 +90,7 @@ export function render(ctx) {
       answer = setTimeout(() => { if (screen.isConnected && !screen.closest("[inert], [data-leaving], [data-covered]")) answered(); }, ANSWER_MS);
     };
     screen.addEventListener("click", event => { if (!close.contains(event.target) && ctx.hasNext) answered(); });
-    // Back on this page: the answer is still to come, so the plate runs K5 and the wait starts over (ADR-0055).
+    // Back on this page: the answer is still to come, so the plate runs K5 and the wait starts over.
     screen.addEventListener("resume", () => { left = false; plate.classList.remove("sm-m78-collapsing"); wait(); });
     if (!ctx.preview) settled.then(alive => alive && wait());
   }

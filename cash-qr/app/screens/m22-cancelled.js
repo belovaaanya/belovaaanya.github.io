@@ -4,7 +4,7 @@ import { el, at, screen, refundGlows, detailsCard, actions, stateIcon, stateTitl
 const BALANCE = { Cuenta: "$15,104.57", "Crédito": "$5,289.39", "Ahorro Flexible": "$8,483.91" };
 const money = n => `$${n.toLocaleString("en-US")}`;
 
-// M22 from Agent Research 2162:2145: Plata confirmed the cancel; Create a new QR opens the amount (ADR-0054), Done and the close go Home.
+// M22: Plata confirmed the cancel; Create a new QR opens the amount, Done and the close go Home.
 export function render(ctx) {
   const account = ctx.state.account ?? "Cuenta";
   const amount = ctx.state.amount ?? 1000;

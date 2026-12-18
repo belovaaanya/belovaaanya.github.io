@@ -32,7 +32,7 @@ function smsBanner(ctx, amount) {
   return banner;
 }
 
-// M53: at zero the countdown line turns into Resend and WhatsApp (mockups.md → M53).
+// M53: at zero the countdown line turns into Resend and WhatsApp.
 function resendLine(ctx) {
   // The 44 pt buttons overhang the 17 px line, so the text below stays put.
   const row = el("div", { height: "17px", width: "100%", display: "flex", justifyContent: "center", alignItems: "center", gap: "var(--plata-space-xs)" });
@@ -61,7 +61,7 @@ function resendLine(ctx) {
   return { row, start };
 }
 
-// M53 and M55 from board 05: code entry only, no plate (ADR-0047), laid out like M61.
+// M53 and M55: code entry only, no plate, laid out like M61.
 export function bankCode(ctx, { error = false } = {}) {
   const amount = `$${(ctx.state.amount ?? 1000).toLocaleString("en-US")}`;
   const confirm = error ? ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", state: "Disabled" })
@@ -90,7 +90,7 @@ export function bankCode(ctx, { error = false } = {}) {
   if (ctx.preview) return root;
   motionCss();
   whenSettled(root);
-  // One code, one entry: accepted on either device, the phone stops asking; Back to the code asks again (ADR-0075).
+  // One code, one entry: accepted on either device, the phone stops asking; Back to the code asks again.
   const shown = [ask, field, confirm];
   const done = [caption("Confirmed. Take your cash at the ATM"), CodeField({ state: "Filled", surface: "Light" }), ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", state: "Disabled" })];
   const swap = (from, to, accepted) => {

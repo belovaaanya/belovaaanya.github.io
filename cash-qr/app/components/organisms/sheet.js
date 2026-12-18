@@ -68,7 +68,7 @@ ${pressFeedback('.p-sheet__close')}
 }
 `);
 
-// Sample Content slots from Figma: the account list of M4 and the Crédito cash advance of M5 (the fee is an assumption, Q-24).
+// Sample Content slots from Figma: the account list of M4 and the Crédito cash advance of M5 (the fee is an assumption).
 const SAMPLE = {
   List: () => [
     h('div', { class: 'p-sheet__card p-sheet__card--rows' },

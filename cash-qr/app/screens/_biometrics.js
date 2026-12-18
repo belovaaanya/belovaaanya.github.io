@@ -1,7 +1,7 @@
-// The system biometric dialogs on a phone screen, copied from iOS 26: iOS draws them, so Figma has no frame and they are not library components (prototype/README.md → «Упрощения»).
+// The system biometric dialogs on a phone screen, copied from iOS 26: iOS draws them, so Figma has no frame and they are not library components.
 // Face ID: a black squircle drops out of the Dynamic Island over an undimmed screen, scans, and turns into a green ring with a check (references/scrn-gallery/01-login/18.jpg, M60).
-// Touch ID: an iOS 26 alert, text on the left and capsule buttons, with the reason and Cancel from the start (I8, I9); the glyph turns into the ring.
-// `fail` plays one miss first (C-45): the glyph shakes; Face ID folds back into the island and asks `Try Face ID Again` or Cancel in an alert, Touch ID's title turns `Try Again`. The retry succeeds; no code is offered in place of biometrics.
+// Touch ID: an iOS 26 alert, text on the left and capsule buttons, with the reason and Cancel from the start; the glyph turns into the ring.
+// `fail` plays one miss first: the glyph shakes; Face ID folds back into the island and asks `Try Face ID Again` or Cancel in an alert, Touch ID's title turns `Try Again`. The retry succeeds; no code is offered in place of biometrics.
 // Timings are the motion tokens: the drop over base, the scan emphasis + quick, the shake emphasis, the check draws over base. Alerts and the dim leave by fade over quick. A tap on the dialog or Enter skips ahead (on the Face ID alert, Enter is Try Face ID Again), a tap on the dim does nothing, Escape cancels. Reduce Motion: fades only, the haptics stay.
 import { haptic, motionMs } from "../components/index.js";
 
@@ -82,7 +82,7 @@ const button = (label, onClick, main = false) => {
   return b;
 };
 
-// Puts the dialog of `method` ("face" or "touch") over `root` (a positioned screen); `reason` is the Touch ID text (I9). `preview` renders (ctx.preview) get nothing: no timers, no callbacks.
+// Puts the dialog of `method` ("face" or "touch") over `root` (a positioned screen); `reason` is the Touch ID text. `preview` renders (ctx.preview) get nothing: no timers, no callbacks.
 // Returns a cancel that removes the dialog without onDone or onCancel.
 export function biometrics(root, { method = "face", fail = false, reason = "", preview = false, onDone, onCancel } = {}) {
   if (preview) return () => {};

@@ -18,7 +18,7 @@ const history = rows => el("div", { position: "relative", height: `${HISTORY_ROW
   ];
 }));
 
-// M12: M40 with a held QR (ADR-0015, ADR-0042, ADR-0045).
+// M12: M40 with a held QR.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;
   const card = primary(ctx, onClick => QrCardAtmWindow({ details: "Cuenta · 23 h left", amount: usd(amount), onClick }));

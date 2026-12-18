@@ -26,7 +26,7 @@ function cells(typed) {
   return Array.from({ length: CODE.length }, (_, i) => cell(i));
 }
 
-// A5, the offline code out of MVP, over A14 in the prototype, taking the SMS code (ADR-0074, ADR-0075); a tap on the cells stands for the keypad under the screen.
+// A5, the offline code out of MVP, over A14 in the prototype, taking the SMS code; a tap on the cells stands for the keypad under the screen.
 export function render(ctx, { onBack, onCode } = {}) {
   let typed = TYPED;
   const row = el("div", { display: "flex", margin: "25px 0 0 6px" }, ...cells(typed));
