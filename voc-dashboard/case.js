@@ -72,9 +72,20 @@ const T = {
     ],
     calcWhy: ["В тихие дни оценка прыгает сама по себе", "Порог тревоги зависит от числа оценок, а не стоит на одной цифре"],
     chart: { avg: "привычный уровень", band: "обычные колебания", small: "мало оценок, в коридоре", crit: "критическое снижение", aria: "Дневной VOC, скользящее среднее и коридор обычных колебаний", n: "оценок" },
-    out: ["Что ", "получилось"], outLead: "Дашборд в релизе, а его расчёты и графики пригодились и другим инструментам",
-    outFacts: [["7 недель", "от реальных данных до релиза"], ["1635 автотестов", "на каждое слияние"], ["Синтетика", "в разработке только выдуманные данные, реальные выгрузки к ИИ-агентам не попадают"]],
-    outHow: "Логику, методику расчётов и требования продумывала сама. Код писали ИИ-агенты, каждую правку проверяла я",
+    out: ["Что ", "получилось"],
+    outLead: "Семь недель от реальных данных до релиза. Дашборд работает, а его расчёты и графики пригодились и другим инструментам",
+    done: [
+      ["Требования", "52", "замечания руководителей, все закрыты", "Каждое разобрано на пункты. Журнал показывает, какую прежнюю правку отменяет новая просьба"],
+      ["Расчёты", "66 → 1,5 с", "повторная сборка данных", "Все числа считает одно ядро, поэтому блоки на экране не расходятся"],
+      ["Дизайн", "12 из 12", "блоков сверены с Figma", "Общие токены цвета, шрифтов и отступов, две темы"],
+      ["Качество", "2165", "автотестов на каждое слияние", "Код проверяет второй агент, а тест, который не падает на намеренной поломке, переписывается"],
+    ],
+    cycle: ["Как шла ", "каждая правка"], cycleLead: "Записала 610 доработок с 27 встреч и разборов и 65 решений с обоснованием. Задачу и результат держу я, код пишут ИИ-агенты",
+    me: "Я", agent: "Агент",
+    cycleSteps: [["me", "Встреча", "записываю просьбу, кто и когда её дал"], ["agent", "Оценка", "предлагает пользу и трудоёмкость, я подтверждаю"], ["me", "ТЗ и макет", "постановка, критерии готовности, экран в Figma"], ["agent", "Код и тесты", "пишет по ТЗ и макету, прогоняет автотесты"], ["agent", "Ревью", "второй агент, не прошло, значит обратно в код"], ["me", "Приёмка", "проверяю в двух темах и записываю «было → стало»"]],
+    synthNote: "Агенты работают только на синтетике, реальные выгрузки к ним не попадают",
+    next: "Дальше", nextText: "Код, документы и журнал переданы команде. Сейчас дашборд работает как приложение с загрузкой таблицы, следующий шаг это сервер со входом по ссылке и автообновлением данных",
+    asOf: "Цифры на 18 декабря 2026",
     reuseNodes: [["Дашборд VOC", "расчёты и визуализация"], ["Прототип подсказок", "советует продакту, что поправить, до просадки VOC"], ["Инцидент-менеджмент", "коллеги переиспользовали расчёты и графики в виджетах и алертах. Это их проект"]],
   },
   en: {
@@ -142,9 +153,20 @@ const T = {
     ],
     calcWhy: ["On quiet days the score jumps on its own", "The alarm threshold depends on how many scores there are, it isn’t one fixed number"],
     chart: { avg: "usual level", band: "normal swings", small: "few scores, inside the band", crit: "critical drop", aria: "Daily VOC, rolling average and the band of normal swings", n: "scores" },
-    out: ["How it ", "turned out"], outLead: "The dashboard is released, and its calculations and charts proved useful to other tools too",
-    outFacts: [["7 weeks", "from real data to release"], ["1635 automated tests", "on every merge"], ["Synthetic data", "only made-up data in development, real exports never reach the AI agents"]],
-    outHow: "I worked out the logic, the calculation method and the requirements. AI agents wrote the code, and I checked every change",
+    out: ["How it ", "turned out"],
+    outLead: "Seven weeks from real data to release. The dashboard is in use, and its calculations and charts proved useful to other tools too",
+    done: [
+      ["Requirements", "52", "review comments from managers, all closed", "Each was split into items. The log shows which earlier change a new request cancels"],
+      ["Calculations", "66 → 1.5 s", "to rebuild the data", "One core computes every number, so the blocks on screen never disagree"],
+      ["Design", "12 of 12", "blocks checked against Figma", "Shared tokens for colour, type and spacing, two themes"],
+      ["Quality", "2165", "automated tests on every merge", "A second agent reviews the code, and a test that survives a deliberate break gets rewritten"],
+    ],
+    cycle: ["How each ", "change went"], cycleLead: "I logged 610 changes from 27 meetings and reviews and 65 decisions with their reasons. I own the task and the result, AI agents write the code",
+    me: "Me", agent: "Agent",
+    cycleSteps: [["me", "Meeting", "I log the request, who made it and when"], ["agent", "Estimate", "suggests value and effort, I confirm"], ["me", "Spec and mockup", "the brief, acceptance criteria, a screen in Figma"], ["agent", "Code and tests", "writes to the spec and mockup, runs the tests"], ["agent", "Review", "a second agent, a fail sends it back to code"], ["me", "Acceptance", "I check both themes and log “before → after”"]],
+    synthNote: "Agents work on synthetic data only, real exports never reach them",
+    next: "Next", nextText: "The code, docs and log are handed over to the team. Today the dashboard runs as an app that loads a spreadsheet, the next step is a server with sign-in by link and automatic data updates",
+    asOf: "Figures as of 18 December 2026",
     reuseNodes: [["VOC dashboard", "calculations and charts"], ["Tips prototype", "tells a product manager what to fix before VOC drops"], ["Incident management", "colleagues reused the calculations and charts in widgets and alerts. Their project"]],
   },
 };
@@ -208,10 +230,14 @@ function build(lang) {
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>${why(t.calcWhy)}</section>
   <section class="block case">${head(t.out, t.outLead)}
+    <ul class="done">${t.done.map(([role, v, cap, text], i) => `<li class="${rv(i)}"><span class="done__role">${role}</span><b>${v}</b><span class="done__cap">${nbsp(cap)}</span><p>${nbsp(text)}</p></li>`).join("")}</ul>
+    <p class="as-of">${t.asOf}</p>
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
-      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, text], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(text)}</span></div>`).join("")}</div></div>
-    <ul class="facts">${t.outFacts.map(([v, text], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>
-    <p class="how">${nbsp(t.outHow)}</p></section>
+      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, text], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(text)}</span></div>`).join("")}</div></div></section>
+  <section class="block case">${head(t.cycle, t.cycleLead)}
+    <ol class="cycle">${t.cycleSteps.map(([who, h, text], i) => `<li class="cycle__step cycle__step--${who} ${rv(i)}"><span class="cycle__who">${who === "me" ? t.me : t.agent}</span><b>${h}</b><span>${nbsp(text)}</span></li>`).join("")}</ol>
+    <p class="how">${nbsp(t.synthNote)}</p>
+    <p class="next"><b>${t.next}</b> ${nbsp(t.nextText)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
