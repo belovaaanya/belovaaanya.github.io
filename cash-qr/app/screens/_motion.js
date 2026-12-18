@@ -20,7 +20,7 @@ const CSS = `
 .sm-m14-receipt { transform-origin: 50% 25%;
   animation: sm-fade var(--motion-quick) var(--ease-out) backwards paused, sm-pop var(--motion-settle) var(--ease-settle) backwards paused; }
 
-/* M78 (ceremony, K5 off air): bands tear sideways in steps and tear harder, tinted copies split, grain builds, then the picture snaps back and starts again. A tap is the server's answer: the picture squashes to a glowing line, then a dot, on a darkening plate. */
+/* M78 (ceremony, K5 off air): bands tear sideways in steps and tear harder, tinted copies split, grain builds, then the picture snaps back and starts again. A tap is the server's answer: the picture squashes to a line, then a dot. */
 @keyframes sm-tear {
   0% { translate: 0 0; }
   8% { translate: calc(var(--f0) * 2px) 0; }
@@ -37,14 +37,12 @@ const CSS = `
   94% { translate: calc(var(--f2) * 18px) 0; }
 }
 @keyframes sm-split { 0% { translate: 0 0; opacity: 0; } 90%, 100% { translate: calc(var(--dir) * 8px) 0; opacity: 0.55; } }
-@keyframes sm-snow-grow { 0% { opacity: 0; } 90%, 100% { opacity: 0.18; } }
+@keyframes sm-snow-grow { 0% { opacity: 0; } 90%, 100% { opacity: 0.1; } }
 @keyframes sm-snow-jitter { 0% { translate: 0 0; } 17% { translate: -23px 9px; } 33% { translate: 11px -14px; } 50% { translate: -6px -21px; } 67% { translate: 19px 16px; } 83% { translate: -14px 5px; } }
 @keyframes sm-collapse { 0% { scale: 1 1; opacity: 1; } 45% { scale: 1 0.02; opacity: 1; } 50%, 100% { scale: 1 0.02; opacity: 0; } }
-@keyframes sm-collapse-dark { 0% { opacity: 0; } 45%, 100% { opacity: 1; } }
 @keyframes sm-collapse-beam { 0%, 40% { scale: 1 1; opacity: 0; } 45% { scale: 1 1; opacity: 1; } 80% { scale: 0.02 1; opacity: 1; } 100% { scale: 0.02 1; opacity: 0; } }
-.sm-m78-pic, .sm-m78-dark { position: absolute; inset: 0; }
-.sm-m78-dark { background: var(--plata-ink); opacity: 0; }
-.sm-m78-beam { position: absolute; left: 0; top: calc(50% - 3px); width: 100%; height: 6px; border-radius: 3px; background: var(--plata-white); box-shadow: 0 0 14px rgb(255 255 255 / 0.9); opacity: 0; }
+.sm-m78-pic { position: absolute; inset: 0; clip-path: inset(7% round 24px); }
+.sm-m78-beam { position: absolute; left: 0; top: calc(50% - 3px); width: 100%; height: 6px; border-radius: 3px; background: var(--plata-ink); opacity: 0; }
 .sm-m78-row { position: absolute; left: 0; width: 100%; height: calc(100% / var(--bands)); overflow: hidden; animation: sm-tear calc(var(--motion-emphasis) * 6) steps(1, end) infinite paused; }
 .sm-m78-art { position: absolute; left: 0; width: 100%; height: calc(100% * var(--bands)); }
 .sm-m78-tint { position: absolute; inset: 0; overflow: hidden; opacity: 0; animation: sm-split calc(var(--motion-emphasis) * 6) linear infinite paused; }
@@ -54,7 +52,6 @@ const CSS = `
 .sm-m78-snow { position: absolute; left: -16px; top: -16px; width: calc(100% + 32px); height: calc(100% + 32px); image-rendering: pixelated; pointer-events: none; opacity: 0;
   animation: sm-snow-grow calc(var(--motion-emphasis) * 6) linear infinite paused, sm-snow-jitter var(--motion-instant) steps(1, end) infinite paused; }
 .sm-m78-collapsing .sm-m78-pic { animation: sm-collapse calc(var(--motion-emphasis) * 2) var(--ease-in) forwards; }
-.sm-m78-collapsing .sm-m78-dark { animation: sm-collapse-dark calc(var(--motion-emphasis) * 2) var(--ease-in) forwards; }
 .sm-m78-collapsing .sm-m78-beam { animation: sm-collapse-beam calc(var(--motion-emphasis) * 2) linear forwards; }
 
 /* M10: a black layer over the wallpaper lifts (the shell fades the screen), the Live Activity rises after it (lockIn). */

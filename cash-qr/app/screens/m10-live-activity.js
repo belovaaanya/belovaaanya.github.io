@@ -20,7 +20,8 @@ const roundKey = left => el("div", { ...box(left, 776, 54, 54), borderRadius: "5
 // M10 from Agent Research 2021:90: the lock screen while walking to the ATM; a tap on the Live Activity opens the QR.
 export function render(ctx) {
   const card = QrCardAtmWindow({ onClick: ctx.acts ? () => ctx.emit("qr.opened") : undefined });
-  const cardBox = el("div", box(20, 270, 362, 111), card);
+  card.style.background = "rgb(246 247 250 / 0.94)";
+  const cardBox = el("div", box(20, 286, 362, 86), card);
   const lock = el("div", box(192.5, 58, 17, 21));
   lock.innerHTML = LOCK;
   if (ctx.acts) card.dataset.primary = "";
@@ -40,8 +41,7 @@ export function render(ctx) {
     cardBox,
     roundKey(46), roundKey(302),
     el("div", { ...box(66, 791, 14, 24), boxSizing: "border-box", border: "2px solid var(--plata-white)", borderRadius: "4px" }),
-    el("div", { ...box(317, 795, 24, 17), boxSizing: "border-box", border: "2px solid var(--plata-white)", borderRadius: "4px" }),
-    el("div", { ...box(131, 861, 140, 5), borderRadius: "3px", background: "var(--plata-white)" }));
+    el("div", { ...box(317, 795, 24, 17), boxSizing: "border-box", border: "2px solid var(--plata-white)", borderRadius: "4px" }));
   if (!ctx.preview) {
     motionCss();
     dark.className = "sm-m10-dark";

@@ -1,5 +1,6 @@
-import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, TextCaption, reducedMotion } from "../components/index.js";
+import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, reducedMotion } from "../components/index.js";
 import { motionCss, whenSettled } from "./_motion.js";
+import { at, QR_PLACE } from "./_frame.js";
 
 const el = (tag, style, ...children) => {
   const node = document.createElement(tag);
@@ -7,9 +8,7 @@ const el = (tag, style, ...children) => {
   node.append(...children);
   return node;
 };
-const px = n => `${n}px`;
 const money = n => `$${n.toLocaleString("en-US")}`;
-const box = (left, top, width, height) => ({ position: "absolute", left: px(left), top: px(top), width: px(width), height: px(height) });
 
 const ANSWER_MS = 3000;
 const BANDS = 40;
@@ -51,26 +50,23 @@ function glitchArt(plate) {
   const pic = el("div", {}, tint("orange", 1), tint("cyan", -1), ...bands, grain());
   pic.className = "sm-m78-pic";
   pic.style.setProperty("--bands", BANDS);
-  const dark = el("div", {}), beam = el("div", {});
-  dark.className = "sm-m78-dark";
+  const beam = el("div", {});
   beam.className = "sm-m78-beam";
-  art.replaceWith(dark, pic, beam);
+  art.replaceWith(pic, beam);
 }
 
 // M78 from Agent Research 3242:610: the QR goes off air while Plata confirms the cancel, the plate runs K5 until the server answers, a tap or ANSWER_MS after the screen settles, then collapses to a line and a dot (ADR-0024); the frame's loose plate is Atoms/QR plate Cancelling.
 export function render(ctx) {
-  const plate = el("div", { width: "100%" }, QrPlate({ state: "Cancelling" }));
+  const plate = el("div", QR_PLACE, QrPlate({ state: "Cancelling" }));
   let answer = null;
-  const close = ButtonIcon({ tone: "Glass", icon: "Close", label: "Close", onClick: () => { clearTimeout(answer); ctx.emit("home.opened", { qrExpiresAt: undefined, qrScreen: undefined, qrShimmerSince: undefined }); } });
-  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-dark-bg)", color: "var(--plata-white)" },
-    Backdrop({ type: "Shimmer", drift: ctx.state.qrShimmerSince != null, driftAt: Date.now() - ctx.state.qrShimmerSince, held: true }),
-    el("div", { position: "relative" }, StatusBar({ theme: "Dark" })),
-    el("div", { position: "absolute", left: "20px", top: "62px" }, close),
-    el("div", { position: "absolute", left: "20px", top: "126px", width: "362px", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--plata-space-section)" },
-      PlainWords({ timeLine: "Countdown", amount: money(ctx.state.amount ?? 1000), account: `${ctx.state.account ?? "Cuenta"}.`, time: "23:40:12", status: "Cancelling…" }),
-      plate,
-      TextCaption({ style: "Footnote", tone: "On dark secondary", text: "Not cancelled until Plata confirms. We’ll keep trying" })),
-    el("div", { ...box(134, 861, 134, 5), borderRadius: "3px", background: "var(--plata-white)" }));
+  const close = ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => { clearTimeout(answer); ctx.emit("home.opened", { qrExpiresAt: undefined, qrScreen: undefined }); } });
+  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
+    Backdrop({ type: "Silver" }),
+    el("div", { position: "relative" }, StatusBar({ theme: "Light" })),
+    el("div", at(20, 68), close),
+    PlainWords({ lead: "status", showTimeLine: false, amount: money(ctx.state.amount ?? 1000), account: ctx.state.account ?? "Cuenta", status: "Cancelling…",
+      note: "Not cancelled until Plata confirms.\nWe’ll keep trying" }),
+    plate);
   let settled = null;
   if (!ctx.preview) {
     motionCss();

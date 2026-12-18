@@ -1,6 +1,8 @@
-import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, ButtonGlass, Icon, TextCaption, notice } from "../components/index.js";
-import { dimmer, shareSheet } from "./_plain-words-overlays.js";
+import { Backdrop, StatusBar, ButtonIcon, PlainWords, QrPlate, ButtonGlass, notice } from "../components/index.js";
+import { dimmer } from "./_plain-words-overlays.js";
+import { shareSheet } from "./_share-sheet.js";
 import { whenSettled } from "./_motion.js";
+import { at, QR_PLACE } from "./_frame.js";
 
 const el = (tag, style, ...children) => {
   const node = document.createElement(tag);
@@ -9,10 +11,10 @@ const el = (tag, style, ...children) => {
   return node;
 };
 
-const READY = "Ready when you are.";
+const READY = "Show it to the scanner on any Plata ATM";
 // The ATM reads the QR on S9a (manifest), so the status line says so there.
 const SCANNED_STEP = "S9a";
-const SCANNED = "Got it. Face ID, please.";
+const SCANNED = "Got it. Face ID, please";
 const QR_LIFE_S = 23 * 3600 + 41 * 60 + 7;
 const money = n => `$${n.toLocaleString("en-US")}`;
 const clock = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -21,15 +23,15 @@ const clock = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).
 export const follows = true;
 
 // M76 from the Plain Words pair of M8 (ADR-0031, ADR-0032); close is the step's primary action, Cancel QR says `qr.cancel` on every step and marks the `cancel` fork where the step has one.
-// The plate switches brightness Max ↔ Auto and says so in the shell above the phone (ADR-0071), share opens M75; steps on this same screen hand over the status line, brightness and the backdrop shimmer's clock (ADR-0046).
+// The plate switches brightness Max ↔ Auto and says so in the shell above the phone (ADR-0071), share opens M75; steps on this same screen hand over the status line and brightness (ADR-0046).
 const brightnessLine = max => `Brightness: ${max ? "Max" : "Auto"} · tap the QR to switch`;
 
 export function render(ctx) {
   const acts = ctx.acts;
-  const close = ButtonIcon({ tone: "Glass", icon: "Close", onClick: () => !ctx.preview && ctx.emit("ticket.closed") });
+  const close = ButtonIcon({ tone: "Light", icon: "Close", onClick: () => !ctx.preview && ctx.emit("ticket.closed") });
   if (acts) close.dataset.primary = "";
   const cancelFork = acts && ctx.forks.find(fork => fork.to === "cancel");
-  const cancel = ButtonGlass({ label: "Cancel QR", icon: "Close", wouldDo: "Cancels this QR", onClick: () => !ctx.preview && ctx.emit("qr.cancel") });
+  const cancel = ButtonGlass({ label: "Cancel QR", wouldDo: "Cancels this QR", onClick: () => !ctx.preview && ctx.emit("qr.cancel") });
   if (cancelFork) cancel.dataset.screenFork = "cancel";
 
   const past = ctx.state.qrScreen;
@@ -38,7 +40,6 @@ export function render(ctx) {
   let max = stayed ? past.max : true;
   if (!ctx.preview) {
     ctx.state.qrExpiresAt ??= Date.now() + QR_LIFE_S * 1000;
-    ctx.state.qrShimmerSince ??= Date.now();
     ctx.state.qrScreen = { step: ctx.step.id, max, status };
   }
   const account = ctx.state.account ?? "Cuenta";
@@ -55,26 +56,21 @@ export function render(ctx) {
     notice(screen, brightnessLine(max));
   } });
   plate.dataset.shared = "qr-plate";
-  const plateBox = el("div", { position: "relative", width: "330px" }, plate);
-  const shareButton = ButtonIcon({ tone: "Glass", icon: "Share", label: "Share QR", onClick: () => share() });
-  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-dark-bg)", color: "var(--plata-white)" },
-    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Shimmer", drift: !ctx.preview, driftAt: Date.now() - (ctx.state.qrShimmerSince ?? Date.now()) })),
-    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Dark" })),
-    el("div", { position: "absolute", left: "20px", top: "62px" }, close),
-    el("div", { position: "absolute", left: "338px", top: "62px" }, shareButton),
-    el("div", { position: "absolute", left: "20px", top: "126px", width: "362px", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--plata-space-xl)" },
-      PlainWords({ timeLine: "Countdown", amount: money(ctx.state.amount ?? 1000), account: `${account}.`, time: clock(left), status, statusFrom: stayed && !ctx.preview ? past.status : undefined, ticking: !ctx.preview }),
-      plateBox,
-      el("div", { width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--plata-space-m)" },
-        ButtonGlass({ label: "Find a Plata ATM", icon: "Pin", wouldDo: "Opens the Plata ATM map" }),
-        cancel,
-        el("div", { display: "flex", alignItems: "center", gap: "var(--plata-space-s)", color: "var(--plata-on-dark-secondary)" },
-          Icon({ name: "Lock", size: 16 }), TextCaption({ style: "Footnote", tone: "On dark secondary", text: "Show this QR only to the ATM." })))),
-    el("div", { position: "absolute", left: "134px", top: "861px", width: "134px", height: "5px", borderRadius: "3px", background: "var(--plata-white)" }));
+  const plateBox = el("div", QR_PLACE, plate);
+  const shareButton = ButtonIcon({ tone: "Light", icon: "Share", label: "Share QR", onClick: () => share() });
+  const screen = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
+    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Silver" })),
+    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Light" })),
+    el("div", at(20, 68), close),
+    el("div", at(338, 68), shareButton),
+    PlainWords({ lead: "time", amount: money(ctx.state.amount ?? 1000), account, time: clock(left), status, statusFrom: stayed && !ctx.preview ? past.status : undefined, ticking: !ctx.preview }),
+    plateBox,
+    el("div", { position: "absolute", left: "20px", right: "20px", bottom: "46px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" },
+      ButtonGlass({ label: "Find a Plata ATM", wouldDo: "Opens the Plata ATM map" }), cancel));
   screen.dataset.brightness = max ? "Max" : "Auto";
   screen.dataset.notice = brightnessLine(max);
   screen.dataset.qrTicket = "";
-  const share = shareSheet(screen, shareButton);
+  const share = shareSheet(screen, shareButton, `${money(ctx.state.amount ?? 1000)} cash QR`);
   setAuto = dimmer(screen);
   setAuto(!max);
   if (!ctx.preview) whenSettled(screen);

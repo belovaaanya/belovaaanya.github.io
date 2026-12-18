@@ -4,12 +4,12 @@ import { CASH_ENTRY } from "./_entry.js";
 import { el } from "./_frame.js";
 
 const ROWS = ["polanco", "antara"];
-const CARD_STEP = 312;
+const CARD_STEP = 338;
 
 const CSS = `
-.m37-carousel { display: flex; gap: 12px; width: 382px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.m37-carousel { display: flex; gap: 12px; align-self: flex-start; width: 402px; margin: -16px -20px -20px; padding: 16px 20px 20px; scroll-padding-left: 20px; box-sizing: border-box; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .m37-carousel::-webkit-scrollbar { display: none; }
-.m37-carousel > * { flex: none; width: 300px; scroll-snap-align: start; }
+.m37-carousel > * { flex: none; width: 326px; filter: drop-shadow(0 4px 12px rgb(40 48 66 / 0.1)); scroll-snap-align: start; }
 .m37-dot { height: 6px; border-radius: 3px; background: var(--plata-gray-300); transition: width var(--motion-quick) var(--ease-out), background var(--motion-quick) var(--ease-out); }
 .m37-dot[data-on] { background: var(--plata-ink); }
 .m37-row[role=button] { cursor: pointer; }

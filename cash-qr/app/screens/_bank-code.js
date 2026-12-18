@@ -1,4 +1,4 @@
-import { Backdrop, StatusBar, ButtonIcon, CodeField, TextCaption, ButtonPrimary, ButtonOnDark, ButtonText } from "../components/index.js";
+import { Backdrop, StatusBar, ButtonIcon, CodeField, TextCaption, ButtonPrimary, ButtonGlass, ButtonText } from "../components/index.js";
 import { el, box, at, primary } from "./_frame.js";
 import { motionCss, whenSettled } from "./_motion.js";
 
@@ -8,7 +8,12 @@ const RESEND_S = 30;
 // The one SMS code of the session: M53 shows it, A5 takes it on the ATM.
 export const CODE = "305718";
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const caption = text => TextCaption({ style: "Footnote", tone: "On dark secondary", text, align: "center" });
+// Secondary grey is below 4.5:1 on the darker silver patches.
+const caption = text => {
+  const line = TextCaption({ style: "Footnote", tone: "Secondary", text, align: "center" });
+  line.style.color = "var(--plata-gray-700)";
+  return line;
+};
 const column = (gap, ...children) => el("div", { display: "flex", flexDirection: "column", alignItems: "center", gap: `var(--plata-space-${gap})`, width: "100%" }, ...children);
 
 // The iOS SMS banner of the frame: an illustration, no library component.
@@ -17,7 +22,7 @@ function smsBanner(ctx, amount) {
   Object.assign(icon.style, { width: "38px", height: "38px", flex: "none" });
   const line = (font, color, text) => el("div", { font, color }, text);
   const banner = el("div", { ...at(12, 62, 378), boxSizing: "border-box", display: "flex", gap: "10px", padding: "14px 16px 14px 14px", borderRadius: "24px",
-    background: "rgb(245 245 247 / 0.96)", boxShadow: "0 8px 24px rgb(0 0 0 / 0.25)", pointerEvents: "none" },
+    background: "rgb(245 245 247 / 0.96)", boxShadow: "0 8px 24px rgb(40 48 66 / 0.14)", pointerEvents: "none" },
   icon,
   el("div", { flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2px" },
     el("div", { display: "flex", justifyContent: "space-between" }, line("590 15px/20px var(--plata-font-sf)", "#000", "Plata"), line("400 13px/17px var(--plata-font-sf)", "#6e6e73", "now")),
@@ -34,8 +39,8 @@ function resendLine(ctx) {
   const fit = button => { Object.assign(button.style, { height: "44px", padding: "0 var(--plata-space-s)" }); return button; };
   let left = SENT_S, timer;
   const show = () => row.replaceChildren(...(left > 0 ? [caption(`Didn’t get it? Resend or use WhatsApp in ${clock(left)}`)] : [
-    fit(ButtonText({ tone: "On dark", label: "Resend code", onClick: () => ctx.acts && start(RESEND_S) })),
-    fit(ButtonText({ tone: "On dark", label: "Send to WhatsApp instead", wouldDo: "Sends the code to WhatsApp" }))]));
+    fit(ButtonText({ tone: "Ink", label: "Resend code", onClick: () => ctx.acts && start(RESEND_S) })),
+    fit(ButtonText({ tone: "Ink", label: "Send to WhatsApp instead", wouldDo: "Sends the code to WhatsApp" }))]));
   row.dataset.resendLine = "";
   function start(seconds) {
     left = seconds;
@@ -62,33 +67,32 @@ export function bankCode(ctx, { error = false } = {}) {
   const confirm = error ? ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", state: "Disabled" })
     : primary(ctx, onClick => ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", onClick }));
   // A new code is a new send time in ctx.state: M53 reads it when it resumes.
-  const resend = error ? primary(ctx, onClick => ButtonText({ tone: "On dark", label: "Resend code", onClick: () => {
+  const resend = error ? primary(ctx, onClick => ButtonText({ tone: "Ink", label: "Resend code", onClick: () => {
     if (ctx.acts) ctx.state.codeSentAt = Date.now();
     onClick();
   } })) : resendLine(ctx);
 
   const ask = caption("Enter the code we sent by SMS to •• 47");
-  const field = CodeField({ state: error ? "Error" : "Filled", surface: "Dark" });
-  const root = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-dark-bg)", color: "var(--plata-white)" },
-    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Shimmer" })),
-    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Dark" })),
-    el("div", at(20, 62), ButtonIcon({ tone: "On dark", icon: "Close", label: "Close", onClick: () => ctx.emit("home.opened") })),
+  const field = CodeField({ state: error ? "Error" : "Filled", surface: "Light" });
+  const root = el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
+    el("div", { position: "absolute", inset: "0" }, Backdrop({ type: "Silver" })),
+    el("div", { position: "absolute", left: "0", top: "0", width: "100%" }, StatusBar({ theme: "Light" })),
+    el("div", at(20, 68), ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => ctx.emit("home.opened") })),
     el("div", at(20, error ? 246 : 274, 362), column("section",
-      column("xs", TextCaption({ style: "Footnote strong", tone: "On dark", text: "Plata ATM · Polanco", align: "center" }),
+      column("xs", TextCaption({ style: "Footnote strong", tone: "Primary", text: "Plata ATM · Polanco", align: "center" }),
         caption("Av. Presidente Masaryk 123 · ATM PL-0412"), caption(`Fee $0.00 · Total ${amount}.00`)),
       column("s", ask, field, error ? resend : resend.row),
       caption("Plata never asks for this code. Don’t share it, even with someone from Plata."))),
     // Branch chips stack above the frame's actions, which end at 824.
-    el("div", { position: "absolute", left: "20px", width: "362px", bottom: "50px", display: "flex", flexDirection: "column", gap: "var(--plata-space-m)" },
-      confirm, ButtonOnDark({ tone: "Danger", surface: "Glass", label: "It wasn’t me", wouldDo: "Stops the withdrawal" })),
-    el("div", { ...box(134, 861, 134, 5), borderRadius: "3px", background: "var(--plata-white)" }),
+    el("div", { position: "absolute", left: "20px", width: "362px", bottom: "46px", display: "flex", flexDirection: "column", gap: "var(--plata-space-m)" },
+      confirm, ButtonGlass({ tone: "Danger", label: "It wasn’t me", wouldDo: "Stops the withdrawal" })),
     ...(error ? [] : [smsBanner(ctx, amount)]));
   if (ctx.preview) return root;
   motionCss();
   whenSettled(root);
   // One code, one entry: accepted on either device, the phone stops asking; Back to the code asks again (ADR-0075).
   const shown = [ask, field, confirm];
-  const done = [caption("Done. Take your cash."), CodeField({ state: "Filled", surface: "Dark" }), ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", state: "Disabled" })];
+  const done = [caption("Confirmed. Take your cash at the ATM"), CodeField({ state: "Filled", surface: "Light" }), ButtonPrimary({ size: "Large", showIcon: false, label: "Confirm", state: "Disabled" })];
   const swap = (from, to, accepted) => {
     from.forEach((node, i) => node.replaceWith(to[i]));
     (error ? resend : resend.row).style.visibility = accepted ? "hidden" : "";

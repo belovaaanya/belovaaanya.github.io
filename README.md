@@ -77,10 +77,20 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 ### Cash QR prototype (`cash-qr/`)
 
-`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in `assets/cash-qr/`). The page tells the flow in chapters (entry → create → find the QR → find an ATM → at the ATM → done → failures), each a line plus screens; `FOCUS` in `cash-qr.js` keeps one part of a screen sharp and blurs the rest. The screens are shot from the hosted prototype: `node tools/capture-qr-shots.mjs` (server on 5555 running; the list of shots is `SHOTS` in the script) — rerun it after copying a new prototype build. `cash-qr/app/` is a static
-copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer.css` / `layer.js` are
-ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
-from the PDF. Edit the prototype in the source repo and copy it again.
+`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in
+`assets/cash-qr/`). The flow is told in portions: a short claim, its screens and comments tied to numbers on them. `PINS` in
+`cash-qr.js` holds where each number sits on a screen, so check it after reshooting.
+
+The screens are shot from the hosted prototype with `node tools/capture-qr-shots.mjs` (server on 5555 running, the list is `SHOTS`
+in the script). Two drafts are drawn over it (`DRAWN`), and the Dynamic Island timer is the page in `tools/qr-screens/`, because the prototype has no
+such steps. The case page puts its own moving silver under the QR, creation and confirmation
+screens, so it uses shots without a background (`*-clear.webp`). Elsewhere take `qr.webp` and `confirm.webp`, the clear ones vanish on dark.
+
+**`cash-qr/app/` has diverged from its source, do not refresh it by plain copying.** It began as a copy of `prototype/app` from the
+private `plata-qr-withdrawal` repo, and the light phone screens, the QR sign with a coin, the ATM pins and statuses exist only here.
+A new build copied over it brings the old dark look back. Edit the copy here, or port a source change by hand, then reshoot the screens.
+The scenarios and their logic are the source's. `layer.css` / `layer.js` are the site's own: the phone layout, the `?embed` view and the
+Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` are older pages linked from the PDF.
 
 ### VOC dashboard case (`voc-dashboard/`)
 
@@ -100,9 +110,9 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 
 ## Theming & motion
 
-- **Dark by default**; light kicks in from the OS (`prefers-color-scheme`) or the **toggle**
-  (top-right, next to the CV/TG buttons). The choice is persisted in `localStorage`, and an inline
-  script in `<head>` applies it before first paint (no flash).
+- **Dark only for now**: the light styles and the toggle code stay, but no page shows them. The QR prototype
+  follows the system theme by itself, so `js/dark-frame.js` switches its light rules off, both in the case page
+  and in `cash-qr/full/`, the full-screen view the page links to.
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
@@ -120,6 +130,8 @@ index.html          hidden theme toggle + #app + inline theme script; no content
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
 css/styles.css      all styles: fonts, buttons, home cards, reveal, theming, responsive
 css/cv.css          CV page layout + print/PDF styles
+css/case-flow.css   shared parts of a case page: brief, portions of the flow, numbered comments
+css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ

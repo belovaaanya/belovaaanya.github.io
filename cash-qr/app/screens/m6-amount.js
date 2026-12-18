@@ -205,7 +205,6 @@ export function render(ctx) {
     pill,
     amountBox,
     keypad,
-    live,
-    el("div", { position: "absolute", left: "131px", top: "861px", width: "140px", height: "5px", borderRadius: "3px", background: "var(--plata-ink)" }));
+    live);
   return root;
 }

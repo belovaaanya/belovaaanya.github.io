@@ -118,7 +118,9 @@ reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 live under `:root[data-theme="light"]` and `@media (prefers-color-scheme: light)`. The light theme is
 hidden for now: every page has `data-theme="dark"` on `<html>` and a `hidden` `#theme-toggle`, and an
 inline script in `<head>` saves "dark" for the embedded prototypes that read `localStorage`. New pages do
-the same. To bring the light theme back, restore the saved-theme script, the `light dark` meta and the toggle. `index.html` also
+the same. To bring the light theme back, remove `data-theme="dark"`
+from `<html>`, restore the saved-theme script, the `light dark` meta and the toggle, and drop `js/dark-frame.js`
+with its `.is-ready` rules (it keeps the QR prototype dark in `cash-qr/` and `cash-qr/full/`). `index.html` also
 declares `<meta name="color-scheme">` and `<meta name="darkreader-lock">` so the Dark Reader
 extension leaves the site's own colors alone.
 

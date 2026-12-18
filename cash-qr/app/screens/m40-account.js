@@ -1,5 +1,5 @@
 import { StatusBar, NavBar, ButtonIcon, TextAmount, TextBody, TextCaption, ButtonSecondary, CashWidget } from "../components/index.js";
-import { el, homeIndicator } from "./_frame.js";
+import { el } from "./_frame.js";
 import { CASH_ENTRY, BALANCE } from "./_entry.js";
 import { svg, white, divider, tinted, section, actionTile, cardRow, OXXO, ANA } from "./_account.js";
 
@@ -38,6 +38,5 @@ export function render(ctx) {
         el("div", { padding: "8px var(--plata-space-card) 0" }, ButtonSecondary({ size: "Medium", label: "See all" })))),
       cash));
   return el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
-    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content),
-    homeIndicator());
+    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content));
 }

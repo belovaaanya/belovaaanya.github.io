@@ -5,19 +5,18 @@ css('atm-pin', `
 .p-atm-pin { position: relative; display: inline-block; flex: none; width: 44px; height: 44px; }
 .p-atm-pin[data-selected=Yes] { width: 56px; height: 56px; }
 .p-atm-pin > * { position: absolute; box-sizing: border-box; }
-.p-atm-pin__bg { top: 4px; left: 4px; width: 36px; height: 36px; border-radius: 12px; background: var(--plata-white); box-shadow: var(--plata-effect-shadow-pin); }
-.p-atm-pin__shape { position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-  box-sizing: border-box; background: var(--plata-orange-400); color: var(--plata-white); }
+.p-atm-pin__bg { top: 4px; left: 4px; width: 36px; height: 36px; border-radius: 12px; box-shadow: 0 4px 10px rgb(40 48 66 / 0.16); }
+.p-atm-pin__shape { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center;
+  box-sizing: border-box; background: radial-gradient(110% 110% at 20% 100%, #ff5a1f, #ff8a45 70%); color: var(--plata-white); }
 .p-atm-pin[data-selected=Yes] .p-atm-pin__bg { top: 5px; left: 5px; width: 46px; height: 46px; border-radius: 15px; box-shadow: 0 5px 13px rgb(0 0 0 / 0.2); }
-.p-atm-pin[data-selected=Yes] .p-atm-pin__shape { top: 4px; left: 4px; width: 38px; height: 38px; border-radius: 12px; }
-.p-atm-pin[data-owner=Plata][data-cash=None] .p-atm-pin__shape { background: var(--plata-gray-400); }
-.p-atm-pin[data-owner=Partner] .p-atm-pin__shape { border: 1px solid var(--plata-gray-300); background: var(--plata-white); color: var(--plata-ink); }
-.p-atm-pin[data-owner=Partner][data-cash=None] .p-atm-pin__shape { background: var(--plata-gray-200); color: var(--plata-gray-400); }
-.p-atm-pin__dot { top: 2px; left: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 2px var(--plata-white); }
-.p-atm-pin[data-selected=Yes] .p-atm-pin__dot { left: 38px; width: 16px; height: 16px; }
-.p-atm-pin[data-cash=Available] { --dot: var(--plata-green-700); }
-.p-atm-pin[data-cash=Low] { --dot: var(--plata-amber-700); }
-.p-atm-pin[data-cash=None] { --dot: var(--plata-red-700); }
+.p-atm-pin[data-owner=Plata][data-cash=None] .p-atm-pin__shape { background: linear-gradient(#b9c0ca, #a3abb7); }
+.p-atm-pin[data-owner=Partner] .p-atm-pin__shape { background: linear-gradient(#fff, #f1f3f7); color: var(--plata-ink); }
+.p-atm-pin[data-owner=Partner][data-cash=None] .p-atm-pin__shape { background: linear-gradient(#eef0f4, #e2e5ea); color: var(--plata-gray-400); }
+.p-atm-pin__dot { top: 0; left: 31px; width: 13px; height: 13px; border-radius: 50%; background: var(--dot); box-shadow: 0 2px 5px var(--glow, transparent); }
+.p-atm-pin[data-selected=Yes] .p-atm-pin__dot { left: 40px; width: 16px; height: 16px; }
+.p-atm-pin[data-cash=Available] { --dot: radial-gradient(88.6% 88.6% at 50% 25%, #1abe50, #1af175 74%); --glow: rgb(26 200 90 / 0.45); }
+.p-atm-pin[data-cash=Low] { --dot: radial-gradient(88.6% 88.6% at 50% 25%, #ffb300, #ffd84d 74%); --glow: rgb(240 170 0 / 0.45); }
+.p-atm-pin[data-cash=None] { --dot: radial-gradient(88.6% 88.6% at 50% 25%, #e5383b, #ff7a73 74%); --glow: rgb(229 56 59 / 0.35); }
 .p-atm-pin[data-owner=Mini] { --dot: var(--plata-gray-500); }
 .p-atm-pin[data-owner=Mini] .p-atm-pin__dot { top: 16px; left: 16px; box-shadow: 0 0 0 2px var(--plata-white), var(--plata-effect-shadow-pin); }
 `);
