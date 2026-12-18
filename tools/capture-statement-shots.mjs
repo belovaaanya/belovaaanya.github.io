@@ -1,4 +1,4 @@
-// Shoot the statement case screens and tile covers from statement/app, at 2x, into assets/statement/:
+// Shoot the statement case screens from statement/app, at 2x, into assets/statement/:
 //   python3 serve.py 5555 &   then   node tools/capture-statement-shots.mjs [http://localhost:5555]
 // Rerun after changing the prototype. Needs Google Chrome and cwebp.
 import { spawn, execFileSync } from "node:child_process";
@@ -26,7 +26,6 @@ const SCREENS = {
   busy: ["scenario=busy&at=busy", [".past__busy"]],
   "ready-toast": ["at=readyToast", [".toast"]],
 };
-const COVERS = { wide: [666, 376], narrow: [327, 376] };
 
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const base = process.argv[2] || "http://localhost:5555";
@@ -81,7 +80,6 @@ async function shoot(path, name, width, height, selector, points = []) {
 const marks = {};
 for (const lang of ["ru", "en"]) {
   for (const [name, [query, points]] of Object.entries(SCREENS)) marks[`${name}-${lang}`] = await shoot(`/statement/app/?shot&lang=${lang}&${query}`, `${name}-${lang}`, 375, 812, "#device", points);
-  for (const [name, [w, h]] of Object.entries(COVERS)) await shoot(`/tools/statement-cover.html?lang=${lang}&size=${name}`, `cover-${name}-${lang}`, w, h, "body");
 }
 writeFileSync(fileURLToPath(new URL("../statement/marks.js", import.meta.url)), `// Written by tools/capture-statement-shots.mjs: heights the callouts point at, in % of the screen\nexport const MARKS = ${JSON.stringify(marks, null, 1).replace(/\[\s+|\s+(?=[\d\]])/g, (m) => (m[0] === "[" ? "[" : ""))};\n`);
 

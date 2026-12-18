@@ -4,7 +4,7 @@ import { swapLanguage } from "./lang-swap.js";
 import { runLive } from "./live.js";
 import { runModels } from "./model.js";
 import { runDashes } from "./dash.js";
-import { setLang, tr, reveal, box, renderCase, renderExtra } from "./components.js";
+import { setLang, tr, reveal, box, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "./components.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -23,22 +23,9 @@ try { LANG = asked === "en" || asked === "ru" ? asked : localStorage.getItem("la
 setLang(LANG);
 
 // RU | EN segmented switch — the same control as on cv.html; the current language is highlighted.
-const langBtn = document.createElement("div");
-langBtn.className = "lang-switch";
-langBtn.setAttribute("role", "group");
-langBtn.dataset.live = "";
-["ru", "en"].forEach((l) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "lang-switch__opt";
-  b.dataset.lang = l;
-  b.lang = l;
-  b.textContent = l.toUpperCase();
-  langBtn.appendChild(b);
-});
+const langBtn = buildLangSwitch();
 function renderLangBtn() {
-  langBtn.setAttribute("aria-label", LANG === "en" ? "Language" : "Язык");
-  langBtn.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  markLang(langBtn, LANG);
   document.documentElement.lang = LANG;
   document.title = TITLES[LANG];
 }
@@ -88,16 +75,6 @@ function renderBio(b) {
   return s;
 }
 
-function renderFooter(b) {
-  const f = document.createElement("footer");
-  f.className = "block footer footer--light";
-  const title = document.createElement("h2");
-  title.className = "footer__title";
-  title.textContent = nbsp(b.contactTitle);
-  f.append(reveal(title, 0), reveal(buildActions(b.actions, "footer__actions"), 1));
-  return f;
-}
-
 /* ── boot ────────────────────────────────────────────────────────────── */
 
 function buildPage() {
@@ -108,7 +85,7 @@ function buildPage() {
   if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
   page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))])));
-  page.appendChild(renderFooter(b));
+  page.appendChild(renderFooter(b, "light"));
   return page;
 }
 renderLangBtn();
@@ -139,23 +116,7 @@ runLive(app);
 runModels(app);
 runDashes(app);
 
-// The glow of a tile follows the pointer, CSS eases it; on leaving, the glow goes back to its corner.
-let lit = null;
-function dim() {
-  lit?.style.removeProperty("--x");
-  lit?.style.removeProperty("--y");
-  lit = null;
-}
-app.addEventListener("pointermove", (e) => {
-  const inner = e.pointerType === "mouse" && e.target.closest(".tile__inner");
-  if (!inner) return dim();
-  const box = inner.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-  inner.style.setProperty("--x", `${Math.round(x)}px`);
-  inner.style.setProperty("--y", `${Math.round(y)}px`);
-  if (lit !== inner) dim();
-  lit = inner;
-});
-app.addEventListener("pointerleave", dim);
+followGlow(app);
 
 langBtn.addEventListener("click", (e) => {
   const opt = e.target.closest("button");

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const files = process.argv.length > 2 ? process.argv.slice(2) : [
   ...readdirSync(join(root, "css")).filter((f) => f.endsWith(".css")).map((f) => `css/${f}`),
-  ...["statement", "squeven", "voc-dashboard", "design"].map((d) => `${d}/case.css`).filter((f) => existsSync(join(root, f))),
+  ...["statement/case.css", "squeven/case.css", "voc-dashboard/case.css", "design/design.css"].filter((f) => existsSync(join(root, f))),
 ];
 
 const RADII = [4, 8, 12, 16, 24, 32], TEXT = [12, 14, 16, 18, 24, 32, 40, 56], SPACE = [4, 8, 12, 16, 20, 24, 32, 40, 56, 72];

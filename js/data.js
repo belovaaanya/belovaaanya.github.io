@@ -93,7 +93,7 @@ export const cases = [
     text: "От приложения до банкомата за 2 рабочих дня",
     number: "25", fact: "путей клиента в прототипе",
     media: [
-      { as: "phone", frames: ["assets/cash-qr/cover/home.webp", "assets/cash-qr/cover/amount.webp", "assets/cash-qr/cover/qr.webp", "assets/cash-qr/cover/confirm.webp", "assets/cash-qr/cover/receipt.webp"], size: [804, 1748], shots: [
+      { as: "phone", frames: ["assets/cash-qr/home.webp", "assets/cash-qr/amount.webp", "assets/cash-qr/qr.webp", "assets/cash-qr/confirm.webp", "assets/cash-qr/receipt.webp"], size: [804, 1748], shots: [
         { lift: [39, 614, 725, 169], note: "Точка входа", tap: [400, 700] },
         { tap: [402, 1585] },
         { lift: [256, 1046, 292, 74], zoom: 2, note: "Срок кода" },

@@ -1,7 +1,7 @@
 // The building blocks of the home page: cards, pictures, lifts, links. main.js lays them out, design/ shows each one.
 // Every block takes content already in one language; tr() picks the English text from data.js when the page is in English.
 import { en as EN } from "./data.js";
-import { nbsp } from "./shared.js";
+import { nbsp, buildActions } from "./shared.js";
 import { buildPart } from "./parts.js";
 import { buildDash } from "./dash.js";
 
@@ -161,3 +161,48 @@ export function renderCase(c) {
   return card;
 }
 
+
+// The contact footer: white on the home page, dark on the case pages.
+export function renderFooter(b, variant) {
+  const f = box("footer", `block footer${variant === "light" ? " footer--light" : ""}`);
+  const title = textEl("h2", "footer__title", b.contactTitle);
+  f.append(reveal(title, 0), reveal(buildActions(b.actions, "footer__actions"), 1));
+  return f;
+}
+
+// The RU | EN segmented switch; markLang() highlights the current language.
+export function buildLangSwitch() {
+  const group = box("div", "lang-switch", ...["ru", "en"].map((l) => {
+    const b = textEl("button", "lang-switch__opt", l.toUpperCase());
+    Object.assign(b, { type: "button", lang: l });
+    b.dataset.lang = l;
+    return b;
+  }));
+  group.setAttribute("role", "group");
+  group.dataset.live = "";
+  return group;
+}
+export function markLang(group, lang) {
+  group.setAttribute("aria-label", lang === "en" ? "Language" : "Язык");
+  group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+}
+
+// The glow of a card follows a mouse pointer, CSS eases it; on leaving, the glow goes back to its corner.
+export function followGlow(root) {
+  let lit = null;
+  const dim = () => {
+    lit?.style.removeProperty("--x");
+    lit?.style.removeProperty("--y");
+    lit = null;
+  };
+  root.addEventListener("pointermove", (e) => {
+    const inner = e.pointerType === "mouse" && e.target.closest(".tile__inner");
+    if (!inner) return dim();
+    const r = inner.getBoundingClientRect();
+    inner.style.setProperty("--x", `${Math.round(e.clientX - r.left)}px`);
+    inner.style.setProperty("--y", `${Math.round(e.clientY - r.top)}px`);
+    if (lit !== inner) dim();
+    lit = inner;
+  });
+  root.addEventListener("pointerleave", dim);
+}

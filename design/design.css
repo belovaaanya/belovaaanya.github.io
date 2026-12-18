@@ -1,0 +1,39 @@
+/* The design-system page: a column of sections, each a set of specimens. Only tokens, as on every page. */
+.ds { gap: var(--space-18); padding-block: var(--space-14); }
+.ds-head { display: grid; gap: var(--space-4); }
+.ds-head__title { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
+.ds-section { display: grid; gap: var(--space-6); }
+.ds-section__title { font-size: var(--text-display); line-height: 1.14; letter-spacing: -0.01em; }
+.ds-section__note { max-width: 720px; color: var(--text-2); font-size: var(--text-16); line-height: 1.5; }
+.ds-label { color: var(--text-2); font-size: var(--text-14); line-height: 1.4; }
+.ds-value { color: var(--tone-quiet); font: var(--text-12) / 1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--space-6) var(--space-4); }
+.ds-list { display: grid; gap: var(--space-4); }
+.ds-list .ds-token { grid-template-columns: minmax(0, 1fr) 176px 176px; align-items: center; }
+.ds-token { display: grid; gap: var(--space-2); }
+.ds-swatch { height: 72px; border-radius: var(--radius-16); box-shadow: inset 0 0 0 1px var(--line); }
+.ds-bar { justify-self: start; height: var(--space-4); border-radius: var(--radius-4); background: var(--fg); }
+.ds-shape { height: 96px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
+.ds-type { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ds-motion { margin-top: var(--space-6); }
+.ds-track { position: relative; height: var(--space-4); border-radius: var(--radius-pill); background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
+.ds-dot { position: absolute; top: 0; left: 0; width: var(--space-4); height: var(--space-4); border-radius: var(--radius-pill); background: var(--fg); transition: transform var(--ds-time) var(--ds-curve); }
+.ds-motion.is-moved .ds-dot { transform: translateX(calc(100cqw - 100%)); }
+.ds-track { container-type: inline-size; }
+@media (prefers-reduced-motion: reduce) { .ds-dot { transition: none; } }
+
+.ds-stack { display: grid; gap: var(--space-4); }
+.ds-row { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.ds-cell { display: grid; justify-items: start; gap: var(--space-3); }
+.ds-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4); }
+.ds-cards .ds-cell { justify-items: stretch; }
+.ds-cards .extra-card { grid-area: auto; }
+.ds-cards .extra-card--deck { min-height: 440px; } /* on the home page the deck stands two cards tall */
+
+@media (max-width: 860px) {
+  .ds { gap: var(--space-14); }
+  .ds-list .ds-token { grid-template-columns: minmax(0, 1fr); }
+  .ds-cards { grid-template-columns: minmax(0, 1fr); }
+}
