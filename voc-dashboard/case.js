@@ -1,5 +1,5 @@
 import { bio, en as EN } from "../js/data.js";
-import { nbsp, buildActions, initTheme } from "../js/shared.js";
+import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -143,7 +143,7 @@ function build(lang) {
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
       <div class="rnodes">${t.reuseNodes.slice(1).map(([h, s], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(s)}</span></div>`).join("")}</div></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
 

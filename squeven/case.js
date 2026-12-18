@@ -1,5 +1,5 @@
 import { bio, en as EN } from "../js/data.js";
-import { nbsp, buildActions, initTheme } from "../js/shared.js";
+import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { SIZE, SCREENS, DEMO } from "./screens.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { runModels } from "../js/model.js";
@@ -203,7 +203,7 @@ function build(lang) {
   <section class="case">${head(t.parts[2], t.partLeads[2])}${t.edges.map(portion).join("")}</section>
   <section class="case">${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
 

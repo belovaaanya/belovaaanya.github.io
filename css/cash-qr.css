@@ -1,24 +1,24 @@
 /* Cash QR case page — builds on styles.css */
-.qr-page { --accent: var(--text-2); --line-strong: light-dark(#9a9aa6, #6d6d76); --qr-link: light-dark(#5354f5, #9aa8ff); }
+/* this page's palette */
+:root { --accent: var(--text-2); --line-strong: light-dark(#9a9aa6, #6d6d76); --qr-link: light-dark(#5354f5, #9aa8ff); --key-fill: light-dark(#fff, #1d1d20); }
 .qr-bar { margin-bottom: 56px; }
 .qr-space { flex: 1; }
-.qr-head h1 { font-size: clamp(30px, 10vw, 36px); line-height: 1.1; letter-spacing: -0.015em; }
-@media (min-width: 561px) { .qr-head h1 { font-size: clamp(36px, 6.4vw, 72px); } }
+.qr-head h1 { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
 .qr-head .bio__text { margin: 20px 0; }
 .qr-note { color: var(--text-2); }
-.qr-page h3 { margin: 0; font: var(--display-weight) 19px/1.3 var(--font-display); }
+.qr-page h3 { margin: 0; font: var(--display-weight) 18px/1.3 var(--font-display); }
 .card { width: 100%; padding: 20px 16px; border-radius: 24px; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
 .card svg { margin-top: 20px; }
 .flow { display: block; width: 100%; height: auto; font: 400 18px var(--font-body); }
 .flow--user { min-width: 1080px; }
 .flow text { fill: var(--text-2); text-anchor: middle; }
 .flow .b { fill: var(--fg); font-weight: 600; }
-.flow .lane-name { font-size: 22px; text-anchor: start; }
+.flow .lane-name { font-size: 24px; text-anchor: start; }
 .flow .lane-bg { fill: var(--pill-bg); stroke: var(--pill-line); }
-.flow .box { fill: light-dark(#fff, #1d1d20); stroke: none; }
+.flow .box { fill: var(--key-fill); stroke: none; }
 .flow .ask { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
 .flow .no { text-anchor: start; }
-.flow .step { fill: light-dark(#fff, #1d1d20); stroke: var(--line-strong); stroke-width: 1.5; }
+.flow .step { fill: var(--key-fill); stroke: var(--line-strong); stroke-width: 1.5; }
 .flow .end { fill: var(--fg); }
 .flow .end + text, .flow .end + text .b { fill: var(--bg); }
 .flow .badge { fill: var(--fg); }
@@ -37,15 +37,16 @@
 .key--main, .key--back, .key--qr { height: 0; border-top: 2px solid var(--fg); border-radius: 0; }
 .key--back { border-color: var(--line-strong); }
 .key--qr { border-top: 2px dashed var(--qr-link); }
-.key--ask { border: 1.5px solid var(--line-strong); border-radius: 7px; }
-.key--step { border: 1.5px solid var(--line-strong); background: light-dark(#fff, #1d1d20); }
-.key--end { border-radius: 7px; background: var(--fg); }
-.card h4 { margin: 0; font: var(--display-weight) 17px/1.3 var(--font-display); }
-.card h4 i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 600 14px/1 var(--font-body); }
+.key--ask { border: 1.5px solid var(--line-strong); border-radius: 8px; }
+.key--step { border: 1.5px solid var(--line-strong); background: var(--key-fill); }
+.key--end { border-radius: 8px; background: var(--fg); }
+.card h4 { margin: 0; font: var(--display-weight) 18px/1.3 var(--font-display); }
+.card h4 i { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 12px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 600 14px/1 var(--font-body); }
 .checks { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.qr-proto { display: block; width: 100%; height: 820px; margin-top: 16px; border: 0; border-radius: 28px; background: #141416; box-shadow: var(--media-shadow), 0 0 0 1px var(--pill-line); }
+.qr-proto { display: block; width: 100%; height: 820px; margin-top: 16px; border: 0; border-radius: 32px; background: var(--night); box-shadow: var(--media-shadow), 0 0 0 1px var(--pill-line); }
 .qr-proto:not(.is-ready) { opacity: 0; }
 
+/* @product-screen — the ATM and the app background are drawn in the colours of the real devices */
 /* ── ATM: light metal, so it never looks like the black phone ── */
 .atm__view img { display: block; width: 100%; height: auto; }
 .atm {
@@ -80,21 +81,22 @@
 }
 .scene.is-playing .phone { animation: qr-silver 16s ease-in-out infinite alternate; }
 @keyframes qr-silver { to { background-position: 20% 45%, 75% 25%, 30% 55%, 0 0; } }
+/* @end */
 
 /* ── first screen: one withdrawal on both devices ── */
-.scene { display: grid; grid-template-columns: 200px 380px; justify-content: center; align-items: end; gap: 18px 72px; margin-top: 8px; }
+.scene { display: grid; grid-template-columns: 200px 380px; justify-content: center; align-items: end; gap: 20px 72px; margin-top: 8px; }
 .scene__name { margin-bottom: 16px; text-align: center; font-weight: 600; }
 .scene__atm .scene__name { margin-bottom: 0; }
 .scene__phone { margin-bottom: 24px; }
 .scene img:not(:first-child) { position: absolute; inset: 0; }
-.scene img { opacity: 0; transition: opacity 450ms var(--ease-out); }
+.scene img { opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
 .scene img.is-on { opacity: 1; }
 /* See-through phone screens change one after another, or their texts would overlap */
-.scene .phone img { transition-duration: 140ms; }
-.scene .phone img.is-on { transition: opacity 260ms var(--ease-out) 140ms; }
+.scene .phone img { transition-duration: var(--t-fast); }
+.scene .phone img.is-on { transition: opacity var(--t-base) var(--ease-out) var(--t-fast); }
 .scene__bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 16px; }
-.scene__line { display: grid; text-align: center; font-size: 17px; font-weight: 400; line-height: 1.4; }
-.scene__line span { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; transition: opacity 300ms var(--ease-out), visibility 300ms; }
+.scene__line { display: grid; text-align: center; font-size: 18px; font-weight: 400; line-height: 1.4; }
+.scene__line span { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; transition: opacity var(--t-base) var(--ease-out), visibility var(--t-base); }
 .scene__line span.is-on { visibility: visible; opacity: 1; }
 .scene__toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); color: var(--fg); cursor: pointer; }
 .scene__toggle[hidden] { display: none; }
@@ -111,8 +113,8 @@
 .artifact + .artifact { margin-top: 24px; border-top: 1px solid var(--pill-line); }
 .artifact__why { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin: 0; }
 .artifact__why dt { color: var(--text-2); font-size: 14px; }
-.artifact__why dd { margin: 4px 0 0; font-size: 17px; font-weight: 400; line-height: 1.4; max-width: 46ch; }
-.analogs { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.4; }
+.artifact__why dd { margin: 4px 0 0; font-size: 18px; font-weight: 400; line-height: 1.4; max-width: 46ch; }
+.analogs { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; line-height: 1.4; }
 .analogs :is(th, td) { padding: 12px 24px 12px 0; border-top: 1px solid var(--pill-line); vertical-align: top; }
 .analogs thead th { border: 0; padding-block: 0 8px; color: var(--text-2); font-size: 14px; font-weight: 400; }
 .analogs tbody th { width: 150px; font-weight: 600; }
@@ -130,8 +132,8 @@
   .artifact__why { grid-template-columns: 1fr; }
   .analogs, .analogs tbody, .analogs tr, .analogs :is(td, tbody th) { display: block; width: auto; }
   .analogs thead { display: none; }
-  .analogs tr { padding: 14px 0; border-top: 1px solid var(--pill-line); }
-  .analogs tr > * { padding: 2px 0 !important; border: 0; }
+  .analogs tr { padding: 16px 0; border-top: 1px solid var(--pill-line); }
+  .analogs tr > * { padding: 4px 0 !important; border: 0; }
 }
-@media (max-width: 560px) { .qr-bar { margin-bottom: 32px; } .qr-proto { height: min(86svh, 700px); border-radius: 20px; } }
+@media (max-width: 560px) { .qr-bar { margin-bottom: 32px; } .qr-proto { height: min(86svh, 700px); border-radius: 24px; } }
 @media (prefers-reduced-motion: reduce) { .scene img, .scene__line span { transition: none; } }

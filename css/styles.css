@@ -8,7 +8,6 @@
   --text-2: #c3c3c3;
   --line: rgba(255, 255, 255, 0.14);
   --glow: rgba(255, 255, 255, 0.075);
-  --glow-strong: rgba(255, 255, 255, 0.42);
   --pill-bg: rgba(255, 255, 255, 0.045);
   --pill-line: rgba(255, 255, 255, 0.16);
   --shine: linear-gradient(180deg, #ffffff 25%, #8a8a94 135%);
@@ -29,6 +28,7 @@
   --t-base: 300ms;   /* a state changes: a screen, a number, a highlight */
   --t-slow: 700ms;   /* a card tells its story or enters the page: a lift, the deck */
   --t-stagger: 90ms; /* the delay between neighbours that enter one after another */
+  --t-loop: 6s;      /* one breath of an ambient glow that loops on its own */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);          /* enter and react */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);      /* move across the card */
   --spring: cubic-bezier(0.3, 1.36, 0.5, 1);
@@ -45,6 +45,7 @@
   --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-18: 18px; --text-24: 24px; --text-32: 32px; --text-40: 40px; --text-56: 56px;
   --text-display: clamp(32px, 3.7vw, 48px);  /* the role, a case title, the footer */
   --text-heading: clamp(24px, 2.8vw, 40px);  /* the title of a big card */
+  --text-hero: clamp(32px, 6.4vw, 72px);     /* the h1 of a case or the CV */
   --text-figure: clamp(48px, 5.6vw, 72px);   /* a big number: a stat card, a metric card */
   /* colour by meaning; a product screen inside a case keeps the colours of that product */
   --paper: #fff;            /* the light footer, a chip on a picture */
@@ -70,7 +71,6 @@
   --text-3: #83838d;
   --line: #bfc7dc;
   --glow: rgba(11, 11, 15, 0.06);
-  --glow-strong: rgba(11, 11, 15, 0.38);
   --pill-bg: rgba(11, 11, 15, 0.035);
   --pill-line: rgba(11, 11, 15, 0.14);
   --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
@@ -91,7 +91,6 @@
     --text-3: #83838d;
     --line: #bfc7dc;
     --glow: rgba(11, 11, 15, 0.06);
-    --glow-strong: rgba(11, 11, 15, 0.38);
     --pill-bg: rgba(11, 11, 15, 0.035);
     --pill-line: rgba(11, 11, 15, 0.14);
     --shine: linear-gradient(180deg, #0b0b0f 30%, #6b6b76 130%);
@@ -344,11 +343,8 @@ html.js .reveal {
 .pic--model canvas:active { cursor: grabbing; }
 .pic--model.is-alive img { visibility: hidden; }
 .pic--window { --lift: 1.7; --lift-corner: 12px; }
-.cover--voc .pic--window { --lift: 1.5; }
 .pic--frames.is-lifted > .is-on { opacity: 0.32; }
-.cover--voc .is-lifted > .is-on { opacity: 0.4; }
 .lift-note { position: absolute; z-index: 4; left: var(--left); top: calc(var(--top) + var(--half) - var(--half) * var(--lift, 1.28)); translate: -50% calc(-100% - 10px); padding: 8px 16px 8px; border-radius: var(--radius-pill); background: var(--night); color: var(--paper); font-size: 14px; line-height: 1.3; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.5); opacity: 0; pointer-events: none; }
-.cover--voc .lift-note { background: var(--paper); color: var(--night); }
 .lift-note.is-up { opacity: 1; }
 .tap { position: absolute; z-index: 4; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--night) 28%, transparent); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75); opacity: 0; pointer-events: none; }
 .pic--window .tap { width: 30px; height: 30px; }
@@ -371,8 +367,6 @@ html.js .reveal {
 .pic--window > img { border-radius: 16px; }
 /* @product-screen: device frames and the drawn ring of the redesign keep the colours of their product */
 .pic--phone > img { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 7px #050506, 0 24px 60px -12px rgb(0 0 0 / 0.35); }
-.cover--voc .pic--window { left: 5%; right: 5%; top: 40px; }
-.cover--voc .pic--window > img { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
 .cover--desktop .pic--window { align-self: start; width: 100%; }
 .cover--desktop .pic--window > img { box-shadow: 0 24px 60px -16px rgb(60 30 140 / 0.35); }
 .cover--desktop .pic--part { z-index: 2; right: 12px; bottom: 0; width: 232px; padding: 20px; border-radius: 32px; background: #fff; box-shadow: 0 24px 60px -12px rgb(60 30 140 / 0.45); }
@@ -394,15 +388,6 @@ html.js .reveal {
 .ring__mark.is-done text { opacity: 0; }
 .ring__mark.is-done path { stroke-dashoffset: 0; }
 /* @end */
-
-/* pictures that come in a dark and a light version */
-.on-light { display: none !important; }
-:root[data-theme="light"] .on-light { display: block !important; }
-:root[data-theme="light"] .on-dark { display: none !important; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .on-light { display: block !important; }
-  :root:not([data-theme="dark"]) .on-dark { display: none !important; }
-}
 
 /* ── footer (contact): a glowing stat card of the «Итоги 2026» page, dark in both themes ── */
 .footer {
@@ -462,8 +447,7 @@ html.js .reveal {
   .art--big { grid-area: auto / span 2; }
   .cover__words { padding-bottom: 20px; }
   .cover__go { flex: 1 1 100%; padding-block: 12px; text-align: center; }
-  .cover--voc .pic--window, .cover--voc .pic--dash { left: 20px; right: auto; width: 150%; }
-  .cover--voc .pic--window, .cover--voc .pic--dash { top: 28px; }
+  .cover--voc .pic--dash { top: 28px; left: 20px; right: auto; width: 150%; }
   .cover__scene { padding-top: 32px; }
   .cover--desktop .cover__scene { padding-bottom: 96px; }
   .cover--squeven .cover__scene { padding-bottom: 104px; }
@@ -545,7 +529,6 @@ html.js .reveal {
 .stat:nth-child(even) { margin-top: 56px; }
 .stat span { font-size: 14px; line-height: 1.35; color: var(--text-2); }
 .stat b { font: var(--display-weight) var(--text-figure)/0.9 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; color: var(--fg); text-shadow: 0 0 28px var(--num-glow); }
-.stat b.stat__word { font-size: var(--text-heading); letter-spacing: -0.01em; }
 .stat b small { margin-left: 0.4em; font-size: max(12px, 0.32em); font-weight: 500; letter-spacing: -0.01em; color: var(--text-2); text-shadow: none; }
 @media (max-width: 860px) {
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; }

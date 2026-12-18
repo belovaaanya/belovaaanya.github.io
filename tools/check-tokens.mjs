@@ -24,7 +24,7 @@ const rules = [
   { name: "font size off the scale", prop: /^font(-size)?$/, bad: (v, p) => { v = unwrapVar(v); if (p === "font") v = v.replace(/\/\S+/, ""); return /clamp\(/.test(v) || px(v).some((n) => !TEXT.includes(n)); } },
   { name: "spacing off the scale", prop: /^((padding|margin)(-[\w-]+)?|gap|row-gap|column-gap|--[\w-]*(pad|gap)[\w-]*)$/, bad: (v) => px(unwrapVar(v)).some((n) => !onSpace(n)) },
   { name: "raw duration", prop: /^(transition|animation)(-[\w-]+)?$/, bad: (v) => /(?<![\w-])(?!0m?s\b)\d*\.?\d+m?s\b/.test(unwrapVar(v)) },
-  { name: "raw curve", prop: /^(transition|animation)(-timing-function)?$/, bad: (v) => /cubic-bezier|steps\(|\bease-in\b(?!-)|(?<![\w-])ease(?![\w-])/.test(unwrapVar(v)) },
+  { name: "raw curve", prop: /^(transition|animation)(-timing-function)?$/, bad: (v) => /cubic-bezier|steps\(|(?<![\w-])(ease|ease-in|ease-out|ease-in-out)(?![\w-])/.test(unwrapVar(v)) },
   { name: "raw colour", prop: /^(?!.*mask)/, bad: (v) => { v = unwrapVar(v).replace(/url\([^)]*\)/g, ""); return COLOUR.test(v) || NAMED.test(v); } },
 ];
 

@@ -18,7 +18,8 @@ const app = document.getElementById("app");
 // English version. The choice is saved in localStorage ("lang") and shared with cv.html.
 const TITLES = { ru: "Анна Белова — Продуктовый дизайнер", en: "Anna Belova — Product Designer" };
 let LANG = "ru";
-try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
+const asked = new URLSearchParams(location.search).get("lang"); // a shared ?lang=en link wins over the saved choice
+try { LANG = asked === "en" || asked === "ru" ? asked : localStorage.getItem("lang") === "en" ? "en" : "ru"; } catch (e) { if (asked === "en") LANG = "en"; }
 setLang(LANG);
 
 // RU | EN segmented switch — the same control as on cv.html; the current language is highlighted.
@@ -162,9 +163,8 @@ langBtn.addEventListener("click", (e) => {
   LANG = opt.dataset.lang;
   setLang(LANG);
   try { localStorage.setItem("lang", LANG); } catch (e) {}
+  if (location.search.includes("lang=")) history.replaceState(null, "", location.pathname + location.hash);
   renderLangBtn();
   toggle.dispatchEvent(new Event("langchange")); // theme toggle re-labels itself
   swapLanguage(app, buildPage());
 });
-
-console.log("[portfolio] rendered", cases.length, "cases");
