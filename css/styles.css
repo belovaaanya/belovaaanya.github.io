@@ -347,14 +347,14 @@ html.js .reveal {
 .tap { position: absolute; z-index: 4; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--night) 28%, transparent); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75); opacity: 0; pointer-events: none; }
 .pic--window .tap { width: 30px; height: 30px; }
 .art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-content: start; }
-.art { --corner: 32px; aspect-ratio: 1; }
+.art { --corner: 32px; aspect-ratio: 1; container-type: inline-size; }
 .art--big { --corner: 32px; grid-column: span 2; }
 .art__link { position: absolute; z-index: 4; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px; border-radius: var(--corner); }
 .art__link:focus-visible { outline: 3px solid var(--paper); outline-offset: -6px; }
 .art__link:focus-visible .art__chip { opacity: 1; translate: none; }
 .art__chip { padding: 8px 12px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--night) 72%, transparent); color: var(--paper); font-size: 14px; line-height: 1.3; font-weight: 600; opacity: 0; translate: 0 -4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .art__words { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; padding: 20px; }
-.art__words b { font-size: 40px; font-weight: 300; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.art__words b { font-family: var(--font-display); font-size: min(40px, 17cqi); font-weight: var(--display-weight); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .art__words p { font-size: 14px; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
 .pic--frames { display: grid; }
 .pic--frames > img { grid-area: 1 / 1; opacity: 0; transition: opacity 0s var(--t-base); }
