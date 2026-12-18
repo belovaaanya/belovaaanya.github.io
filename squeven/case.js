@@ -2,6 +2,7 @@ import { bio, en as EN } from "../js/data.js";
 import { nbsp, buildActions, initTheme } from "../js/shared.js";
 import { SIZE, SCREENS, DEMO } from "./screens.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
+import { runModels } from "../js/model.js";
 
 const APP = "https://squeven.app/";
 const IMG = "../assets/squeven/";
@@ -13,6 +14,7 @@ const T = {
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
     role: "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж",
     open: "Открыть squeven.app", note: "Это новый вид экранов, в самом приложении его пока нет. Имена и суммы вымышленные",
+    kitten: "Котик, один из персонажей для аватарки",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Переводы", "Хватит трёх, чтобы всё закрыть"], ["Готово", "Долг Кати закрыт"]],
     brief: [
@@ -24,7 +26,7 @@ const T = {
     partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
-        ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €", ["Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
+        ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €, рядом выбор валюты расчёта", ["Валюту, в которой считаются долги, меняют прямо здесь, стрелкой рядом с суммой. Каждый расход хранит свой курс", "Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
       ] },
       { title: "Узнавать своих с первого взгляда", lead: "В списке проще искать по картинке. Но загружать фото хочется не всем", shots: [
@@ -55,9 +57,8 @@ const T = {
         ["edge-offline", "Расход без сети", "Группа без сети, расход на такси ждёт отправки", ["Сверху сказано, что записывать можно. Форму не блокируем", "Расход уже в списке, но с пометкой. После отправки у остальных он появится один раз"]],
         ["edge-rate", "Курс неизвестен", "Расход 240 лир без курса, в балансах пока не учтён", ["Курс не придумываем, его подставит синхронизация", "Прямо сказано, что в балансы расход пока не вошёл"]],
       ] },
-      { title: "Долг закрыт не до конца", lead: "Радоваться рано, пока запись не отправлена или условия поменялись", shots: [
-        ["edge-pending", "Перевод ждёт отправки", "Перевод 163,50 € записан без сети, ждёт отправки", ["Про связь сказано до суммы", "Перевод записан, но «в расчёте» не пишем и лаймовый экран не показываем, пока его не увидят остальные"]],
-        ["edge-split", "Пара разделилась", "Балансы, где Аня и Дима считаются отдельно", ["Объясняем, почему суммы изменились", "У каждого снова свой баланс. Прошлые расходы исправлять не нужно, они всегда делились по людям"]],
+      { title: "Долг закрыт не до конца", lead: "Радоваться рано, пока запись не дошла до остальных", shots: [
+        ["edge-pending", "Перевод ждёт отправки", "Перевод 163,50 € записан без сети, ждёт отправки", ["Про связь сказано до суммы", "Перевод записан, но «в расчёте» не пишем и лаймовый экран не показываем, пока его не увидят остальные"]], 
       ] },
     ],
     end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат, в котором пара с общим бюджетом рассчитывается как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс"]],
@@ -80,6 +81,7 @@ const T = {
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
     role: "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in",
     open: "Open squeven.app", note: "This is a new look, not in the app itself yet. Screens are in Russian, names and amounts are made up",
+    kitten: "A kitten, one of the avatar characters",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
     demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfers", "Three are enough to clear it all"], ["Done", "Katya’s debt is cleared"]],
     brief: [
@@ -91,7 +93,7 @@ const T = {
     partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
-        ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20", ["The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
+        ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20, with a picker for the settlement currency", ["The currency debts are counted in changes right here, with the arrow next to the total. Every expense keeps its own rate", "The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
         ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
       ] },
       { title: "Spot your people at a glance", lead: "A picture is easier to find in a list. But not everyone wants to upload a photo", shots: [
@@ -122,9 +124,8 @@ const T = {
         ["edge-offline", "Expense offline", "The group offline, a taxi expense is waiting to be sent", ["The top line says you can keep adding. The form is not blocked", "The expense is already listed, with a label. Once sent, others will see it exactly once"]],
         ["edge-rate", "Unknown rate", "An expense of 240 lira with no rate, not in the balances yet", ["We don’t make up a rate, it arrives with the sync", "It says plainly that the expense is not in the balances yet"]],
       ] },
-      { title: "The debt isn’t quite cleared", lead: "It’s too early to celebrate while a record is unsent or the terms have changed", shots: [
-        ["edge-pending", "Transfer waiting", "A €163.50 transfer recorded offline, waiting to be sent", ["The connection is mentioned before the amount", "The transfer is recorded, but the lime “settled up” screen waits until others can see it"]],
-        ["edge-split", "The couple splits", "Balances with Anya and Dima counted separately", ["We explain why the sums have changed", "Each has their own balance again. Past expenses need no fixing, they were always split by person"]],
+      { title: "The debt isn’t quite cleared", lead: "It’s too early to celebrate until the others can see the record", shots: [
+        ["edge-pending", "Transfer waiting", "A €163.50 transfer recorded offline, waiting to be sent", ["The connection is mentioned before the amount", "The transfer is recorded, but the lime “settled up” screen waits until others can see it"]], 
       ] },
     ],
     end: ["Where it ", "landed"], endNotes: [["Done", "An app for shared expenses where a couple with a shared budget settles up as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance"]],
@@ -178,7 +179,8 @@ const picnic = (t, money) => {
 const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria-label="${t.demoLabel}">
       <div class="phone">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div>
       <div class="sq-side"><div class="sq-tabs">${t.demo.map(([name, text], i) => `<button class="sq-tab" type="button" aria-pressed="${!i}"><b>${name}</b><span>${nbsp(text)}</span></button>`).join("")}</div>
-      <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div></div>`;
+      <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div>
+      <div class="sq-kitten" data-model="${IMG}kitten.glb">${img("kitten", 480, 480, t.kitten, true)}</div></div>`;
 
 // The page in one language, as inert markup: images load only once it is on the page.
 function build(lang) {
@@ -251,6 +253,7 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
 
 runDemo(app.querySelector(".sq-demo"));
+runModels(app);
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
