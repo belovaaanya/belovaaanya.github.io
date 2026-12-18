@@ -118,11 +118,11 @@ export const cases = [
   {
     id: "drawings", title: "Иллюстрации",
     tiles: [
-      { href: "", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак" },
       { href: "", src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
       { href: "", big: true, live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
       { href: "", src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
-      { href: "", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { href: "https://vk.ru/brotherthunder", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "14 000", text: "подписчиков ВКонтакте, органический рост почти без рекламы" },
       { href: "", src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
       { href: "", src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
     ],
@@ -157,7 +157,7 @@ export const en = {
   "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow on light green",
   "Портрет в профиль в фиолетовых тонах": "Portrait in profile in violet",
   "Девушка в чёрном платье на синем фоне": "A girl in a black dress on blue",
-  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
+  "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак": "the No Kids Stickers audience, where my sticker pack has been on sale since 2020",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "отчёты собраны в одном окне": "reports brought into one view",
@@ -215,10 +215,10 @@ export const en = {
   "Данные на экранах синтетические": "The data on the screens is synthetic",
   "Открыть": "Open",
   "Смотреть кейс": "View the case",
-  "с 2020": "2020",
+  "400 000": "400,000",
   "Иллюстрации": "Illustrations",
-  "18 000": "18,000",
-  "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
+  "14 000": "14,000",
+  "подписчиков ВКонтакте, органический рост почти без рекламы": "followers on VK, grown organically with almost no ads",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
