@@ -7,7 +7,7 @@
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
 //    mock: true adds the line that the data on the screens is synthetic under the card text.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
-//    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the working dashboard of js/dash.js instead of a picture.
+//    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the demo dashboard (assets/dash/, js/dash.js) instead of a picture.
 //             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;

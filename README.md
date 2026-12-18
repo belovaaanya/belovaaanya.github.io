@@ -98,9 +98,14 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
 synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
 screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
-synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot and the live
-dashboard of the home card (`js/dash.js`) come from repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks
-for May, shot at 1440×1170, 1.5x.
+synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot comes from
+repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks for May, shot at 1440×1170, 1.5x.
+
+The dashboard of the home card is the «Предприниматель» role page of the hosted synthetic demo, taken as it renders with
+`node tools/capture-dash.mjs` into `assets/dash/`: the markup, only the CSS rules it uses (filtered from the source files) and the
+avatars. The demo's survey funnel still waits for data, so the tool lets the demo's own funnel code draw it on synthetic counts.
+`js/dash.js` loads it into a shadow root when the card comes near and translates its texts for English; rerun the tool after the demo
+changes and add the English for any text it lists.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, `apple-touch-icon.png`.
@@ -133,7 +138,7 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
 css/styles.css      tokens and all shared styles: fonts, buttons, home cards, reveal, theming, responsive
-css/dash.css        the live VOC dashboard on its home card
+css/dash.css        the frame of the VOC dashboard on its home card
 css/cv.css          CV page layout + print/PDF styles
 css/case-flow.css   shared parts of a case page: brief, portions of the flow, numbered comments
 css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
@@ -145,15 +150,14 @@ js/model.js         the 3D character on a home card: peeks out from behind the p
                     (three.js and its loader, MIT) when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
 js/components.js    building blocks of the home page: cards, pictures, footer, RU | EN switch, pointer glow
-js/dash.js          the live VOC dashboard: redraws by segment and week on hover; the chart line is the demo's own
-                    smoothing (core/chart-geometry.js), the cashback switch its filters__switch
+js/dash.js          loads the captured demo dashboard into its card (shadow root) and translates it
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
 js/shared.js        helpers used by all pages: nbsp(), makeLink(), buildActions(), caseActions(), theme toggle
 js/cash-qr.js       the cash QR case page; js/cash-qr-flow.js draws its flow diagrams
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
 tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scale
-tools/capture-*.mjs     reshoot the QR and statement screens; tools/qr-screens/ draws the Dynamic Island timer
+tools/capture-*.mjs     reshoot the QR and statement screens and take the demo dashboard; tools/qr-screens/ draws the Dynamic Island timer
 design/             the design system, live (noindex, not linked)
 cash-qr/            hosted copy of the cash QR prototype (see above)
 statement/          statement export case page and its clickable prototype in app/
