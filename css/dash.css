@@ -25,9 +25,12 @@
 .dash__seg { display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
 .dash__seg span { padding: 6px 14px; border-radius: 999px; color: var(--d-muted); }
 .dash__seg .is-on { background: #fff; color: #0b0b0d; font-weight: 600; }
+.dash__seg--scale .is-on { background: rgb(255 255 255 / 0.1); color: #fff; font-weight: 500; }
 .dash__pill { display: inline-flex; gap: 20px; padding: 9px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
 .dash__switch { display: inline-flex; align-items: center; gap: 8px; }
-.dash__switch i { width: 30px; height: 18px; border-radius: 999px; background: rgb(255 255 255 / 0.25); box-shadow: inset 12px 0 0 2px #e9e9ec; }
+/* the cashback switch, on: the dashboard's filters__switch (36 × 20 track, 16 px knob) */
+.dash__switch i { position: relative; flex: none; box-sizing: border-box; width: 36px; height: 20px; border: 0.5px solid rgb(255 255 255 / 0.4); border-radius: 999px; background: rgb(255 255 255 / 0.12); }
+.dash__switch i::after { content: ""; position: absolute; top: 50%; right: 2px; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 30%, rgb(255 255 255 / 0.4) 100%); transform: translateY(-50%); }
 .dash__tag { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.06); color: var(--d-muted); }
 .dash__title { display: flex; align-items: baseline; gap: 16px; margin: 4px 0 0; font: 600 26px/1.2 var(--font-body); letter-spacing: -0.01em; }
 .dash__title small { font-size: 13px; font-weight: 400; letter-spacing: 0.01em; color: var(--d-muted); }
@@ -71,16 +74,25 @@
 .dash__chart { display: flex; flex-direction: column; gap: 12px; }
 .dash__svg { width: 100%; height: auto; overflow: visible; font: 500 13px var(--font-body); }
 .dash__tick, .dash__week { fill: var(--d-muted); font-weight: 400; }
-.dash__band { fill: rgb(45 218 147 / 0.1); }
-.dash__bar { fill: rgb(255 255 255 / 0.14); }
-.dash__mark { fill: rgb(255 255 255 / 0.06); }
-.dash__line { fill: none; stroke: #e9e9ec; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-[data-segment="sb"] .dash__line { stroke: #ff7d9c; }
-.dash__point circle { fill: #070708; stroke: #e9e9ec; stroke-width: 2; }
-.dash__point.is-below circle { stroke: var(--tone-down); }
-.dash__point text:not(.dash__week) { fill: #fff; opacity: 0.7; }
-.dash__point.is-on circle { fill: #fff; r: 7; }
-.dash__point.is-on text:not(.dash__week) { opacity: 1; font-weight: 600; }
+.dash__grid { stroke: rgb(255 255 255 / 0.055); stroke-width: 1; }
+.dash__band-clear { stop-color: rgb(45 218 147 / 0.04); stop-opacity: 0; }
+.dash__band-mid { stop-color: rgb(45 218 147 / 0.04); }
+.dash__band-high { stop-color: rgb(45 218 147 / 0.1); }
+.dash__band-full { stop-color: rgb(45 218 147 / 0.133); }
+.dash__bar-strong { stop-color: #a4a4a5; stop-opacity: 0.32; }
+.dash__bar-clear { stop-color: #a4a4a5; stop-opacity: 0; }
+.dash__mark { fill: rgb(255 255 255 / 0.08); }
+.dash__line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dash__zone--above { stop-color: #2dda93; }
+.dash__zone--in-plan { stop-color: #a4a4a5; }
+.dash__zone--below { stop-color: #ff376b; }
+.dash__point circle { fill: #a4a4a5; }
+.dash__point.is-below circle { fill: #ff376b; }
+.dash__point.is-above circle { fill: #2dda93; }
+.dash__point text:not(.dash__week) { fill: #c3c3c3; font-weight: 400; }
+.dash__point.is-below text:not(.dash__week) { fill: #ff376b; }
+.dash__point.is-on circle { stroke: #fff; stroke-width: 1.5; }
+.dash__point.is-on text:not(.dash__week) { fill: #fff; font-weight: 600; }
 .dash__hit { fill: transparent; cursor: pointer; }
 
 .dash__events { display: flex; flex-direction: column; gap: 4px; padding-left: 24px; border-left: 1px solid rgb(255 255 255 / 0.06); }

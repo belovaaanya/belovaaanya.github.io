@@ -28,7 +28,7 @@ const T = {
     tones: { plan: "В плане", down: "Ниже плана", up: "Выше плана" }, plan: "План 4,88–4,95", ratings: (n) => `${fmtInt(n, "ru")} ${n % 10 === 1 && n % 100 !== 11 ? "оценка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "оценки" : "оценок"}`,
     conversion: "Конверсия опроса", collecting: "Данные в процессе сбора",
     finding: "Главный вывод", noLlm: "Вывод без LLM", findingLead: "VOC снизился, антидрайвер", findingText: "Экспорт выписки из раздела", findingNote: "ОС Android · Авария 21.05.26",
-    dynamics: "Динамика и проблемы", chart: "Динамика VOC", byWeek: "Недели", events: "Календарь событий",
+    dynamics: "Динамика и проблемы", chart: "Динамика VOC", byDay: "Дни", byWeek: "Недели", byMonth: "Месяцы", events: "Календарь событий",
     kinds: { crash: "Авария", drop: "Снижение VOC ниже плана" },
     affectedNib: "Затронуто 3 % пользователей · канал НИБ", affectedAbm: "Затронуто 12 % пользователей · сбой отправки платежей", dropTrigger: "Триггер отправка платежа · 114 оценок",
     synthetic: "Синтетические данные",
@@ -40,7 +40,7 @@ const T = {
     tones: { plan: "On plan", down: "Below plan", up: "Above plan" }, plan: "Plan 4.88–4.95", ratings: (n) => `${fmtInt(n, "en")} rating${n === 1 ? "" : "s"}`,
     conversion: "Survey conversion", collecting: "Data is being collected",
     finding: "Key finding", noLlm: "Found without an LLM", findingLead: "VOC dropped, anti-driver", findingText: "Statement export from the section", findingNote: "Android · Crash 21.05.26",
-    dynamics: "Trends and problems", chart: "VOC trend", byWeek: "Weeks", events: "Event calendar",
+    dynamics: "Trends and problems", chart: "VOC trend", byDay: "Days", byWeek: "Weeks", byMonth: "Months", events: "Event calendar",
     kinds: { crash: "Crash", drop: "VOC below plan" },
     affectedNib: "3 % of users affected · NIB channel", affectedAbm: "12 % of users affected · payments failed to send", dropTrigger: "Trigger payment sending · 114 ratings",
     synthetic: "Synthetic data",
@@ -64,25 +64,48 @@ function metric(id, t, lang) {
   </button>`;
 }
 
-// The chart is drawn for one segment; hover marks a week, an event marks its week too.
+// The chart is drawn like the dashboard's own (core/chart-geometry.js, runSegments): a smooth line that never overshoots.
 const CHART = { w: 820, h: 300, left: 56, right: 24, top: 24, bottom: 36 };
+let chartId = 0;
+function smoothPath(points) {
+  const within = (v, a, b) => Math.min(Math.max(v, Math.min(a.y, b.y)), Math.max(a.y, b.y));
+  return points.slice(0, -1).reduce((d, start, i) => {
+    const before = points[i - 1] ?? start, end = points[i + 1], after = points[i + 2] ?? end;
+    const c1 = [start.x + (end.x - before.x) / 6, within(start.y + (end.y - before.y) / 6, start, end)];
+    const c2 = [end.x - (after.x - start.x) / 6, within(end.y - (after.y - start.y) / 6, start, end)];
+    return `${d} C ${c1.map((n) => n.toFixed(1)).join(" ")} ${c2.map((n) => n.toFixed(1)).join(" ")} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
+  }, `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`);
+}
 function chartSvg(id, lang, mark) {
   const { series, ratings } = SEGMENTS[id];
-  const lo = Math.min(4.8, ...series) - 0.02, hi = 5.0;
-  const x = (i) => CHART.left + i * (CHART.w - CHART.left - CHART.right) / (WEEKS.length - 1);
-  const y = (v) => CHART.top + (hi - v) / (hi - lo) * (CHART.h - CHART.top - CHART.bottom);
-  const base = CHART.h - CHART.bottom, maxR = Math.max(...ratings);
-  const ticks = [hi, (hi + lo) / 2, lo];
-  const line = series.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  const hi = 5.0, lo = Math.floor((Math.min(PLAN[0], ...series) - 0.02) / 0.05) * 0.05;
+  const plotW = CHART.w - CHART.left - CHART.right, base = CHART.h - CHART.bottom;
+  const x = (i) => CHART.left + i * plotW / (WEEKS.length - 1);
+  const y = (v) => CHART.top + (hi - v) / (hi - lo) * (base - CHART.top);
+  const ticks = Array.from({ length: Math.round((hi - lo) / 0.05) + 1 }, (_, i) => hi - i * 0.05);
+  const points = series.map((v, i) => ({ x: x(i), y: y(v) }));
+  const maxR = Math.max(...ratings), top = y(PLAN[1]), bottom = y(PLAN[0]), fade = 6;
+  const zone = (v) => (v < PLAN[0] ? "below" : v > PLAN[1] ? "above" : "in-plan");
+  const n = ++chartId, ids = { band: `dash-band-${n}`, zones: `dash-zones-${n}`, bars: `dash-bars-${n}` };
+  const stop = (offset, cls, extra = "") => `<stop class="${cls}" offset="${Math.min(1, Math.max(0, offset)).toFixed(4)}"${extra}/>`;
   return `<svg viewBox="0 0 ${CHART.w} ${CHART.h}" class="dash__svg" role="img" aria-label="${T[lang].chart}">
-    ${ticks.map((v) => `<text class="dash__tick" x="${CHART.left - 12}" y="${y(v) + 4}" text-anchor="end">${fmt(v, lang)}</text>`).join("")}
-    <rect class="dash__band" x="${CHART.left}" y="${y(PLAN[1])}" width="${CHART.w - CHART.left - CHART.right}" height="${y(PLAN[0]) - y(PLAN[1])}" rx="4"/>
-    ${ratings.map((r, i) => `<rect class="dash__bar" x="${x(i) - 3}" y="${base - r / maxR * 44}" width="6" height="${r / maxR * 44}" rx="3"/>`).join("")}
+    <defs>
+      <linearGradient id="${ids.band}" gradientUnits="userSpaceOnUse" x1="${CHART.left}" x2="${CHART.left + plotW}" y1="0" y2="0">
+        ${stop(0, "dash__band-clear")}${stop(0.3, "dash__band-mid")}${stop(0.75, "dash__band-high")}${stop(1, "dash__band-full")}
+      </linearGradient>
+      <linearGradient id="${ids.zones}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="${CHART.h}">
+        ${stop((top - fade / 2) / CHART.h, "dash__zone--above")}${stop((top + fade / 2) / CHART.h, "dash__zone--in-plan")}${stop((bottom - fade / 2) / CHART.h, "dash__zone--in-plan")}${stop((bottom + fade / 2) / CHART.h, "dash__zone--below")}
+      </linearGradient>
+      <linearGradient id="${ids.bars}" x1="0" x2="0" y1="0" y2="1">${stop(0, "dash__bar-strong")}${stop(1, "dash__bar-clear")}</linearGradient>
+    </defs>
+    ${ticks.map((v) => `<line class="dash__grid" x1="${CHART.left}" x2="${CHART.left + plotW}" y1="${y(v)}" y2="${y(v)}"/><text class="dash__tick" x="${CHART.left - 12}" y="${y(v) + 4}" text-anchor="end">${fmt(v, lang)}</text>`).join("")}
+    <rect class="dash__band" x="${CHART.left}" y="${top}" width="${plotW}" height="${bottom - top}" rx="4" fill="url(#${ids.band})"/>
+    ${ratings.map((r, i) => `<rect class="dash__bar" x="${x(i) - 3}" y="${base - r / maxR * 44}" width="6" height="${r / maxR * 44}" rx="3" fill="url(#${ids.bars})"/>`).join("")}
     ${mark == null ? "" : `<rect class="dash__mark" x="${x(mark) - 34}" y="${CHART.top - 8}" width="68" height="${base - CHART.top + 8}" rx="10"/>`}
-    <path class="dash__line" d="${line}"/>
-    ${series.map((v, i) => `<g class="dash__point${v < PLAN[0] ? " is-below" : ""}${i === mark ? " is-on" : ""}" data-week="${i}">
+    <path class="dash__line" d="${smoothPath(points)}" stroke="url(#${ids.zones})"/>
+    ${series.map((v, i) => `<g class="dash__point is-${zone(v)}${i === mark ? " is-on" : ""}" data-week="${i}">
       <rect class="dash__hit" x="${x(i) - 40}" y="0" width="80" height="${CHART.h}"/>
-      <circle cx="${x(i)}" cy="${y(v)}" r="5"/>
+      <circle cx="${x(i)}" cy="${y(v)}" r="${i === mark ? 3 : 1.5}"/>
       <text x="${x(i)}" y="${y(v) - 14}" text-anchor="middle">${fmt(v, lang)}</text>
       <text class="dash__week" x="${x(i)}" y="${CHART.h - 10}" text-anchor="middle">${WEEKS[i]}</text></g>`).join("")}
   </svg>`;
@@ -118,7 +141,7 @@ export function buildDash(lang, alt) {
       <h4 class="dash__section">${t.dynamics}</h4>
       <div class="dash__card dash__dynamics">
         <div class="dash__chart">
-          <span class="dash__head"><span class="dash__label">${t.chart} · <span class="dash__name" data-live>${t.names.abm}</span></span><span class="dash__seg"><span class="is-on">${t.byWeek}</span></span></span>
+          <span class="dash__head"><span class="dash__label">${t.chart} · <span class="dash__name" data-live>${t.names.abm}</span></span><span class="dash__seg dash__seg--scale"><span>${t.byDay}</span><span class="is-on">${t.byWeek}</span><span>${t.byMonth}</span></span></span>
           <div class="dash__plot" data-live>${chartSvg("abm", lang, null)}</div>
         </div>
         <div class="dash__events"><span class="dash__label">${t.events}</span>

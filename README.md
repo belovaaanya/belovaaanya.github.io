@@ -141,10 +141,12 @@ js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
 js/parts.js         components of the cases redrawn in HTML for the cards, with their own RU / EN texts
-js/model.js         the 3D character on a home card, loads js/three/ (three.js and its loader, MIT) when the card is near
+js/model.js         the 3D character on a home card: peeks out from behind the phone on its card's turn; loads js/three/
+                    (three.js and its loader, MIT) when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
 js/components.js    building blocks of the home page: cards, pictures, footer, RU | EN switch, pointer glow
-js/dash.js          the live VOC dashboard: redraws by segment and week on hover
+js/dash.js          the live VOC dashboard: redraws by segment and week on hover; the chart line is the demo's own
+                    smoothing (core/chart-geometry.js), the cashback switch its filters__switch
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
 js/shared.js        helpers used by all pages: nbsp(), makeLink(), buildActions(), caseActions(), theme toggle

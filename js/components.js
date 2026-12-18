@@ -123,7 +123,12 @@ export function renderExtra(x, c) {
   let inner, tone = x.tone || "";
   if (x.quotes) {
     tone = "deck";
-    inner = box("div", "tile__inner deck", ...x.quotes.map((q) => box("figure", "deck__card", textEl("figcaption", "", x.by), textEl("blockquote", "", `«${q}»`))));
+    inner = box("div", "tile__inner deck", ...x.quotes.map((q) => {
+      const mark = textEl("span", "deck__mark", "“"), words = textEl("blockquote", "", q);
+      mark.setAttribute("aria-hidden", "true");
+      if (q.length < 56) words.dataset.size = "short";
+      return box("figure", "deck__card", mark, words, textEl("figcaption", "", x.by));
+    }));
   } else if (x.states) {
     tone = `metric tone--${x.states[0].tone}`;
     inner = box("div", "tile__inner extra", textEl("span", "extra__label", x.label), ...x.states.map((m, i) => {
