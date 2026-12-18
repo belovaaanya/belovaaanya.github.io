@@ -8,9 +8,8 @@
 //    soon: true (a card without href) puts the disabled «Кейс в процессе» where «Смотреть кейс» stands.
 //    mock: true adds the line that the data on the screens is synthetic under the card text.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
-//    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the demo dashboard (assets/dash/, js/dash.js) instead of a picture.
-//             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
-//             part = a component drawn in js/parts.js instead of a picture.
+//    media[]: { as, src?, frames?, focus?, alt }; as: "dash" puts the demo dashboard (assets/dash/, js/dash.js) instead of a picture.
+//             as: "window" | "phone" | "atm" | "art", focus = object-position of a cropped drawing.
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
 //             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard, it goes through its states; tone "reason" answers to the state "down".
 //    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
@@ -63,16 +62,14 @@ export const cases = [
   {
     id: "desktop", mock: true, soon: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
     title: "Редизайн главной страницы",
-    text: "Блоки «Рекомендуем» и «Дела в работе»",
+    text: "Знакомство с банком прямо в делах",
     number: "7", fact: "шагов знакомства с банком",
     media: [
-      { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], size: [1800, 1264], shots: [
-        { lift: [337, 754, 455, 452], note: "Точка входа", tap: [428, 1147] },
-        { lift: [1054, 195, 327, 425], note: "Что ждёт решения", tap: [1291, 583] },
-        { tap: [440, 1148] },
-        {},
+      { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1264], shots: [
+        { frame: 0, lift: [336, 754, 415, 452], note: "Налог и копилка", tap: [643, 1165] },
+        { frame: 0, lift: [768, 754, 542, 452], note: "Дела с заданиями", tap: [1105, 856] },
+        { frame: 0 },
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
-      { as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" },
     ],
   },
   {
@@ -139,7 +136,8 @@ export const cases = [
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
   "Точка входа": "Entry point",
-  "Что ждёт решения": "Waiting for you",
+  "Налог и копилка": "Tax and savings",
+  "Дела с заданиями": "Tasks with quests",
   "Готовые рядом": "Ready ones first",
   "Форматы сразу": "Several formats",
   "Срок кода": "Code lifetime",
@@ -163,7 +161,7 @@ export const en = {
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "отчёты собраны в одном окне": "reports brought into one view",
   "Редизайн главной страницы": "Home page redesign",
-  "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
+  "Знакомство с банком прямо в делах": "Getting to know the bank right inside the tasks",
   "шагов знакомства с банком": "steps to get to know the bank",
   "Собрала экспорт выписки в один короткий путь": "Brought statement export into one short flow",
   "Несколько форматов сразу, готовые выписки рядом": "Several formats at once, ready statements at hand",
@@ -172,7 +170,6 @@ export const en = {
   "путей клиента в прототипе": "customer paths in the prototype",
   "Спроектировала приложение для общих трат": "Designed an app for shared costs",
   "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
-  "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
   "Путь выписки в приложении, от главного экрана до отправки": "The statement flow in the app, from the home screen to sending",
   "assets/statement/home-ru.webp": "assets/statement/home-en.webp",
   "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",

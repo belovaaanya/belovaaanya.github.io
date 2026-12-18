@@ -1,7 +1,6 @@
 // One rule for every card with a story. With a mouse the story runs while the pointer is on the card and stops when it leaves;
 // on a touch screen it plays once when the card comes into view, one card at a time. The card itself never moves.
 // Within a step the screen is shown whole, the part that matters flies out with its note, the finger taps, and the next step begins.
-import { stepPart } from "./parts.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -45,15 +44,12 @@ function stepDeck(deck) {
 
 function show(card, step, moving = true) {
   rest(card);
-  let now = step;
   card.querySelectorAll(".pic--frames").forEach((box) => {
     const images = box.querySelectorAll(":scope > img");
     const shot = box.shots?.[step % box.shots.length];
-    if (shot) now = shot.frame;
     images.forEach((img, i) => img.classList.toggle("is-on", i === (shot ? shot.frame : step % images.length)));
     if (shot && moving) play(card, box, shot);
   });
-  card.querySelectorAll(".part[data-steps]").forEach((part) => stepPart(part, now % part.dataset.steps, calm.matches));
   if (moving) card.querySelectorAll(".deck").forEach((deck) => card.timers.push(setTimeout(() => stepDeck(deck), DECK_LATER)));
   card.querySelectorAll(".extra-card--metric").forEach((metric) => {
     const faces = [...metric.querySelectorAll(".extra__face")];

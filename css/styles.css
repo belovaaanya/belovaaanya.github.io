@@ -362,33 +362,16 @@ html.js .reveal {
 .pic--frames { display: grid; }
 .pic--frames > img { grid-area: 1 / 1; opacity: 0; transition: opacity 0s var(--t-base); }
 .pic--frames .is-on { z-index: 1; opacity: 1; transition: opacity var(--t-base) var(--ease-out); }
-.cover--voc .pic, .pic--part, .pic--art { position: absolute; }
+.cover--voc .pic, .pic--art { position: absolute; }
 .cover--voc .pic--dash { left: 5%; right: 5%; top: 40px; }
 .cover--voc .cover__words { z-index: 6; }
 .pic--window > img { border-radius: 16px; }
-/* @product-screen: device frames and the drawn ring of the redesign keep the colours of their product */
+/* @product-screen: device frames keep the colours of their product */
 .pic--phone > img { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 7px #050506, 0 24px 60px -12px rgb(0 0 0 / 0.35); }
 .cover--desktop .pic--window { align-self: start; width: 100%; }
 .cover--desktop .pic--window > img { box-shadow: 0 24px 60px -16px rgb(60 30 140 / 0.35); }
-.cover--desktop .pic--part { z-index: 2; right: 12px; bottom: 0; width: 232px; padding: 20px; border-radius: 32px; background: #fff; box-shadow: 0 24px 60px -12px rgb(60 30 140 / 0.45); }
 /* @end */
 
-/* @product-screen — components drawn in js/parts.js, the ring of the redesign */
-.part--ring { position: relative; width: 100%; color: #1c1a24; }
-.part--ring svg { width: 100%; overflow: visible; }
-.part--ring p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.part--ring b { font-size: 24px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
-.part--ring small { font-size: 14px; color: #5d5a68; }
-.ring__bead { stroke-width: 0; opacity: 0; transition: stroke-width var(--t-slow) var(--ease-out), opacity var(--t-base); transition-delay: calc(var(--n, 0) * var(--t-stagger)); }
-.ring__bead.is-done { stroke-width: var(--w); opacity: 1; }
-.ring__tip { transform: rotate(var(--turn, 23.6deg)); transition: transform var(--t-slow) var(--ease-out), opacity var(--t-base); }
-.ring__dot { fill: #fff; stroke: #5b45a8; stroke-width: 2; }
-.is-full .ring__tip { opacity: 0; }
-.ring__mark text { font-size: 12px; font-weight: 500; fill: #5b45a8; transition: opacity var(--t-base); }
-.ring__mark path { fill: none; stroke: #2b1a5e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset var(--t-base) var(--t-base) var(--ease-out); }
-.ring__mark.is-done text { opacity: 0; }
-.ring__mark.is-done path { stroke-dashoffset: 0; }
-/* @end */
 
 /* ── footer (contact): a glowing stat card of the «Итоги 2026» page, dark in both themes ── */
 .footer {
@@ -455,8 +438,7 @@ html.js .reveal {
   .cover--desktop .cover__scene { padding-bottom: 96px; }
   .cover--squeven .cover__scene { padding-bottom: 104px; }
   .cover--desktop .pic--window > img { border-radius: 12px; }
-  .cover--desktop .pic--part { right: 12px; width: 148px; padding: 12px; border-radius: 24px; }
-}
+  }
 @media (max-width: 560px) {
   #app { gap: 72px; padding-top: 16px; padding-bottom: 32px; }
   .bio__actions, .cv-bar .actions { gap: 8px; flex-wrap: nowrap; }

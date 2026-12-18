@@ -2,7 +2,6 @@
 // Every block takes content already in one language; tr() picks the English text from data.js when the page is in English.
 import { en as EN } from "./data.js";
 import { nbsp, buildActions } from "./shared.js";
-import { buildPart } from "./parts.js";
 import { buildDash } from "./dash.js";
 
 let LANG = "ru";
@@ -44,7 +43,7 @@ export function buildNote({ note, zoom, lift: [x, y, w, h] }, [width, height]) {
   return el;
 }
 
-export function buildPicture({ as, src, model, frames, shots, size, part, focus, alt }) {
+export function buildPicture({ as, src, model, frames, shots, size, focus, alt }) {
   const box = document.createElement("div");
   box.className = `pic pic--${as}`;
   if (as === "dash") { box.append(buildDash(LANG, alt)); return box; }
@@ -70,7 +69,6 @@ export function buildPicture({ as, src, model, frames, shots, size, part, focus,
       return { frame, lift, note, tap };
     });
   }
-  if (part) box.append(buildPart(part, LANG, alt));
   return box;
 }
 
