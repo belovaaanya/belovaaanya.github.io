@@ -194,21 +194,40 @@ export function markLang(group, lang) {
 }
 
 // The glow of a card follows a mouse pointer, CSS eases it; on leaving, the glow goes back to its corner.
+// The light trails the pointer reluctantly, frame by frame, and drifts back to its corner when the pointer leaves.
+const LAG = 0.45; // seconds to cover two thirds of the way
 export function followGlow(root) {
-  let lit = null;
-  const dim = () => {
-    lit?.style.removeProperty("--x");
-    lit?.style.removeProperty("--y");
-    lit = null;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, glows = new Map();
+  let frame = 0, last = 0;
+  const put = (inner, g) => { inner.style.setProperty("--x", `${g.x.toFixed(1)}px`); inner.style.setProperty("--y", `${g.y.toFixed(1)}px`); };
+  const clear = (inner) => { inner.style.removeProperty("--x"); inner.style.removeProperty("--y"); glows.delete(inner); };
+  const step = (now) => {
+    const k = 1 - Math.exp(-Math.min(0.05, (now - last) / 1000) / LAG);
+    last = now;
+    let moving = false;
+    glows.forEach((g, inner) => {
+      if (Math.hypot(g.tx - g.x, g.ty - g.y) < 0.5) { if (!g.on) clear(inner); return; }
+      g.x += (g.tx - g.x) * k; g.y += (g.ty - g.y) * k; moving = true;
+      put(inner, g);
+    });
+    frame = moving ? requestAnimationFrame(step) : 0;
   };
+  const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+  const rest = (inner) => ({ x: inner.clientWidth, y: 0 });
+  const leave = (except) => glows.forEach((g, inner) => {
+    if (inner === except || !g.on) return;
+    if (calm) return clear(inner);
+    Object.assign(g, { on: false, tx: rest(inner).x, ty: 0 });
+  });
   root.addEventListener("pointermove", (e) => {
     const inner = e.pointerType === "mouse" && e.target.closest(".tile__inner");
-    if (!inner) return dim();
-    const r = inner.getBoundingClientRect();
-    inner.style.setProperty("--x", `${Math.round(e.clientX - r.left)}px`);
-    inner.style.setProperty("--y", `${Math.round(e.clientY - r.top)}px`);
-    if (lit !== inner) dim();
-    lit = inner;
+    leave(inner);
+    if (!inner) return wake();
+    const r = inner.getBoundingClientRect(), tx = e.clientX - r.left, ty = e.clientY - r.top;
+    const g = glows.get(inner) || { ...rest(inner) };
+    glows.set(inner, Object.assign(g, { on: true, tx, ty }, calm && { x: tx, y: ty }));
+    if (calm) return put(inner, g);
+    wake();
   });
-  root.addEventListener("pointerleave", dim);
+  root.addEventListener("pointerleave", () => { leave(null); wake(); });
 }

@@ -118,7 +118,7 @@ export const cases = [
   {
     id: "drawings", title: "Иллюстрации",
     tiles: [
-      { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак" },
+      { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#1301df", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где мои паки из временной коллекции до сих пор в продаже" },
       { href: "", live: true, frames: ["assets/illustrations/p262.webp", "assets/illustrations/p254.webp"], alt: "Портрет в профиль на розовом фоне и девушка с радужными волосами" },
       { href: "", big: true, live: true, frames: ["assets/illustrations/p263.webp", "assets/illustrations/p259.webp"], alt: "Портрет в синих тонах и сейлор-воительницы" },
       { href: "", live: true, frames: ["assets/illustrations/p264.webp", "assets/illustrations/p256.webp"], alt: "Портрет в жёлтых тонах и профиль на красном фоне" },
@@ -157,7 +157,7 @@ export const en = {
   "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
   "Портреты в фиолетовых тонах и на синем фоне": "Portraits in violet and on blue",
   "Девушка в чёрном платье и портрет в персиковых тонах": "A girl in a black dress and a portrait in peach",
-  "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак": "the No Kids Stickers audience, where my sticker pack has been on sale since 2020",
+  "аудитория No Kids Stickers, где мои паки из временной коллекции до сих пор в продаже": "the No Kids Stickers audience, where my packs from a limited collection are still on sale",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "отчёты собраны в одном окне": "reports brought into one view",

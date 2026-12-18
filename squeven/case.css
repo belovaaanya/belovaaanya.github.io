@@ -4,7 +4,6 @@
 .sq-page { --edge: 0 0 0 1px var(--pill-line); }
 .sq-bar { margin-bottom: 56px; }
 .sq-space { flex: 1; }
-.voc-head { gap: 0; }
 .voc-head h1 { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
 .voc-head h1 span { display: inline-block; }
 .voc-head .bio__text { margin: 20px 0 0; }

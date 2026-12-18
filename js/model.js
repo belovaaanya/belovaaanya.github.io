@@ -1,6 +1,6 @@
 // A 3D character on a home card: on its card's turn it leans out from behind the phone, looks at you and hides again.
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const AWAY = 0.5, LOOK = -0.28, SWAY = 0.12, SETTLE = 2.2, OUT = 2600, IN = 1800, FIRST = 250;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)"), mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+const AWAY = -0.2, LOOK = -0.35, SWAY = 0.06, SETTLE = 2.2, OUT = 2600, IN = 1800, FIRST = 250;
 
 export async function createModel(canvas, src) {
   const [T, { GLTFLoader }] = await Promise.all([import("./three/three.module.min.js"), import("./three/GLTFLoader.js")]);
@@ -44,13 +44,13 @@ async function bringToLife(box) {
   requestAnimationFrame(() => requestAnimationFrame(() => box.style.removeProperty("transition")));
 
   const card = box.closest(".is-live");
-  let angle = AWAY, last = 0, frame = 0, out = false, next = 0, drawn = null;
+  let angle = AWAY, last = 0, frame = 0, out = false, next = 0, drawn = null, peeks = 0;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const turn = !card || "turn" in card.dataset;
-    if (!turn) { out = false; next = now + FIRST; }
-    else if (now >= next) { out = !out; next = now + (out ? OUT : IN); }
+    if (!turn) { out = false; peeks = 0; next = now + FIRST; }
+    else if (now >= next && (out || mouse.matches || !peeks)) { out = !out; peeks += out; next = now + (out ? OUT : IN); } // a touch screen sees one peek
     box.classList.toggle("is-out", out);
     const goal = out ? LOOK + SWAY * Math.sin(now / 520) : AWAY;
     angle += (goal - angle) * Math.min(1, SETTLE * dt);
