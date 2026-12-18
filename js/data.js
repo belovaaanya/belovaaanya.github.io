@@ -5,6 +5,7 @@
 //    The interface fills the card like an illustration, its words stand under it. Screens are shown whole, only the dashboard melts into a blur.
 //    id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
+//    soon: true (a card without href) puts the disabled «Кейс в процессе» where «Смотреть кейс» stands.
 //    mock: true adds the line that the data on the screens is synthetic under the card text.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
 //    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the demo dashboard (assets/dash/, js/dash.js) instead of a picture.
@@ -60,7 +61,7 @@ export const cases = [
     ],
   },
   {
-    id: "desktop", mock: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
+    id: "desktop", mock: true, soon: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     number: "7", fact: "шагов знакомства с банком",
@@ -215,6 +216,7 @@ export const en = {
   "Данные на экранах синтетические": "The data on the screens is synthetic",
   "Открыть": "Open",
   "Смотреть кейс": "View the case",
+  "Кейс в процессе": "Case in progress",
   "400 000": "400,000",
   "Иллюстрации": "Illustrations",
   "14 000": "14,000",

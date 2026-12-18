@@ -1,7 +1,7 @@
 // The design system, live: every token is read from :root of css/styles.css and every component is built by the site's own code.
 import { bio, cases } from "../js/data.js";
 import { buildActions } from "../js/shared.js";
-import { box, textEl, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
+import { box, textEl, caseButton, paint, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
 import { runLive } from "../js/live.js";
 import { runModels } from "../js/model.js";
 import { runDashes } from "../js/dash.js";
@@ -109,6 +109,12 @@ function buttons() {
     label("Главная кнопка"), stateRow(one(cv), POINTER),
     label("Второстепенная кнопка"), stateRow(one(bio.actions.find((a) => a.variant === "ghost" && !a.done) || mail), POINTER),
     label("Копирование почты"), stateRow(one(mail), [["", "в покое"]]), box("div", "ds-row", ...[["copied", "почта скопирована, 2 секунды"], ["shown", "буфер недоступен, адрес выделяется"]].map(([s, n]) => box("div", "ds-cell", copy(s)(), label(n)))),
+    label("Кнопка карточки"), box("div", "ds-row", ...[[{ href: "#" }, "есть страница кейса"], [{ soon: true }, "кейс в процессе, неактивна"]].map(([c, name]) => {
+      const swatch = box("div", "tile", caseButton(c));
+      paint(swatch, cases.find((x) => x.id === "desktop"));
+      Object.assign(swatch.style, { background: "var(--fill)", color: "var(--fg)", padding: "var(--space-5)", borderRadius: "var(--radius-card)" });
+      return box("div", "ds-cell", swatch, label(name));
+    })),
     label("Переключатель языка"), box("div", "ds-row ds-forced", box("div", "ds-cell", lang("ru")(), label("русский")), box("div", "ds-cell", lang("en")(), label("английский")), box("div", "ds-cell", hoverEn(), label("наведение на английский"))));
 }
 

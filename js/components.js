@@ -149,14 +149,19 @@ export function renderExtra(x, c) {
   return card;
 }
 
+// The button of a case card: «Смотреть кейс» repeats the card's link (read once, through the link), «Кейс в процессе» is read as plain text.
+export function caseButton(c) {
+  if (c.href) { const go = textEl("span", "cover__go", tr("Смотреть кейс")); go.setAttribute("aria-hidden", "true"); return go; }
+  return c.soon && textEl("span", "cover__go cover__go--off", tr("Кейс в процессе"));
+}
+
 export function renderCase(c) {
   if (c.tiles) {
     const grid = box("section", `art-grid cover--${c.id}`, ...c.tiles.map(renderDrawing));
     grid.setAttribute("aria-label", c.title);
     return grid;
   }
-  const go = c.href && textEl("span", "cover__go", tr("Смотреть кейс"));
-  if (go) go.setAttribute("aria-hidden", "true");
+  const go = caseButton(c);
   const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);
   const working = c.media.some((m) => m.as === "dash"); // a working interface takes the pointer, the link stays on the words
   const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && box("p", "cover__text", textEl("span", "", c.text), c.mock && "\n", c.mock && textEl("span", "", tr("Данные на экранах синтетические"))), row, working && c.href && caseLink(c));
