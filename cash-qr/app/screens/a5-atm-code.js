@@ -26,7 +26,7 @@ function cells(typed) {
   return Array.from({ length: CODE.length }, (_, i) => cell(i));
 }
 
-// A5, the offline code out of MVP, over A14 in the prototype, taking the SMS code; a tap on the cells stands for the keypad under the screen.
+// A5, the offline code out of MVP, over A14 in the prototype, taking the SMS code; a tap on the cells stands for typing the code.
 export function render(ctx, { onBack, onCode } = {}) {
   let typed = TYPED;
   const row = el("div", { display: "flex", margin: "25px 0 0 6px" }, ...cells(typed));
@@ -43,7 +43,7 @@ export function render(ctx, { onBack, onCode } = {}) {
   const content = el("div", { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
     row,
     line("Body", "var(--plata-white)", "$1,000 · Plata ATM Polanco", 20),
-    line("Caption", "var(--plata-on-dark-muted)", "Use the keypad below the screen", 8),
+    line("Caption", "var(--plata-on-dark-muted)", "Type it on the screen", 8),
     line("Caption", "var(--plata-orange-300)", "3 wrong codes block this QR", 34));
   const screen = AtmScreen({ step: "Code", title: "Enter the code we texted you", content, actionLabel: "Back", onAction: () => onBack?.() });
   screen.querySelector(".p-atm-screen__title").style.font = "var(--plata-text-atm-status)";
