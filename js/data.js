@@ -33,7 +33,7 @@ export const bio = {
     { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
-  text: "5+ лет в UX, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
+  text: "7 лет в UX и аналитике, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
 };
 
 export const cases = [
@@ -209,7 +209,7 @@ export const en = {
   "Экспорт выписки из раздела": "Statement export from the section",
   "Android, авария 21.05.26": "Android, outage on 21.05.26",
   "Написать в tg": "Message on tg",
-  [bio.text]: "5+ years in UX, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
+  [bio.text]: "7 years in UX and analysis, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "Данные на экранах синтетические": "The data on the screens is synthetic",
