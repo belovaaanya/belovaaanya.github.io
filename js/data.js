@@ -5,6 +5,7 @@
 //    The interface fills the card like an illustration, its words stand under it. Screens are shown whole, only the dashboard melts into a blur.
 //    id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
+//    mock: true adds the line that the data on the screens is synthetic under the card text.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
 //    media[]: { as, src?, frames?, part?, focus?, alt };
 //             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
@@ -12,7 +13,7 @@
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
 //             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the state "down".
 //    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
-//    model: a .glb character that turns in 3D over the picture (js/model.js); src is the still picture shown before it loads and without motion.
+//    model: a .glb character that turns in 3D over the picture on its card's turn (js/model.js); src is the still picture shown before it loads and without motion.
 //             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //
@@ -61,7 +62,7 @@ export const cases = [
     ],
   },
   {
-    id: "desktop", fill: "#c9bcff", spot: "#ffc2ea", live: true,
+    id: "desktop", mock: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
     title: "Редизайн главной страницы",
     text: "Блоки «Рекомендуем» и «Дела в работе»",
     number: "7", fact: "шагов знакомства с банком",
@@ -76,7 +77,7 @@ export const cases = [
     ],
   },
   {
-    id: "statement", fill: "#a9cfff", spot: "#fff", href: "statement/", live: true,
+    id: "statement", mock: true, fill: "#a9cfff", spot: "#fff", href: "statement/", live: true,
     title: "Собрала экспорт выписки в один короткий путь",
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
@@ -89,7 +90,7 @@ export const cases = [
       ], alt: "Путь выписки в приложении, от главного экрана до отправки" }],
   },
   {
-    id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/", live: true, still: 2,
+    id: "qr", mock: true, fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/", live: true, still: 2,
     title: "Спроектировала снятие наличных по QR",
     text: "От приложения до банкомата за 2 рабочих дня",
     number: "25", fact: "путей клиента в прототипе",
@@ -105,7 +106,7 @@ export const cases = [
     ],
   },
   {
-    id: "squeven", fill: "#c8fa2e", spot: "#fffbb0", href: "squeven/", live: true,
+    id: "squeven", mock: true, fill: "#c8fa2e", spot: "#fffbb0", href: "squeven/", live: true,
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
@@ -217,6 +218,7 @@ export const en = {
   "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "4 млн ₽": "₽4M",
+  "Данные на экранах синтетические": "The data on the screens is synthetic",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",
   "Иллюстрации": "Illustrations",

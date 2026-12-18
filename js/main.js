@@ -221,7 +221,7 @@ function renderCase(c) {
   const go = c.href && textEl("span", "cover__go", tr("Смотреть кейс"));
   if (go) go.setAttribute("aria-hidden", "true");
   const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);
-  const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && textEl("p", "cover__text", c.text), row);
+  const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && box("p", "cover__text", textEl("span", "", c.text), c.mock && "\n", c.mock && textEl("span", "", tr("Данные на экранах синтетические"))), row);
   const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), words, c.href && caseLink(c));
   const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
   if (c.still) card.dataset.still = c.still;

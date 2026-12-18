@@ -78,8 +78,9 @@ export function runLive(root) {
   const next = () => {
     clearTimeout(timer);
     const from = cards.indexOf(active), order = [...cards.slice(from + 1), ...cards.slice(0, from + 1)];
+    if (active) delete active.dataset.turn;
     active = cards.find((card) => seen.has(card) && card.matches(":hover")) || order.find((card) => seen.has(card)) || null;
-    if (active) tell(active);
+    if (active) { active.dataset.turn = ""; tell(active); }
   };
 
   const tell = (card) => {
@@ -97,7 +98,7 @@ export function runLive(root) {
     run(0);
   };
 
-  const leave = (card) => { clearTimeout(timer); still(card); active = card; };
+  const leave = (card) => { clearTimeout(timer); still(card); delete card.dataset.turn; active = card; };
 
   cards.forEach((card) => {
     card.querySelectorAll(".deck").forEach((deck) => { deck.turn = 0; placeDeck(deck); });

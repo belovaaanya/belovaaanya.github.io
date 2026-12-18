@@ -41,13 +41,16 @@ async function bringToLife(box) {
   box.append(canvas);
   box.classList.add("is-alive");
 
-  let angle = 0, push = 0, grip = null, moved = 0, last = 0, frame = 0;
+  const card = box.closest(".is-live");
+  let angle = 0, push = 0, grip = null, moved = 0, last = 0, frame = 0, pace = card ? 0 : 1;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (grip === null) {
       push *= Math.exp(-SETTLE * dt);
-      angle += (TURN * (1 - LINGER * Math.cos(angle)) + push) * dt; // slower while the face is in front
+      const goal = !card || "turn" in card.dataset ? 1 : 0; // turns only on its card's turn
+      pace = Math.abs(goal - pace) < 0.02 ? goal : pace + (goal - pace) * Math.min(1, 2 * SETTLE * dt);
+      angle += (TURN * pace * (1 - LINGER * Math.cos(angle)) + push) * dt; // slower while the face is in front
     }
     model.draw(angle);
     frame = requestAnimationFrame(tick);
