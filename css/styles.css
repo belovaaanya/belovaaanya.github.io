@@ -214,7 +214,7 @@ html.js .reveal {
 .bio__actions { order: 1; flex: none; justify-content: flex-end; }
 .bio__inner { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 32px; row-gap: 16px; }
 .bio__title { grid-column: 2; align-self: end; font-size: var(--text-display); line-height: 1.08; letter-spacing: -0.015em; }
-.bio__photo { grid-area: 1 / 1 / 3 / 2; width: 128px; height: 128px; border-radius: 50%; object-fit: cover; }
+.bio__photo { grid-area: 1 / 1 / 3 / 2; width: clamp(88px, 14vw, 152px); height: auto; aspect-ratio: 1; align-self: center; border-radius: 50%; object-fit: cover; } /* same circle as on the CV */
 .bio__about { grid-column: 2; align-self: start; display: grid; gap: 8px; }
 .bio__about .bio__name { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .bio__role {
@@ -426,7 +426,7 @@ html.js .reveal {
   .bio__inner { column-gap: 16px; row-gap: 20px; }
   .bio__title { align-self: center; }
   .cover--desktop .cover__title { font-size: var(--text-24); }
-  .bio__photo { grid-area: 1 / 1; width: 76px; height: 76px; }
+  .bio__photo { grid-area: 1 / 1; }
   .bio__about { grid-column: 1 / -1; }
   .covers { --corner: 32px; --phone: min(276px, 66vw); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .covers > * { grid-column: 1 / -1; }

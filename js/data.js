@@ -111,8 +111,8 @@ export const cases = [
     number: "7", fact: "похожих сервисов мы сравнили",
     media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
         { tap: [390, 1583] },
-        { lift: [52, 716, 676, 306], note: "Трата не на всех", tap: [390, 1543] },
-        { lift: [32, 408, 716, 170], note: "Пара как один участник", tap: [390, 1583] },
+        { lift: [52, 800, 676, 306], note: "Трата не на всех", tap: [390, 1543] },
+        { lift: [32, 492, 716, 170], note: "Пара как один участник", tap: [390, 1583] },
       ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" },
       { as: "model", src: "assets/squeven/kitten.webp", model: "assets/squeven/kitten.glb", alt: "Котик, один из персонажей для аватарки" }],
   },
