@@ -153,14 +153,18 @@
 .done__role { margin-bottom: 12px; color: var(--text-2); font-size: 14px; }
 .done b { font: var(--display-weight) clamp(28px, 3vw, 36px)/1.1 var(--font-display); white-space: nowrap; }
 .done__cap { color: var(--text-2); font-size: 15px; line-height: 1.4; }
-.done p { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--pill-line); font-size: 15px; line-height: 1.45; }
 .as-of { color: var(--text-2); font-size: 14px; }
-.cycle { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
-.cycle__step { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 24px; background: var(--surface); box-shadow: var(--card-line); }
-.cycle__step span:last-child { color: var(--text-2); font-size: 14px; line-height: 1.4; }
+.cycle__key { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 14px; }
+.cycle__key .cycle__dot:not(:first-child) { margin-left: 16px; }
+.cycle { position: relative; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 8px 0 16px; padding: 0; list-style: none; }
+.cycle::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--pill-line); }
+.cycle__step { position: relative; display: flex; flex-direction: column; gap: 4px; padding-top: 28px; }
+.cycle__step > .cycle__dot { position: absolute; left: 0; top: 0; }
+.cycle__dot { flex: none; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--text-2); }
+.cycle__dot--me { background: var(--fg); box-shadow: none; }
+.cycle__who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cycle__step b { font-weight: 600; }
-.cycle__who { align-self: flex-start; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; font-size: 13px; box-shadow: inset 0 0 0 1px var(--pill-line); color: var(--text-2); }
-.cycle__step--me .cycle__who { background: var(--fg); box-shadow: none; color: var(--bg); font-weight: 600; }
+.cycle__step span:last-child { color: var(--text-2); font-size: 14px; line-height: 1.4; }
 .next { max-width: 70ch; color: var(--text-2); }
 .next b { color: var(--fg); font-weight: 600; }
 .how { color: var(--text-2); max-width: 70ch; }
@@ -178,7 +182,8 @@
 @media (max-width: 860px) {
   .calc, .cmp, .empty { grid-template-columns: minmax(0, 1fr); }
   .done { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cycle { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cycle { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .cycle::before { display: none; }
   .tour__bar { align-items: stretch; flex-direction: column; }
   .tour__step { align-items: center; justify-content: center; min-height: 44px; padding: 0; font-size: 15px; font-weight: 500; }
   .tour__step i { display: block; font-style: normal; }
@@ -200,7 +205,10 @@
   .tour { margin-top: 28px; }
   .tour__view { aspect-ratio: 1; }
   .finds__head { display: none; }
-  .done, .cycle { grid-template-columns: minmax(0, 1fr); }
+  .done { grid-template-columns: minmax(0, 1fr); }
+  .cycle { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .cycle::before { display: block; left: 6px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .cycle__step { padding: 0 0 0 28px; }
   .finds li, .why { grid-template-columns: minmax(0, 1fr); }
   .finds li { gap: 12px; }
   .finds__tag { position: static; display: block; width: auto; height: auto; clip-path: none; margin-bottom: 2px; color: var(--text-2); font-size: 13px; font-weight: 400; }
