@@ -18,6 +18,5 @@ export const SCREENS = {
   "edge-offline": { pins: [[95.4, 18.2], [46.8, 65.1]] },
   "edge-rate": { pins: [[95.5, 42.5], [95.5, 51.9]] },
   "edge-pending": { pins: [[95.4, 10], [80.6, 54]] },
-  "edge-split": { pins: [[95.4, 23.7], [95.4, 31]] },
 };
 export const DEMO = ["group", "add", "balances", "transfers", "settled"];
