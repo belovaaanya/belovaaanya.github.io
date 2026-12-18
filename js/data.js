@@ -33,7 +33,7 @@ export const bio = {
     { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
-  text: "5+ лет в UX, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
+  text: "7 лет в UX и аналитике, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
 };
 
 export const cases = [
@@ -118,13 +118,13 @@ export const cases = [
   {
     id: "drawings", title: "Иллюстрации",
     tiles: [
-      { href: "", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
-      { href: "", src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
-      { href: "", big: true, live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
-      { href: "", src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
-      { href: "", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
-      { href: "", src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
-      { href: "", src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
+      { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак" },
+      { href: "", live: true, frames: ["assets/illustrations/p262.webp", "assets/illustrations/p254.webp"], alt: "Портрет в профиль на розовом фоне и девушка с радужными волосами" },
+      { href: "", big: true, live: true, frames: ["assets/illustrations/p263.webp", "assets/illustrations/p259.webp"], alt: "Портрет в синих тонах и сейлор-воительницы" },
+      { href: "", live: true, frames: ["assets/illustrations/p264.webp", "assets/illustrations/p256.webp"], alt: "Портрет в жёлтых тонах и профиль на красном фоне" },
+      { href: "https://vk.ru/brotherthunder", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "14 000", text: "подписчиков ВКонтакте, органический рост почти без рекламы" },
+      { href: "", live: true, frames: ["assets/illustrations/p260.webp", "assets/illustrations/p257.webp"], alt: "Портреты в фиолетовых тонах и на синем фоне" },
+      { href: "", live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p255.webp"], alt: "Девушка в чёрном платье и портрет в персиковых тонах" },
     ],
   },
 ];
@@ -152,12 +152,12 @@ export const en = {
   "Продакт B2B": "B2B product manager",
   "Котик, один из персонажей для аватарки": "A kitten, one of the avatar characters",
   "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
-  "Портрет в профиль, белое каре на розовом фоне": "Portrait in profile, a white bob on pink",
-  "Портреты в оранжевых и синих тонах": "Portraits in orange and blue",
-  "Портрет в жёлтых тонах на салатовом фоне": "Portrait in yellow on light green",
-  "Портрет в профиль в фиолетовых тонах": "Portrait in profile in violet",
-  "Девушка в чёрном платье на синем фоне": "A girl in a black dress on blue",
-  "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
+  "Портрет в профиль на розовом фоне и девушка с радужными волосами": "A profile on pink and a girl with rainbow hair",
+  "Портрет в синих тонах и сейлор-воительницы": "A portrait in blue and the Sailor Senshi",
+  "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
+  "Портреты в фиолетовых тонах и на синем фоне": "Portraits in violet and on blue",
+  "Девушка в чёрном платье и портрет в персиковых тонах": "A girl in a black dress and a portrait in peach",
+  "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак": "the No Kids Stickers audience, where my sticker pack has been on sale since 2020",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "отчёты собраны в одном окне": "reports brought into one view",
@@ -209,16 +209,16 @@ export const en = {
   "Экспорт выписки из раздела": "Statement export from the section",
   "Android, авария 21.05.26": "Android, outage on 21.05.26",
   "Написать в tg": "Message on tg",
-  [bio.text]: "5+ years in UX, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
+  [bio.text]: "7 years in UX and analysis, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "Данные на экранах синтетические": "The data on the screens is synthetic",
   "Открыть": "Open",
   "Смотреть кейс": "View the case",
-  "с 2020": "2020",
+  "400 000": "400,000",
   "Иллюстрации": "Illustrations",
-  "18 000": "18,000",
-  "подписчиков ВКонтакте следили за моими рисунками в 2022 году": "people followed my drawings on VK in 2022",
+  "14 000": "14,000",
+  "подписчиков ВКонтакте, органический рост почти без рекламы": "followers on VK, grown organically with almost no ads",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -246,7 +246,7 @@ const cvRu = {
     { label: "Портфолио: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. Почти 6 лет в UX, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
+    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. 7 лет в UX и аналитике, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
     "Проектирую с учётом целей бизнеса, планов команд и задач клиента. По образованию прикладной математик (СПбГУ), начинала системным аналитиком. Этот опыт помогает ещё до макетов продумать, как должен работать продукт, и проверить код, написанный с помощью ИИ",
   ],
   experience: [
@@ -372,7 +372,7 @@ const cvEn = {
     { label: "Portfolio: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
+    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. 7 years in UX and analysis, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
     "Designs with business goals, team plans and customer needs in mind. Trained as an applied mathematician (Saint Petersburg State University) and started out as a systems analyst. That background helps work out how a product should behave before any mockups, and check code written with AI",
   ],
   experience: [

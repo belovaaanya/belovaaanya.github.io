@@ -106,6 +106,7 @@ export function artLink({ href, alt, number, text }) {
   if (!href) return null;
   const link = box("a", "art__link", textEl("span", "art__chip", tr("Открыть")));
   link.href = href;
+  if (/^https?:/.test(href)) { link.target = "_blank"; link.rel = "noopener"; }
   link.setAttribute("aria-label", alt || `${number} ${text}`);
   return link;
 }
