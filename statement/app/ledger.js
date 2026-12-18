@@ -31,15 +31,18 @@ export const ACCOUNTS = {
 const total = (list) => list.reduce((s, o) => s + o.sum, 0);
 export const balance = (id) => ACCOUNTS[id].start + total(ACCOUNTS[id].ops);
 
+// Payment type of each counterparty in PATTERN, by person index
+export const TYPE_OF = ["firm", "self", "firm", "person", "firm", "card", "budget", "person"];
+
 const KIND = { all: () => true, in: (o) => o.sum > 0, out: (o) => o.sum < 0 };
-const opsOf = ({ accs, kind, fees, who }) => accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => KIND[kind](o) && (fees || !o.isFee) && (who === "" || String(o.who) === who)).sort(byDay);
+const opsOf = ({ accs, kind, types, fees, who }) => accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => KIND[kind](o) && (fees || !o.isFee) && (!types.length || types.includes(TYPE_OF[o.who])) && (who === "" || String(o.who) === who)).sort(byDay);
 
 // What a statement with these settings contains. Balances only add up when nothing is filtered out.
 export function contents(d) {
   const ops = opsOf(d).filter((o) => o.day >= d.from && o.day <= d.to);
   const opening = d.accs.reduce((sum, id) => sum + ACCOUNTS[id].start + total(ACCOUNTS[id].ops.filter((o) => o.day < d.from)), 0);
   const incoming = total(ops.filter((o) => o.sum > 0)), outgoing = total(ops.filter((o) => o.sum < 0));
-  return { ops, opening, incoming, outgoing, closing: opening + incoming + outgoing, isFull: d.kind === "all" && d.fees && d.who === "" };
+  return { ops, opening, incoming, outgoing, closing: opening + incoming + outgoing, isFull: d.kind === "all" && !d.types.length && d.fees && d.who === "" };
 }
 
 const monthStart = (iso) => `${iso.slice(0, 7)}-01`;
