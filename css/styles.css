@@ -210,6 +210,7 @@ html.js .reveal {
 
 /* ── bio ─────────────────────────────────────────────────────────────── */
 .bio { display: flex; align-items: center; justify-content: space-between; gap: 24px 32px; }
+.voc-head { flex-direction: column; gap: 0; } /* a case header stacks title, text and picture */
 .bio__actions { order: 1; flex: none; justify-content: flex-end; }
 .bio__inner { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 32px; row-gap: 16px; }
 .bio__title { grid-column: 2; align-self: end; font-size: var(--text-display); line-height: 1.08; letter-spacing: -0.015em; }

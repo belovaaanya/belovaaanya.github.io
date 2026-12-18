@@ -9,7 +9,6 @@
 .voc-page h3 { margin: 0; font: var(--display-weight) 18px/1.3 var(--font-display); }
 .voc-bar { margin-bottom: 56px; }
 .voc-space { flex: 1; }
-.voc-head { display: flex; flex-direction: column; gap: 0; }
 .voc-head h1 span { display: inline-block; }
 .voc-head h1 { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
 .voc-head .bio__text { margin: 20px 0 0; }
