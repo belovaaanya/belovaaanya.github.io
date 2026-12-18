@@ -7,7 +7,7 @@
 //    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
 //    mock: true adds the line that the data on the screens is synthetic under the card text.
 //    live: true makes the frames and components of the card go through their steps together (js/live.js).
-//    media[]: { as, src?, frames?, part?, focus?, alt };
+//    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the working dashboard of js/dash.js instead of a picture.
 //             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
@@ -16,6 +16,7 @@
 //    model: a .glb character that turns in 3D over the picture on its card's turn (js/model.js); src is the still picture shown before it loads and without motion.
 //             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
+//    Every tile is clickable: href leads to the work, href: "" keeps the place ready and says it is coming.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -37,14 +38,11 @@ export const bio = {
 
 export const cases = [
   {
-    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/", live: true,
+    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
     title: "Спроектировала дашборд для принятия решений",
     text: "Продакт получает ответ за день вместо недели\nДанные на картинке синтетические",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",
-    media: [{ as: "window", frames: ["assets/alfa/dashboard.webp"], size: [2160, 1755], shots: [
-        { frame: 0, lift: [1187, 278, 444, 292], note: "Просадка", tap: [1409, 424] },
-        { frame: 0, lift: [1643, 596, 444, 288], note: "И её причина" },
-      ], alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    media: [{ as: "dash", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
     extras: [
       { label: "VOC СБ", states: [
         { tone: "plan", state: "В плане", value: "4,90", note: "985 оценок" },
@@ -120,13 +118,13 @@ export const cases = [
   {
     id: "drawings", title: "Иллюстрации",
     tiles: [
-      { fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
-      { src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
-      { big: true, live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
-      { src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
-      { fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
-      { src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
-      { src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
+      { href: "", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "с 2020", text: "мой стикерпак продаётся у No Kids Stickers" },
+      { href: "", src: "assets/illustrations/p254.webp", alt: "Портрет в профиль, белое каре на розовом фоне" },
+      { href: "", big: true, live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p259.webp"], alt: "Портреты в оранжевых и синих тонах" },
+      { href: "", src: "assets/illustrations/p256.webp", alt: "Портрет в жёлтых тонах на салатовом фоне" },
+      { href: "", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "18 000", text: "подписчиков ВКонтакте следили за моими рисунками в 2022 году" },
+      { href: "", src: "assets/illustrations/p257.webp", alt: "Портрет в профиль в фиолетовых тонах" },
+      { href: "", src: "assets/illustrations/p255.webp", alt: "Девушка в чёрном платье на синем фоне" },
     ],
   },
 ];
@@ -219,6 +217,8 @@ export const en = {
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "4 млн ₽": "₽4M",
   "Данные на экранах синтетические": "The data on the screens is synthetic",
+  "Скоро": "Soon",
+  "Открыть": "Open",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",
   "Иллюстрации": "Illustrations",

@@ -4,7 +4,7 @@
 import { stepPart } from "./parts.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const LIFT = 600, LAND = 2900, TAP = 2950, LONG = 3700, SHORT = 1700, SHORT_TAP = 1000, REACT = 3000, PAUSE = 700, DECK_LATER = 1300, DECK_LEAVE = 420;
+const LIFT = 600, LAND = 2900, TAP = 2950, LONG = 3700, SHORT = 1700, SHORT_TAP = 1000, REACT = 3000, PAUSE = 700, DECK_LATER = 1300;
 
 // Phones show a wide screen cropped, a part outside the card stays where it is.
 const inside = (lift, card) => {
@@ -33,10 +33,13 @@ function placeDeck(deck) {
   cards.forEach((c, i) => { c.dataset.place = (i - deck.turn % cards.length + cards.length) % cards.length; });
 }
 
+// The front card travels to the back in one motion while the others move up.
 function stepDeck(deck) {
-  deck.querySelector('[data-place="0"]').dataset.place = "out";
+  const front = deck.querySelector('[data-place="0"]');
+  front.classList.add("is-leaving");
+  front.addEventListener("animationend", () => front.classList.remove("is-leaving"), { once: true });
   deck.turn += 1;
-  setTimeout(() => placeDeck(deck), DECK_LEAVE);
+  placeDeck(deck);
 }
 
 function show(card, step, moving = true) {

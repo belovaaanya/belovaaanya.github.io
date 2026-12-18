@@ -33,9 +33,31 @@ export function makeLink(a, className) {
 export function buildActions(actions, contextClass) {
   const wrap = document.createElement("div");
   wrap.className = contextClass ? `actions ${contextClass}` : "actions";
-  actions.forEach((a) => wrap.appendChild(makeLink(a, `action action--${a.variant}`)));
+  actions.forEach((a) => wrap.appendChild(a.href.startsWith("mailto:") ? copyButton(a, `action action--${a.variant}`) : makeLink(a, `action action--${a.variant}`)));
   return wrap;
 }
+
+// An email button copies the address instead of opening a mail app, and says so for two seconds.
+const COPIED = { ru: "Почта скопирована", en: "Email copied" }, COPIED_FOR = 2000;
+function copyButton(a, className) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = `${className} action--copy`;
+  el.dataset.copy = a.href.slice("mailto:".length);
+  el.setAttribute("aria-live", "polite");
+  el.textContent = a.label;
+  return el;
+}
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn || btn.classList.contains("is-copied")) return;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
+  const label = btn.textContent, width = btn.offsetWidth;
+  btn.style.minWidth = `${width}px`;
+  btn.textContent = COPIED[document.documentElement.lang === "en" ? "en" : "ru"];
+  btn.classList.add("is-copied");
+  setTimeout(() => { btn.textContent = label; btn.classList.remove("is-copied"); btn.style.minWidth = ""; }, COPIED_FOR);
+});
 
 /* ── theme toggle (light / dark) ─────────────────────────────────────── */
 export function initTheme() {
