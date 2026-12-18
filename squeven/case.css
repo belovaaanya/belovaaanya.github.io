@@ -15,6 +15,13 @@
 .sq-demo { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 340px); justify-content: center; align-items: center; gap: clamp(32px, 7vw, 96px); margin-top: 40px; padding: 48px 32px; border-radius: 20px; background: var(--sq-lime); color: #1C1C1C; }
 .sq-page .phone { aspect-ratio: 390 / 844; background: var(--sq-paper); }
 .sq-demo .phone { overflow: hidden; }
+.sq-demo { position: relative; }
+.sq-kitten { position: absolute; right: clamp(8px, 3vw, 40px); bottom: 8px; width: clamp(180px, 22vw, 260px); aspect-ratio: 1; }
+.sq-kitten::before { content: ""; position: absolute; inset: auto 16% 5%; height: 9%; border-radius: 50%; background: rgb(20 30 0 / 0.3); filter: blur(9px); }
+.sq-kitten > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sq-kitten canvas { cursor: grab; touch-action: pan-y; }
+.sq-kitten canvas:active { cursor: grabbing; }
+.sq-kitten.is-alive img { visibility: hidden; }
 .sq-frame { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
 .sq-frame.is-on { opacity: 1; visibility: visible; }
 .sq-tap { position: absolute; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(28, 28, 28, 0.35); box-shadow: 0 0 0 2px #fff; opacity: 0; }
@@ -68,6 +75,7 @@
   .sq-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sq-tab { align-content: start; padding: 12px 14px; }
   .sq-play { margin-left: 14px; }
+  .sq-kitten { position: relative; right: auto; bottom: auto; justify-self: end; width: 168px; margin: -96px -6px -6px 0; }
 }
 @media (max-width: 560px) {
   .sq-bar { margin-bottom: 32px; }

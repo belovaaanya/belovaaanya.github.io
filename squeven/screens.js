@@ -1,7 +1,7 @@
 // Generated with the images by the screen builder: pins and taps are percent of the screen.
 export const SIZE = [780, 1688];
 export const SCREENS = {
-  "group": { tap: [50, 93.8], pins: [[95.4, 18.2], [95.4, 53.7], [95.4, 90]] },
+  "group": { tap: [50, 93.8], pins: [[95.5, 22.5], [77.7, 30.1], [95.4, 54.4], [95.4, 90]] },
   "add": { tap: [50, 93.8], pins: [[90.6, 18], [95.4, 39.1], [95.4, 90]] },
   "balances": { tap: [50, 93.8], pins: [[56.7, 29.6], [56.7, 48.6], [95.4, 90]] },
   "categories": { pins: [[90.3, 24.1], [95.4, 60.6]] },
