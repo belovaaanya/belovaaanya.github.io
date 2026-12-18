@@ -143,6 +143,8 @@ js/cv.js            renders the CV page
 js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
 cash-qr/            hosted copy of the cash QR prototype (see above)
+statement/          statement export case page and its clickable prototype in app/
+squeven/            Squeven case page, screens and pins in screens.js
 voc-dashboard/      VOC dashboard case page with its own case.js / case.css (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server

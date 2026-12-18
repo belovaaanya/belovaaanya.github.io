@@ -75,6 +75,11 @@ the PDF in the same change, or the download goes stale.
 edit it here; see README for what was copied. The case page's screens in `assets/cash-qr/` are shot from that
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
+**Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
+`case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
+the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
+Squeven's screens and their pins are in `squeven/screens.js`. Names and amounts in both cases are invented.
+
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
 All its numbers are synthetic, and red / green mean only bad / good. The metric-card states are

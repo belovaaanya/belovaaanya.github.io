@@ -76,16 +76,17 @@ export const cases = [
     ],
   },
   {
-    id: "statement", fill: "#a9cfff", spot: "#fff", live: true,
+    id: "statement", fill: "#a9cfff", spot: "#fff", href: "statement/", live: true,
     title: "Собрала экспорт выписки в один короткий путь",
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
-    media: [{ as: "phone", frames: ["assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
-        { lift: [40, 298, 671, 355], note: "Готовые рядом", tap: [375, 1512] },
-        { lift: [16, 544, 718, 232], note: "Форматы сразу", tap: [375, 1512] },
-        { tap: [547, 1512] },
+    media: [{ as: "phone", frames: ["assets/statement/home-ru.webp", "assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
+        { lift: [14, 580, 180, 200], zoom: 1.9, note: "Точка входа", tap: [104, 640] },
+        { lift: [24, 282, 726, 196], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [36, 204, 700, 190], note: "Форматы сразу", tap: [375, 1512] },
+        { tap: [570, 1512] },
         { tap: [375, 1512] },
-      ], alt: "Путь выписки в приложении, от выбора счёта до отправки" }],
+      ], alt: "Путь выписки в приложении, от главного экрана до отправки" }],
   },
   {
     id: "qr", fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/", live: true, still: 2,
@@ -104,7 +105,7 @@ export const cases = [
     ],
   },
   {
-    id: "squeven", fill: "#c8fa2e", spot: "#fffbb0", live: true,
+    id: "squeven", fill: "#c8fa2e", spot: "#fffbb0", href: "squeven/", live: true,
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
@@ -196,7 +197,7 @@ export const en = {
   "Спроектировала приложение для общих трат": "Designed an app for shared costs",
   "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
   "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
-  "Путь выписки в приложении, от выбора счёта до отправки": "The statement flow in the app, from the account to sending",
+  "Путь выписки в приложении, от главного экрана до отправки": "The statement flow in the app, from the home screen to sending",
   "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
   "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
   "Несколько форматов сразу": "Several formats at once",
