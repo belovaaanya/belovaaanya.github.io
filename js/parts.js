@@ -30,7 +30,7 @@ function countTo(el, to, jump) {
   const frame = (now) => {
     if (Number(el.dataset.value) !== to) return;
     const k = jump ? 1 : Math.min(1, (now - start) / 700);
-    el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)).toLocaleString("ru");
+    el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)).toLocaleString(document.documentElement.lang === "en" ? "en" : "ru");
     if (k < 1) requestAnimationFrame(frame);
   };
   frame(start);

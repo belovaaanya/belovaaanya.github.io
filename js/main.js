@@ -50,7 +50,6 @@ function renderLangBtn() {
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 
-// Wrap **fragment** of the title in an accent span (after binding hanging prepositions).
 // Mark an element as reveal-on-scroll with its stagger index.
 function reveal(el, i) {
   el.classList.add("reveal");
@@ -88,6 +87,7 @@ function buildPicture({ as, src, model, frames, shots, size, part, focus, alt })
     const img = document.createElement("img");
     if (focus) img.style.objectPosition = focus;
     Object.assign(img, { loading: "lazy", decoding: "async", src: path, alt: i ? "" : alt });
+    if (size) img.style.aspectRatio = `${size[0]} / ${size[1]}`;
     box.append(img);
   });
   if (shots) {

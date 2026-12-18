@@ -53,7 +53,7 @@ an option of the `.lang-switch` RU | EN segmented control is clicked (built in `
 is stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
 CV's language), and in English the CV button points to `cv.html?lang=en`.
 
-**Language switch happens in place (`js/lang-swap.js`, all four pages).** Never reload or re-render on a
+**Language switch happens in place (`js/lang-swap.js`, every page).** Never reload or re-render on a
 switch: each page has a builder that returns its markup in one language (`buildPage()` / `build(lang)`),
 and `swapLanguage()` compares it with the live page and changes only the texts and links that differ, so
 images, scroll and focus stay. Nodes that exist only on the live page (theme toggle, the switch on the
@@ -71,8 +71,8 @@ print styles change, regenerate both
 with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit
 the PDF in the same change, or the download goes stale.
 
-**Cash QR prototype.** `cash-qr/` is a hosted copy from the private `plata-qr-withdrawal` repo — never
-edit it here; see README for what was copied. The case page's screens in `assets/cash-qr/` are shot from that
+**Cash QR prototype.** `cash-qr/app/` began as a copy of the private `plata-qr-withdrawal` prototype
+and has diverged since: edit it here, never refresh it by plain copying (README says why). The case page's screens in `assets/cash-qr/` are shot from that
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
@@ -132,7 +132,7 @@ extension leaves the site's own colors alone.
 ## Fonts (and the Cyrillic rule)
 
 - **Wix Madefor Display** (`--font-display`, `--display-weight`) for headings and **Manrope** (`--font-body`) for the
-  rest, loaded from Google Fonts in the `<head>` of all four pages — change them together. The PDF sets its own.
+  rest, loaded from Google Fonts in the `<head>` of every page — change them together. The PDF sets its own.
 - Keep heading tracking loose enough that Cyrillic pairs such as «кт», «ит», «за» never touch; check them zoomed in.
 - Never put Russian copy in a font that lacks Cyrillic glyphs.
 

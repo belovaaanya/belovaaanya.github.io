@@ -73,7 +73,7 @@ export function runLive(root) {
   const cards = [...root.querySelectorAll(".is-live")], seen = new Set();
   let active = null, timer;
 
-  const still = (card) => show(card, Number(card.dataset.still || 1), false);
+  const still = (card) => { card.step = Number(card.dataset.still || 1); show(card, card.step, false); };
 
   const next = () => {
     clearTimeout(timer);

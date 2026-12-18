@@ -135,7 +135,7 @@ export const cases = [
 //  Keys are the exact Russian strings from bio / cases above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
-//  the matching key here too. Titles keep the **accent** markers.
+//  the matching key here too.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
   "VOC ММБ": "Segment 2",
