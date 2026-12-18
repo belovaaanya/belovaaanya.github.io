@@ -1,5 +1,5 @@
 import { TEXT } from "./texts.js";
-import { ACCOUNTS, PRESETS, TODAY, balance, contents, nearestMonth } from "./ledger.js";
+import { ACCOUNTS, PRESETS, TODAY, TYPE_OF, balance, contents, nearestMonth } from "./ledger.js";
 
 const params = new URLSearchParams(location.search);
 const lang = params.get("lang") === "en" ? "en" : "ru";
@@ -51,7 +51,7 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P
 /* ── state ──────────────────────────────────────────────────────────── */
 const SLOW_FROM = 60; // operations
 const USUAL = ["pdf", "onec"];
-const SETTINGS = { accs: ["main"], from: PRESETS.month[0], to: PRESETS.month[1], kind: "all", fees: true, who: "", formats: USUAL };
+const SETTINGS = { accs: ["main"], from: PRESETS.month[0], to: PRESETS.month[1], kind: "all", types: [], fees: true, who: "", formats: USUAL };
 const settingsOf = (o) => Object.fromEntries(Object.keys(SETTINGS).map((k) => [k, o[k]]));
 const presetOf = (from, to) => Object.keys(PRESETS).find((k) => PRESETS[k].join() === [from, to].join()) || "custom";
 const EARLIER = [
@@ -62,7 +62,7 @@ const EARLIER = [
 let nextId = 1;
 const fresh = () => ({ ...SETTINGS, screen: "home", prev: "home", preset: "month", draft: null, unsent: null, isFromDraft: false, docs: EARLIER.map((d) => ({ ...d, id: nextId++ })), doc: null, offline: false, busy: false, sheet: null, pick: null, via: "mail", chat: null, email: "", error: "", done: null, isSaving: false });
 let s = fresh(), scenario = "happy", createTimer, sendTimer, netTimer, saveTimer; // a background statement keeps its own timer in doc.timer
-const peopleOf = (accs) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee).map((o) => String(o.who)))];
+const peopleOf = (accs, types = []) => [...new Set(accs.flatMap((id) => ACCOUNTS[id].ops).filter((o) => !o.isFee && (!types.length || types.includes(TYPE_OF[o.who]))).map((o) => String(o.who)))];
 const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 
 /* ── screens ────────────────────────────────────────────────────────── */
@@ -85,7 +85,7 @@ const turnover = (p, kind = "all") => {
 };
 const docList = (keep, look = "") => { const rows = s.docs.map((d, i) => (keep(d, i) ? docRow(d, i) : "")).join(""); return rows && `<ul class="docs ${look}">${rows}</ul>`; };
 const made = (d) => !d.made; // created during this visit
-const chips = (name, items, current) => `<div class="chips">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
+const chips = (name, items, current, look = "") => `<div class="chips ${look}">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
 const SCREENS = {
   home: () => `<header class="bar bar--home"><i class="avatar" aria-hidden="true">${t.owner.match(/[«“"]?(\p{L})/u)[1]}</i><h1 tabindex="-1">${t.owner}</h1>
@@ -97,16 +97,17 @@ const SCREENS = {
       <nav class="tabs" aria-label="${t.tabsName}">${Object.entries(t.tabs).map(([key, name], i) => `<button data-act="soon" data-key="t-${key}"${i ? "" : ' aria-current="page" disabled'}>${solid(key)}${name}</button>`).join("")}</nav>`,
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
-    const people = peopleOf(s.accs);
+    const people = peopleOf(s.accs, s.types);
     return `${bar(t.statement)}<div class="scroll">
       <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2, "docs--cards")}</section>
       <div class="form"><h2>${t.newTitle}</h2>
       <section><h3>${t.account}</h3><button class="row row--field row--acc" data-act="accounts" data-key="acc"><i class="coin coin--ink" aria-hidden="true">₽</i><span class="row__text">${one && ACCOUNTS[one].isClosed ? `<b>${accName(one)}</b><small>${t.closedOn}</small>` : `<b>${rich(money(s.accs.reduce((sum, id) => sum + balance(id), 0)))}</b><small>${accsName(s.accs)}</small>`}</span>${icon("down")}</button></section>
-      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset)}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${solid("cal")}</button>
+      <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset, "chips--wrap")}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${solid("cal")}</button>
         ${p.ops.length ? "" : `<div class="notice"><b>${p.isFull ? t.emptyTitle : t.emptyFilter}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilterText}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
       <section><h3>${t.format}</h3><div class="chips formats">${Object.entries(t.formats).map(([k, name]) => `<button class="chip" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}">${name}</button>`).join("")}</div><p class="under">${t.formatLead}</p></section>
-      <h2>${t.include}</h2>
+      <h2 class="include">${t.include}</h2>
       <section><h3>${t.kind}</h3>${chips("kind", Object.entries(t.kinds), s.kind)}</section>
+      <section><h3>${t.type}</h3><div class="chips chips--wrap">${Object.entries(t.types).map(([k, name]) => `<button class="chip" data-act="type" data-v="${k}" data-key="type-${k}" aria-pressed="${s.types.includes(k)}">${name}</button>`).join("")}</div><p class="under">${t.typeLead}</p></section>
       <section class="pick"><h3><label for="who">${t.who}</label></h3><div class="pick__field"><select id="who" data-key="who"><option value="">${t.anyone}</option>${people.map((v) => `<option value="${v}"${v === s.who ? " selected" : ""}>${who({ who: /^\d/.test(v) ? Number(v) : v })}</option>`).join("")}</select>${icon("down")}</div><p class="under">${t.optional}</p></section>
       <button class="row row--switch" role="switch" data-act="fees" data-key="fees" aria-checked="${s.fees}"><span class="row__text">${t.fees}</span><i class="switch"></i></button>
       ${p.ops.length ? `<section class="inside"><h2>${t.inside}</h2><p class="inside__count">${t.ops(p.ops.length)}</p>${turnover(p, s.kind)}${p.isFull ? "" : `<p class="inside__count inside__note">${t.partial}</p>`}</section>` : ""}</div></div>
@@ -128,7 +129,7 @@ const SCREENS = {
     const actions = [["new", "add", t.another, "another"], mail ? ["save", "save", s.isSaving ? `${t.saving}…` : t.save, "save"] : ["view", "doc", t.openFile, "openFile"], ["send", "mail", t.sendToo, "send"]];
     return `<div class="result"><button class="result__close" data-act="home" data-key="home" aria-label="${t.close}">${icon("close")}</button>
       <div class="result__box"><div class="result__card"><span class="result__mark">${icon("check")}</span><h1 tabindex="-1">${mail ? t.sent[s.done] : t.saved}</h1>
-        <p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p><p>${range(s.doc.from, s.doc.to)}<br>${accsName(s.doc.accs)}</p>
+        <p>${mail ? t.sentTo[s.done](esc(s.sentTo)) : t.savedTo(s.doc.formats.length)}</p><p>${range(s.doc.from, s.doc.to)}<br>${accsName(s.doc.accs)}${filters(s.doc) ? `<br>${filters(s.doc)}` : ""}</p>
         <div class="result__acts">${actions.map(([act, mark, label, key]) => `<button class="quick__btn" data-act="${act}" data-key="${key}"${act === "save" && s.isSaving ? ' aria-disabled="true"' : ""}><i>${icon(mark)}</i>${label}</button>`).join("")}</div></div>
         <button class="result__file file" data-act="view" data-key="view"><span><b>${fileName(s.doc)}</b>${s.doc.formats.length > 1 ? `<small>${formatNames(s.doc)}</small>` : ""}</span>${icon("next")}</button></div>
       <button class="btn result__all" data-act="archive" data-key="all">${t.toReady}</button></div>`;
@@ -141,7 +142,7 @@ const formatNames = (d) => d.formats.map((f) => t.formats[f]).join(", ");
 const fileCard = (d) => `<div class="file"><b>${fileName(d)}</b><small>${d.formats.length > 1 ? `${formatNames(d)}<br>` : ""}${accsName(d.accs)}<br>${range(d.from, d.to)}</small></div>`;
 
 const extras = (d) => [d.who !== "" && who({ who: /^\d/.test(d.who) ? Number(d.who) : d.who }), !d.fees && t.noFees].filter(Boolean).join(", ");
-const filters = (d) => [d.kind !== "all" && t.kinds[d.kind].toLowerCase(), extras(d)].filter(Boolean).join(", ");
+const filters = (d) => [d.kind !== "all" && t.kinds[d.kind].toLowerCase(), d.types.map((k) => t.types[k].toLowerCase()).join(", "), extras(d)].filter(Boolean).join(", ");
 const PAPER_ROWS = 12;
 function paper(d) {
   const p = contents(d), rows = p.ops.slice().reverse().slice(0, PAPER_ROWS), rest = p.ops.length - rows.length;
@@ -156,7 +157,7 @@ function paper(d) {
 const sheetBar = (title) => `<header class="sheet__bar"><h2 tabindex="-1">${title}</h2><button class="icon-btn" data-act="close" aria-label="${t.close}">${icon("close")}</button></header>`;
 const accRow = (id) => `<li><button class="row" data-act="account" data-v="${id}" data-key="a-${id}" aria-pressed="${s.draft.includes(id)}"><span class="row__text"><b>${accName(id)}</b><small>${ACCOUNTS[id].isClosed ? t.closedOn : money(balance(id))}</small></span><i class="box">${icon("check")}</i></button></li>`;
 const SHEETS = {
-  accounts: () => `${sheetBar(t.chooseAccount)}<div class="sheet__body">${[[t.open, false], [t.closed, true]].map(([name, closed]) => `<h3>${name}</h3><ul class="list">${Object.keys(ACCOUNTS).filter((id) => !!ACCOUNTS[id].isClosed === closed).map(accRow).join("")}</ul>`).join("")}</div>
+  accounts: () => `${sheetBar(t.chooseAccount)}<div class="sheet__body"><button class="row row--all" data-act="allAccs" data-key="allAccs" aria-pressed="${s.draft.length === Object.keys(ACCOUNTS).length}"><span class="row__text"><b>${t.allAccs}</b></span><i class="box">${icon("check")}</i></button>${[[t.open, false], [t.closed, true]].map(([name, closed]) => `<h3>${name}</h3><ul class="list">${Object.keys(ACCOUNTS).filter((id) => !!ACCOUNTS[id].isClosed === closed).map(accRow).join("")}</ul>`).join("")}</div>
       <footer class="foot"><button class="btn" data-act="applyAccs" data-key="applyAccs"${s.draft.length ? "" : " disabled"}>${s.draft.length ? t.chooseN(s.draft.length) : t.chooseAccount}</button></footer>`,
   calendar: () => {
     const [a, b] = s.pick, withOps = new Set(s.accs.flatMap((id) => ACCOUNTS[id].ops).map((o) => o.day));
@@ -328,6 +329,7 @@ const ACTIONS = {
   new: () => { if (toast.querySelector("[data-act=resume]")) hideToast(); set({ ...SETTINGS, preset: "month", screen: "setup", isFromDraft: false }); },
   archive: () => set({ screen: "archive", archiveBack: s.screen === "done" ? "home" : "setup" }),
   kind: (d) => set({ kind: d.v }),
+  type: (d) => { const types = s.types.includes(d.v) ? s.types.filter((k) => k !== d.v) : Object.keys(t.types).filter((k) => k === d.v || s.types.includes(k)); set({ types, who: peopleOf(s.accs, types).includes(s.who) ? s.who : "" }); },
   fees: () => set({ fees: !s.fees }),
   back: () => {
     if (s.screen === "setup" && s.offline && !(s.unsent && isDefault())) s.unsent = settingsOf(s);
@@ -336,8 +338,9 @@ const ACTIONS = {
   },
   home: () => set({ screen: "home", done: null }),
   accounts: () => set({ sheet: "accounts", draft: s.accs }),
+  allAccs: () => { const ids = Object.keys(ACCOUNTS); set({ draft: s.draft.length === ids.length ? [] : ids }); },
   account: (d) => set({ draft: Object.keys(ACCOUNTS).filter((id) => (id === d.v) !== s.draft.includes(id)) }),
-  applyAccs: () => set({ accs: s.draft, who: peopleOf(s.draft).includes(s.who) ? s.who : "", sheet: null }),
+  applyAccs: () => set({ accs: s.draft, who: peopleOf(s.draft, s.types).includes(s.who) ? s.who : "", sheet: null }),
   preset: (d) => (d.v === "custom" ? ACTIONS.calendar() : choose(...PRESETS[d.v], d.v)),
   calendar: () => set({ sheet: "calendar", pick: [s.from, s.to] }),
   day: (d) => { const [a, b] = s.pick; set({ pick: !a || b ? [d.v, null] : d.v < a ? [d.v, a] : [a, d.v] }); },

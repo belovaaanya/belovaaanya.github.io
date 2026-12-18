@@ -29,7 +29,7 @@ const T = {
         ["several", "Два счёта", [["Несколько сразу", "Счета видны по последним цифрам, их легко проверить"]]],
       ]],
       ["Выбор форматов", "Бухгалтерии обычно нужны PDF и файл для 1С. Раньше ради второго все фильтры настраивали заново", [
-        ["setup", "Форматы", [["PDF и 1С", "Выбраны заранее, настроить всё нужно один раз"], ["Состав", "Остатки и обороты видны до создания, ошибку в периоде легко заметить"]]],
+        ["setup", "Форматы", [["PDF и 1С", "Выбраны заранее, настроить всё нужно один раз"], ["Тип платежей", "Можно оставить только платежи физлицам, юрлицам, в бюджет или по картам"]]],
         ["preview", "Предпросмотр", [["Одна проверка", "Содержание у PDF и 1С одинаковое"]]],
       ]],
       ["Отправка и поиск готовой", "Раньше вместо выписки появлялось сообщение, что она формируется, и её снова искали", [
@@ -102,7 +102,7 @@ const T = {
         ["several", "Two accounts", [["Several at once", "The last digits make the accounts easy to check"]]],
       ]],
       ["Choosing the formats", "Accountants usually need a PDF and a file for 1C, their accounting software. The second one used to mean setting every filter again", [
-        ["setup", "Formats", [["PDF and 1C", "Preselected, so you set everything up once"], ["Contents", "Balances and totals show before you create, a wrong period is easy to spot"]]],
+        ["setup", "Formats", [["PDF and 1C", "Preselected, so you set everything up once"], ["Payment type", "Keep only payments to individuals, companies, the budget or by card"]]],
         ["preview", "Preview", [["One check", "PDF and 1C have the same contents"]]],
       ]],
       ["Sending it and finding it later", "Instead of the statement there used to be a message that it was being prepared, and people went looking for it again", [

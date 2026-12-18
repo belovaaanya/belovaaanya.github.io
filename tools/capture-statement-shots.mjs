@@ -13,7 +13,7 @@ const SCREENS = {
   hub: ["at=setup", [".past h2", ".form > h2"]],
   accounts: ["at=accounts", ["[data-key=a-closed]"]],
   several: ["at=several", ["[data-key=acc]"]],
-  setup: ["at=both", [".formats", ".inside .turnover"]],
+  setup: ["at=both", [".formats", ".include ~ section .chips--wrap"]],
   preview: ["at=preview", [".paper-note"]],
   send: ["at=send", [".file", ".send input"]],
   ready: ["at=saved", ["[data-act=open]"]],
