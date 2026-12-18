@@ -11,7 +11,7 @@ const cents = n => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, max
 
 export const over = "m8-qr-ticket";
 
-// M20 from Agent Research 3438:20708: Cancel QR on M76 asks once more, there is no undo (mockups.md → M20); Keep QR and the scrim leave the QR as it was.
+// M20: Cancel QR on M76 asks once more, there is no undo; Keep QR and the scrim leave the QR as it was.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;
   const keep = () => ctx.back();

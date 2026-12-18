@@ -19,11 +19,11 @@ const QR_LIFE_S = 23 * 3600 + 41 * 60 + 7;
 const money = n => `$${n.toLocaleString("en-US")}`;
 const clock = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-// The status line reads the step, so the ATM's scan draws M76 again even though the phone did not move (ADR-0064).
+// The status line reads the step, so the ATM's scan draws M76 again even though the phone did not move.
 export const follows = true;
 
-// M76 from the Plain Words pair of M8 (ADR-0031, ADR-0032); close is the step's primary action, Cancel QR says `qr.cancel` on every step and marks the `cancel` fork where the step has one.
-// The plate switches brightness Max ↔ Auto and says so in the shell above the phone (ADR-0071), share opens M75; steps on this same screen hand over the status line and brightness (ADR-0046).
+// M76 from the Plain Words pair of M8; close is the step's primary action, Cancel QR says `qr.cancel` on every step and marks the `cancel` fork where the step has one.
+// The plate switches brightness Max ↔ Auto and says so in the shell above the phone, share opens M75; steps on this same screen hand over the status line and brightness.
 const brightnessLine = max => `Brightness: ${max ? "Max" : "Auto"} · tap the QR to switch`;
 
 export function render(ctx) {

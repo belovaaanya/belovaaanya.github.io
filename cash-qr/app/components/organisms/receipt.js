@@ -29,7 +29,7 @@ ${pressFeedback('.p-receipt__stars > button')}
 
 const ROWS = [['From', 'Cuenta'], ['ATM', 'Plata ATM · Polanco'], ['Time', 'Oct 22, 10:42'], ['Bills', '5 × $200'], ['Fee', '$0.00']];
 
-// Success receipt (M14): Fee and Total always; the rating has no preselected stars (corner case C-58).
+// Success receipt (M14): Fee and Total always; the rating has no preselected stars.
 // The check is Atoms/Icon tile, Green check by default as on M14 and M25.
 export const Receipt = component('Organisms/Receipt', {
   defaults: { title: '$1,000 withdrawn', subtitle: 'Your receipt is ready.', showSubtitle: true, showRating: true, rows: ROWS, total: '$1,000.00', rating: 0, tile: 'Green check' },

@@ -8,7 +8,7 @@ const el = (tag, style, ...children) => {
 };
 export const over = "m6-amount";
 
-// M4 from board 05: the account sheet over M6, opened only by the account pill (ADR-0054). Crédito asks for consent at Create QR (C-10); loans stay disabled.
+// M4: the account sheet over M6, opened only by the account pill. Crédito asks for consent at Create QR; loans stay disabled.
 export function render(ctx) {
   const sheet = Sheet({ type: "List", listTitle: "Withdraw from", scrim: true, enter: !ctx.preview, onClose: () => ctx.back() });
   const rows = [...sheet.querySelectorAll(`[data-figma="Molecules/Account row"]:not([disabled])`)];

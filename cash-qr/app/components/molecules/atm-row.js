@@ -18,7 +18,7 @@ css('atm-row', `
 
 const ICONS = { 'Cash tile': () => CashTile({ size: 'M' }), 'ATM pin': pin => AtmPin(pin) };
 
-// Icon: 'Cash tile' (Atoms/Cash tile M, the Figma default) or 'ATM pin' with `pin` — its props, the tile of the map pin (ADR-0033); a long note wraps under the status.
+// Icon: 'Cash tile' (Atoms/Cash tile M, the Figma default) or 'ATM pin' with `pin` — its props, the tile of the map pin; a long note wraps under the status.
 export const AtmRow = component('Molecules/ATM row', {
   variants: [
     { Status: 'Cash available', Muted: 'No' }, { Status: 'Low on cash', Muted: 'No' }, { Status: 'Opens at 8:00', Muted: 'No' }, { Status: 'Out of cash', Muted: 'No' },

@@ -18,7 +18,7 @@ const tile = (label, icon, top = 0, left = 0) => pressed(Object.assign(el("butto
   font: "var(--plata-text-atm-status)", letterSpacing: "var(--plata-text-atm-status-tracking)" },
   el("img", { width: "32px", height: "32px", transform: "rotate(90deg)" }), label), { type: "button" }));
 
-// A1 from board 05: the portrait fades into the ATM's black; Deposit leads nowhere and says so, Withdraw and `No card? Use QR` start the scan whenever a live QR waits (manifest `by`); with none the ATM opens its scan and waits, an assumption of ADR-0058.
+// A1: the portrait fades into the ATM's black; Deposit leads nowhere and says so, Withdraw and `No card? Use QR` start the scan whenever a live QR waits (manifest `by`); with none the ATM opens its scan and waits, an assumption.
 export function render(ctx) {
   const portrait = el("div", { position: "absolute", left: "0", top: "0", width: "540px", height: "771px", backgroundImage: `url("${ATM_PORTRAIT}")`, backgroundSize: "100% 100%",
     maskImage: "linear-gradient(#000 308.6px, transparent 649px)", webkitMaskImage: "linear-gradient(#000 308.6px, transparent 649px)" });

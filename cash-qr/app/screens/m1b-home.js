@@ -4,7 +4,7 @@ import { CASH_ENTRY, tappable } from "./_entry.js";
 import { homeTaps, HOME_SPOTS } from "./_home-taps.js";
 import home from "./assets/home-m1b.js";
 
-// M1b from Agent Research 2218:5126: the Home illustration (2218:5127) is the backdrop, only its Get cash row is live.
+// M1b: the Home illustration is the backdrop, only its Get cash row is live.
 export function render(ctx) {
   const open = () => ctx.emit("cash.opened", CASH_ENTRY);
   // The row takes the tap: the button inside only looks like one.

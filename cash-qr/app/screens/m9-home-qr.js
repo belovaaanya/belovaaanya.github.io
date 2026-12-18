@@ -10,7 +10,7 @@ const el = (tag, style, ...children) => {
   return node;
 };
 
-// M9 from board 05 (ADR-0042): the Home copy is M1's with the Cuenta card of node 2828:7836; the card opens the ticket (ADR-0020).
+// M9: the Home copy is M1's with the Cuenta card of node 2828:7836; the card opens the ticket.
 export function render(ctx) {
   const card = QrCardAtmWindow({ details: `${ctx.state.account ?? "Cuenta"} · 23 h left`, amount: `$${(ctx.state.amount ?? 1000).toLocaleString("en-US")}`, onClick: () => ctx.emit("qr.opened") });
   if (ctx.acts) card.dataset.primary = "";

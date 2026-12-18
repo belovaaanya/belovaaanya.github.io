@@ -1,4 +1,4 @@
-// Auto dimming of the Plain Words QR screen (ADR-0041, ADR-0046); the brightness word lives in the shell above the phone (ADR-0071). The 14 % is the light look's own.
+// Auto dimming of the Plain Words QR screen; the brightness word lives in the shell above the phone. The 14 % is the light look's own.
 
 const STYLE = `
 .pw-dimmer { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: var(--plata-dark-bg); opacity: 0;

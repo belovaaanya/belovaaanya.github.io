@@ -2,7 +2,7 @@ import { AtmScreen } from "../components/index.js";
 import { atmViews, countdown } from "./_atm.js";
 import { render as atmCode } from "./a5-atm-code.js";
 
-// A14 from board 05, `Phone offline?` and the ATM-side code by ADR-0027; the code window is two minutes (Q-37). Enter code on ATM — ADR-0074.
+// A14, `Phone offline?` and the ATM-side code; the code window is two minutes, Enter code on ATM opens A5.
 export function render(ctx) {
   const views = atmViews(AtmScreen({ step: "Confirm", phone: "Face ID", hint: "Enter your code in the Plata app\nPhone offline?", secondaryLabel: "Enter code on ATM",
     onAction: () => ctx.emit("session.cancelled"),

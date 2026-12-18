@@ -1,4 +1,4 @@
-// Per-screen micro-motion of M1, M6, M14, M78, M10 and M53 (ADR-0046): keyframes on motion tokens, injected once; transform and opacity only. No library imports here.
+// Per-screen micro-motion of M1, M6, M14, M78, M10 and M53: keyframes on motion tokens, injected once; transform and opacity only. No library imports here.
 const CSS = `
 @keyframes sm-fade { from { opacity: 0; } }
 @keyframes sm-rise { from { opacity: 0; translate: 0 var(--motion-shift); } }
@@ -67,7 +67,7 @@ const CSS = `
 /* Everything above waits for [data-live], set on the screen root once the shell's own move is over. */
 [data-live] :is(.sm-m1-coins, .sm-m14-receipt, .sm-m78-row, .sm-m78-tint, .sm-m78-snow, .sm-m10-dark, .sm-m10-card, .sm-m53-banner) { animation-play-state: running; }
 
-/* Reduce Motion (principle 5): fades only, loops stand still. */
+/* Reduce Motion: fades only, loops stand still. */
 @media (prefers-reduced-motion: reduce) {
   .sm-m1-coins, .sm-m78-row, .sm-m78-tint, .sm-m78-snow, .sm-m10-dark { animation: none; }
   .sm-m14-receipt { animation: sm-fade var(--motion-quick) var(--ease-out) backwards paused; }

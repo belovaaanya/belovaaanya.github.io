@@ -1,24 +1,23 @@
 // Every scenario of the prototype: the one file to edit when a step, fork or note changes.
-// Format and rules: `prototype/README.md` → «Прототип по сценариям» and ADR-0029.
 
-// The ATM is a live app beside the phone (ADR-0058): with a live QR A1 starts the scan, Cancel on A3 or A14 ends the session with the QR active (C-34), Text me a code goes to bank-code.
+// The ATM is a live app beside the phone: with a live QR A1 starts the scan, Cancel on A3 or A14 ends the session with the QR active, Text me a code goes to bank-code.
 const ATM_SCANS = { atm: { "scan.started": "happy/S9a" } };
-// The code typed on A5 over A14 carries on to the cash (ADR-0074).
+// The code typed on A5 over A14 carries on to the cash.
 const ATM_WAITS_CODE = { atm: { "session.cancelled": "happy/S9", "code.entered": "happy/S12" } };
 // Where the ATM acts, M76 still has its own Cancel QR (the same M20 sheet as on S7) and its close, which leaves for Home with the QR.
 const PHONE_CANCELS = { phone: { "qr.cancel": "cancel/Q0", "ticket.closed": "happy/S8" } };
-// The close (×) of a screen with a live QR behind it leaves for Home with the QR (ADR-0055, ADR-0057: a close always navigates).
+// The close (×) of a screen with a live QR behind it leaves for Home with the QR: a close always navigates.
 const CLOSE_TO_QR = { "home.opened": "happy/S8" };
 // The close of a finished flow starts the scenario over.
-// The close of M77 folds the request back to M76; the session waits for the end of the window (C-34).
+// The close of M77 folds the request back to M76; the session waits for the end of the window.
 const FOLD_REQUEST = { "confirm.collapsed": "request-folded/R1" };
 const CLOSE_TO_HOME = { "home.opened": "happy/S1" };
 const ATM_CONFIRMS = { atm: { "session.cancelled": "happy/S9", "code.requested": "bank-code/K1" } };
 
 export default {
   start: "happy",
-  // The ATM stands on the stage all session; where a step shows no ATM screen it waits on A1, live (ADR-0058).
-  // A phone that opens its QR while the ATM stands on a session screen goes to M76 beside that screen, not to S9: the ATM keeps its own buttons there (ADR-0073).
+  // The ATM stands on the stage all session; where a step shows no ATM screen it waits on A1, live.
+  // A phone that opens its QR while the ATM stands on a session screen goes to M76 beside that screen, not to S9: the ATM keeps its own buttons there.
   atm: { idle: "a1-home", beside: { "a3-confirm-on-phone": "request-folded/R1", "a14-code-wait": "code-qr/Y1", "a15-not-confirmed": "locked-qr/Y2", "a8-checking": "checking-qr/Y3" } },
   phases: [
     { id: "find", title: "Find" },
@@ -32,7 +31,7 @@ export default {
       id: "happy",
       title: "Happy path",
       steps: [
-        // `entry` is the start picker's line (ADR-0060): the start step and each way in from it, the map's «Start».
+        // `entry` is the start picker's line: the start step and each way in from it, the map's «Start».
         { id: "S1", phase: "find", title: "Home · M1", screens: { phone: "m1-home" }, enter: "fade", entry: "Tap Create QR",
           note: "Cash sits on Home, right next to the money. A tap opens the amount.", tag: "ADR-0054", done: "cash.opened",
           on: { "tab.opened": "payments-card/E3" },
@@ -62,7 +61,7 @@ export default {
         { id: "S10", phase: "atm", title: "Request on the phone · M77, A3", screens: { phone: "m13-confirm", atm: "a3-confirm-on-phone" }, enter: "fade",
           note: "Only the phone that made the QR can say yes.", tag: "ADR-0003", done: "confirm.opened", given: { request: "new", biometry: "face" },
           forks: [{ label: "It wasn't me", to: "not-me", on: "withdrawal.declined", hidden: true }, { label: "Fold the request", to: "request-folded", hidden: true, on: "confirm.collapsed" }], by: ATM_CONFIRMS },
-        // The phone sets the method (ADR-0020): Face ID here, as on the board's iPhone; Touch ID and no biometrics are forks.
+        // The phone sets the method: Face ID here, as on the board's iPhone; Touch ID and no biometrics are forks.
         { id: "S11", phase: "atm", title: "Biometrics · M77", screens: { phone: "m13-confirm", atm: "a3-confirm-on-phone" },
           note: "Amount and account up front, then Face ID.", tag: "C-34", done: "withdrawal.confirmed", given: { request: "open", biometry: "face" }, on: { "withdrawal.declined": "not-me/W1", ...FOLD_REQUEST },
           ok: "Recognised", forks: [{ label: "Not recognised", to: "bio-retry" }, { label: "Touch ID", to: "touch-id" }, { label: "No biometrics", to: "bank-code" }], by: ATM_CONFIRMS },
@@ -280,7 +279,7 @@ export default {
           note: "Three misses close the session. The QR stays live.", tag: "C-53", done: "qr.shown", on: CLOSE_TO_QR, by: ATM_SCANS,
           forks: [{ label: "QR on the phone", to: "locked-qr", hidden: true }] },
       ],
-      // Show my QR goes back to M76 to scan again (mockups.md → M56).
+      // Show my QR goes back to M76 to scan again.
       rejoin: { scenario: "happy", step: "S9" },
     },
     {

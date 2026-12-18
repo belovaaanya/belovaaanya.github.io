@@ -1,4 +1,4 @@
-// Figma source of every screen and the mark it carries on stage, ADR-0040. A stub's node is the mockup it will be built from.
+// Figma source of every screen and the mark it carries on stage. A stub's node is the mockup it will be built from.
 export default {
   "m1-home": { code: "M1", status: "draft", figma: "2019:33", hash: "7f44302c" },
   "m1b-home": { code: "M1b", status: "draft", figma: "2218:5126", hash: "ca690ac5" },

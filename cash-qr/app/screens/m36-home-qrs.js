@@ -5,7 +5,7 @@ import home from "./assets/home-m36.js";
 
 const SPOTS = HOME_SPOTS.map(spot => ({ ...spot, account: undefined, tab: undefined }));
 
-// M36 from Agent Research 2361:6549 (ADR-0016, ADR-0042): the Home copy is M1's with the account cards of the frame; the second card's edge under the live one is redrawn.
+// M36: the Home copy is M1's with the account cards of the frame; the second card's edge under the live one is redrawn.
 export function render(ctx) {
   const card = QrCardAtmWindow({ title: "2 cash QRs", details: "Cuenta QR expires first", onClick: () => ctx.emit("qr.list.opened") });
   if (ctx.acts) card.dataset.primary = "";
