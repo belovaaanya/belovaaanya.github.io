@@ -15,7 +15,7 @@ import { listenHints, clearHint } from "./hint.js";
 import { NOTICE_EVENT } from "../components/lib/hint.js";
 import { createStartPicker } from "./start.js";
 
-// The shell's own buttons press with the library's bounce (ADR-0063); an inert one (disabled, or aria-disabled where the tap has no result) stays still.
+// The shell's own buttons press with the library's bounce; an inert one (disabled, or aria-disabled where the tap has no result) stays still.
 css("shell-press", `.chrome button { --p-press-scale: 0.97; }\n.chrome :is(.toggle, .chip, .device__scan, .start__close) { --p-press-scale: 0.94; }${pressFeedback(".chrome button")}`);
 
 const model = createModel(manifest);
@@ -27,16 +27,16 @@ const stale = SHOW_REVIEW ? staleScreens(sources, figmaNow) : {};
 let state = {};
 // How the next render was reached — "forward", "back" or "jump" — and the step on stage before it.
 let way = "jump";
-// The app the next in-flow move comes from: the other one keeps its screen as it was left (ADR-0064).
+// The app the next in-flow move comes from: the other one keeps its screen as it was left.
 let cause = null;
 let shown = null;
 // The URL the shell wrote or took last: a hashchange to any other is a deep link.
 let takenHash = null;
 // Where an in-flow move takes the apps; the moves of one task land in one render.
 let pending = null;
-// The points the apps passed in flow, the last on top: Back goes where they came from, as an app does (ADR-0055).
+// The points the apps passed in flow, the last on top: Back goes where they came from, as an app does.
 let trail = [];
-// The browser entries the apps wrote since the last deep link and the one the browser stands on: Back returns to an entry, never stacks one (ADR-0059).
+// The browser entries the apps wrote since the last deep link and the one the browser stands on: Back returns to an entry, never stacks one.
 let entries = [], here = 0;
 // A screen whose main action checks its input takes the presenter's Next, as Create QR on M6 does (ctx.onNext).
 let nextAction = null;
@@ -64,7 +64,7 @@ function position() {
   return pos && model.step(pos.scenario, pos.step) ? pos : null;
 }
 
-// In flow the apps move themselves and the URL only follows them (ADR-0055); the map, a review step or a typed URL come in as a deep link.
+// In flow the apps move themselves and the URL only follows them; the map, a review step or a typed URL come in as a deep link.
 function go(pos, inFlow = false, how = inFlow ? "forward" : "jump", by = actingAt(current())) {
   if (!pos || !screens) return;
   if (inFlow && how === "forward" && by !== "atm") pos = besideAtm(pos);
@@ -85,7 +85,7 @@ function go(pos, inFlow = false, how = inFlow ? "forward" : "jump", by = actingA
   takenHash = hashOf(pos);
 }
 
-// The phone's move to a step that puts the ATM on A1 (S9) keeps an ATM that stands on a session screen there: it goes to M76 beside that screen (manifest `atm.beside`, ADR-0073).
+// The phone's move to a step that puts the ATM on A1 (S9) keeps an ATM that stands on a session screen there: it goes to M76 beside that screen (manifest `atm.beside`).
 function besideAtm(pos) {
   if (model.step(pos.scenario, pos.step)?.screens.atm !== model.manifest.atm?.idle) return pos;
   const atm = devices.get("atm");
@@ -127,7 +127,7 @@ const back = by => retreat(behind(), by);
 const parent = () => retreat(model.parentOf(current().scenario));
 const fork = (sid, by) => go(model.first(sid), true, "forward", by);
 
-// Domain events of both apps on one bus (ADR-0055): a screen says what happened, its data joins ctx.state, the manifest says where the flow goes.
+// Domain events of both apps on one bus: a screen says what happened, its data joins ctx.state, the manifest says where the flow goes.
 function emit(point, device, event, data = {}) {
   Object.assign(state, data);
   document.dispatchEvent(new CustomEvent("app:event", { detail: { event, device, data, at: `${point.scenario}/${point.step}` } }));
@@ -141,7 +141,7 @@ function emit(point, device, event, data = {}) {
   return !!to;
 }
 
-// Two apps on the stage (ADR-0055): device → { frame, stack: [{ page, el, body, root, at, sheet: { screen, el, root, at } | null }] }, top last.
+// Two apps on the stage: device → { frame, stack: [{ page, el, body, root, at, sheet: { screen, el, root, at } | null }] }, top last.
 const devices = new Map();
 const split = id => { const over = screens.get(id)?.over; return over ? { page: over, sheet: id } : { page: id, sheet: null }; };
 const topScreen = entry => entry.sheet?.screen ?? entry.page;
@@ -196,7 +196,7 @@ function seed(point) {
   for (const { frame } of devices.values()) frame.remove();
   devices.clear();
   const path = model.pathTo(point.scenario, point.step);
-  // A step's `given` holds whichever way the apps come to it (ADR-0059): a deep link starts from the givens of its path, not from nothing.
+  // A step's `given` holds whichever way the apps come to it: a deep link starts from the givens of its path, not from nothing.
   for (const at of path) Object.assign(state, model.step(at.scenario, at.step).given);
   const plan = new Map();
   for (const at of path) {
@@ -275,7 +275,7 @@ function putSheet(entry, device, screenId, point, how, from, idle, after = null)
   entry.body.inert = true;
 }
 
-// A screen the user comes back to gets `resume` on its root: it drops its one-shot latches and reads ctx.state again (ADR-0055).
+// A screen the user comes back to gets `resume` on its root: it drops its one-shot latches and reads ctx.state again.
 const resume = root => root.dispatchEvent(new Event("resume"));
 
 function ctxFor({ device, screenId, how, from, bound }) {
@@ -343,7 +343,7 @@ function moveTo(point, how, from) {
     }
     const { frame, stack } = dev;
     const top = stack.at(-1);
-    // The phone's move gives the ATM no screen of its own: it stays where it stands, waiting on A1 only from the start or after its own move (ADR-0064).
+    // The phone's move gives the ATM no screen of its own: it stays where it stands, waiting on A1 only from the start or after its own move.
     // The ATM stands too where the step names the screen it already shows (S11 → R1 on A3), and where it names A1 (S9) while the ATM is on its scan; A1 itself is drawn again for its main action.
     const named = top.page === page && !top.sheet && !sheet && (want.screenId !== model.manifest.atm?.idle || atmScanning());
     const onScan = want.screenId === model.manifest.atm?.idle && atmScanning();
@@ -395,7 +395,7 @@ function keepStanding(dev, point) {
   }
 }
 
-// An app the move did not come from keeps its screen as the user left it, its own views and timers too (ADR-0064): the same screen
+// An app the move did not come from keeps its screen as the user left it, its own views and timers too: the same screen
 // at both points, acting at neither, unless the screen `follows` the other app's moves, as M76 shows the ATM's scan.
 function stays(entry, device, sheet, point, how, idle) {
   const parts = [entry, entry.sheet].filter(Boolean), top = parts.at(-1), bound = bindings.get(top.root);
@@ -436,7 +436,7 @@ function dropToPark(dev, point, how, leaveStep) {
   turn(entry.el, top.el, kind);
 }
 
-// A screen that stays on top for another point is drawn again in place and carries on by ctx.from (ADR-0046).
+// A screen that stays on top for another point is drawn again in place and carries on by ctx.from.
 function redraw(part, device, screenId, point, how, from, idle) {
   const fresh = drawScreen(device, screenId, point, how, from, idle);
   part.root.replaceWith(fresh);
@@ -474,7 +474,7 @@ function makeFrame(device, want) {
   return frame;
 }
 
-// One status bar per phone stays put above its pages while they move; each page's own is hidden and only lends its tint (ADR-0064).
+// One status bar per phone stays put above its pages while they move; each page's own is hidden and only lends its tint.
 function deviceStatusBar() {
   const layer = document.createElement("div");
   layer.className = "device__statusbar";
@@ -492,7 +492,7 @@ const tintStatusBar = () => {
   if (own) layer.firstChild.dataset.theme = own.dataset.theme;
 };
 
-// Over the phone, centred, a line from its live screen to the presenter (ADR-0071): a fixed slot in the room the stage keeps above the frame, so showing it moves nothing.
+// Over the phone, centred, a line from its live screen to the presenter: a fixed slot in the room the stage keeps above the frame, so showing it moves nothing.
 function deviceNotice() {
   const notice = document.createElement("div");
   notice.className = "chrome device__notice";
@@ -507,7 +507,7 @@ function deviceNotice() {
   return notice;
 }
 
-// Under each device a fixed row of presenter actions: the step's forks for the device that acts, and the ATM's scan (ADR-0064).
+// Under each device a fixed row of presenter actions: the step's forks for the device that acts, and the ATM's scan.
 function deviceActions(device) {
   const row = document.createElement("div");
   row.className = "chrome device__actions";
@@ -552,7 +552,7 @@ const phoneShowsQr = () => {
 };
 
 // Under the ATM in withdrawal the presenter holds the phone to it. The ATM scans only a phone on its QR ticket: elsewhere the press and the phone still move, the ATM does not.
-// A scan the flow has not reached yet starts through the manifest's own `scan.started` edge, then the same tap as on the screen's scanner (ADR-0058, ADR-0072).
+// A scan the flow has not reached yet starts through the manifest's own `scan.started` edge, then the same tap as on the screen's scanner.
 function scanButton() {
   const button = document.createElement("button");
   button.type = "button";
@@ -581,7 +581,7 @@ const offerScan = () => {
 // The ATM's own views change without a step (A1 opens its scan), so the button follows the stage.
 new MutationObserver(offerScan).observe($(".devices"), { childList: true, subtree: true, attributes: true, attributeFilter: ["inert"] });
 
-// The phone's live screen speaks to the presenter above the phone by `data-notice` (ADR-0071); Hide drops that line until the screen says another.
+// The phone's live screen speaks to the presenter above the phone by `data-notice`; Hide drops that line until the screen says another.
 let hiddenNotice = null;
 function tellNotice() {
   const phone = devices.get("phone");
@@ -681,7 +681,7 @@ function navItem(sid, stepId, title, label = nameOf(title)) {
   return b;
 }
 
-// A step's branches, indented under it; the start step's entries live in «Start» instead (ADR-0060).
+// A step's branches, indented under it; the start step's entries live in «Start» instead.
 function navBranches(step, seen) {
   const list = document.createElement("ul");
   list.className = "nav-branches";
@@ -713,7 +713,7 @@ function navSteps(scenario, seen, { phase = null, from = 0, tag = "ul" } = {}) {
 
 const heading = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-// The map in sections (ADR-0060): «Start» — the ways in, «Happy path» — numbered steps by phase, branches indented under the step they leave from.
+// The map in sections: «Start» — the ways in, «Happy path» — numbered steps by phase, branches indented under the step they leave from.
 function buildNavigator() {
   const nav = $(".navigator");
   const start = model.scenario(model.start);
@@ -745,7 +745,7 @@ function buildNavigator() {
   nav.append(entry, happy);
 }
 
-// Picking a way in is a deep link to its first step, so it starts from its own context (ADR-0055); Home on Home only closes.
+// Picking a way in is a deep link to its first step, so it starts from its own context; Home on Home only closes.
 const picker = createStartPicker($(".stage"), model.entries().map(e => ({ ...e, title: nameOf(e.title) })), e => { if (!sameAt(shown, e.at)) go(e.at); });
 
 function markNavigator(sid, stepId) {
@@ -765,7 +765,7 @@ function sourceMark(screenId) {
   return mark;
 }
 
-// One scale for every step, panel and review: the stage holds both devices' slots, so a device keeps its size and place in flow (ADR-0046 → «Сцена»).
+// One scale for every step, panel and review: the stage holds both devices' slots, so a device keeps its size and place in flow.
 function fit() {
   const box = $(".devices");
   const gap = parseFloat(getComputedStyle(box).columnGap) || 0;

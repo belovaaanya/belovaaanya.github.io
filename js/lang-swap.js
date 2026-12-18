@@ -1,4 +1,4 @@
-// Switches the page language in place: only text and links change, so images, scroll and focus stay.
+// Switches the page language in place: only text, links and translated pictures change, so scroll and focus stay.
 // `fresh` is the same markup in the other language; nodes marked data-live belong to the page alone.
 
 const LEAVE = 140, ENTER = 420, WORD_STEP = 28, DIM = 0.18, EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
@@ -20,6 +20,9 @@ function diff(live, fresh, out = []) {
   if (live.nodeName === "IFRAME" && live.getAttribute("src") !== fresh.getAttribute("src")) {
     out.push({ apply: () => live.replaceWith(document.importNode(fresh, true)) }); // a new src would add a history entry
     return out;
+  }
+  if (live.nodeName === "IMG" && live.getAttribute("src") !== fresh.getAttribute("src")) {
+    out.push({ apply: () => live.setAttribute("src", fresh.getAttribute("src")) });
   }
   const a = parts(live), b = parts(fresh);
   if (!sameShape(a, b)) {

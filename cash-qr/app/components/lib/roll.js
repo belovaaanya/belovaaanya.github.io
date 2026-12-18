@@ -1,9 +1,9 @@
-// Numeric text transition of an amount, as SwiftUI .contentTransition(.numericText(value:)), ADR-0046 → «Счётчик суммы».
+// Numeric text transition of an amount, as SwiftUI .contentTransition(.numericText(value:)).
 import { h, css } from './core.js';
 import { motionMs, motionEase, reducedMotion } from './motion.js';
 
 const SHOWN_WAIT_FRAMES = 10;
-// A changed glyph travels this share of its height and blurs by this share of the font size: values of ADR-0046.
+// A changed glyph travels this share of its height and blurs by this share of the font size.
 const TRAVEL = 0.5, BLUR = 0.12, SHRINK = 0.85;
 
 css('roll', `

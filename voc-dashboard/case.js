@@ -1,5 +1,5 @@
 import { bio, en as EN } from "../js/data.js";
-import { nbsp, buildActions, initTheme } from "../js/shared.js";
+import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -8,7 +8,7 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic
 const T = {
   ru: {
-    back: "Портфолио", title: "Дашборд VOC", kicker: "Дашборд VOC для продактов", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    back: "Портфолио", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
     alt: "Дашборд VOC. Оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
     app: "Дашборд VOC", demo: "Открыть живое демо", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
@@ -89,7 +89,7 @@ const T = {
     reuseNodes: [["Дашборд VOC", "расчёты и визуализация"], ["Прототип подсказок", "советует продакту, что поправить, до просадки VOC"], ["Инцидент-менеджмент", "коллеги переиспользовали расчёты и графики в виджетах и алертах. Это их проект"]],
   },
   en: {
-    back: "Portfolio", title: "VOC dashboard", kicker: "VOC dashboard for product managers", h1: ["I cut the path ", "from feedback to a product decision"],
+    back: "Portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
     alt: "VOC dashboard. Channel and segment scores against plan, the key finding, weekly trends and an events calendar",
     app: "VOC dashboard", demo: "Open the live demo", journal: "Project log", synth: "All data on this page is synthetic, the interface is in Russian",
@@ -197,6 +197,7 @@ function build(lang) {
   ];
   const parts = views.map((view, i) => `<article class="portion portion--${i + 1}"><div class="portion__claim"><h3>${nbsp(t.parts[i][0])}</h3><p>${nbsp(t.parts[i][1])}</p></div><div class="portion__screens ${rv(0)}">${view}</div><ol class="portion__notes">${t.notes[i].map(([h, text]) => `<li><b>${h}</b> ${nbsp(text)}</li>`).join("")}</ol></article>`).join("");
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
+    <video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
     ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
     <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div></div>`;
@@ -212,7 +213,6 @@ function build(lang) {
   page.innerHTML = `
   <header class="block bio voc-head">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
-      <video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
@@ -241,7 +241,7 @@ function build(lang) {
     <p class="how">${nbsp(t.synthNote)}</p>
     <p class="next"><b>${t.next}</b> ${nbsp(t.nextText)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
 

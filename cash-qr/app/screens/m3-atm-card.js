@@ -19,10 +19,10 @@ const BETTER_BET = ATMS.find(atm => atm.id === "polanco");
 
 const ROUTE_LINE = "Opens the route in Maps";
 
-// The page this sheet step stands over in the phone's stack (ADR-0055).
+// The page this sheet step stands over in the phone's stack.
 export const over = "m2-map";
 
-// M3 from board 05 (ADR-0033, ADR-0036) for the ATM in ctx.state.atm, M3b for a partner's; Get cash here is the step's primary action where the ATM gives cash.
+// M3 for the ATM in ctx.state.atm, M3b for a partner's; Get cash here is the step's primary action where the ATM gives cash.
 export function render(ctx) {
   const atm = atmOf(ctx.state?.atm);
   const partner = atm.owner === "Partner";
@@ -44,7 +44,7 @@ export function render(ctx) {
       borderRadius: "3px", background: now ? "var(--plata-ink)" : "var(--plata-gray-250)" })));
   const facts = [atm.hours, partner ? atm.extra : atm.bills].filter(Boolean).map(label => Chip({ type: "Context", label }));
 
-  // Plata with cash: Route and Get cash here; empty or closed: Get cash here looks disabled and its tap says why (an assumption, ADR-0057); a partner: Route alone, Dark (M3b).
+  // Plata with cash: Route and Get cash here; empty or closed: Get cash here looks disabled and its tap says why (an assumption); a partner: Route alone, Dark (M3b).
   let actions;
   if (partner) {
     actions = ButtonDark({ size: "Large", label: "Route", wouldDo: ROUTE_LINE });

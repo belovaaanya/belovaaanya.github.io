@@ -13,7 +13,7 @@ const el = (tag, style, ...children) => {
 
 let banknoteShown = false;
 
-// M1 from board 05: the Home copy is an illustration with no library component, the 1× export of node 2051:550.
+// M1: the Home copy is an illustration with no library component, a 1× export of the frame.
 export function render(ctx) {
   const widget = CashWidget({ state: "Idle", onClick: () => ctx.emit("cash.opened", { atm: null, account: "Cuenta", amount: null }) });
   if (ctx.acts) widget.dataset.primary = "";

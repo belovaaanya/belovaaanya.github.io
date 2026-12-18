@@ -13,7 +13,7 @@ const chevron = () => el("div", { flex: "none", lineHeight: "0" }, Icon({ name: 
 const section = (title, ...children) => el("div", { display: "flex", flexDirection: "column", gap: "var(--plata-space-m)", width: "100%" },
   TextCaption({ style: "Overline", tone: "Secondary", text: title }), ...children);
 
-// M26 from Agent Research 2221:5142: the query is typed already; the Cash result opens the amount, the ATM result opens its card on the map branch; Cancel closes the search onto M35, the Payments tab.
+// M26: the query is typed already; the Cash result opens the amount, the ATM result opens its card on the map branch; Cancel closes the search onto M35, the Payments tab.
 export function render(ctx) {
   const cashFor = ctx.acts ? () => ctx.emit("cash.opened", CASH_ENTRY) : undefined;
   const atmFor = ctx.acts ? () => ctx.emit("atm.selected", { atm: { name: "Polanco", distance: "350 m" } }) : undefined;

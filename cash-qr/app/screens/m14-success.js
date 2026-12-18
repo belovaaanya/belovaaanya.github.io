@@ -1,8 +1,8 @@
 import { StatusBar, Receipt, ButtonDark, haptic } from "../components/index.js";
-import { el, at, screen, homeIndicator, refundGlows, actions } from "./_frame.js";
+import { el, at, screen, refundGlows, actions } from "./_frame.js";
 import { motionCss, whenSettled } from "./_motion.js";
 
-// M14 from Agent Research 2022:257: the green tile and the refund backdrop; the receipt lands on settle with a success haptic.
+// M14: the green tile and the refund backdrop; the receipt lands on settle with a success haptic.
 // Done starts the scenario over: Home with nothing of this withdrawal left in ctx.state.
 export function render(ctx) {
   const startOver = () => ctx.emit("home.opened", Object.fromEntries(Object.keys(ctx.state).map(key => [key, undefined])));
@@ -14,9 +14,8 @@ export function render(ctx) {
     ...refundGlows(),
     el("div", { position: "relative" }, StatusBar({ theme: "Light" })),
     receipt,
-    // One action under the receipt: Share receipt (PDF) is not in mockups.md → M14 (Plata feedback P3, 02.11.2026).
-    actions(ctx, done),
-    homeIndicator());
+    // One action under the receipt: Share receipt (PDF) is not in the mockups.
+    actions(ctx, done));
   if (!ctx.preview) {
     motionCss();
     receipt.classList.add("sm-m14-receipt");

@@ -6,7 +6,7 @@ step, no framework, no dependencies**.
 
 - **Vertical scroll with reveal-on-enter:** every block stays on the page; each fades in + slides
   up once (small stagger across its title, image and text) as it scrolls into view.
-- **Light / dark theme** (dark by default), following the OS or an explicit toggle.
+- **Dark theme only for now.** Every page sets `data-theme="dark"` on `<html>` and hides `#theme-toggle`; the light styles stay in the CSS.
 - Content is **Russian and English** (RU | EN switch); the whole page is rendered from data at load — there is no
   content HTML in `index.html`.
 
@@ -35,7 +35,7 @@ You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 ## Edit the content
 
 All copy, links and images live in **`js/data.js`** — the only file to touch to change
-content. `js/main.js` renders the bio, tiles, playground and footer from it; `js/cv.js` renders the CV page.
+content. `js/main.js` renders the home page from it with the blocks of `js/components.js`; `js/cv.js` renders the CV page.
 
 - `bio`:
   - `name`, `role`, `photo`
@@ -43,18 +43,19 @@ content. `js/main.js` renders the bio, tiles, playground and footer from it; `js
     in the **footer** under `contactTitle`; those marked `inHeader: true` also appear as the
     **top-right header buttons**. `ghost` = translucent, `primary` = solid.
   - `contactTitle` — heading above the footer buttons (e.g. `"Связаться со мной"`)
-  - `text` — the bio paragraph. The first screen is `role` as a large `h1` (an array, one item per
-    line; the round photo is beside it), then name and text
+  - `text` — the bio paragraph. The header is one compact row: the round photo, `role` as the `h1`, name and text,
+    so the first case shows on the first screen
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
-  theme toggle). Keys are the exact Russian strings from `bio` / `tiles` / `playground`, values their English
+  theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
-  update its key in `en` too**. The choice is saved in `localStorage` (`lang`); in English the
+  update its key in `en` too**. A `?lang=en` link opens it in English, then the choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
-- `tiles[]` — the home grid: 4 columns on desktop, 2 on a phone. Fields (size, tone, colour, texts, number, link,
-  pictures) are described at the top of `data.js`. Details belong on the case page, not here.
-- `playground` — `title`, `text` and `works[]`, the drawings shown as a loose pile; add a path to add a drawing.
+- `cases[]` — the home page under the bio, one big card per case: the whole interface as an illustration, then a title, a line
+  and a number. `extras` adds small cards under the case, a metric that changes its state and a deck of quotes. `shots` describes
+  the animation of the screens. `fill` is the card colour, `live` makes its pictures change. The fields are described
+  at the top of `data.js`, the grid and the places of the pictures are in `.covers` and `.cover--<id>` in `styles.css`.
 
-  The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard case page.
+  The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard and statement case pages.
 
 ### CV page
 
@@ -76,10 +77,20 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 ### Cash QR prototype (`cash-qr/`)
 
-`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in `assets/cash-qr/`). The page tells the flow in chapters (entry → create → find the QR → find an ATM → at the ATM → done → failures), each a line plus screens; `FOCUS` in `cash-qr.js` keeps one part of a screen sharp and blurs the rest. The screens are shot from the hosted prototype: `node tools/capture-qr-shots.mjs` (server on 5555 running; the list of shots is `SHOTS` in the script) — rerun it after copying a new prototype build. `cash-qr/app/` is a static
-copy of `prototype/app` from the private `plata-qr-withdrawal` repo; only `layer.css` / `layer.js` are
-ours: the phone layout and the `?embed` view. `flow/`, `qr-screen/` and `first/` are older pages linked
-from the PDF. Edit the prototype in the source repo and copy it again.
+`cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in
+`assets/cash-qr/`). The flow is told in portions: a short claim, its screens and comments tied to numbers on them. `PINS` in
+`cash-qr.js` holds where each number sits on a screen, so check it after reshooting.
+
+The screens are shot from the hosted prototype with `node tools/capture-qr-shots.mjs` (server on 5555 running, the list is `SHOTS`
+in the script). Two drafts are drawn over it (`DRAWN`), and the Dynamic Island timer is the page in `tools/qr-screens/`, because the prototype has no
+such steps. The case page puts its own moving silver under the QR, creation and confirmation
+screens, so it uses shots without a background (`*-clear.webp`). Elsewhere take `qr.webp` and `confirm.webp`, the clear ones vanish on dark.
+
+**`cash-qr/app/` has diverged from its source, do not refresh it by plain copying.** It began as a copy of `prototype/app` from the
+private `plata-qr-withdrawal` repo, and the light phone screens, the QR sign with a coin, the ATM pins and statuses exist only here.
+A new build copied over it brings the old dark look back. Edit the copy here, or port a source change by hand, then reshoot the screens.
+The scenarios and their logic are the source's. `layer.css` / `layer.js` are the site's own: the phone layout, the `?embed` view and the
+Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` are older pages kept for links already sent (noindex).
 
 ### VOC dashboard case (`voc-dashboard/`)
 
@@ -87,7 +98,9 @@ from the PDF. Edit the prototype in the source repo and copy it again.
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
 synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
 screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
-synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic.
+synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot and the live
+dashboard of the home card (`js/dash.js`) come from repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks
+for May, shot at 1440×1170, 1.5x.
 
 Images are stored as **WebP** in `assets/<case-id>/` (converted from Figma PNG exports for fast
 loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, `apple-touch-icon.png`.
@@ -99,34 +112,50 @@ loading). The browser-tab icon is cut from the photo: `assets/bio/favicon.png`, 
 
 ## Theming & motion
 
-- **Dark by default**; light kicks in from the OS (`prefers-color-scheme`) or the **toggle**
-  (top-right, next to the CV/TG buttons). The choice is persisted in `localStorage`, and an inline
-  script in `<head>` applies it before first paint (no flash).
+- **Dark only for now**: the light styles and the toggle code stay, but no page shows them. The QR prototype
+  follows the system theme by itself, so `js/dark-frame.js` switches its light rules off, both in the case page
+  and in `cash-qr/full/`, the full-screen view the page links to.
 - Colors are CSS custom properties on `:root`; light overrides live under
   `:root[data-theme="light"]` and the light media query — keep those two blocks identical.
 - `<meta name="darkreader-lock">` tells the Dark Reader extension to leave the site's colors alone.
 - **Micro-interactions** (block near the end of `css/styles.css`): the role and the photo come into
-  focus on load, drawings straighten under the pointer, the RU | EN thumb slides while
+  focus on load, the RU | EN thumb slides while
   the copy changes in place (`js/lang-swap.js`: no reload, headings come in word by word), links underline on hover, buttons press, the photo tilts, and the theme switches
-  with a circular reveal (View Transitions API, `initTheme`). Only tiles with a link react to the pointer.
+  with a circular reveal (View Transitions API, `initTheme`). The glow of every home card follows a mouse pointer; hover works only with a mouse.
+- **Design system**: tokens in `:root` of `css/styles.css`, checked by `node tools/check-tokens.mjs` (exit 1 on any value off the scale;
+  product screens inside a case are fenced with `@product-screen` … `@end`). The hidden page `design/` shows every token and component live.
 - Respects `prefers-reduced-motion` — the reveal animation, micro-interactions and theme reveal are
   disabled and everything shows.
 
 ## Layout
 
 ```
-index.html          theme toggle + #app + inline pre-paint theme script; no content markup
+index.html          hidden theme toggle + #app + inline theme script; no content markup
 cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for English)
-css/styles.css      all styles: fonts, buttons, home tiles, playground, reveal, theming, responsive
+css/styles.css      tokens and all shared styles: fonts, buttons, home cards, reveal, theming, responsive
+css/dash.css        the live VOC dashboard on its home card
 css/cv.css          CV page layout + print/PDF styles
-js/data.js          ALL content — edit here (bio + tiles[] + playground + en + cv)
-js/lang-swap.js     switches RU / EN in place: changes only the texts and links that differ
-js/main.js          renders bio/tiles/playground/footer from data.js,
-                    reveal-on-scroll (IntersectionObserver)
+css/case-flow.css   shared parts of a case page: brief, portions of the flow, numbered comments
+css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
+js/data.js          ALL content — edit here (bio + cases[] + en + cv)
+js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
+js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
+js/parts.js         components of the cases redrawn in HTML for the cards, with their own RU / EN texts
+js/model.js         the 3D character on a home card, loads js/three/ (three.js and its loader, MIT) when the card is near
+js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
+js/components.js    building blocks of the home page: cards, pictures, footer, RU | EN switch, pointer glow
+js/dash.js          the live VOC dashboard: redraws by segment and week on hover
+js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
-js/shared.js        helpers used by both pages: nbsp(), makeLink(), buildActions(), theme toggle
+js/shared.js        helpers used by all pages: nbsp(), makeLink(), buildActions(), caseActions(), theme toggle
+js/cash-qr.js       the cash QR case page; js/cash-qr-flow.js draws its flow diagrams
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
+tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scale
+tools/capture-*.mjs     reshoot the QR and statement screens; tools/qr-screens/ draws the Dynamic Island timer
+design/             the design system, live (noindex, not linked)
 cash-qr/            hosted copy of the cash QR prototype (see above)
+statement/          statement export case page and its clickable prototype in app/
+squeven/            Squeven case page, screens and pins in screens.js
 voc-dashboard/      VOC dashboard case page with its own case.js / case.css (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server

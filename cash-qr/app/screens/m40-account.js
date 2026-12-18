@@ -1,5 +1,5 @@
 import { StatusBar, NavBar, ButtonIcon, TextAmount, TextBody, TextCaption, ButtonSecondary, CashWidget } from "../components/index.js";
-import { el, homeIndicator } from "./_frame.js";
+import { el } from "./_frame.js";
 import { CASH_ENTRY, BALANCE } from "./_entry.js";
 import { svg, white, divider, tinted, section, actionTile, cardRow, OXXO, ANA } from "./_account.js";
 
@@ -13,7 +13,7 @@ const historyRow = (avatar, name, kind, amount, color) => el("div", { display: "
     TextBody({ style: "Headline", tone: "Primary", text: name }), TextCaption({ style: "Footnote", tone: "Secondary", text: kind })),
   el("div", { flex: "none" }, tinted(TextBody({ style: "Headline", tone: "Primary", text: amount, align: "right" }), color)));
 
-// M40 from Agent Research 2373:6047: the account with nothing in progress; Cash QR withdrawal at the bottom opens the amount with that account (route B).
+// M40: the account with nothing in progress; Cash QR withdrawal at the bottom opens the amount with that account (route B).
 // The frame exists for Cuenta only: another account (ctx.state.account from Home) changes the title and balance, the rest is the Cuenta frame.
 export function render(ctx) {
   const account = ctx.state.account ?? "Cuenta";
@@ -38,6 +38,5 @@ export function render(ctx) {
         el("div", { padding: "8px var(--plata-space-card) 0" }, ButtonSecondary({ size: "Medium", label: "See all" })))),
       cash));
   return el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
-    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content),
-    homeIndicator());
+    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content));
 }

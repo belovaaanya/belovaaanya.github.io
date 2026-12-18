@@ -1,15 +1,22 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  Portfolio content — EDIT HERE to swap copy, links, images.
 //
-//  tiles[] — the home grid, 4 columns on desktop and 2 on a phone, in reading order:
-//    span:    columns, 1 | 2 | 4. Keep single-column tiles in pairs, a phone shows two in a row.
-//    height:  "s" | "m" | "l" | "xl" | "hero". An "xl" tile stands on the right, the "l" and "s" after it stack on its left.
-//    tone:    "dark" | "light" fixes the tile's colours in both themes; without it they follow the theme.
-//    tint:    the case colour of the background glow.
-//    title, text, note, number, link { label, href } are optional; a link opens from the whole tile.
-//    media[]: { as, src, light?, alt }; as: "window" | "card" | "screen" | "phone" | "cover",
-//             light = the picture for the light theme.
-//    layout:  "side" puts the text beside the media on desktop.
+//  cases[] — the home page under the bio, one big card per case: { id, title, text, number, fact, fill, ink?, spot, href?, live?, media[] }.
+//    The interface fills the card like an illustration, its words stand under it. Screens are shown whole, only the dashboard melts into a blur.
+//    id places the card on the grid and its pictures inside the card (.cover--<id> in css/styles.css).
+//    fill is the card colour, ink the text colour (dark without it), spot the glow under the pointer. href opens the case.
+//    mock: true adds the line that the data on the screens is synthetic under the card text.
+//    live: true makes the frames and components of the card go through their steps together (js/live.js).
+//    media[]: { as, src?, frames?, part?, focus?, alt }; as: "dash" puts the working dashboard of js/dash.js instead of a picture.
+//             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
+//             part = a component drawn in js/parts.js instead of a picture.
+//    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
+//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard, it goes through its states; tone "reason" answers to the state "down".
+//    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
+//    model: a .glb character that turns in 3D over the picture on its card's turn (js/model.js); src is the still picture shown before it loads and without motion.
+//             frame is the index in frames[], the step number without it. still is the step shown without motion.
+//    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
+//    href leads to the work; href: "" keeps the place for a link that is not there yet and shows nothing.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -23,160 +30,195 @@ export const bio = {
   contactTitle: "Связаться со мной",
   actions: [
     { label: "Смотреть CV", href: "cv.html", variant: "ghost", inHeader: true },
-    { label: "Написать по почте", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
+    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
-  text: "Почти 6 лет в UX, больше 4 из них в B2B-финтехе Альфа-Банка. Веду продукт от интервью до релиза",
+  text: "7 лет в UX и аналитике, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
 };
 
-export const tiles = [
+export const cases = [
   {
-    id: "voc", span: 4, height: "hero", tone: "dark", tint: "#7d1f3a",
-    title: "Дашборд клиентского опыта **для Альфа-Банка**",
+    id: "voc", mock: true, fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
+    title: "Спроектировала дашборд для принятия решений",
     text: "Продакт получает ответ за день вместо недели",
-    note: "Данные на картинке синтетические",
-    link: { label: "Читать кейс", href: "voc-dashboard/" },
-    media: [{ as: "window", src: "assets/alfa/dashboard.webp", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    number: "8+ → 1", fact: "отчёты собраны в одном окне",
+    media: [{ as: "dash", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
+    extras: [
+      { label: "VOC СБ", states: [
+        { tone: "plan", state: "В плане", value: "4,90", note: "985 оценок" },
+        { tone: "down", state: "Ниже плана", value: "4,86", delta: "−0,04", note: "985 оценок" },
+        { tone: "up", state: "Выше плана", value: "4,96", delta: "+0,10", note: "985 оценок" },
+      ] },
+      { tone: "reason", label: "Главный вывод", state: "Вывод без LLM", lead: "VOC снизился, причина", reason: "Экспорт выписки из раздела", note: "Android, авария 21.05.26" },
+      { by: "Продакт B2B", quotes: [
+        "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента",
+        "Это улучшение процесса работы с VOC для всех команд",
+        "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться",
+      ] },
+      { label: "VOC ММБ", states: [{ tone: "plan", state: "В плане", value: "4,90", delta: "−0,04", note: "1 459 оценок" }] },
+      { label: "VOC КИБ", states: [{ tone: "few", state: "Выше плана", value: "5,00", delta: "+0,33", note: "2 оценки, данных мало" }] },
+    ],
   },
   {
-    id: "voc-reports", span: 2, height: "m", tint: "#c22a55",
-    title: "Дашборд клиентского опыта",
-    number: "8+ → 1",
-    text: "одно окно вместо разрозненных отчётов",
-    link: { label: "О кейсе", href: "voc-dashboard/" },
-  },
-  {
-    id: "voc-above", span: 1, height: "m",
-    text: "Метрика выше плана",
-    media: [{ as: "card", src: "assets/alfa/states/above-dark.webp", light: "assets/alfa/states/above-light.webp", alt: "Карточка метрики выше плана, зелёный бейдж" }],
-  },
-  {
-    id: "voc-below", span: 1, height: "m",
-    text: "Метрика ниже плана",
-    media: [{ as: "card", src: "assets/alfa/states/below-dark.webp", light: "assets/alfa/states/below-light.webp", alt: "Карточка метрики ниже плана, красный бейдж и снижение" }],
-  },
-  {
-    id: "qr-phone", span: 2, height: "xl", tone: "dark", tint: "#b4531a",
-    title: "Снятие наличных **по QR**",
-    text: "Без карты, код на сумму в приложении",
-    link: { label: "Смотреть кейс и прототип", href: "cash-qr/" },
-    media: [{ as: "phone", src: "assets/cash-qr/qr.webp", alt: "QR на $1,000 в приложении" }],
-  },
-  {
-    id: "qr-atm", span: 2, height: "l", tone: "dark", tint: "#7a3a12",
-    title: "Экран банкомата",
-    media: [{ as: "screen", src: "assets/cash-qr/atm-scan.webp", alt: "Банкомат просит поднести QR к сканеру" }],
-  },
-  {
-    id: "qr-cases", span: 2, height: "s", tint: "#e0701f",
-    title: "Снятие наличных по QR",
-    number: "62",
-    text: "крайних случая продумано в сценарии",
-  },
-  {
-    id: "qr-not-me", span: 1, height: "l", tone: "light", tint: "#f6c9c4",
-    text: "«Это не я», выдачу остановили",
-    media: [{ as: "phone", src: "assets/cash-qr/not-me.webp", alt: "Экран «We stopped it»: выдача отменена, QR заблокирован" }],
-  },
-  {
-    id: "qr-lock", span: 1, height: "l", tone: "dark", tint: "#2b3550",
-    text: "Ожидание на экране блокировки",
-    media: [{ as: "phone", src: "assets/cash-qr/lock-screen.webp", alt: "Экран блокировки с карточкой снятия" }],
-  },
-  {
-    id: "qr-days", span: 2, height: "l", tint: "#e0701f",
-    title: "Снятие наличных по QR",
-    number: "2 дня",
-    text: "на тестовое задание, от исследования до живого прототипа",
-    link: { label: "О кейсе", href: "cash-qr/" },
-  },
-  {
-    id: "iontrack", span: 2, height: "l", tone: "dark", tint: "#233cd7",
-    title: "IonTrack, приложение **для теста здоровья**",
-    media: [{ as: "cover", src: "assets/iontrack/main.webp", alt: "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья" }],
-  },
-  {
-    id: "iontrack-grant", span: 1, height: "l", tint: "#2f55ff",
-    title: "IonTrack",
-    number: "4 млн ₽",
-    text: "грант на научную разработку теста",
-  },
-  {
-    id: "iontrack-canada", span: 1, height: "l", tint: "#2f55ff",
-    title: "IonTrack",
-    number: "Канада",
-    text: "институт YEDI одобрил бизнес-план и дал письмо поддержки",
-  },
-  {
-    id: "kefir", span: 4, height: "l", tone: "dark", tint: "#4150f5", layout: "side",
-    title: "Блок комментариев для приложения сотрудников Kefir",
-    text: "6 сценариев, светлая и тёмная тема на переменных",
+    id: "desktop", mock: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
+    title: "Редизайн главной страницы",
+    text: "Блоки «Рекомендуем» и «Дела в работе»",
+    number: "7", fact: "шагов знакомства с банком",
     media: [
-      { as: "phone", src: "assets/kefir/comments-light.webp", alt: "Комментарии в светлой теме: ответы, реакции, поле ввода" },
-      { as: "phone", src: "assets/kefir/comments-dark.webp", alt: "Те же комментарии в тёмной теме" },
+      { as: "window", frames: ["assets/desktop/main-0.webp", "assets/desktop/main-1.webp", "assets/desktop/main-2.webp", "assets/desktop/main-3.webp"], size: [1800, 1264], shots: [
+        { lift: [337, 754, 455, 452], note: "Точка входа", tap: [428, 1147] },
+        { lift: [1054, 195, 327, 425], note: "Что ждёт решения", tap: [1291, 583] },
+        { tap: [440, 1148] },
+        {},
+      ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
+      { as: "part", part: "ring", alt: "Кольцо знакомства с банком, семь шагов и баллы за них" },
+    ],
+  },
+  {
+    id: "statement", mock: true, fill: "#a9cfff", spot: "#fff", href: "statement/", live: true,
+    title: "Собрала экспорт выписки в один короткий путь",
+    text: "Несколько форматов сразу, готовые выписки рядом",
+    number: "4", fact: "банка, чьи сценарии я сравнила",
+    media: [{ as: "phone", frames: ["assets/statement/home-ru.webp", "assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
+        { lift: [14, 580, 180, 200], zoom: 1.9, note: "Точка входа", tap: [104, 640] },
+        { lift: [24, 282, 726, 196], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [36, 204, 700, 190], note: "Форматы сразу", tap: [375, 1512] },
+        { tap: [570, 1512] },
+        { tap: [375, 1512] },
+      ], alt: "Путь выписки в приложении, от главного экрана до отправки" }],
+  },
+  {
+    id: "qr", mock: true, fill: "#ff7a3d", spot: "#ffd0a8", href: "cash-qr/", live: true, still: 2,
+    title: "Спроектировала снятие наличных по QR",
+    text: "От приложения до банкомата за 2 рабочих дня",
+    number: "25", fact: "путей клиента в прототипе",
+    media: [
+      { as: "phone", frames: ["assets/cash-qr/home.webp", "assets/cash-qr/amount.webp", "assets/cash-qr/qr.webp", "assets/cash-qr/confirm.webp", "assets/cash-qr/receipt.webp"], size: [804, 1748], shots: [
+        { lift: [39, 614, 725, 169], note: "Точка входа", tap: [400, 700] },
+        { tap: [402, 1585] },
+        { lift: [256, 1046, 292, 74], zoom: 2, note: "Срок кода" },
+        { tap: [402, 1467] },
+        {},
+      ], alt: "Путь в приложении, от суммы до QR, подтверждения и чека" },
+      { as: "atm", frames: ["assets/cash-qr/cover/atm-home.webp", "assets/cash-qr/cover/atm-scan.webp", "assets/cash-qr/cover/atm-confirm.webp", "assets/cash-qr/cover/atm-cash.webp"], shots: [{ frame: 0 }, { frame: 0 }, { frame: 1 }, { frame: 2 }, { frame: 3 }], alt: "Экран банкомата идёт по тем же шагам" },
+    ],
+  },
+  {
+    id: "squeven", mock: true, fill: "#c8fa2e", spot: "#fffbb0", href: "squeven/", live: true,
+    title: "Спроектировала приложение для общих трат",
+    text: "Squeven делит траты в поездке и считает пару одним участником",
+    number: "7", fact: "похожих сервисов мы сравнили",
+    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
+        { tap: [390, 1583] },
+        { lift: [52, 800, 676, 306], note: "Трата не на всех", tap: [390, 1543] },
+        { lift: [32, 492, 716, 170], note: "Пара как один участник", tap: [390, 1583] },
+      ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" },
+      { as: "model", src: "assets/squeven/kitten.webp", model: "assets/squeven/kitten.glb", alt: "Котик, один из персонажей для аватарки" }],
+  },
+  {
+    id: "drawings", title: "Иллюстрации",
+    tiles: [
+      { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#2b14ff", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак" },
+      { href: "", live: true, frames: ["assets/illustrations/p262.webp", "assets/illustrations/p254.webp"], alt: "Портрет в профиль на розовом фоне и девушка с радужными волосами" },
+      { href: "", big: true, live: true, frames: ["assets/illustrations/p263.webp", "assets/illustrations/p259.webp"], alt: "Портрет в синих тонах и сейлор-воительницы" },
+      { href: "", live: true, frames: ["assets/illustrations/p264.webp", "assets/illustrations/p256.webp"], alt: "Портрет в жёлтых тонах и профиль на красном фоне" },
+      { href: "https://vk.ru/brotherthunder", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "14 000", text: "подписчиков ВКонтакте, органический рост почти без рекламы" },
+      { href: "", live: true, frames: ["assets/illustrations/p260.webp", "assets/illustrations/p257.webp"], alt: "Портреты в фиолетовых тонах и на синем фоне" },
+      { href: "", live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p255.webp"], alt: "Девушка в чёрном платье и портрет в персиковых тонах" },
     ],
   },
 ];
 
-// Drawings shown as a loose pile; add a path and it takes its place.
-export const playground = {
-  title: "Playground",
-  text: "Рисую иллюстрации и стикерпаки. Выпустила работы вместе с No Kids Stickers, у бренда 400 000+ подписчиков",
-  works: ["p258", "p259", "p254", "p257", "p256", "p255"].map((name) => `assets/illustrations/${name}.webp`),
-};
-
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / tiles / playground above, values are their
+//  Keys are the exact Russian strings from bio / cases above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
-//  the matching key here too. Titles keep the **accent** markers.
+//  the matching key here too.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Точка входа": "Entry point",
+  "Что ждёт решения": "Waiting for you",
+  "Готовые рядом": "Ready ones first",
+  "Форматы сразу": "Several formats",
+  "Срок кода": "Code lifetime",
+  "Трата не на всех": "Split between some",
+  "Пара как один участник": "A couple counts as one",
+  "Путь в приложении, от суммы до QR, подтверждения и чека": "The path in the app, from the amount to the QR, confirmation and receipt",
+  "Экран банкомата идёт по тем же шагам": "The ATM screen goes through the same steps",
+  "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента": "You pushed through something seriously tough. 9999999 in usefulness and comfort compared to the previous tool",
+  "Это улучшение процесса работы с VOC для всех команд": "This improves how every team works with VOC",
+  "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться": "The link opened right away, without a pile of logins. I’ll be using it",
+  "Продакт B2B": "B2B product manager",
+  "Котик, один из персонажей для аватарки": "A kitten, one of the avatar characters",
+  "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
+  "Портрет в профиль на розовом фоне и девушка с радужными волосами": "A profile on pink and a girl with rainbow hair",
+  "Портрет в синих тонах и сейлор-воительницы": "A portrait in blue and the Sailor Senshi",
+  "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
+  "Портреты в фиолетовых тонах и на синем фоне": "Portraits in violet and on blue",
+  "Девушка в чёрном платье и портрет в персиковых тонах": "A girl in a black dress and a portrait in peach",
+  "аудитория No Kids Stickers, где с 2020 года продаётся мой стикерпак": "the No Kids Stickers audience, where my sticker pack has been on sale since 2020",
+  "Альфа-Банк": "Alfa-Bank",
+  "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
+  "отчёты собраны в одном окне": "reports brought into one view",
+  "Редизайн главной страницы": "Home page redesign",
+  "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
+  "шагов знакомства с банком": "steps to get to know the bank",
+  "Собрала экспорт выписки в один короткий путь": "Brought statement export into one short flow",
+  "Несколько форматов сразу, готовые выписки рядом": "Several formats at once, ready statements at hand",
+  "Спроектировала снятие наличных по QR": "Designed cash withdrawal by QR",
+  "От приложения до банкомата за 2 рабочих дня": "From the app to the ATM in 2 working days",
+  "путей клиента в прототипе": "customer paths in the prototype",
+  "Спроектировала приложение для общих трат": "Designed an app for shared costs",
+  "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
+  "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
+  "Путь выписки в приложении, от главного экрана до отправки": "The statement flow in the app, from the home screen to sending",
+  "assets/statement/home-ru.webp": "assets/statement/home-en.webp",
+  "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
+  "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
+  "банка, чьи сценарии я сравнила": "banks whose flows I compared",
+  "assets/statement/hub-ru.webp": "assets/statement/hub-en.webp",
+  "assets/statement/preview-ru.webp": "assets/statement/preview-en.webp",
+  "похожих сервисов мы сравнили": "similar services we compared",
+  "Макет главной страницы интернет-банка для бизнеса, данные вымышленные": "Mockup of a business banking home page, the data is made up",
   "Анна Белова": "Anna Belova",
   "Продуктовый": "Product", "дизайнер": "Designer",
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
+  "Почта скопирована": "Email copied",
+  "VOC ММБ": "Segment 2",
+  "VOC КИБ": "Segment 3",
+  "В плане": "On plan",
+  "5,00": "5.00",
+  "+0,33": "+0.33",
+  "1 459 оценок": "1,459 ratings",
+  "2 оценки, данных мало": "2 ratings, too few to judge",
+  "VOC СБ": "Segment 1",
+  "Выше плана": "Above plan",
+  "4,96": "4.96",
+  "+0,10": "+0.10",
+  "Ниже плана": "Below plan",
+  "4,90": "4.90",
+  "4,86": "4.86",
+  "−0,04": "−0.04",
+  "985 оценок": "985 ratings",
+  "Главный вывод": "Main finding",
+  "Вывод без LLM": "No LLM used",
+  "VOC снизился, причина": "VOC went down because of",
+  "Экспорт выписки из раздела": "Statement export from the section",
+  "Android, авария 21.05.26": "Android, outage on 21.05.26",
   "Написать в tg": "Message on tg",
-  [bio.text]: "Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank. I take products from interviews to release",
-  "Читать кейс": "Read the case study",
-  "О кейсе": "About the case",
-  "Смотреть кейс и прототип": "View the case and prototype",
-  "Дашборд клиентского опыта **для Альфа-Банка**": "Customer experience dashboard **for Alfa-Bank**",
+  [bio.text]: "7 years in UX and analysis, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
-  "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
-  "Дашборд клиентского опыта": "Customer experience dashboard",
-  "одно окно вместо разрозненных отчётов": "one view instead of scattered reports",
-  "Метрика выше плана": "A metric above plan",
-  "Метрика ниже плана": "A metric below plan",
-  "Карточка метрики выше плана, зелёный бейдж": "Metric card above plan with a green badge",
-  "Карточка метрики ниже плана, красный бейдж и снижение": "Metric card below plan with a red badge and a drop",
-  "Экран банкомата": "ATM screen",
-  "Банкомат просит поднести QR к сканеру": "The ATM asks to show the QR to the scanner",
-  "Снятие наличных **по QR**": "Cash withdrawal **by QR**",
-  "Без карты, код на сумму в приложении": "No card, a code for the amount in the app",
-  "QR на $1,000 в приложении": "A $1,000 QR in the app",
-  "Снятие наличных по QR": "Cash withdrawal by QR",
-  "крайних случая продумано в сценарии": "edge cases covered in the flow",
-  "«Это не я», выдачу остановили": "“It wasn’t me”, payout stopped",
-  "Экран «We stopped it»: выдача отменена, QR заблокирован": "“We stopped it” screen: the withdrawal is cancelled, the QR is blocked",
-  "Ожидание на экране блокировки": "Waiting on the lock screen",
-  "Экран блокировки с карточкой снятия": "Lock screen with the withdrawal card",
-  "2 дня": "2 days",
-  "на тестовое задание, от исследования до живого прототипа": "for the test task, from research to a live prototype",
-  "IonTrack, приложение **для теста здоровья**": "IonTrack, an app **for a health test**",
-  "Экраны IonTrack: проба слюны, рацион и отчёт о показателях здоровья": "IonTrack screens: saliva sample, diet plan and health report",
-  "4 млн ₽": "₽4M",
-  "грант на научную разработку теста": "grant for the test’s scientific development",
-  "Канада": "Canada",
-  "институт YEDI одобрил бизнес-план и дал письмо поддержки": "the YEDI institute approved the business plan and issued a support letter",
-  "Блок комментариев для приложения сотрудников Kefir": "Comments block for the Kefir employee app",
-  "6 сценариев, светлая и тёмная тема на переменных": "6 scenarios, light and dark themes built on variables",
-  "Комментарии в светлой теме: ответы, реакции, поле ввода": "Comments in the light theme: replies, reactions, input field",
-  "Те же комментарии в тёмной теме": "The same comments in the dark theme",
-  [playground.text]: "I draw illustrations and sticker packs. Some were released with No Kids Stickers, a brand with 400,000+ followers",
+  "Данные на экранах синтетические": "The data on the screens is synthetic",
+  "Открыть": "Open",
+  "Смотреть кейс": "View the case",
+  "400 000": "400,000",
+  "Иллюстрации": "Illustrations",
+  "14 000": "14,000",
+  "подписчиков ВКонтакте, органический рост почти без рекламы": "followers on VK, grown organically with almost no ads",
 };
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -204,7 +246,7 @@ const cvRu = {
     { label: "Портфолио: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. Почти 6 лет в UX, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
+    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. 7 лет в UX и аналитике, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
     "Проектирую с учётом целей бизнеса, планов команд и задач клиента. По образованию прикладной математик (СПбГУ), начинала системным аналитиком. Этот опыт помогает ещё до макетов продумать, как должен работать продукт, и проверить код, написанный с помощью ИИ",
   ],
   experience: [
@@ -330,7 +372,7 @@ const cvEn = {
     { label: "Portfolio: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
+    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. 7 years in UX and analysis, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
     "Designs with business goals, team plans and customer needs in mind. Trained as an applied mathematician (Saint Petersburg State University) and started out as a systems analyst. That background helps work out how a product should behave before any mockups, and check code written with AI",
   ],
   experience: [

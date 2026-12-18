@@ -1,5 +1,5 @@
 import { StatusBar, ButtonIcon, TextTitle, TextBody, DetailRow, IconTile, ButtonDark, ButtonText } from "../components/index.js";
-import { el, at, screen, homeIndicator, refundGlows, detailsCard, actions, stateIcon, stateTitle, stateBody, startOver } from "./_frame.js";
+import { el, at, screen, refundGlows, detailsCard, actions, stateIcon, stateTitle, stateBody, startOver } from "./_frame.js";
 
 export function render(ctx) {
   const done = ButtonDark({ size: "Large", label: "Done", onClick: () => startOver(ctx) });
@@ -18,6 +18,5 @@ export function render(ctx) {
     actions(ctx,
       done,
       ButtonText({ tone: "Ink", label: "Share receipt (PDF)", wouldDo: "Shares the receipt as a PDF" })),
-    homeIndicator(),
     stateIcon(IconTile({ icon: "Green check" })));
 }

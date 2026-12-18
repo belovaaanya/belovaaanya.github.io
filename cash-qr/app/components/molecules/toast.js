@@ -18,10 +18,10 @@ css('toast', `
 .p-toast[data-leaving] { opacity: 0; transform: translateY(var(--motion-shift)); }
 `);
 
-// How long a toast stays when it dismisses itself; motion.md has no token for a lifetime.
+// How long a toast stays when it dismisses itself; there is no motion token for a lifetime.
 const LIFETIME = 3000;
 
-// No screen shows it since ADR-0068: a screenshot gets no toast. Props that exist only in code — components/README.md → «Только в коде».
+// No screen shows it now: a screenshot gets no toast. Some props exist only in code.
 export const Toast = component('Molecules/Toast', {
   defaults: {
     title: 'Cash comes out only after you confirm', body: 'Confirm on this phone when the ATM asks.',

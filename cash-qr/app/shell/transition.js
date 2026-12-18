@@ -1,4 +1,4 @@
-// Screen transitions on the stage (ADR-0046 → «Переходы»): the leaving page stays in its device until the new one is in.
+// Screen transitions on the stage: the leaving page stays in its device until the new one is in.
 import { motionMs, motionEase, reducedMotion } from "../components/lib/motion.js";
 
 const REVERSE = { push: "pop", fade: "fade", swap: "swap", none: "none" };
@@ -35,7 +35,7 @@ const pause = el => el.getAnimations({ subtree: true }).map(a => (a.pause(), a))
 // The leaving page's own motion lands at its end before the shell moves it: one motion at a time on a device.
 const land = el => { for (const a of el.getAnimations({ subtree: true })) if (finite(a)) a.finish(); };
 
-// A page under the top of its stack keeps its DOM, scroll and timers but is not seen or tapped (ADR-0055).
+// A page under the top of its stack keeps its DOM, scroll and timers but is not seen or tapped.
 export function cover(page, on) {
   page.toggleAttribute("data-covered", on);
   page.inert = on;
@@ -92,7 +92,7 @@ export function turn(entering, leaving, kind, keep = false) {
 }
 
 // An element both pages share by `data-shared`, as the QR plate of M76 and M77, does not dissolve with its page: a stand-in of each flies between
-// the two rects, one fading into the other, and the real ones show again when the move lands; Reduce Motion keeps the plain fade (ADR-0064).
+// the two rects, one fading into the other, and the real ones show again when the move lands; Reduce Motion keeps the plain fade.
 function carry(entering, leaving, kind) {
   if (reducedMotion()) return [];
   const screen = entering.parentElement, box = screen.getBoundingClientRect(), k = box.width / screen.offsetWidth;
@@ -123,7 +123,7 @@ function carry(entering, leaving, kind) {
 }
 
 // Home and Payments show the same tab bar with the active pill in different slots; a copy of the pill slides from one slot to the other
-// over a patch of the bar cut from the art itself with both tabs grey, and the patch fades out to let the entering page's own active tab show (ADR-0063 keeps the tab press).
+// over a patch of the bar cut from the art itself with both tabs grey, and the patch fades out to let the entering page's own active tab show.
 const box = (style, ...children) => {
   const node = document.createElement("div");
   Object.assign(node.style, style);

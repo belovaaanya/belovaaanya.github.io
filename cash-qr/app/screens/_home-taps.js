@@ -5,7 +5,7 @@ import { tappable } from "./_entry.js";
 const PATCH_SOFT = 10;
 // A tab-bar tile's patch is exactly its box and sharp: the halo around the active pill stays in the art, only the pill itself sinks.
 const patchOf = ({ bgAt }) => (bgAt ? 0 : PATCH_SOFT);
-// Home is a flat 1× export (402×874): each tile is a live patch of that photo, so it can take the press bounce (ADR-0063) where the photo has no element.
+// Home is a flat 1× export (402×874): each tile is a live patch of that photo, so it can take the press bounce where the photo has no element.
 const SIZE = { w: 402, h: 874, x: 0, y: 0 };
 const CARD = 0.98, SMALL = 0.94, TAB = 0.96;
 // account: the tile opens that account's screen (M40, entry «From the account»); tab: the tab-bar item switches to that tab; the rest bounce and do nothing.

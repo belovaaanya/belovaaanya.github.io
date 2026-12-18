@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="../../assets/bio/favicon.png" />
+  <title>Cash QR withdrawal · prototype</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #141416; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    iframe:not(.is-ready) { opacity: 0; }
+  </style>
+</head>
+<body>
+  <iframe title="Cash QR withdrawal, all scenarios"></iframe>
+  <script type="module">
+    import { darkenFrame } from "../../js/dark-frame.js";
+    const frame = document.querySelector("iframe");
+    frame.addEventListener("load", () => darkenFrame(frame));
+    frame.src = "../app/";
+  </script>
+</body>
+</html>

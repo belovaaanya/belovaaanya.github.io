@@ -10,7 +10,7 @@ css('detail-row', `
 .p-detail-row__divider { height: 1px; background: var(--plata-gray-100); }
 `);
 
-// The Fee value is an assumption until the business answers (design-system.md → Molecules).
+// The Fee value is an assumption until the business answers.
 export const DetailRow = component('Molecules/Detail row', {
   variants: [{ Type: 'Default' }, { Type: 'Total' }],
   defaults: { label: 'Fee', value: '$0.00', showDivider: true },

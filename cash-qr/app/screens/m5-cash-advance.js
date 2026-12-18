@@ -7,12 +7,12 @@ const el = (tag, style, ...children) => {
   return node;
 };
 const cents = n => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-// The fee is an assumption: the card cash-advance tariff from the FAQ, not confirmed for QR (mockups.md → M5).
+// The fee is an assumption: the card cash-advance tariff from the FAQ, not confirmed for QR.
 const FEE = 230.84;
 
 export const over = "m6-amount";
 
-// M5 from board 05: the cash advance sheet for Crédito over M6, at the Create QR tap (ADR-0054). Both answers go on to the QR; the hold is amount plus fee.
+// M5: the cash advance sheet for Crédito over M6, at the Create QR tap. Both answers go on to the QR; the hold is amount plus fee.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;
   const choose = account => () => ctx.emit("consent.answered", { account });
