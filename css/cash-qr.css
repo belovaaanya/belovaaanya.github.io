@@ -47,7 +47,7 @@
 .qr-proto:not(.is-ready) { opacity: 0; }
 
 /* @product-screen — the ATM and the app background are drawn in the colours of the real devices */
-/* ── ATM: one graphite body around a glass screen; only the reader, a flush PIN pad and the cash slot stand out ── */
+/* ── ATM: one graphite body around a glass screen; only the reader and the cash slot stand out ── */
 .atm__view img { display: block; width: 100%; height: auto; }
 .atm {
   --body: #2b2d32; --body-low: #1d1e22; --well: #101114; --edge: rgb(255 255 255 / 0.09); --signal: #ff6a2b;
@@ -58,19 +58,17 @@
 }
 .atm__screen { position: relative; aspect-ratio: 540 / 625; overflow: hidden; border-radius: 0 0 3.4cqw 3.4cqw; background: #000; box-shadow: 0 0 0 0.5cqw #0b0b0d, 0 0 0 0.8cqw var(--edge); }
 .atm__view { position: absolute; inset: auto 0 0; }
-.atm__deck { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4cqw; margin-top: 6cqw; padding: 0 6cqw; }
+.atm__deck { display: grid; justify-items: center; margin-top: 6cqw; padding: 0 6cqw; }
 .atm__scanner { position: relative; justify-self: center; width: 22cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #26282d, var(--well) 70%);
   box-shadow: inset 0 0.4cqw 1cqw rgb(0 0 0 / 0.8), 0 0 0 0.5cqw var(--edge); }
 .atm__scanner::before { content: ""; position: absolute; inset: 7.5cqw; border: 0.5cqw solid rgb(255 255 255 / 0.22); border-radius: 1.4cqw; }
 .atm__scanner::after { content: ""; position: absolute; left: 4cqw; right: 4cqw; top: 50%; height: 0.6cqw; margin-top: -0.3cqw; border-radius: 1cqw; background: rgb(255 106 43 / 0.35); }
-.atm__deck .atm__keys { justify-self: center; display: grid; grid-template-columns: repeat(3, 5.4cqw); grid-auto-rows: 3.4cqw; gap: 1.2cqw; padding: 2.2cqw; border-radius: 2.4cqw; background: var(--well); box-shadow: inset 0 0.4cqw 1cqw rgb(0 0 0 / 0.7), 0 0 0 0.5cqw var(--edge); }
-.atm__keys b { border-radius: 0.8cqw; background: linear-gradient(#3a3c42, #2f3136); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); }
-.atm__tray { position: relative; grid-column: 1 / -1; height: 9cqw; margin-top: 3cqw; }
+.atm__tray { position: relative; justify-self: stretch; height: 9cqw; margin-top: 3cqw; }
 .atm__tray::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: 3cqw; height: 2.2cqw; border-radius: 1.1cqw; background: var(--well); box-shadow: inset 0 0.5cqw 0.8cqw #000, 0 0.4cqw 0 var(--edge); }
 .atm__cash { display: none; }
 /* The part that works at this step lights up */
 .atm[data-step=scan] .atm__scanner::after { background: var(--signal); box-shadow: 0 0 2cqw 0.6cqw rgb(255 106 43 / 0.75); }
-.atm[data-step=scan] .atm__scanner, .atm[data-step=code] .atm__keys, .atm[data-step=cash] .atm__tray::before { outline: 0.6cqw solid var(--signal); outline-offset: 1cqw; }
+.atm[data-step=scan] .atm__scanner, .atm[data-step=cash] .atm__tray::before { outline: 0.6cqw solid var(--signal); outline-offset: 1cqw; }
 .atm[data-step=cash] .atm__tray::before { box-shadow: inset 0 0.5cqw 0.8cqw #000, 0 0 2.4cqw 0.4cqw rgb(255 106 43 / 0.45); }
 .atm[data-step=cash] .atm__cash { display: block; position: absolute; left: 14cqw; right: 14cqw; top: 4.2cqw; height: 9.5cqw; border-radius: 0 0 0.8cqw 0.8cqw; background: radial-gradient(circle at 50% 58%, #d9efdf 0 2.2cqw, transparent 2.3cqw), linear-gradient(#5f9c76, #8cc3a0 30%); box-shadow: inset 0 0 0 0.7cqw #b9dcc5, 0.8cqw 0.8cqw 0 #6fa985, 1.6cqw 1.6cqw 0 #578f6d, 0 3cqw 3cqw -1cqw rgb(0 0 0 / 0.6); }
 

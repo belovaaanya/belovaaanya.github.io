@@ -132,9 +132,9 @@ const image = (name, alt, cls = "") => {
   return `<img${cls && ` class="${cls}"`} src="../assets/cash-qr/${name}${CLEAR.includes(name) ? "-clear" : ""}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}">`;
 };
 const phone = (inside) => `<div class="phone">${inside}</div>`;
-// The ATM is cropped at the top: the screen's lower half, the reader, the flush PIN pad and the cash slot carry the step.
+// The ATM is cropped at the top: the screen's lower half, the reader and the cash slot carry the step.
 const atm = (inside, step) => `<div class="atm" data-step="${step}"><div class="atm__screen"><div class="atm__view">${inside}</div></div>
-  <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__keys">${"<b></b>".repeat(12)}</i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
+  <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
 
 // One portion of the flow: a short claim, its screens and comments tied to numbers on the screens.
 const portion = (t, [name, line, list, notes, origin]) => {
