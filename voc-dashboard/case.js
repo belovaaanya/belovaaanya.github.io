@@ -212,6 +212,7 @@ function build(lang) {
   page.innerHTML = `
   <header class="block bio voc-head">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
+      <video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
@@ -254,6 +255,8 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
+const sticker = app.querySelector(".voc-sticker");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
