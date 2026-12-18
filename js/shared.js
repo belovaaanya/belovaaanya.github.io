@@ -37,26 +37,45 @@ export function buildActions(actions, contextClass) {
   return wrap;
 }
 
-// An email button copies the address instead of opening a mail app, and says so for two seconds.
-const COPIED = { ru: "Почта скопирована", en: "Email copied" }, COPIED_FOR = 2000;
+// An email button copies the address and shows `done` for two seconds; it never opens a mail app.
+// Without clipboard access (plain http, an old browser) it shows the address itself, ready to select.
+// Both texts sit in one grid cell, so the button keeps the width of the longer one and the language switch translates both.
+const COPIED_FOR = 2000;
 function copyButton(a, className) {
   const el = document.createElement("button");
   el.type = "button";
   el.className = `${className} action--copy`;
   el.dataset.copy = a.href.slice("mailto:".length);
-  el.setAttribute("aria-live", "polite");
-  el.textContent = a.label;
+  const label = Object.assign(document.createElement("span"), { className: "action__label", textContent: a.label });
+  const done = Object.assign(document.createElement("span"), { className: "action__done", textContent: a.done || a.label });
+  done.setAttribute("aria-hidden", "true");
+  el.append(label, done);
   return el;
+}
+let status;
+function announce(text) {
+  if (!status) {
+    status = Object.assign(document.createElement("p"), { className: "visually-hidden" });
+    status.setAttribute("role", "status");
+    document.body.append(status);
+  }
+  status.textContent = text;
 }
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-copy]");
-  if (!btn || btn.classList.contains("is-copied")) return;
-  try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
-  const label = btn.textContent, width = btn.offsetWidth;
-  btn.style.minWidth = `${width}px`;
-  btn.textContent = COPIED[document.documentElement.lang === "en" ? "en" : "ru"];
+  if (!btn || btn.classList.contains("is-copied") || btn.classList.contains("is-shown")) return;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {
+    const address = Object.assign(document.createElement("span"), { className: "action__address", textContent: btn.dataset.copy });
+    address.dataset.live = ""; // the language switch must not translate the address away
+    btn.append(address);
+    btn.classList.add("is-shown");
+    getSelection().selectAllChildren(address);
+    announce(btn.dataset.copy);
+    return;
+  }
   btn.classList.add("is-copied");
-  setTimeout(() => { btn.textContent = label; btn.classList.remove("is-copied"); btn.style.minWidth = ""; }, COPIED_FOR);
+  announce(btn.querySelector(".action__done").textContent);
+  setTimeout(() => { btn.classList.remove("is-copied"); announce(""); }, COPIED_FOR);
 });
 
 /* ── theme toggle (light / dark) ─────────────────────────────────────── */

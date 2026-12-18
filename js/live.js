@@ -1,10 +1,11 @@
-// Cases that move by themselves. They take turns: one card in view tells its whole story, then the next one does,
-// so only one thing moves at a time. The card under the pointer goes first.
+// One rule for every card with a story. With a mouse the story runs while the pointer is on the card and stops when it leaves;
+// on a touch screen it plays once when the card comes into view, one card at a time. The card itself never moves.
 // Within a step the screen is shown whole, the part that matters flies out with its note, the finger taps, and the next step begins.
 import { stepPart } from "./parts.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const LIFT = 600, LAND = 2900, TAP = 2950, LONG = 3700, SHORT = 1700, SHORT_TAP = 1000, REACT = 3000, PAUSE = 700, DECK_LATER = 1300;
+const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+const LIFT = 600, LAND = 2900, TAP = 2950, LONG = 3700, SHORT = 1700, SHORT_TAP = 1000, REACT = 3000, PAUSE = 700, DECK_LATER = 300;
 
 // Phones show a wide screen cropped, a part outside the card stays where it is.
 const inside = (lift, card) => {
@@ -68,59 +69,62 @@ function show(card, step, moving = true) {
 function story(card) {
   const shots = [...card.querySelectorAll(".pic--frames")].find((box) => box.shots)?.shots;
   if (shots) return shots.map(({ lift }) => (lift && inside(lift, card) ? LONG : SHORT));
-  const faces = card.querySelector(".extra-card--metric")?.querySelectorAll(".extra__face").length;
-  return Array(faces || 1).fill(REACT);
+  const faces = card.querySelector(".extra-card--metric")?.querySelectorAll(".extra__face").length || 0;
+  return Array(Math.max(faces, card.querySelector(".deck")?.children.length || 1)).fill(REACT);
 }
 
 export function runLive(root) {
-  const cards = [...root.querySelectorAll(".is-live")], seen = new Set();
-  let active = null, timer;
-
+  const cards = [...root.querySelectorAll(".is-live")];
   const still = (card) => { card.step = Number(card.dataset.still || 1); show(card, card.step, false); };
-
-  const next = () => {
-    clearTimeout(timer);
-    const from = cards.indexOf(active), order = [...cards.slice(from + 1), ...cards.slice(0, from + 1)];
-    if (active) delete active.dataset.turn;
-    active = cards.find((card) => seen.has(card) && card.matches(":hover")) || order.find((card) => seen.has(card)) || null;
-    if (active) { active.dataset.turn = ""; tell(active); }
-  };
-
-  const tell = (card) => {
-    const steps = story(card), single = steps.length === 1;
-    const run = (i) => {
-      if (i === steps.length) {
-        if (!single) still(card);
-        timer = setTimeout(next, PAUSE);
-        return;
-      }
-      card.step = single ? (card.step || 0) + 1 : i;
-      show(card, card.step);
-      timer = setTimeout(() => run(i + 1), steps[i]);
-    };
-    run(0);
-  };
-
-  const leave = (card) => { clearTimeout(timer); still(card); delete card.dataset.turn; active = card; };
-
   cards.forEach((card) => {
     card.querySelectorAll(".deck").forEach((deck) => { deck.turn = 0; placeDeck(deck); });
     still(card);
   });
   if (calm.matches) return;
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => (isIntersecting ? seen.add(target) : seen.delete(target)));
-    if (active && seen.has(active)) return;
-    if (active) leave(active);
-    next();
-  }, { threshold: window.matchMedia("(max-width: 720px)").matches ? 0.55 : 0.35 });
-  cards.forEach((card) => {
-    io.observe(card);
-    card.addEventListener("pointerenter", ({ pointerType }) => {
-      if (pointerType !== "mouse" || card === active || !seen.has(card)) return;
-      if (active) leave(active);
-      next();
+  const stop = (card) => { clearTimeout(card.storyTimer); delete card.dataset.turn; still(card); };
+  const tell = (card, again, done) => {
+    const steps = story(card);
+    card.dataset.turn = "";
+    const run = (i) => {
+      if (i === steps.length) {
+        if (again) { card.storyTimer = setTimeout(() => run(0), PAUSE); return; }
+        stop(card);
+        return done();
+      }
+      card.step = i;
+      show(card, i);
+      card.storyTimer = setTimeout(() => run(i + 1), steps[i]);
+    };
+    run(0);
+  };
+
+  if (mouse.matches) {
+    cards.forEach((card) => {
+      // a touch on a laptop with a touchscreen plays the story once, as on a phone
+      card.addEventListener("pointerenter", ({ pointerType }) => { if (!("turn" in card.dataset)) tell(card, pointerType === "mouse", () => {}); });
+      card.addEventListener("pointerleave", ({ pointerType }) => pointerType === "mouse" && stop(card));
     });
-  });
+    return;
+  }
+
+  // a card scrolled away mid-story is not counted as told and plays again when it comes back
+  const told = new Set(), queue = [];
+  let playing = null;
+  const next = () => {
+    playing = queue.shift() || null;
+    if (playing) tell(playing, false, () => { told.add(playing); next(); });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting && !told.has(target) && target !== playing && !queue.includes(target)) queue.push(target);
+      if (!isIntersecting) {
+        const waiting = queue.indexOf(target);
+        if (waiting >= 0) queue.splice(waiting, 1);
+        if (target === playing) { stop(target); next(); }
+      }
+    });
+    if (!playing) next();
+  }, { threshold: 0.55 });
+  cards.forEach((card) => io.observe(card));
 }

@@ -201,7 +201,7 @@ function build(lang) {
     <p class="qr-note">${nbsp(t.note)}</p>
     <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
+  page.content.querySelector(".footer").append(buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), done: a.done && tr(a.done), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href }))));
   return page.content;
 }
 

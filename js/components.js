@@ -101,12 +101,10 @@ export function caseLink({ href, title, media }) {
   return link;
 }
 
-// A drawing or a number tile; with href it opens the work, with an empty one the chip says it is coming.
+// A drawing or a number tile; with href it opens the work. An empty href is a place kept for a link, it shows nothing yet.
 export function artLink({ href, alt, number, text }) {
-  if (href === undefined) return null;
-  const chip = textEl("span", "art__chip", tr(href ? "Открыть" : "Скоро"));
-  if (!href) return box("span", "art__link is-soon", chip);
-  const link = box("a", "art__link", chip);
+  if (!href) return null;
+  const link = box("a", "art__link", textEl("span", "art__chip", tr("Открыть")));
   link.href = href;
   link.setAttribute("aria-label", alt || `${number} ${text}`);
   return link;

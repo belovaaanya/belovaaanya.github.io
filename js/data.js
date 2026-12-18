@@ -11,12 +11,12 @@
 //             as: "window" | "phone" | "atm" | "part" | "art", focus = object-position of a cropped drawing,
 //             part = a component drawn in js/parts.js instead of a picture.
 //    extras[]: small cards under the case. { by, quotes[] } is a deck of quotes, the words stay exactly as people said them;
-//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard picture, it goes through its states; tone "reason" answers to the state "down".
+//             { label, states[] } is a metric card redrawn in HTML with the numbers of the dashboard, it goes through its states; tone "reason" answers to the state "down".
 //    shots[]: the steps of a live screen, { frame?, lift?, note?, zoom?, tap? } in pixels of `size`. The lifted part flies out of the screen with its note, then the finger taps.
 //    model: a .glb character that turns in 3D over the picture on its card's turn (js/model.js); src is the still picture shown before it loads and without motion.
 //             frame is the index in frames[], the step number without it. still is the step shown without motion.
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
-//    Every tile is clickable: href leads to the work, href: "" keeps the place ready and says it is coming.
+//    href leads to the work; href: "" keeps the place for a link that is not there yet and shows nothing.
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -30,7 +30,7 @@ export const bio = {
   contactTitle: "Связаться со мной",
   actions: [
     { label: "Смотреть CV", href: "cv.html", variant: "ghost", inHeader: true },
-    { label: "Написать по почте", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
+    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
   text: "5+ лет в UX, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
@@ -38,9 +38,9 @@ export const bio = {
 
 export const cases = [
   {
-    id: "voc", fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
+    id: "voc", mock: true, fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
     title: "Спроектировала дашборд для принятия решений",
-    text: "Продакт получает ответ за день вместо недели\nДанные на картинке синтетические",
+    text: "Продакт получает ответ за день вместо недели",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",
     media: [{ as: "dash", alt: "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям" }],
     extras: [
@@ -137,19 +137,6 @@ export const cases = [
 //  the matching key here too.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
-  "VOC ММБ": "Segment 2",
-  "VOC КИБ": "Segment 3",
-  "В плане": "On plan",
-  "5,00": "5.00",
-  "+0,33": "+0.33",
-  "1 459 оценок": "1,459 ratings",
-  "2 оценки, данных мало": "2 ratings, too few to judge",
-  "VOC СБ": "Segment 1",
-  "Выше плана": "Above plan",
-  "4,96": "4.96",
-  "+0,10": "+0.10",
-  "Просадка": "A drop",
-  "И её причина": "And the reason",
   "Точка входа": "Entry point",
   "Что ждёт решения": "Waiting for you",
   "Готовые рядом": "Ready ones first",
@@ -157,16 +144,6 @@ export const en = {
   "Срок кода": "Code lifetime",
   "Трата не на всех": "Split between some",
   "Пара как один участник": "A couple counts as one",
-  "Ниже плана": "Below plan",
-  "4,90": "4.90",
-  "4,86": "4.86",
-  "−0,04": "−0.04",
-  "985 оценок": "985 ratings",
-  "Главный вывод": "Main finding",
-  "Вывод без LLM": "No LLM used",
-  "VOC снизился, причина": "VOC went down because of",
-  "Экспорт выписки из раздела": "Statement export from the section",
-  "Android, авария 21.05.26": "Android, outage on 21.05.26",
   "Путь в приложении, от суммы до QR, подтверждения и чека": "The path in the app, from the amount to the QR, confirmation and receipt",
   "Экран банкомата идёт по тем же шагам": "The ATM screen goes through the same steps",
   "Ты очень жёсткую штуку протащила. 9999999 полезности и комфорта относительно прошлого инструмента": "You pushed through something seriously tough. 9999999 in usefulness and comfort compared to the previous tool",
@@ -183,7 +160,6 @@ export const en = {
   "мой стикерпак продаётся у No Kids Stickers": "my sticker pack on sale at No Kids Stickers ever since",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
-  "Продакт получает ответ за день вместо недели\nДанные на картинке синтетические": "Product managers get answers in a day instead of a week\nThe data in the picture is synthetic",
   "отчёты собраны в одном окне": "reports brought into one view",
   "Редизайн главной страницы": "Home page redesign",
   "Блоки «Рекомендуем» и «Дела в работе»": "The “Recommended” and “Pending tasks” blocks",
@@ -197,6 +173,7 @@ export const en = {
   "Squeven делит траты в поездке и считает пару одним участником": "Squeven splits trip costs and counts a couple as one",
   "Кольцо знакомства с банком, семь шагов и баллы за них": "Onboarding ring, seven steps and points for them",
   "Путь выписки в приложении, от главного экрана до отправки": "The statement flow in the app, from the home screen to sending",
+  "assets/statement/home-ru.webp": "assets/statement/home-en.webp",
   "assets/statement/setup-ru.webp": "assets/statement/setup-en.webp",
   "assets/statement/send-ru.webp": "assets/statement/send-en.webp",
   "Несколько форматов сразу": "Several formats at once",
@@ -210,14 +187,34 @@ export const en = {
   "Связаться со мной": "Get in touch",
   "Смотреть CV": "View CV",
   "Написать по почте": "Email me",
+  "Почта скопирована": "Email copied",
+  "VOC ММБ": "Segment 2",
+  "VOC КИБ": "Segment 3",
+  "В плане": "On plan",
+  "5,00": "5.00",
+  "+0,33": "+0.33",
+  "1 459 оценок": "1,459 ratings",
+  "2 оценки, данных мало": "2 ratings, too few to judge",
+  "VOC СБ": "Segment 1",
+  "Выше плана": "Above plan",
+  "4,96": "4.96",
+  "+0,10": "+0.10",
+  "Ниже плана": "Below plan",
+  "4,90": "4.90",
+  "4,86": "4.86",
+  "−0,04": "−0.04",
+  "985 оценок": "985 ratings",
+  "Главный вывод": "Main finding",
+  "Вывод без LLM": "No LLM used",
+  "VOC снизился, причина": "VOC went down because of",
+  "Экспорт выписки из раздела": "Statement export from the section",
+  "Android, авария 21.05.26": "Android, outage on 21.05.26",
   "Написать в tg": "Message on tg",
   [bio.text]: "5+ years in UX, fintech and enterprise\n4+ years in B2B at Alfa-Bank, taking products from interviews to release",
   "Продакт получает ответ за день вместо недели": "Product managers get answers in a day instead of a week",
-  "Данные на картинке синтетические": "The data in the image is synthetic",
   "VoC-дашборд: оценка канала и сегментов к плану, главный вывод и динамика по неделям": "VoC dashboard: channel and segment scores against targets, key takeaway and weekly trend",
   "4 млн ₽": "₽4M",
   "Данные на экранах синтетические": "The data on the screens is synthetic",
-  "Скоро": "Soon",
   "Открыть": "Open",
   "Смотреть кейс": "View the case",
   "с 2020": "2020",

@@ -1,3 +1,4 @@
+/* @product-screen — a copy of the VOC dashboard, its sizes and colours are the dashboard's own */
 /* The VOC dashboard on the home card (js/dash.js). Sizes are the dashboard's own tokens at its 1440 px width
    (space 4/8/12/16/20/24, card radius 24, control radius 8, tooltip radius 12), the card look is the metric card of styles.css. */
 
@@ -106,3 +107,4 @@
   .dash__svg { animation: dash-in var(--t-base) var(--ease-out); }
 }
 @keyframes dash-in { from { opacity: 0.6; } }
+/* @end */
