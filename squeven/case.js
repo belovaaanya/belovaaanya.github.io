@@ -26,6 +26,7 @@ const T = {
     partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
+        ["trips", "Поездки", "Список поездок, Грузия 2027, Узбекистан и Вьетнам, у каждой свои люди и итог", ["У каждой поездки свои люди, валюта и категории, поэтому они не мешают друг другу", "Итог виден прямо в списке, открывать поездку ради него не нужно"]],
         ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €, рядом выбор валюты расчёта", ["Валюту, в которой считаются долги, меняют прямо здесь, стрелкой рядом с суммой. Каждый расход хранит свой курс", "Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
       ] },
@@ -33,8 +34,9 @@ const T = {
         ["avatar", "Фото или персонаж", "Выбор аватарки, кнопка «Загрузить фото» и девять 3D-персонажей, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт персонажа. Одно нажатие, и аватарка готова"]],
         ["people", "Участники", "Пять участников, у Ани, Димы и Бориса фото, у Кати кот, у меня хинкали", ["Фото и персонажи стоят рядом на равных, размер и форма у всех одни", "Персонажа видно и в мелком списке, поэтому люди без фото не превращаются в одинаковые буквы"]],
       ] },
-      { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что категория сама помнит, кто скидывается", shots: [
-        ["categories", "Категории", "Группа «Шашлыки», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
+      { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что у каждой поездки свои категории и каждая помнит, кто в неё скидывается", shots: [
+        ["category-new", "Новая категория", "Новая категория «Машина» в поездке Грузия 2027, отмечены все, кроме Бориса", ["Категория принадлежит поездке. В другой поездке на машину могут скидываться другие люди", "Людей отмечают один раз. Дальше при выборе категории они подставляются сами, и их можно поправить в самом расходе"]],
+        ["categories", "Категории", "Категории поездки «Грузия 2027», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
         ["add-part", "Расход на троих", "Вино за 45 €, скидываются Аня, я и Борис, по 15 €", ["Категория уже выбрана и подставила своих людей", "Сразу видно, сколько выйдет на каждого. Дима и Катя не пьют, поэтому их имена приглушены"]],
       ] },
       { title: "Делить не только поровну", lead: "Поровну и точными суммами приложение уже считает. Доли, проценты и несколько плательщиков запланированы", shots: [
@@ -93,6 +95,7 @@ const T = {
     partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
+        ["trips", "Trips", "A list of trips, Georgia 2027, Uzbekistan and Vietnam, each with its own people and total", ["Every trip has its own people, currency and categories, so they don’t get in each other’s way", "The total shows right in the list, with no need to open the trip"]],
         ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20, with a picker for the settlement currency", ["The currency debts are counted in changes right here, with the arrow next to the total. Every expense keeps its own rate", "The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
         ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
       ] },
@@ -100,8 +103,9 @@ const T = {
         ["avatar", "Photo or character", "Choosing an avatar, an “Upload a photo” button and nine 3D characters, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a character. One tap and the avatar is ready"]],
         ["people", "Members", "Five members, Anya, Dima and Boris have photos, Katya has a cat, I have a khinkali", ["Photos and characters stand side by side as equals, with one size and shape for all", "A character is clear even in a small list, so people without a photo don’t turn into identical letters"]],
       ] },
-      { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is a category that remembers who chips in", shots: [
-        ["categories", "Categories", "The “Barbecue” group, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
+      { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is that every trip has its own categories and each remembers who chips in", shots: [
+        ["category-new", "New category", "A new “Car” category in the Georgia 2027 trip, everyone but Boris is ticked", ["A category belongs to a trip. On another trip different people may chip in for a car", "People are ticked once. After that, picking the category fills them in, and they can still be changed in the expense"]],
+        ["categories", "Categories", "The categories of the “Georgia 2027” trip, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
         ["add-part", "An expense for three", "Wine for €45, shared by Anya, me and Boris, €15 each", ["The category is already chosen and has filled in its people", "You see each person’s part right away. Dima and Katya don’t drink, so their names are dimmed"]],
       ] },
       { title: "Split in more ways than equally", lead: "The app already splits equally and by exact amounts. Shares, percentages and several payers are planned", shots: [
