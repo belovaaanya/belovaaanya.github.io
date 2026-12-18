@@ -77,7 +77,7 @@ const phoneIllustration = (kind, amount) => {
   return phone;
 };
 
-// Steps after the main screen A1 (design-system.md → «Organisms»): Scan A2, Confirm A3 and A14, Take cash A4, Notice A8 and A15, Code A16. Every step is the same banner, ENG / Support and glass action; the bottom zone differs.
+// Steps after the main screen A1: Scan A2, Confirm A3 and A14, Take cash A4, Notice A8 and A15, Code A16. Every step is the same banner, ENG / Support and glass action; the bottom zone differs.
 export const AtmScreen = component('Organisms/ATM screen', {
   variants: [{ Step: 'Scan' }, { Step: 'Confirm' }, { Step: 'Take cash' }, { Step: 'Notice' }, { Step: 'Code' }],
   defaults: {

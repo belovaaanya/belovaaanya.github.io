@@ -55,3 +55,7 @@ html.embed:not(.one) .qr-link::before, html.embed:not(.one) .qr-link::after { co
 html.embed:not(.one) .qr-link::after { flex: 0 0 22px; border: 0; height: 0; border-left: 8px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 html.one .device-label { bottom: calc(100% + 6px); }
 html.embed .devices > .device--atm { isolation: isolate; }
+/* A current iPhone: the Dynamic Island stays on every screen, the home indicator is not drawn. */
+.device--phone > .device__screen::after { content: ""; position: absolute; z-index: 50; left: 138px; top: 11px; width: 126px; height: 37px; border-radius: 19px; background: #000; pointer-events: none; }
+/* Face ID grows out of the island and folds back into it. */
+.device--phone > .device__screen:has(.fid__hud)::after { opacity: 0; }

@@ -1,5 +1,5 @@
 import { StatusBar, NavBar, ButtonIcon, TextAmount, TextBody, TextCaption, ButtonSecondary, CashWidget, QrCardAtmWindow } from "../components/index.js";
-import { el, at, box, homeIndicator, primary } from "./_frame.js";
+import { el, at, box, primary } from "./_frame.js";
 import { svg, white, divider, tinted, section, actionTile, cardRow, DEPOSIT, TRANSFER, WITHDRAWAL, OXXO, ANA } from "./_account.js";
 
 const CUENTA = 15104.57;
@@ -18,7 +18,7 @@ const history = rows => el("div", { position: "relative", height: `${HISTORY_ROW
   ];
 }));
 
-// M12: M40 with a held QR (ADR-0015, ADR-0042, ADR-0045).
+// M12: M40 with a held QR.
 export function render(ctx) {
   const amount = ctx.state.amount ?? 1000;
   const card = primary(ctx, onClick => QrCardAtmWindow({ details: "Cuenta · 23 h left", amount: usd(amount), onClick }));
@@ -44,6 +44,5 @@ export function render(ctx) {
       // The Cash card shows the held QR, so it opens the same QR as the card above.
       CashWidget({ state: "Idle", showNew: false, subtitle: `Withdrawal QR · ${usd(amount)}`, onClick: () => ctx.hasNext && ctx.next() })));
   return el("div", { position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "var(--plata-bg)", color: "var(--plata-ink)" },
-    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content),
-    homeIndicator());
+    el("div", { position: "absolute", inset: "0", overflowY: "auto", scrollbarWidth: "none" }, content));
 }

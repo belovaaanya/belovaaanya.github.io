@@ -1,4 +1,4 @@
-// Motion tokens of tokens.css for JS timers and Web Animations (ADR-0046): code holds token names, not milliseconds.
+// Motion tokens of tokens.css for JS timers and Web Animations: code holds token names, not milliseconds.
 const reduceQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 
 const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -17,5 +17,5 @@ export function motionEase(name) {
   return value;
 }
 
-// True when moves must become a fade: motion.md, principle 5.
+// True when moves must become a fade.
 export const reducedMotion = () => !!reduceQuery?.matches;

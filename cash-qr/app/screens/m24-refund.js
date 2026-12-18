@@ -1,5 +1,5 @@
 import { StatusBar, ButtonIcon, TextTitle, TextBody, DetailRow, IconTile, ButtonDark, ButtonText } from "../components/index.js";
-import { el, at, screen, homeIndicator, refundGlows, detailsCard, primary, actions, stateIcon, stateTitle, stateBody, startOver } from "./_frame.js";
+import { el, at, screen, refundGlows, detailsCard, primary, actions, stateIcon, stateTitle, stateBody, startOver } from "./_frame.js";
 
 export function render(ctx) {
   return screen(
@@ -15,6 +15,5 @@ export function render(ctx) {
       DetailRow({ type: "Total", label: "Expected", value: "by Oct 26", showDivider: false })),
     actions(ctx,
       primary(ctx, onClick => ButtonDark({ size: "Large", label: "Done", onClick })),
-      ButtonText({ tone: "Ink", label: "Problem with this withdrawal?", wouldDo: "Opens Plata support chat" })),
-    homeIndicator());
+      ButtonText({ tone: "Ink", label: "Problem with this withdrawal?", wouldDo: "Opens Plata support chat" })));
 }

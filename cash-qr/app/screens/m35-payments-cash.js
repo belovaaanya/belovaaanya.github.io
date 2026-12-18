@@ -6,7 +6,7 @@ import payments from "./assets/payments.js";
 
 const picture = (src, style) => Object.assign(el("img", { position: "absolute", display: "block", ...style }), { src, alt: "" });
 
-// M35 from Agent Research 2355:3560: the Payments cards are an illustration, the Cash card is the library widget; the bottom crop of the frame holds the Bill payments top under the tab bar.
+// M35: the Payments cards are an illustration, the Cash card is the library widget; the bottom crop of the frame holds the Bill payments top under the tab bar.
 export function render(ctx) {
   const cash = CashWidget({ state: "Idle", showNew: true, onClick: ctx.acts ? () => ctx.emit("cash.opened", CASH_ENTRY) : undefined });
   if (ctx.acts) cash.dataset.primary = "";

@@ -1,5 +1,5 @@
-// The seven ATMs of the map, M2 and M3 (mockups.md, ADR-0033), in M2's row order; pin box and Map label corner as in the M2 frame. No library imports here.
-// Antara and Masaryk 111 cards are from mockups.md M3 and M3b, Polanco and Oasis from prototype/cash-qr.html; the rest of the card data is an assumption (prototype/README.md → «Упрощения»).
+// The seven ATMs of the map, M2 and M3, in M2's row order; pin box and Map label corner as in the M2 frame. No library imports here.
+// Antara and Masaryk 111 cards follow the M3 and M3b mockups, Polanco and Oasis the first prototype; the rest of the card data is an assumption.
 export const ATMS = [
   { id: "polanco", label: "Polanco", place: "Polanco", name: "Plata ATM · Polanco", owner: "Plata", cash: "Available", status: "Cash available", open: true, small: true,
     distance: "350 m", hours: "Open 24/7", extra: "Small bills", pin: [241, 217], tag: [229, 261],
@@ -27,7 +27,7 @@ export const ATMS = [
 // Cash comes out only where the ATM is Plata's, open and not empty; elsewhere the card says why.
 export const givesCash = atm => atm.owner === "Plata" && atm.open && atm.cash !== "None";
 
-// The ATM in an event, as M6 and M26 read it (ADR-0055): id when the map sends it, `name` — the place, as on the M6 chip.
+// The ATM in an event, as M6 and M26 read it: id when the map sends it, `name` — the place, as on the M6 chip.
 export const atmEvent = atm => ({ id: atm.id, name: atm.place, distance: atm.distance });
 
 // The ATM a card shows: by id, else by place; with none chosen (a deep link) — Antara, as on the M3 frame.

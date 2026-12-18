@@ -1,9 +1,9 @@
-// Switches the page language in place: only text and links change, so images, scroll and focus stay.
+// Switches the page language in place: only text, links and translated pictures change, so scroll and focus stay.
 // `fresh` is the same markup in the other language; nodes marked data-live belong to the page alone.
 
 const LEAVE = 140, ENTER = 420, WORD_STEP = 28, DIM = 0.18, EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 const HEADINGS = "h1, h2";
-const BLOCKS = ".case__media, .voc-shot, .state, .chapter, .fig, .shot, .qr-proto, .stat, .card, .node, .rnode";
+const BLOCKS = ".tile, .voc-shot, .state, .chapter, .fig, .shot, .qr-proto, .stat, .card, .node, .rnode";
 const ATTRS = ["href", "alt", "aria-label", "title", "lang", "download", "aria-current"];
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -12,14 +12,17 @@ const sameShape = (a, b) => a.length === b.length && a.every((n, i) => n.nodeNam
 
 // Walks both trees and returns what has to change: { at: element to animate, apply }.
 function diff(live, fresh, out = []) {
-  for (const name of ATTRS) {
-    const value = fresh.getAttribute?.(name);
-    if (live.nodeType !== 1 || live.getAttribute(name) === value) continue;
+  for (const name of fresh.nodeType === 1 ? ATTRS : []) { // a page may pass a fragment, it has no attributes
+    const value = fresh.getAttribute(name);
+    if (live.getAttribute(name) === value) continue;
     out.push({ apply: () => (value === null ? live.removeAttribute(name) : live.setAttribute(name, value)) });
   }
   if (live.nodeName === "IFRAME" && live.getAttribute("src") !== fresh.getAttribute("src")) {
     out.push({ apply: () => live.replaceWith(document.importNode(fresh, true)) }); // a new src would add a history entry
     return out;
+  }
+  if (live.nodeName === "IMG" && live.getAttribute("src") !== fresh.getAttribute("src")) {
+    out.push({ apply: () => live.setAttribute("src", fresh.getAttribute("src")) });
   }
   const a = parts(live), b = parts(fresh);
   if (!sameShape(a, b)) {

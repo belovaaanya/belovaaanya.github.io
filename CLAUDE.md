@@ -9,10 +9,9 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 (ES modules), no build step, no framework, no dependencies**.
 
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
-Figma is the source of truth for showcase geometry. Layout, type and colors follow the «Итоги 2026»
-page (https://belovaaanya.github.io/itogi-2026/): 1080px column, two-tone headings,
-monochrome palette with green used once, in the lead case title. The first screen is the role as a large
-`h1` with the round photo beside it (next to the name on narrow screens), then the lead case; cases carry no client pills or tags.
+the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
+`h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
+and the white contact footer (the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -31,23 +30,29 @@ There is no build, lint, or test step — it's static files served as-is.
 ## Editing content
 
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
-to touch to change content.** `main.js` renders everything from the `bio` object and `cases[]`
-array. Per case: `title` (wrap the highlighted fragment in `**double asterisks**`), `img` (image box, optional `alt` and `note`, rendered right under
-the title), `summary[]` (one `<p>` each), and optional `links: [{ label, href }]` under the
-summary (the first one also opens on a click on the image), then optional `facts: [{ value, unit?, text }]` — stat cards
-as in the «Итоги 2026» hero (`.stats` / `.stat`: caption on top, big number, even cards step down). The
-`bio` object (`role` is an array, one item per line of the `h1`; then photo, name, text) has `actions[]` (the
-contact buttons: `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The
-header shows the buttons flagged `inHeader`; the footer shows all of them under `contactTitle`.
+to touch to change content.** `main.js` renders everything from `bio` and
+`cases[]`. Each case is one big card: the interface is the illustration and is shown whole, a title, one line, one number and the link
+stand under it. Only the dashboard is cropped and melts into a blur: it is a live, simplified copy of the VOC demo (`as: "dash"`, `js/dash.js`, `css/dash.css`) that redraws on hover, never a screenshot. `extras[]` adds small cards under a case:
+a metric that changes its state, the finding that answers to it, and a deck of quotes. The metric cards repeat the dark card of the dashboard, the quotes the black cards with a lit edge of the «Итоги» page: measure the source, do not restyle by eye; where a size has a token, the token wins. The fields are described at the top of `data.js`. The grid: the dashboard
+takes the full row, the desktop redesign stands beside the statement, then three columns (QR, where the phone and the ATM screen go through the same steps, Squeven, square drawings from `tiles[]`). Cards sit almost flush and part only at the rounded corners
+(`--gap`, `--corner`). Every phone has the same width, `--phone`.
+A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
+`spot` is the glow that follows the pointer. `live: true` starts the steps of a card (`js/live.js`): the screen is shown whole, a part of it flies
+out (`shots[].lift`) with a two or three word `note`, the finger taps, the next screen comes. Lift only what carries the idea of the case (an entry point, a timer,
+the key feature), the other steps just change. With a mouse a card tells its story only while the pointer is on it, on a touch screen once as it comes into view; the card itself never moves. `stepPart` in `js/parts.js` moves the drawn components along. `model` puts a 3D character on a card that turns on its card's turn and can be dragged any time (`js/model.js`, three.js is vendored in `js/three/` and loads only when the card comes near the screen); without motion or WebGL its still picture stays. `lift` and `tap` are
+pixels of the screenshot, so measure them again when a screenshot changes. Between turns and with reduced motion one `still` step stays. The `bio` object (`role` is an array,
+joined in the `h1`; then photo, name, text; the header stays compact, so the first case shows on the first screen) has `actions[]` (the contact buttons:
+`{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
+`inHeader`; the footer shows all of them under `contactTitle`.
 
 **RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
 silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
-an option of the `.lang-switch` RU | EN segmented control is clicked (built in `main.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); the choice
-is stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
+an option of the `.lang-switch` RU | EN segmented control is clicked (`buildLangSwitch` in `components.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); a `?lang=en|ru` link wins, then the choice
+stored in `localStorage.lang`, shared with `cv.html` (`cv.js` writes it, so the page follows the
 CV's language), and in English the CV button points to `cv.html?lang=en`.
 
-**Language switch happens in place (`js/lang-swap.js`, all four pages).** Never reload or re-render on a
+**Language switch happens in place (`js/lang-swap.js`, every page).** Never reload or re-render on a
 switch: each page has a builder that returns its markup in one language (`buildPage()` / `build(lang)`),
 and `swapLanguage()` compares it with the live page and changes only the texts and links that differ, so
 images, scroll and focus stay. Nodes that exist only on the live page (theme toggle, the switch on the
@@ -65,26 +70,29 @@ print styles change, regenerate both
 with `node tools/build-cv-pdf.mjs` (server on 5555 running, uses the installed Chrome) and commit
 the PDF in the same change, or the download goes stale.
 
-**Cash QR prototype.** `cash-qr/` is a hosted copy from the private `plata-qr-withdrawal` repo — never
-edit it here; see README for what was copied. The case page's screens in `assets/cash-qr/` are shot from that
+**Cash QR prototype.** `cash-qr/app/` began as a copy of the private `plata-qr-withdrawal` prototype
+and has diverged since: edit it here, never refresh it by plain copying (README says why). The case page's screens in `assets/cash-qr/` are shot from that
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
+
+**Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
+`case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
+the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
+Squeven's screens and their pins are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
-All its numbers are synthetic, and red / green mean only bad / good. The metric-card states are
-screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each),
-never a redrawn card.
+All its numbers are synthetic, and red / green mean only bad / good. Every home card with screens says under its text that their data is synthetic (`mock: true`). On the case page the metric-card states are
+screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each).
 
 **Keep the docs in sync:** when you change the content model, fonts, theming, deploy, or file
 layout, update `README.md` (and this file) in the **same change** — don't let them go stale.
 
 ## Architecture (the parts that span multiple files)
 
-**Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio`,
-`renderCase`, and `renderFooter` create `<section/footer class="block …">` nodes and append them
-to `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
-built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions` and `initTheme` live in
-`js/shared.js`, used by both `main.js` and `cv.js`): the top-right header row shows only the ones flagged
+**Data-driven render.** `js/main.js` builds the whole DOM from `js/data.js` at load: `renderBio` there, the cards, the footer,
+the language switch and the pointer glow from `js/components.js` (the building blocks `design/` shows too); all are nodes with `class="block …"` in `#app`. `bio.actions` are the CV / email / TG contact buttons (`buildActions()` → `.action`,
+built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions`, `caseActions` (the footer of a case page) and `initTheme` live in
+`js/shared.js`). An email action copies the address and shows its `done` text; it never opens a mail app: the top-right header row shows only the ones flagged
 `inHeader`, and `renderFooter` shows all of them as a button row under the `bio.contactTitle`
 heading. There is no templating engine and no HTML for content in `index.html` (just `#app` + the
 theme toggle).
@@ -94,22 +102,15 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Showcase image system (non-obvious).** Each case image is a composition of layers positioned in
-**raw Figma design pixels**. `data.js` stores `img.w/h` (the design box size) and `layers[]` with
-`box:[x,y,w,h]`, `radius`, and `crop:[l,t,w,h]%` (inner-image position; `null` = `object-fit:cover`).
-`buildMedia`/`buildLayer` render the box at literal design px, and `sizeShowcases()` sets
-`transform: scale(columnWidth / designWidth)` on `.showcase` to fit its column while preserving
-exact positioning. `sizeShowcases()` runs on load + resize and **owns the `.showcase` transform** —
-don't set that transform elsewhere. Spans `data.js` (model) → `main.js` (build + scale) →
-`styles.css` (`.showcase`/`.layer`).
+**Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The drawings stay square and set the height of the last row, keep the QR card no taller than them; on narrower screens they move to a row of their own. On a phone the cards go one under another, each with its own height.
+`assets/alfa/dashboard.webp` (the VOC case page) and `js/dash.js` both come from the public synthetic demo (README says which build).
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical
 scroll; every block stays visible. Animatable elements get `class="reveal"` + `style="--i:<n>"`
 (stagger index). `html.js .reveal` hides them (opacity 0 + translateY); an `IntersectionObserver`
 in `main.js` adds `.is-in` to each `.block` once as it enters the viewport, and CSS transitions
 them in with a per-element delay from `--i`. Hover micro-interactions live in a
-`prefers-reduced-motion: no-preference` block in `styles.css`; the lift of clickable
-images is on `.case__open` (not `.case__media`, whose transition belongs to the reveal). `document.documentElement.classList.add("js")` gates
+`prefers-reduced-motion: no-preference` block in `styles.css`, inside `(hover: hover) and (pointer: fine)`; the glow of every home card follows the pointer, the photo moves too. `document.documentElement.classList.add("js")` gates
 the hiding so content is visible if JS fails. On load the page force-scrolls to top so blocks
 reveal in sequence. Respects `prefers-reduced-motion` (reveal disabled).
 
@@ -123,25 +124,27 @@ with its `.is-ready` rules (it keeps the QR prototype dark in `cash-qr/` and `ca
 declares `<meta name="color-scheme">` and `<meta name="darkreader-lock">` so the Dark Reader
 extension leaves the site's own colors alone.
 
+## Design system
+
+Every value comes from the tokens in `:root` of `css/styles.css`: space, radii, type, motion (durations and curves; never ease-in) and colour by meaning. Move only `transform` and `opacity`. A page's own palette sits in `:root` of its CSS;
+a product screen inside a case keeps its product's values between `/* @product-screen … */` and `/* @end */`. `node tools/check-tokens.mjs` fails on
+anything off the scale: run it after every CSS change and fix the CSS, not the guard. `design/` (noindex, linked from nowhere) shows every token and
+component live, built by the site's own code; a new component goes there too.
+
 ## Fonts (and the Cyrillic rule)
 
 - **Wix Madefor Display** (`--font-display`, `--display-weight`) for headings and **Manrope** (`--font-body`) for the
-  rest, loaded from Google Fonts in the `<head>` of all four pages — change them together. The PDF sets its own.
+  rest, loaded from Google Fonts in the `<head>` of every page — change them together. The PDF sets its own.
 - Keep heading tracking loose enough that Cyrillic pairs such as «кт», «ит», «за» never touch; check them zoomed in.
 - Never put Russian copy in a font that lacks Cyrillic glyphs.
 
 ## Assets
 
-Case images are downloaded from Figma into `assets/<case-id>/`. **Figma asset URLs expire ~7 days**,
-so images are always pulled into the repo, never hotlinked. Images are stored as **WebP**
-(converted from the Figma PNG exports with `cwebp -q 80` — cut ~12.5 MB of PNGs to ~0.8 MB for
-fast loading; conversion preserves pixel dimensions, so layer `crop` geometry is unaffected).
-When refreshing from a new Figma revision: re-fetch each node's `get_design_context`, download the
-new URLs, convert to `.webp`, and update `js/data.js` + `docs/superpowers/asset-manifest.md`
-(the node→file→coordinates mapping).
+Case images live in `assets/<case-id>/` as **WebP** (`cwebp -q 80`). **Figma asset URLs expire**, so images are
+always pulled into the repo, never hotlinked. `assets/bio/favicon.png` and `apple-touch-icon.png` are cut from the
+photo; every page shell links them, so replace them together with `photo.webp`.
 
 ## Where the design intent is recorded
 
-`docs/superpowers/` holds the original spec (`specs/`), the implementation plan (`plans/`), and
-`asset-manifest.md` (Figma node ids, per-case background colors, and layer coordinates). Consult
-the manifest before touching showcase layer geometry.
+`docs/superpowers/` holds the original spec (`specs/`), the implementation plan (`plans/`) and `asset-manifest.md`
+(Figma node ids of the first version). They describe the first version of the home page, not the cards.

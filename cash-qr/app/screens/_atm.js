@@ -1,9 +1,9 @@
-// Helpers for ATM screens laid out from board 05. No library imports here: a screen imports its components itself, the component map reads them.
+// Helpers for ATM screens laid out. No library imports here: a screen imports its components itself, the component map reads them.
 import { motionCss } from "./_motion.js";
 
 export const clock = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-// Where each countdown last ran, by key: a screen that stays on the next step keeps its time (ADR-0046 → «Переходы»); a jump or another screen between starts it over.
+// Where each countdown last ran, by key: a screen that stays on the next step keeps its time; a jump or another screen between starts it over.
 const runs = new Map();
 
 // Counts `el` down from `seconds` as `Waiting · 0:52`; stops at zero or when the screen leaves the page. A still render (ctx.preview) keeps the first value.
@@ -27,7 +27,7 @@ export function countdown(el, seconds, ctx, { label = "Waiting" } = {}) {
   }, 1000);
 }
 
-// The ATM's own view over its screen, beside the flow (ADR-0058): `show` fades it in over the view it replaces, which goes once the fade is over, and with `keep` the screen stays under it, inert, so its countdown runs on (ADR-0074); `home` or `resume` brings the screen back; a move of the phone leaves the view as it is (ADR-0064), a point that draws the screen again starts it anew.
+// The ATM's own view over its screen, beside the flow: `show` fades it in over the view it replaces, which goes once the fade is over, and with `keep` the screen stays under it, inert, so its countdown runs on; `home` or `resume` brings the screen back; a move of the phone leaves the view as it is, a point that draws the screen again starts it anew.
 export function atmViews(screen, { keep = false } = {}) {
   const host = document.createElement("div");
   Object.assign(host.style, { display: "grid", width: "100%", height: "100%" });

@@ -15,7 +15,7 @@ ${pressFeedback('button.p-chip')}
 .p-chip[data-type="On dark"] { height: 40px; padding: 12px 16px; background: var(--plata-glass-white-14); color: var(--plata-white); }
 `);
 
-// Filter · Selected exists only in code: Figma shows an on filter as Amount Selected (design-system.md), the fill is the same at Filter's 30 px, so the row keeps its height.
+// Filter · Selected exists only in code: Figma shows an on filter as Amount Selected, the fill is the same at Filter's 30 px, so the row keeps its height.
 export const Chip = component('Atoms/Chip', {
   variants: [
     { Type: 'Amount', State: 'Default' }, { Type: 'Amount', State: 'Selected' }, { Type: 'Filter', State: 'Default' }, { Type: 'Filter', State: 'Selected' },

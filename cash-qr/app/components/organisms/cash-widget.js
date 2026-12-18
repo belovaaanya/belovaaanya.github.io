@@ -16,7 +16,7 @@ ${pressFeedback('.p-cash-widget[role=button]')}
 .p-cash-widget__atm { font: var(--plata-text-subhead); white-space: nowrap; }
 `);
 
-// Home entry «Cash QR withdrawal» (M1, M40). The active QR is Organisms/QR card/ATM window (ADR-0042); the coins reach 17 above the card, which does not clip them.
+// Home entry «Cash QR withdrawal» (M1, M40). The active QR is Organisms/QR card/ATM window; the coins reach 17 above the card, which does not clip them.
 export const CashWidget = component('Organisms/Cash widget', {
   variants: [{ State: 'Idle' }],
   defaults: { showNew: true, subtitle: 'Plata ATM · 350 m · Polanco' },

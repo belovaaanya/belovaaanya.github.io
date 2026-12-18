@@ -1,4 +1,4 @@
-// Start picker (ADR-0060): the presenter's dialog with every way to start, opened only by «All ways»; the shell's voice, not Plata's.
+// Start picker: the presenter's dialog with every way to start, opened only by «All ways»; the shell's voice, not Plata's.
 import { motionMs } from "../components/lib/motion.js";
 
 // entries: [{ at, title, line }]; pick(entry) opens it. Returns { open, close, isOpen }.

@@ -6,13 +6,9 @@ const art = state => new URL(`../assets/qr-plate-${state.toLowerCase()}.svg`, im
 
 css('qr-plate', `
 .p-qr-plate { position: relative; display: block; box-sizing: border-box; width: 100%; aspect-ratio: 1; overflow: hidden;
-  border-radius: var(--plata-radius-card); background: var(--plata-fill-glass-qr-plate); box-shadow: var(--plata-effect-glass-qr-plate);
-  -webkit-backdrop-filter: var(--plata-effect-glass-qr-plate-backdrop); backdrop-filter: var(--plata-effect-glass-qr-plate-backdrop); }
-.p-qr-plate::after { content: ''; position: absolute; inset: 0; z-index: 1; padding: 1.5px; border-radius: inherit; pointer-events: none;
-  background: var(--plata-fill-glass-qr-plate-edge);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  border-radius: var(--plata-radius-card); }
 .p-qr-plate__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-qr-plate[data-used] .p-qr-plate__art { opacity: .22; }
 .p-qr-plate__code { position: absolute; top: 33.7%; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap;
   color: var(--plata-ink); font: var(--plata-text-amount-code); letter-spacing: var(--plata-text-amount-code-tracking); }
 .p-qr-plate__bar { position: absolute; top: 57.73%; left: 16.85%; right: 16.85%; height: 6px; border-radius: 3px; background: var(--plata-gray-200); }
@@ -21,17 +17,16 @@ css('qr-plate', `
 .p-qr-plate__countdown { position: absolute; top: 63.81%; left: 16.85%; right: 16.85%; margin: 0; text-align: center; white-space: nowrap; color: var(--plata-gray-500); font: var(--plata-text-footnote); }
 `);
 
-// Plain Words press and Max glow: tilt 7° in perspective 900 px, sink to .975, press 140 ms, return 550 ms, glow — motion.md, scenes 1–2, and ADR-0041.
+// Plain Words press: tilt 7° in perspective 900 px, sink to .975, press 140 ms, return 550 ms.
 css('qr-plate-motion', `
 .p-qr-plate[data-pressable] { cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
-  transition: box-shadow var(--motion-base) var(--ease-out), transform 550ms var(--ease-plate-return); }
+  transition: transform 550ms var(--ease-plate-return); }
 .p-qr-plate[data-pressable] .p-qr-plate__art { pointer-events: none; -webkit-user-drag: none; }
-.p-qr-plate[data-pressable][data-pressing] { transition: box-shadow var(--motion-base) var(--ease-out), transform 140ms var(--ease-press); }
+.p-qr-plate[data-pressable][data-pressing] { transition: transform 140ms var(--ease-press); }
 .p-qr-plate[data-pressable]:focus-visible { outline: 2px solid var(--plata-orange-500); outline-offset: 4px; }
-.p-qr-plate[data-lit] { box-shadow: var(--plata-effect-glass-qr-plate), 0 0 90px rgb(255 255 255 / .16); }
 @media (prefers-reduced-motion: reduce) {
-  .p-qr-plate[data-pressable], .p-qr-plate[data-pressable][data-pressing] { transition: box-shadow var(--motion-base) var(--ease-out); }
+  .p-qr-plate[data-pressable], .p-qr-plate[data-pressable][data-pressing] { transition: none; }
 }
 `);
 
@@ -39,7 +34,7 @@ const TILT_DEG = 7;
 const SINK = '.975';
 const clamp = n => Math.max(-1, Math.min(1, n));
 
-// Reduce Motion: the tilted plate replaces the flat one with a fade over quick, dimming to 60 % like a pressed button (ADR-0046).
+// Reduce Motion: the tilted plate replaces the flat one with a fade over quick, dimming to 60 % like a pressed button.
 function fadeSwap(plate) {
   if (reducedMotion()) plate.animate({ opacity: [.6, 1] }, { duration: motionMs('--motion-quick'), easing: motionEase('--ease-out') });
 }
