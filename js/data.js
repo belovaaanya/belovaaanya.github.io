@@ -246,7 +246,7 @@ const cvRu = {
     { label: "Портфолио: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. Почти 6 лет в UX, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
+    "Веду продукт от интервью до релиза. Исследую, проектирую интерфейсы и собираю код с помощью ИИ. 7 лет в UX и аналитике, из них больше 4 в B2B-финтехе Альфа-Банка (2M+ бизнес-клиентов)",
     "Проектирую с учётом целей бизнеса, планов команд и задач клиента. По образованию прикладной математик (СПбГУ), начинала системным аналитиком. Этот опыт помогает ещё до макетов продумать, как должен работать продукт, и проверить код, написанный с помощью ИИ",
   ],
   experience: [
@@ -372,7 +372,7 @@ const cvEn = {
     { label: "Portfolio: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
   summary: [
-    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. Almost 6 years in UX, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
+    "Product designer who takes a product from interviews to release, covering research, interface design and code built with the help of AI. 7 years in UX and analysis, 4+ of them in B2B fintech at Alfa-Bank (2M+ business customers)",
     "Designs with business goals, team plans and customer needs in mind. Trained as an applied mathematician (Saint Petersburg State University) and started out as a systems analyst. That background helps work out how a product should behave before any mockups, and check code written with AI",
   ],
   experience: [
