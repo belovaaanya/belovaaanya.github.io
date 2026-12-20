@@ -1,173 +1,106 @@
-// A small working copy of the VOC dashboard for the home card: the product manager's first screen with synthetic data
-// from the public demo. It reacts to the pointer and to a tap, nothing runs on a timer.
-// Built at the dashboard's own width (DESIGN px) and scaled to the card, so every size matches the real app.
-
+// The VOC dashboard on the home card: the role page of the public synthetic demo, its markup and the CSS rules it uses,
+// taken by tools/capture-dash.mjs into assets/dash/. It loads into a shadow root as the card comes near, so the two style sheets never meet.
+const BASE = new URL("../assets/dash/", import.meta.url);
 const DESIGN = 1440;
-const WEEKS = ["27.04", "04.05", "11.05", "18.05", "25.05"];
-const PLAN = [4.88, 4.95];
 
-const SEGMENTS = {
-  abm: { value: 4.88, delta: -0.04, tone: "plan", count: 2446, series: [4.85, 4.90, 4.91, 4.89, 4.88], ratings: [2310, 2580, 2490, 2620, 2446] },
-  mmb: { value: 4.90, delta: -0.04, tone: "plan", count: 1459, series: [4.93, 4.94, 4.92, 4.94, 4.90], ratings: [1380, 1420, 1510, 1490, 1459] },
-  sb: { value: 4.86, delta: -0.04, tone: "down", count: 985, series: [4.92, 4.91, 4.90, 4.83, 4.86], ratings: [960, 1010, 990, 1040, 985] },
-  kib: { value: 5.00, delta: 0.33, tone: "up", count: 2, series: [4.67, 4.80, 4.75, 4.67, 5.00], ratings: [3, 2, 4, 3, 2] },
+// The demo is in Russian only; a text missing here stays Russian, so add it after a new capture (the tool lists the texts).
+const EN = {
+  "Главная": "Home", "Предприниматель": "Business owner", "Бухгалтер": "Accountant", "Фин.эксперт": "Finance expert", "Альфа-Босс": "Alfa-Boss",
+  "Раскатки АБМ": "ABM rollouts", "Бета": "Beta", "Сравнение выборок": "Sample comparison", "Данные выгрузки": "Export data",
+  "Последняя оценка — 31.05.26": "Last rating 31.05.26", "Данные отстают от сегодня на 201 день": "Data is behind today", "Выгрузка: 01.04.26–31.05.26": "Export 01.04.26–31.05.26",
+  "Оценок в срезе: 4 025": "Ratings in the slice 4,025", "Поделиться": "Share", "Справка": "Help", "Развернуть меню": "Expand menu",
+  "Канал": "Channel", "АБМ": "ABM", "АБМ — Мобильный банк для бизнеса": "ABM, the mobile bank for business", "НИБ": "NIB", "НИБ — Интернет-банк для бизнеса": "NIB, the internet bank for business",
+  "Все сегменты": "All segments", "Все триггеры": "All triggers", "Все опер. системы": "All OS", "С кэшбеком": "With cashback",
+  "Дельта в карточках метрик — от 01.04–30.04.26 к 01.05–31.05.26": "Metric cards compare 01.05–31.05.26 with 01.04–30.04.26",
+  "VOC АБМ": "VOC ABM", "VOC АБМ — Мобильный банк для бизнеса": "VOC ABM, the mobile bank for business", "В плане": "On plan", "План: 4,88–4,95": "Plan 4.88–4.95",
+  "рост": "up", ", к предыдущему периоду": " on the previous period", "4 025 оценок": "4,025 ratings",
+  "Конверсия опроса в оценку": "Survey to rating conversion", "Опрос": "Survey", "Оценки": "Ratings", "С ОС": "With feedback",
+  "Данные в процессе сбора": "Data is being collected", ". Подключаем MAU и рассылки опроса": ". MAU and survey mailings are being connected",
+  "Главный вывод": "Key finding", "Вывод без LLM": "Found without an LLM", "VOC вырос — драйвер · Триггер": "VOC rose, driver · Trigger", "Зарплатный проект": "Payroll project",
+  "Сегмент: Малый и микробизнес · Раскатка АБМ 06.05.26": "Small and micro business · ABM rollout 06.05.26",
+  "Динамика и проблемы": "Trends and problems", "Динамика VOC": "VOC trend", "Оценки: 4 025": "Ratings 4,025", "Дни": "Days", "Недели": "Weeks", "Месяцы": "Months",
+  "Все": "All", "План": "Plan", "с 27.04": "27.04", "с 04.05": "04.05", "с 11.05": "11.05", "с 18.05": "18.05", "с 25.05": "25.05",
+  "Крит. снижение VOC": "Critical VOC drop", "Авария": "Outage", "Вся история": "All history",
+  "Ключевые срезы": "Key slices", "Триггеры": "Triggers", "Продукты": "Products", "Категории негатива": "Negative categories", "Версии": "Versions",
+  "Ниже плана": "Below plan", "Выше плана": "Above plan", "Упоминаний": "Mentions", "Элемент": "Element", "Оценок": "Ratings", "Урон": "Damage",
+  "Экспорт выписки из раздела": "Statement export from the section", "Просмотр выписки": "Statement view", "Валютный контроль": "Currency control",
+  "Отправка платежа": "Payment sending", "Заявка на кредит": "Loan application", "Обращение в поддержку": "Support request",
+  "По частотности · Показано 10 из 12": "By frequency · 10 of 12 shown", "* Мало оценок: меньше 400 оценок за период": "* Few ratings, under 400 in the period", "Показать ещё": "Show more",
+  "Календарь событий": "Event calendar", "По оценкам": "From ratings", "Внешние события": "External events", "Раскатка АБМ": "ABM rollout", "В ленте 9 событий": "9 events in the feed",
+  "Поиск по событиям": "Search events", "Поиск: ММБ, платежи…": "Search SMB, payments…",
+  "Затронуто: 3 % пользователей": "3 % of users affected", "Канал: НИБ (другой канал)": "NIB channel (another channel)", "Затронуто: 12 % пользователей": "12 % of users affected",
+  "Канал: АБМ": "ABM channel", "Сбой отправки платежей": "Payments failed to send", "Снижение VOC ниже плана": "VOC below plan", "Продукт: Платежи": "Payments product",
+  "· 42 оценки": "· 42 ratings", "Триггер: Отправка платежа": "Payment sending trigger", "· 32 оценки": "· 32 ratings", "Сегмент: Малый и микробизнес": "Small and micro business",
+  "· 107 оценок": "· 107 ratings", "Весь срез": "Whole slice", "· 161 оценка": "· 161 ratings", "Новый экран платежей": "New payments screen", "· 10 000 пинов": "· 10,000 PINs",
+  "· 41 оценка": "· 41 ratings", "MAU канала за месяц:": "Channel MAU for the month:", "Получили опрос:": "Got the survey:", "Поставили оценку:": "Rated:",
+  "Сниженные оценки 1–3:": "Low ratings 1–3:", "С комментарием или обзвоном:": "With a comment or a call:", "Обновлённый вход": "Updated sign-in", "· 15 000 пинов": "· 15,000 PINs", "· все каналы": "· all channels",
 };
-const ORDER = ["abm", "mmb", "sb", "kib"];
-// Events point at a week of the chart and, when they have one, at a segment.
-const EVENTS = [
-  { date: "27.05.26", kind: "crash", week: 4, text: "affectedNib" },
-  { date: "21.05.26", kind: "crash", week: 3, segment: "sb", text: "affectedAbm" },
-  { date: "21.05.26", kind: "drop", week: 3, segment: "sb", text: "dropTrigger", voc: 4.57 },
-];
-
-const T = {
-  ru: {
-    channel: "Канал", nib: "НИБ", abm: "АБМ", period: "17.05.26–23.05.26", filters: ["Все сегменты", "Все триггеры", "Все опер. системы"], more: "Ещё фильтры",
-    cashback: "С кэшбеком", title: "Для продакта", since: "Изменения в карточках метрик к 10.05–16.05.26",
-    names: { abm: "VOC АБМ", mmb: "VOC ММБ", sb: "VOC СБ", kib: "VOC КИБ" },
-    tones: { plan: "В плане", down: "Ниже плана", up: "Выше плана" }, plan: "План 4,88–4,95", ratings: (n) => `${fmtInt(n, "ru")} ${n % 10 === 1 && n % 100 !== 11 ? "оценка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "оценки" : "оценок"}`,
-    conversion: "Конверсия опроса", collecting: "Данные в процессе сбора",
-    finding: "Главный вывод", noLlm: "Вывод без LLM", findingLead: "VOC снизился, антидрайвер", findingText: "Экспорт выписки из раздела", findingNote: "ОС Android · Авария 21.05.26",
-    dynamics: "Динамика и проблемы", chart: "Динамика VOC", byWeek: "Недели", events: "Календарь событий",
-    kinds: { crash: "Авария", drop: "Снижение VOC ниже плана" },
-    affectedNib: "Затронуто 3 % пользователей · канал НИБ", affectedAbm: "Затронуто 12 % пользователей · сбой отправки платежей", dropTrigger: "Триггер отправка платежа · 114 оценок",
-    synthetic: "Синтетические данные",
-  },
-  en: {
-    channel: "Channel", nib: "NIB", abm: "ABM", period: "17.05.26–23.05.26", filters: ["All segments", "All triggers", "All OS"], more: "More filters",
-    cashback: "With cashback", title: "For the product manager", since: "Metric cards compare with 10.05–16.05.26",
-    names: { abm: "VOC ABM", mmb: "VOC SMB", sb: "VOC SB", kib: "VOC CIB" },
-    tones: { plan: "On plan", down: "Below plan", up: "Above plan" }, plan: "Plan 4.88–4.95", ratings: (n) => `${fmtInt(n, "en")} rating${n === 1 ? "" : "s"}`,
-    conversion: "Survey conversion", collecting: "Data is being collected",
-    finding: "Key finding", noLlm: "Found without an LLM", findingLead: "VOC dropped, anti-driver", findingText: "Statement export from the section", findingNote: "Android · Crash 21.05.26",
-    dynamics: "Trends and problems", chart: "VOC trend", byWeek: "Weeks", events: "Event calendar",
-    kinds: { crash: "Crash", drop: "VOC below plan" },
-    affectedNib: "3 % of users affected · NIB channel", affectedAbm: "12 % of users affected · payments failed to send", dropTrigger: "Trigger payment sending · 114 ratings",
-    synthetic: "Synthetic data",
-  },
-};
-
-const fmt = (v, lang, digits = 2) => v.toFixed(digits).replace(".", lang === "en" ? "." : ",");
-const fmtInt = (n, lang) => n.toLocaleString(lang === "en" ? "en" : "ru").replace(/\s/g, " ");
-const signed = (v, lang) => `${v > 0 ? "+" : "−"}${fmt(Math.abs(v), lang)}`;
-const ARROW = { up: "M7 17 17 7M8.5 7H17v8.5", down: "M7 7l10 10M17 8.5V17H8.5" };
-const arrow = (dir) => `<svg class="dash__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="${ARROW[dir]}"/></svg>`;
-const ICONS = ["M4 11l8-7 8 7v9h-5v-6H9v6H4z", "M5 20V10M12 20V4M19 20v-7", "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M18 15c2 .5 4 2 4 5"];
-
-function metric(id, t, lang) {
-  const m = SEGMENTS[id];
-  return `<button type="button" class="dash__metric tone--${m.tone}${id === "abm" ? " dash__metric--lead" : ""}" data-segment="${id}">
-    <span class="dash__head"><span class="dash__label">${t.names[id]}</span><span class="dash__badge">${t.tones[m.tone]}</span></span>
-    ${id === "abm" ? `<span class="dash__plan">${t.plan}</span>` : ""}
-    <span class="dash__value"><b>${fmt(m.value, lang)}</b><span class="dash__delta is-${m.delta > 0 ? "rise" : "fall"}">${signed(m.delta, lang)}${arrow(m.delta > 0 ? "up" : "down")}</span></span>
-    <span class="dash__count">${t.ratings(m.count)}</span>
-  </button>`;
-}
-
-// The chart is drawn for one segment; hover marks a week, an event marks its week too.
-const CHART = { w: 820, h: 300, left: 56, right: 24, top: 24, bottom: 36 };
-function chartSvg(id, lang, mark) {
-  const { series, ratings } = SEGMENTS[id];
-  const lo = Math.min(4.8, ...series) - 0.02, hi = 5.0;
-  const x = (i) => CHART.left + i * (CHART.w - CHART.left - CHART.right) / (WEEKS.length - 1);
-  const y = (v) => CHART.top + (hi - v) / (hi - lo) * (CHART.h - CHART.top - CHART.bottom);
-  const base = CHART.h - CHART.bottom, maxR = Math.max(...ratings);
-  const ticks = [hi, (hi + lo) / 2, lo];
-  const line = series.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
-  return `<svg viewBox="0 0 ${CHART.w} ${CHART.h}" class="dash__svg" role="img" aria-label="${T[lang].chart}">
-    ${ticks.map((v) => `<text class="dash__tick" x="${CHART.left - 12}" y="${y(v) + 4}" text-anchor="end">${fmt(v, lang)}</text>`).join("")}
-    <rect class="dash__band" x="${CHART.left}" y="${y(PLAN[1])}" width="${CHART.w - CHART.left - CHART.right}" height="${y(PLAN[0]) - y(PLAN[1])}" rx="4"/>
-    ${ratings.map((r, i) => `<rect class="dash__bar" x="${x(i) - 3}" y="${base - r / maxR * 44}" width="6" height="${r / maxR * 44}" rx="3"/>`).join("")}
-    ${mark == null ? "" : `<rect class="dash__mark" x="${x(mark) - 34}" y="${CHART.top - 8}" width="68" height="${base - CHART.top + 8}" rx="10"/>`}
-    <path class="dash__line" d="${line}"/>
-    ${series.map((v, i) => `<g class="dash__point${v < PLAN[0] ? " is-below" : ""}${i === mark ? " is-on" : ""}" data-week="${i}">
-      <rect class="dash__hit" x="${x(i) - 40}" y="0" width="80" height="${CHART.h}"/>
-      <circle cx="${x(i)}" cy="${y(v)}" r="5"/>
-      <text x="${x(i)}" y="${y(v) - 14}" text-anchor="middle">${fmt(v, lang)}</text>
-      <text class="dash__week" x="${x(i)}" y="${CHART.h - 10}" text-anchor="middle">${WEEKS[i]}</text></g>`).join("")}
-  </svg>`;
-}
 
 export function buildDash(lang, alt) {
-  const t = T[lang];
   const el = document.createElement("div");
   el.className = "dash-frame";
-  el.setAttribute("role", "group");
+  el.setAttribute("role", "img");
   el.setAttribute("aria-label", alt);
-  el.innerHTML = `<div class="dash" data-segment="abm">
-    <nav class="dash__rail" aria-hidden="true"><b>VOC</b>${ICONS.map((d, i) => `<span class="${i ? "" : "is-on"}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>`).join("")}</nav>
-    <div class="dash__main">
-      <div class="dash__bar">
-        <span class="dash__muted">${t.channel}</span>
-        <span class="dash__seg"><span class="is-on">${t.abm}</span><span>${t.nib}</span></span>
-        <span class="dash__pill">${t.period}</span>
-        <span class="dash__pill dash__pill--group">${t.filters.map((f) => `<span>${f}</span>`).join("")}<span>${t.more} ›</span></span>
-        <span class="dash__switch"><i></i>${t.cashback}</span>
-        <span class="dash__tag">${t.synthetic}</span>
-      </div>
-      <h3 class="dash__title">${t.title}<small>${t.since}</small></h3>
-      <div class="dash__grid">
-        ${ORDER.map((id) => metric(id, t, lang)).join("")}
-        <div class="dash__card dash__conversion"><span class="dash__label">${t.conversion}</span><p>${t.collecting}</p></div>
-        <button type="button" class="dash__card dash__finding" data-segment="sb" data-week="3">
-          <span class="dash__head"><span class="dash__label">${t.finding}</span><span class="dash__muted">${t.noLlm}</span></span>
-          <span class="dash__finding-text"><span>${t.findingLead}</span><b>${t.findingText}</b></span>
-          <span class="dash__muted">${t.findingNote}</span>
-        </button>
-      </div>
-      <h4 class="dash__section">${t.dynamics}</h4>
-      <div class="dash__card dash__dynamics">
-        <div class="dash__chart">
-          <span class="dash__head"><span class="dash__label">${t.chart} · <span class="dash__name" data-live>${t.names.abm}</span></span><span class="dash__seg"><span class="is-on">${t.byWeek}</span></span></span>
-          <div class="dash__plot" data-live>${chartSvg("abm", lang, null)}</div>
-        </div>
-        <div class="dash__events"><span class="dash__label">${t.events}</span>
-          ${EVENTS.map((e) => `<button type="button" class="dash__event is-${e.kind}" data-week="${e.week}"${e.segment ? ` data-segment="${e.segment}"` : ""}>
-            <span><i></i>${e.date} <em>${t.kinds[e.kind]}</em></span><small>${t[e.text]}</small>${e.voc ? `<b>VOC ${fmt(e.voc, lang)}</b>` : ""}</button>`).join("")}
-        </div>
-      </div>
-    </div>
-  </div>`;
   return el;
 }
 
-// Wires one dashboard: scale to the card, focus a segment or a week under the pointer, back to the lead segment on leave.
-function wire(frame) {
-  const dash = frame.firstElementChild;
+let source;
+const load = () => (source ??= Promise.all(["role.html", "role.css"].map((f) => fetch(new URL(f, BASE)).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${f}: ${r.status}`)))))));
+
+// Font faces do not work inside a shadow root, so the dashboard's own (local Styrene) join the page once.
+let faces = false;
+function addFaces(css) {
+  if (faces) return;
+  faces = true;
+  const style = document.createElement("style");
+  style.textContent = (css.match(/@font-face\s*\{[^}]*\}/g) || []).join("\n");
+  document.head.append(style);
+}
+
+function translate(root, lang) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    n.ru ??= n.nodeValue;
+    const key = n.ru.trim(), en = lang === "en" && EN[key.replace(/\u00a0/g, " ")];
+    n.nodeValue = en ? n.ru.replace(key, en) : n.ru;
+  }
+  const say = (ru) => (lang === "en" && EN[ru.replace(/\u00a0/g, " ")]) || ru;
+  root.querySelectorAll("[placeholder]").forEach((n) => { n.dataset.ru ??= n.placeholder; n.placeholder = say(n.dataset.ru); });
+  root.querySelectorAll("[data-label]").forEach((n) => { n.dataset.labelRu ??= n.dataset.label; n.dataset.label = say(n.dataset.labelRu); }); // a tab keeps the width of its label
+  root.lang = lang;
+}
+
+async function mount(frame) {
+  if (frame.shadowRoot) return;
+  const [html, css] = await load();
+  addFaces(css);
+  const shadow = frame.attachShadow({ mode: "open" });
+  const local = (text) => text.replaceAll('"img/', `"${new URL("img/", BASE)}`);
+  shadow.innerHTML = `<style>:host { display: block; } .dash-html { position: absolute; top: 0; left: 0; width: ${DESIGN}px; transform-origin: 0 0; } :is(a, button, label, input) { cursor: default; }</style><style>${local(css)}</style>${local(html)}`;
+  const page = shadow.querySelector(".dash-html");
+  page.setAttribute("aria-hidden", "true");
+  ["mousedown", "click"].forEach((type) => shadow.addEventListener(type, (e) => e.preventDefault())); // hover only, nothing toggles or takes focus
+  page.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((n) => n.setAttribute("tabindex", "-1"));
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "ru");
+  translate(page, lang());
+  new MutationObserver(() => translate(page, lang())).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   const fit = () => {
     const k = frame.clientWidth / DESIGN;
-    dash.style.transform = `scale(${k})`;
-    frame.style.height = `${dash.offsetHeight * k}px`;
+    page.style.transform = `scale(${k})`;
+    frame.style.height = `${page.offsetHeight * k}px`;
   };
-  new ResizeObserver(fit).observe(frame);
+  const resize = new ResizeObserver(fit);
+  resize.observe(frame);
+  resize.observe(page);
   fit();
-
-  const lang = () => (document.documentElement.lang === "en" ? "en" : "ru");
-  let segment = "abm", week = null;
-  const draw = () => {
-    dash.dataset.segment = segment;
-    dash.querySelectorAll("[data-segment]").forEach((n) => n.classList.toggle("is-focus", n.dataset.segment === segment && n.classList.contains("dash__metric")));
-    dash.querySelectorAll(".dash__event").forEach((n) => n.classList.toggle("is-focus", week != null && Number(n.dataset.week) === week && (!n.dataset.segment || n.dataset.segment === segment)));
-    dash.querySelector(".dash__finding").classList.toggle("is-focus", segment === "sb" && week === 3);
-    dash.querySelector(".dash__name").textContent = T[lang()].names[segment];
-    dash.querySelector(".dash__plot").innerHTML = chartSvg(segment, lang(), week);
-  };
-  const focus = (target) => {
-    const node = target.closest("[data-segment], [data-week]");
-    if (!node || !dash.contains(node)) return;
-    const next = node.dataset.segment || segment, at = node.dataset.week != null ? Number(node.dataset.week) : node.classList.contains("dash__metric") ? null : week;
-    if (next === segment && at === week) return;
-    segment = next; week = at;
-    draw();
-  };
-  dash.addEventListener("pointerover", (e) => focus(e.target));
-  dash.addEventListener("focusin", (e) => focus(e.target));
-  dash.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; segment = "abm"; week = null; draw(); });
-  // The language switch changes the texts in place; the drawn chart and the segment name follow it here.
-  new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  draw();
+  frame.classList.add("is-ready");
 }
 
 export function runDashes(root) {
-  root.querySelectorAll(".dash-frame").forEach(wire);
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    mount(e.target).catch((err) => console.error("dashboard", err));
+  }), { rootMargin: "800px 0px" });
+  root.querySelectorAll(".dash-frame").forEach((f) => io.observe(f));
 }

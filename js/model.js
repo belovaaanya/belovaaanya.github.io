@@ -1,6 +1,6 @@
-// A 3D character on a home card: turns by itself, follows a drag, rests while it is off the screen.
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const TURN = 0.75, LINGER = 0.55, GRIP = 0.011, SETTLE = 2.2;
+// A 3D character on a home card: on its card's turn it leans out from behind the phone, looks at you and hides again.
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)"), mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+const AWAY = -0.2, LOOK = -0.35, SWAY = 0.06, SETTLE = 2.2, OUT = 2600, IN = 1800, FIRST = 250;
 
 export async function createModel(canvas, src) {
   const [T, { GLTFLoader }] = await Promise.all([import("./three/three.module.min.js"), import("./three/GLTFLoader.js")]);
@@ -39,42 +39,29 @@ async function bringToLife(box) {
   canvas.setAttribute("aria-hidden", "true");
   const model = await createModel(canvas, box.dataset.model);
   box.append(canvas);
+  box.style.transition = "none"; // it goes behind the phone at once, not in a slide nobody asked for
   box.classList.add("is-alive");
+  requestAnimationFrame(() => requestAnimationFrame(() => box.style.removeProperty("transition")));
 
   const card = box.closest(".is-live");
-  let angle = 0, push = 0, grip = null, moved = 0, last = 0, frame = 0, pace = card ? 0 : 1;
+  let angle = AWAY, last = 0, frame = 0, out = false, next = 0, drawn = null, peeks = 0;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (grip === null) {
-      push *= Math.exp(-SETTLE * dt);
-      const goal = !card || "turn" in card.dataset ? 1 : 0; // turns only on its card's turn
-      pace = Math.abs(goal - pace) < 0.02 ? goal : pace + (goal - pace) * Math.min(1, 2 * SETTLE * dt);
-      angle += (TURN * pace * (1 - LINGER * Math.cos(angle)) + push) * dt; // slower while the face is in front
-    }
-    model.draw(angle);
+    const turn = !card || "turn" in card.dataset;
+    if (!turn) { out = false; peeks = 0; next = now + FIRST; }
+    else if (now >= next && (out || mouse.matches || !peeks)) { out = !out; peeks += out; next = now + (out ? OUT : IN); } // a touch screen sees one peek
+    box.classList.toggle("is-out", out);
+    const goal = out ? LOOK + SWAY * Math.sin(now / 520) : AWAY;
+    angle += (goal - angle) * Math.min(1, SETTLE * dt);
+    if (drawn === null || Math.abs(angle - drawn) > 1e-3) { model.draw(angle); drawn = angle; }
     frame = requestAnimationFrame(tick);
   };
-  new ResizeObserver(() => { model.fit(box.clientWidth); model.draw(angle); }).observe(box);
+  new ResizeObserver(() => { model.fit(box.clientWidth); model.draw(angle); drawn = angle; }).observe(box);
   new IntersectionObserver(([{ isIntersecting }]) => {
     cancelAnimationFrame(frame);
     if (isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }).observe(box);
-
-  canvas.addEventListener("pointerdown", (e) => { grip = { x: e.clientX, at: e.timeStamp }; moved = push = 0; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove", (e) => {
-    if (grip === null) return;
-    const turn = (e.clientX - grip.x) * GRIP, dt = Math.max(1, e.timeStamp - grip.at) / 1000;
-    angle += turn;
-    moved += Math.abs(e.clientX - grip.x);
-    push = Math.max(-9, Math.min(9, turn / dt));
-    grip = { x: e.clientX, at: e.timeStamp };
-  });
-  const release = () => { grip = null; };
-  canvas.addEventListener("pointerup", release);
-  canvas.addEventListener("pointercancel", release);
-  // the model lies over the card link: a plain click still opens the case
-  canvas.addEventListener("click", () => { if (moved < 6) box.closest(".cover")?.querySelector(".cover__link")?.click(); });
 }
 
 // The still picture stays when motion is off or 3D does not start.

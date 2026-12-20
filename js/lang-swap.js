@@ -4,7 +4,7 @@
 const LEAVE = 140, ENTER = 420, WORD_STEP = 28, DIM = 0.18, EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 const HEADINGS = "h1, h2";
 const BLOCKS = ".tile, .voc-shot, .state, .chapter, .fig, .shot, .qr-proto, .stat, .card, .node, .rnode";
-const ATTRS = ["href", "alt", "aria-label", "title", "lang", "download", "aria-current"];
+const ATTRS = ["href", "alt", "aria-label", "title", "lang", "download", "aria-current", "data-size"];
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const parts = (n) => [...n.childNodes].filter((c) => !(c.nodeType === 1 && c.hasAttribute("data-live")));

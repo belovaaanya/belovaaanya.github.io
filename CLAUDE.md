@@ -32,14 +32,14 @@ There is no build, lint, or test step — it's static files served as-is.
 **All copy, images, links, and per-case config live in `js/data.js` — it's the only file
 to touch to change content.** `main.js` renders everything from `bio` and
 `cases[]`. Each case is one big card: the interface is the illustration and is shown whole, a title, one line, one number and the link
-stand under it. Only the dashboard is cropped and melts into a blur: it is a live, simplified copy of the VOC demo (`as: "dash"`, `js/dash.js`, `css/dash.css`) that redraws on hover, never a screenshot. `extras[]` adds small cards under a case:
+stand under it. Only the dashboard is cropped and melts into a blur: it is the role page of the synthetic VOC demo taken as markup and CSS by `tools/capture-dash.mjs` (`as: "dash"`, `js/dash.js`, `assets/dash/`), never a screenshot and never redrawn by hand. `extras[]` adds small cards under a case:
 a metric that changes its state, the finding that answers to it, and a deck of quotes. The metric cards repeat the dark card of the dashboard, the quotes the black cards with a lit edge of the «Итоги» page: measure the source, do not restyle by eye; where a size has a token, the token wins. The fields are described at the top of `data.js`. The grid: the dashboard
 takes the full row, the desktop redesign stands beside the statement, then three columns (QR, where the phone and the ATM screen go through the same steps, Squeven, square drawings from `tiles[]`). Cards sit almost flush and part only at the rounded corners
 (`--gap`, `--corner`). Every phone has the same width, `--phone`.
 A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
 `spot` is the glow that follows the pointer. `live: true` starts the steps of a card (`js/live.js`): the screen is shown whole, a part of it flies
 out (`shots[].lift`) with a two or three word `note`, the finger taps, the next screen comes. Lift only what carries the idea of the case (an entry point, a timer,
-the key feature), the other steps just change. With a mouse a card tells its story only while the pointer is on it, on a touch screen once as it comes into view; the card itself never moves. `stepPart` in `js/parts.js` moves the drawn components along. `model` puts a 3D character on a card that turns on its card's turn and can be dragged any time (`js/model.js`, three.js is vendored in `js/three/` and loads only when the card comes near the screen); without motion or WebGL its still picture stays. `lift` and `tap` are
+the key feature), the other steps just change. With a mouse a card tells its story only while the pointer is on it, on a touch screen once as it comes into view; the card itself never moves. `model` puts a 3D character on a card that turns on its card's turn and can be dragged any time (`js/model.js`, three.js is vendored in `js/three/` and loads only when the card comes near the screen); without motion or WebGL its still picture stays. `lift` and `tap` are
 pixels of the screenshot, so measure them again when a screenshot changes. Between turns and with reduced motion one `still` step stays. The `bio` object (`role` is an array,
 joined in the `h1`; then photo, name, text; the header stays compact, so the first case shows on the first screen) has `actions[]` (the contact buttons:
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
@@ -103,7 +103,7 @@ non-breaking space so they don't hang at the end of a line (висячие пр�
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
 **Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The drawings stay square and set the height of the last row, keep the QR card no taller than them; on narrower screens they move to a row of their own. On a phone the cards go one under another, each with its own height.
-`assets/alfa/dashboard.webp` (the VOC case page) and `js/dash.js` both come from the public synthetic demo (README says which build).
+`assets/alfa/dashboard.webp` (the VOC case page) and `assets/dash/` both come from the public synthetic demo (README says how).
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical
 scroll; every block stays visible. Animatable elements get `class="reveal"` + `style="--i:<n>"`
