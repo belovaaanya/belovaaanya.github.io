@@ -295,7 +295,7 @@ let drawChart;
   ro.observe(svg);
 }
 
-// The first screen plays the product manager's path: the whole dashboard, then one block after another.
+// The tour plays the product manager's path: the whole dashboard, then one block after another.
 // Regions are in screenshot pixels. It runs only while visible and stays still under prefers-reduced-motion
 let showStep;
 {

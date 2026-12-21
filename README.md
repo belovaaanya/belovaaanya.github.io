@@ -141,7 +141,7 @@ css/styles.css      tokens and all shared styles: fonts, buttons, home cards, re
 css/dash.css        the frame of the VOC dashboard on its home card
 css/cv.css          CV page layout + print/PDF styles
 css/case-flow.css   shared parts of a case page: portions of the flow, numbered comments
-css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
+css/cash-qr.css     the cash QR case: ATM body, diagrams, the scene on two devices
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ

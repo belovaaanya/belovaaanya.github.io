@@ -562,14 +562,14 @@ html.js .reveal {
 .more__cards { --gap: 4px; --corner: 32px; --phone: 184px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--space-4); }
 .more__cards .cover { --pad: 24px; grid-column: auto; }
 .more__cards .cover__scene { align-items: start; }
+.more__cards .cover__title { margin: 0; font: var(--display-weight) var(--text-24) / 1.18 var(--font-display); } /* a case page has its own h3 */
 /* the dashboard is shown close up, from the red card to the finding */
 .more__cards .pic--window { width: 100%; height: calc(var(--phone) * 2.17); overflow: hidden; border-radius: var(--radius-16); }
 .more__cards .pic--window > img { width: auto; max-width: none; height: 160%; translate: -54% -10%; border-radius: 0; }
 @media (max-width: 860px) {
   .case-top .actions { margin-bottom: var(--space-5); }
   .case-top h1 { margin-top: var(--space-8); }
-  .case-top h1 span { display: inline-block; }
-.case-top .bio__text { font-size: var(--text-16); }
+  .case-top .bio__text { font-size: var(--text-16); }
   .case-cover { padding-top: var(--space-8); }
   .case-cover--window > .screens__item { flex: none; width: 160cqi; margin-left: 68cqi; }
   .more__cards { grid-template-columns: minmax(0, 1fr); }

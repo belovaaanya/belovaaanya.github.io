@@ -81,7 +81,7 @@
 @keyframes qr-silver { to { background-position: 20% 45%, 75% 25%, 30% 55%, 0 0; } }
 /* @end */
 
-/* ── first screen: one withdrawal on both devices ── */
+/* ── the scene: one withdrawal on both devices ── */
 .scene { display: grid; grid-template-columns: 200px 380px; justify-content: center; align-items: end; gap: 20px 72px; margin-top: 8px; }
 .scene__name { margin-bottom: 16px; text-align: center; font-weight: 600; }
 .scene__atm .scene__name { margin-bottom: 0; }

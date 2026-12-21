@@ -1,6 +1,5 @@
 /* Shared look of a case: portions of the flow, devices. Copy the file to another case as is. */
 
-
 /* ── portion: a claim, 2–3 screens, comments tied to numbers on the screens ── */
 .portion {
   width: 100%; display: grid; grid-template: "claim screens" auto "notes screens" 1fr / 280px minmax(0, 1fr);

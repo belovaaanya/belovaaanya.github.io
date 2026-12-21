@@ -158,7 +158,7 @@ const artifact = (t, key, body) => {
       <dl class="artifact__why"><div><dt>${t.learned}</dt><dd>${nbsp(learned)}</dd></div><div><dt>${t.changed}</dt><dd>${nbsp(changed)}</dd></div></dl>${body}</div>`;
 };
 
-// The first screen plays one withdrawal on both devices. STILL is the frame shown without motion.
+// The scene plays one withdrawal on both devices. STILL is the frame shown without motion.
 const SCENE = [["qr", "atm-home"], ["qr", "atm-scan"], ["confirm", "atm-confirm"], ["confirmed", "atm-cash"], ["receipt", "atm-home"]];
 const STILL = 1, STEP_MS = 2600;
 const layers = (device, alt) => {
@@ -214,7 +214,7 @@ function build(lang) {
   return page.content;
 }
 
-// Plays the first screen while it is in view; the button stops it for good until pressed again.
+// Plays the scene while it is in view; the button stops it for good until pressed again.
 function playScene(root) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const button = document.createElement("button");

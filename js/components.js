@@ -153,7 +153,7 @@ export function caseButton(c) {
   return c.soon && textEl("span", "cover__go cover__go--off", tr("Кейс в процессе"));
 }
 
-export function renderCase(c) {
+export function renderCase(c, heading = "h2") {
   if (c.tiles) {
     const grid = box("section", `art-grid cover--${c.id}`, ...c.tiles.map(renderDrawing));
     grid.setAttribute("aria-label", c.title);
@@ -162,7 +162,7 @@ export function renderCase(c) {
   const go = caseButton(c);
   const row = c.number && box("div", "cover__row", box("p", "cover__fact", textEl("b", "", c.number), textEl("span", "", c.fact)), go);
   const working = c.media.some((m) => m.as === "dash"); // a working interface takes the pointer, the link stays on the words
-  const words = row && box("div", "cover__words", c.title && textEl("h2", "cover__title", c.title), c.text && box("p", "cover__text", textEl("span", "", c.text), c.mock && "\n", c.mock && textEl("span", "", tr("Данные на экранах синтетические"))), row, working && c.href && caseLink(c));
+  const words = row && box("div", "cover__words", c.title && textEl(heading, "cover__title", c.title), c.text && box("p", "cover__text", textEl("span", "", c.text), c.mock && "\n", c.mock && textEl("span", "", tr("Данные на экранах синтетические"))), row, working && c.href && caseLink(c));
   const inner = box("div", "tile__inner", box("div", "cover__scene", ...c.media.map(buildPicture)), words, !working && c.href && caseLink(c));
   const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
   if (c.still) card.dataset.still = c.still;
@@ -193,7 +193,7 @@ export function caseCover(id, screens) {
 
 // The essence of the case in one phrase, then the facts. A fact without a text is left out.
 export function caseAbout({ label, phrase, facts, action = "" }) {
-  return `<section class="block case about">${sectionLabel(label)}<p class="about__phrase">${nbsp(phrase)}</p>
+  return `<section class="block case about" aria-label="${label}">${sectionLabel(label)}<p class="about__phrase">${nbsp(phrase)}</p>
     <dl class="facts">${facts.filter(([, text]) => text).map(([name, text]) => `<div><dt>${name}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl>${action}</section>`;
 }
 
@@ -208,9 +208,9 @@ const DASHBOARD = { as: "window", src: "assets/alfa/dashboard.webp" };
 export function moreCases(current, lang) {
   setLang(lang);
   const cards = cases.filter((c) => c.href && c.id !== current).map((c) => {
-    const { media: [{ as, frames, alt }], ...card } = tr(c);
+    const { media: [{ as, frames }], ...card } = tr(c);
     const still = as === "dash" ? DASHBOARD : { as, src: frames[0] };
-    return renderCase({ ...card, id: "more", live: false, still: 0, href: `${ROOT}${c.href}${lang === "en" ? "?lang=en" : ""}`, media: [{ ...still, src: ROOT + still.src, alt }] });
+    return renderCase({ ...card, id: "more", live: false, still: 0, href: `${ROOT}${c.href}${lang === "en" ? "?lang=en" : ""}`, media: [{ ...still, src: ROOT + still.src, alt: "" }] }, "h3");
   });
   return box("section", "case more", textEl("h2", "case__title more__title", tr("Другие кейсы")), box("div", "more__cards", ...cards));
 }
