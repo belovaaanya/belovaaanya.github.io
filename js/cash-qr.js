@@ -2,6 +2,7 @@ import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
+import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "./components.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
@@ -11,10 +12,11 @@ const T = {
     devices: { phone: "Телефон", atm: "Банкомат" }, pause: "Остановить показ", play: "Продолжить показ",
     scene: ["На банкомате выбирают «No card? Use QR»", "Сканер под экраном читает QR с телефона", "Владелец подтверждает снятие по Face ID", "Банкомат выдаёт деньги", "Чек сразу приходит в приложение"],
     sceneAlt: ["Телефон с QR на $1,000", "Банкомат просит поднести QR к сканеру под экраном"],
-    brief: [["Проблема", "Карта дома, а нужны наличные. Выдать их можно только владельцу счёта"],
-      ["Решение", "Разобрала 7 аналогов и собрала схему пути. Приложение создаёт QR на сумму, банкомат его сканирует, владелец подтверждает на телефоне"],
-      ["Результат", "Кликабельный прототип приложения и банкомата, 25 путей клиента и 50 компонентов в Figma. Это тестовое задание на 2 рабочих дня, запуска не было"]],
-    briefLabel: "Коротко о кейсе", tryIt: "Открыть прототип",
+    labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
+    phrase: "Приложение создаёт QR на сумму, банкомат его сканирует, владелец подтверждает на телефоне",
+    facts: [["Задача", "Карта дома, а нужны наличные. Выдать их можно только владельцу счёта"], ["Моя роль", "Разобрала 7 аналогов и собрала схему пути. Логику, правила и решения продумала сама, прототип собирали агенты Claude Code"], ["Срок", "2 рабочих дня на тестовое задание"], ["Результат", "Кликабельный прототип приложения и банкомата, 25 путей клиента и 50 компонентов в Figma. Запуска не было"]],
+    takeaway: "Карта не нужна с первого экрана",
+    tryIt: "Открыть прототип",
     process: ["Как пришла ", "к решению"], processLead: "Сначала посмотрела, как снимают деньги без карты у других, потом связала телефон и банкомат в одну схему",
     flowTitle: ["Сценарий ", "по шагам"], flowLead: "Номера на экранах ведут к комментариям рядом",
     edgeTitle: ["Если что-то ", "пошло не так"], edgeLead: "У каждого сбоя есть понятный следующий шаг",
@@ -63,10 +65,11 @@ const T = {
     devices: { phone: "Phone", atm: "ATM" }, pause: "Pause the demo", play: "Resume the demo",
     scene: ["On the ATM the customer picks “No card? Use QR”", "The scanner below the screen reads the QR off the phone", "The owner confirms with Face ID", "The ATM gives out the cash", "The receipt lands in the app right away"],
     sceneAlt: ["A phone with a QR for $1,000", "The ATM asks to show the QR to the scanner below the screen"],
-    brief: [["Problem", "The card is at home, but you need cash. Only the account owner may get it"],
-      ["Solution", "I reviewed 7 products and mapped the path. The app creates a QR for the amount, the ATM scans it, the owner confirms on the phone"],
-      ["Result", "A clickable prototype of the app and the ATM, 25 customer paths and 50 Figma components. This is a 2-day test assignment, it was not launched"]],
-    briefLabel: "The case in short", tryIt: "Open the prototype",
+    labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
+    phrase: "The app creates a QR for the amount, the ATM scans it, the owner confirms on the phone",
+    facts: [["Problem", "The card is at home, but you need cash. Only the account owner may get it"], ["My role", "I reviewed 7 products and mapped the path. The logic, the rules and the decisions are mine, Claude Code agents built the prototype"], ["Timeline", "2 working days for a test assignment"], ["Outcome", "A clickable prototype of the app and the ATM, 25 customer paths and 50 Figma components. It was not launched"]],
+    takeaway: "No card needed from the first screen",
+    tryIt: "Open the prototype",
     process: ["How I got ", "to this solution"], processLead: "First I looked at how others give out cash without a card, then tied the phone and the ATM into one scheme",
     flowTitle: ["The flow, ", "step by step"], flowLead: "Numbers on the screens lead to the comments next to them",
     edgeTitle: ["When something ", "goes wrong"], edgeLead: "Every failure has a clear next step",
@@ -168,6 +171,10 @@ const scene = (t) => `<div class="scene">
       <div class="scene__bar"><p class="scene__line">${t.scene.map((x, i) => `<span${i === STILL ? ' class="is-on"' : ""}>${nbsp(x)}</span>`).join("")}</p></div>
     </div>`;
 
+const still = (name) => ({ as: isAtm(name) ? "atm" : "phone", src: `assets/cash-qr/${name}.webp`, size: isAtm(name) ? [1080, 1920] : [804, 1748] });
+// An ATM screen from y down: the picture on its top half says nothing about the step.
+const lower = (name, y) => ({ ...still(name), crop: [0, y, 1080, 1920 - y] });
+
 // The page in one language, as inert markup: images and the prototype load only once it is on the page.
 function build(lang) {
   const t = T[lang];
@@ -180,27 +187,29 @@ function build(lang) {
   const checks = `<div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h4><i>${i + 1}</i>${n}</h4>${checkFlow(rows, t.no, n)}</div>`).join("")}</div>`;
   const portions = t.portions.map((x) => portion(t, x));
   page.innerHTML = `
-  <header class="qr-head">
+  <header class="case-top">
     <div class="actions qr-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="qr-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
+    ${caseCover("qr", [still("qr"), lower("atm-scan", 800), still("confirm")])}
     <h1>${t.title} <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    ${scene(t)}
   </header>
-  <section class="brief" aria-label="${t.briefLabel}">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
-    <a class="action action--primary" href="#prototype">${t.tryIt}</a></section>
-  <section class="case">${head(t.process, t.processLead)}
+  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: `<a class="action action--primary" href="#prototype">${t.tryIt}</a>` })}
+  <section>${scene(t)}</section>
+  <section class="case">${sectionLabel(t.labels.process)}${head(t.process, t.processLead)}
     ${artifact(t, "analogs", analogs)}${artifact(t, "path", path)}</section>
-  <section class="case">${head(t.flowTitle, t.flowLead)}
+  <section class="case">${sectionLabel(t.labels.solution)}${head(t.flowTitle, t.flowLead)}
     ${portions.join("")}</section>
   <section class="case">${head(t.edgeTitle, t.edgeLead)}
     ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "checks", checks)}</section>
-  <section class="case">${head(t.outcome)}
+  ${caseTakeaway(t.takeaway, [still("qr"), [lower("atm-home", 1230), lower("atm-scan", 1230)], still("receipt")])}
+  <section class="case">${sectionLabel(t.labels.result)}${head(t.outcome)}
     <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
     <iframe class="qr-proto" id="prototype" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
     <p class="qr-note">${nbsp(t.note)}</p>
     <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
+  page.content.querySelector(".footer").before(moreCases("qr", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }

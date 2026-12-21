@@ -140,7 +140,7 @@ cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for
 css/styles.css      tokens and all shared styles: fonts, buttons, home cards, reveal, theming, responsive
 css/dash.css        the frame of the VOC dashboard on its home card
 css/cv.css          CV page layout + print/PDF styles
-css/case-flow.css   shared parts of a case page: brief, portions of the flow, numbered comments
+css/case-flow.css   shared parts of a case page: portions of the flow, numbered comments
 css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
@@ -148,7 +148,8 @@ js/lang-swap.js     switches RU / EN in place: changes only the texts, links and
 js/model.js         the 3D character on a home card: peeks out from behind the phone on its card's turn; loads js/three/
                     (three.js and its loader, MIT) when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
-js/components.js    building blocks of the home page: cards, pictures, footer, RU | EN switch, pointer glow
+js/components.js    building blocks of the home page (cards, pictures, footer, RU | EN switch, pointer glow) and of the case pages
+                    (cover, about with the facts, section label, takeaway, other cases)
 js/dash.js          loads the captured demo dashboard into its card (shadow root) and translates it
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page

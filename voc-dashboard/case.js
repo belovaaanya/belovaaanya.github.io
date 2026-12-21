@@ -1,5 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
+import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -9,7 +10,7 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 const T = {
   ru: {
     back: "Портфолио", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
-    lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась. Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза",
+    lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
     alt: "Дашборд VOC. Оценка канала и сегментов к плану, главный вывод, динамика по неделям и календарь событий",
     app: "Дашборд VOC", demo: "Открыть живое демо", journal: "Журнал проекта", synth: "Все данные на странице синтетические",
     tour: [
@@ -20,11 +21,10 @@ const T = {
       ["Календарь", "Видно, что совпало по датам"],
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
-    psr: [
-      ["Проблема", "Почему изменился VOC, продакт узнавал через неделю, из общего апдейта. Данные лежали в разных отчётах"],
-      ["Решение", "Опросила 19 продактов, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране"],
-      ["Результат", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса, а не через неделю"],
-    ],
+    labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
+    phrase: "Опросила 19 продактов, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране",
+    facts: [["Задача", "Почему изменился VOC, продакт узнавал через неделю, из общего апдейта. Данные лежали в разных отчётах"], ["Моя роль", "Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза"], ["Срок", "Семь недель от реальных данных до релиза"], ["Результат", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса, а не через неделю"]],
+    takeaway: "Блоки на экране идут в том же порядке, в каком продакт задаёт вопросы",
     walk: ["Увидел просадку, ", "что дальше"], walkLead: "Путь продакта от красной карточки до слов клиента. Номера на экране ведут к пояснениям",
     parts: [
       ["Заметить просадку", "Ответ на вопрос «всё ли в порядке» есть ещё до чтения цифр"],
@@ -90,7 +90,7 @@ const T = {
   },
   en: {
     back: "Portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
-    lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed. I ran the research, worked out the logic and calculations, designed the interface and took it to release",
+    lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
     alt: "VOC dashboard. Channel and segment scores against plan, the key finding, weekly trends and an events calendar",
     app: "VOC dashboard", demo: "Open the live demo", journal: "Project log", synth: "All data on this page is synthetic, the interface is in Russian",
     tour: [
@@ -101,11 +101,10 @@ const T = {
       ["Calendar", "You see which dates match"],
     ],
     pause: "Pause", play: "Show the path", next: "Next", tourAria: "A product manager’s path across the dashboard screen",
-    psr: [
-      ["Problem", "Product managers learned why VOC changed a week later, from a general update. The data sat in separate reports"],
-      ["Solution", "I surveyed 19 product managers, talked to five in depth and put metrics, causes and reviews on one screen"],
-      ["Result", "The dashboard is released. A product manager gets the answer on the day they ask, not a week later"],
-    ],
+    labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
+    phrase: "I surveyed 19 product managers, talked to five in depth and put metrics, causes and reviews on one screen",
+    facts: [["Problem", "Product managers learned why VOC changed a week later, from a general update. The data sat in separate reports"], ["My role", "I ran the research, worked out the logic and calculations, designed the interface and took it to release"], ["Timeline", "Seven weeks from real data to release"], ["Outcome", "The dashboard is released. A product manager gets the answer on the day they ask, not a week later"]],
+    takeaway: "Blocks on the screen follow the order in which a product manager asks questions",
     walk: ["Saw a drop, ", "now what"], walkLead: "A product manager’s path from a red card to the customer’s words. Numbers on the screen lead to the notes",
     parts: [
       ["Notice the drop", "You know whether things are fine before you read the numbers"],
@@ -173,6 +172,8 @@ const T = {
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const rv = (i) => `reveal" style="--i:${i}`;
 
+const piece = (...crop) => ({ as: "piece", src: "assets/alfa/dashboard.webp", size: [2160, 1755], crop });
+const COLLAGE = [[piece(1185, 276, 446, 294), piece(226, 1140, 760, 440)], [piece(1642, 595, 444, 286), piece(728, 276, 446, 294)], piece(1570, 1000, 512, 755)];
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -211,26 +212,28 @@ function build(lang) {
 
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block bio voc-head">
+  <header class="block case-top">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
+    ${caseCover("voc", [{ as: "window", src: "assets/alfa/dashboard.webp", size: [2160, 1755] }])}
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    ${tour}
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p>
   </header>
-  <section class="block brief">${t.psr.map(([k, text], i) => `<div class="${rv(i)}"><h2>${k}</h2><p>${nbsp(text)}</p></div>`).join("")}</section>
-  <section class="block case">${head(t.res, t.resLead)}${findings}</section>
+  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts })}
+  <section class="block voc-demo">${tour}
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p></section>
+  <section class="block case">${sectionLabel(t.labels.process)}${head(t.res, t.resLead)}${findings}</section>
   <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}${why(t.cmpWhy)}</section>
-  <section class="block case">${head(t.walk, t.walkLead)}${parts}</section>
+  <section class="block case">${sectionLabel(t.labels.solution)}${head(t.walk, t.walkLead)}${parts}</section>
   <section class="block case">${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p>
     <div class="empty">${crop([722, 588, 916, 300], [], t.emptyAlt)}<div><h3>${t.empty[0]}</h3><p>${nbsp(t.empty[1])}</p></div></div></section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>${why(t.calcWhy)}</section>
-  <section class="block case">${head(t.out, t.outLead)}
+  ${caseTakeaway(t.takeaway, COLLAGE)}
+  <section class="block case">${sectionLabel(t.labels.result)}${head(t.out, t.outLead)}
     <ul class="done">${t.done.map(([role, v, cap], i) => `<li class="${rv(i)}"><span class="done__role">${role}</span><b>${v}</b><span class="done__cap">${nbsp(cap)}</span></li>`).join("")}</ul>
     <p class="as-of">${t.asOf}</p>
     <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
@@ -241,6 +244,7 @@ function build(lang) {
     <p class="how">${nbsp(t.synthNote)}</p>
     <p class="next"><b>${t.next}</b> ${nbsp(t.nextText)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
+  page.content.querySelector(".footer").before(moreCases("voc", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }

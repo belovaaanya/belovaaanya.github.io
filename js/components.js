@@ -1,6 +1,6 @@
 // The building blocks of the home page: cards, pictures, lifts, links. main.js lays them out, design/ shows each one.
 // Every block takes content already in one language; tr() picks the English text from data.js when the page is in English.
-import { en as EN } from "./data.js";
+import { cases, en as EN } from "./data.js";
 import { nbsp, buildActions } from "./shared.js";
 import { buildDash } from "./dash.js";
 
@@ -170,6 +170,50 @@ export function renderCase(c) {
   return card;
 }
 
+// ── the blocks of a case page: they return markup, because the case pages are built from strings ──
+// Pictures are written from the site root, as in data.js, and work from any page.
+const ROOT = new URL("../", import.meta.url).href;
+
+// A small mark over the first section of each part of the case: [ Процесс ].
+export const sectionLabel = (text) => `<p class="case__label">[ ${text} ]</p>`;
+
+// One screen, or a column of them. crop = [x, y, w, h] in pixels of `size` cuts a piece out of a wide screenshot.
+const ratio = (s) => (Array.isArray(s) ? 1 / s.reduce((sum, x) => sum + 1 / ratio(x), 0) : s.crop ? s.crop[2] / s.crop[3] : s.size[0] / s.size[1]);
+function screenPiece(s) {
+  if (Array.isArray(s)) return `<span class="screens__col" style="--ratio:${ratio(s).toFixed(4)}">${s.map(screenPiece).join("")}</span>`;
+  const { as, src, size: [W, H], crop: [x, y, w, h] = [0, 0, W, H], alt = "" } = s;
+  const cut = s.crop ? ` style="width:${(W / w * 100).toFixed(3)}%;left:${(-x / w * 100).toFixed(3)}%;top:${(-y / h * 100).toFixed(3)}%"` : "";
+  return `<span class="screens__item screens__item--${as}" style="--ratio:${(w / h).toFixed(4)}"><img${cut} src="${ROOT}${src}" width="${W}" height="${H}" alt="${alt}" decoding="async"></span>`;
+}
+
+// The wide cover over the title of a case, on the colour of its home card.
+export function caseCover(id, screens) {
+  return `<div class="case-cover case-cover--${screens[0].as}" style="--fill:${cases.find((c) => c.id === id).fill}">${screens.map(screenPiece).join("")}</div>`;
+}
+
+// The essence of the case in one phrase, then the facts. A fact without a text is left out.
+export function caseAbout({ label, phrase, facts, action = "" }) {
+  return `<section class="block case about">${sectionLabel(label)}<p class="about__phrase">${nbsp(phrase)}</p>
+    <dl class="facts">${facts.filter(([, text]) => text).map(([name, text]) => `<div><dt>${name}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl>${action}</section>`;
+}
+
+// The takeaway between the process and the result: a phrase over a row of 3–5 screens. The screens repeat the page, so they are silent.
+export function caseTakeaway(phrase, screens) {
+  const total = screens.reduce((sum, s) => sum + ratio(s), 0);
+  return `<section class="takeaway" style="--total:${total.toFixed(4)};--count:${screens.length}"><div class="takeaway__screens" aria-hidden="true">${screens.map(screenPiece).join("").replaceAll("<img", '<img loading="lazy"')}</div><h2 class="takeaway__phrase">${nbsp(phrase)}</h2></section>`;
+}
+
+// The other cases before the contacts: the home cards at rest, one picture each.
+const DASHBOARD = { as: "window", src: "assets/alfa/dashboard.webp" };
+export function moreCases(current, lang) {
+  setLang(lang);
+  const cards = cases.filter((c) => c.href && c.id !== current).map((c) => {
+    const { media: [{ as, frames, alt }], ...card } = tr(c);
+    const still = as === "dash" ? DASHBOARD : { as, src: frames[0] };
+    return renderCase({ ...card, id: "more", live: false, still: 0, href: `${ROOT}${c.href}${lang === "en" ? "?lang=en" : ""}`, media: [{ ...still, src: ROOT + still.src, alt }] });
+  });
+  return box("section", "case more", textEl("h2", "case__title more__title", tr("Другие кейсы")), box("div", "more__cards", ...cards));
+}
 
 // The contact footer: white on the home page, dark on the case pages.
 export function renderFooter(b, variant) {

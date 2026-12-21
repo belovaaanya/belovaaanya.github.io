@@ -1,17 +1,17 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { MARKS } from "./marks.js";
+import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const T = {
   ru: {
     back: "Портфолио", title: "Собрала экспорт выписки", accent: "в один короткий путь", product: "Экспорт выписки в приложении банка",
     proto: "Прототип экспорта выписки", hero: "Прототип можно нажимать. Данные вымышленные", open: "Открыть прототип",
-    brief: [
-      ["Проблема", "Оценка клиентов после экспорта выписки медленно снижалась. Раздел было трудно найти, ради второго формата всё настраивали заново, готовую искали ещё раз"],
-      ["Решение", "Разобрала путь от входа до экрана успеха, обратную связь и сценарии четырёх банков. Готовые выписки и форма новой теперь рядом, PDF и 1С создаются вместе"],
-      ["Результат", "Кликабельный прототип с ожиданием, обрывом связи и закрытым счётом. Собрала его для портфолио, запуска не было"],
-    ],
+    labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
+    phrase: "Готовые выписки и форма новой теперь рядом, PDF и 1С создаются вместе",
+    facts: [["Задача", "Оценка клиентов после экспорта выписки медленно снижалась. Раздел было трудно найти, ради второго формата всё настраивали заново, готовую искали ещё раз"], ["Моя роль", "Разобрала путь от входа до экрана успеха, обратную связь и сценарии четырёх банков, собрала прототип"], ["Срок", ""], ["Результат", "Кликабельный прототип с ожиданием, обрывом связи и закрытым счётом. Собрала его для портфолио, запуска не было"]],
+    takeaway: "Готовая выписка ждёт там, откуда клиент начал",
     stats: [
       ["4", "шага", "вместо 6 на пути к готовой выписке"],
       ["2", "формата", "PDF и 1С за одну настройку"],
@@ -80,11 +80,10 @@ const T = {
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
     proto: "Statement export prototype", hero: "You can tap through the prototype. All data is made up", open: "Open the prototype",
-    brief: [
-      ["Problem", "Customer ratings after a statement export were slowly falling. The section was hard to find, a second format meant starting over, and the finished statement had to be found again"],
-      ["Solution", "I studied the path from the entry to the success screen, customer feedback and the flows of four banks. Ready statements now sit next to the form, PDF and 1C are created together"],
-      ["Result", "A clickable prototype with waiting, a lost connection and a closed account. I built it for the portfolio, it wasn’t launched"],
-    ],
+    labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
+    phrase: "Ready statements now sit next to the form, PDF and 1C are created together",
+    facts: [["Problem", "Customer ratings after a statement export were slowly falling. The section was hard to find, a second format meant starting over, and the finished statement had to be found again"], ["My role", "I studied the path from the entry to the success screen, customer feedback and the flows of four banks, and built the prototype"], ["Timeline", ""], ["Outcome", "A clickable prototype with waiting, a lost connection and a closed account. I built it for the portfolio, it wasn’t launched"]],
+    takeaway: "The finished statement waits where the customer started",
     stats: [
       ["4", "steps", "instead of 6 to a finished statement"],
       ["2", "formats", "PDF and 1C from one setup"],
@@ -160,32 +159,36 @@ const portion = ([name, thesis, screens]) => `<article class="portion"><div clas
       <div class="portion__screens" role="group" aria-label="${name}">${screens.map(([file, title, callouts]) => `<figure class="shot"><div class="phone">${screen(file, title)}</div><figcaption><ul class="callouts">${callouts.map((c, i) => callout(file, i, c)).join("")}</ul></figcaption></figure>`).join("")}</div></article>`;
 const track = (list, again) => `<div class="track${again ? " track--loop" : ""}">${again ? `<p class="track__again">${nbsp(again)}</p>` : ""}<ol>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
 
+const phones = (lang, ...names) => names.map((name) => ({ as: "phone", src: `assets/statement/${name}-${lang}.webp`, size: [750, 1624] }));
+
 // The page in one language, as inert markup: images and the prototype load only once it is on the page.
 function build(lang) {
   const t = T[lang];
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block st-head">
+  <header class="block case-top">
     <div class="actions st-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="st-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
+    ${caseCover("statement", phones(lang, "home", "hub", "preview"))}
     <h1>${t.title} <span class="bio__role">${nbsp(t.accent)}</span></h1>
     <p class="bio__text">${nbsp(t.product)}</p>
-    <iframe class="st-proto" src="app/?play&lang=${lang}" title="${t.proto}"></iframe>
-    <p class="st-note">${nbsp(t.hero)}</p>
   </header>
-  <section class="block brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}
-    <a class="action action--primary" href="app/?lang=${lang}" target="_blank" rel="noopener">${t.open}</a></section>
-  <section class="block case">${head(t.path)}
+  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: `<a class="action action--primary" href="app/?lang=${lang}" target="_blank" rel="noopener">${t.open}</a>` })}
+  <section class="block"><iframe class="st-proto" src="app/?play&lang=${lang}" title="${t.proto}"></iframe>
+    <p class="st-note">${nbsp(t.hero)}</p></section>
+  <section class="block case">${sectionLabel(t.labels.process)}${head(t.process)}
+    <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
+    <div class="artifact"><h3>${t.hyp}</h3><p class="legend"><span>${t.taken}</span><span class="is-left">${t.notTaken}</span></p><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="is-left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
+  <section class="block case">${sectionLabel(t.labels.solution)}${head(t.flow)}${t.portions.map(portion).join("")}</section>
+  <section class="block case">${head(t.edge)}${t.edges.map(portion).join("")}</section>
+  ${caseTakeaway(t.takeaway, phones(lang, "hub", "setup", "ready", "preview", "send"))}
+  <section class="block case">${sectionLabel(t.labels.result)}${head(t.path)}
     <div class="lanes"><div class="lane"><h3>${t.was}</h3>${track(t.wasSteps, t.again)}</div>
       <div class="lane"><h3>${t.now}</h3>${track(t.nowSteps)}</div></div>
     <ul class="stats">${t.stats.map(([value, unit, text], i) => `<li class="stat${i % 2 ? "" : " stat--hot"}"><span>${nbsp(text)}</span><b>${value}${unit && `<small>${unit}</small>`}</b></li>`).join("")}</ul></section>
-  <section class="block case">${head(t.process)}
-    <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
-    <div class="artifact"><h3>${t.hyp}</h3><p class="legend"><span>${t.taken}</span><span class="is-left">${t.notTaken}</span></p><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="is-left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
-  <section class="block case">${head(t.flow)}${t.portions.map(portion).join("")}</section>
-  <section class="block case">${head(t.edge)}${t.edges.map(portion).join("")}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
+  page.content.querySelector(".footer").before(moreCases("statement", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
