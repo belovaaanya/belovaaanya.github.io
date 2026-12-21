@@ -189,7 +189,7 @@ function build(lang) {
   `<div class="mock quotes">${m.quotes.map((q) => `<p>${lang === "en" ? `“${q}”` : `«${nbsp(q)}»`}</p>`).join("")}</div>`,
   ];
   // A piece of the real screenshot; pins and the crop are in screenshot pixels
-  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
+  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--cx:${x};--cy:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
   const views = [
     crop([1178, 268, 456, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
     crop([226, 1120, 800, 462], [[1, 900, 1385], [2, 372, 1395]]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),

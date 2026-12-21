@@ -77,8 +77,8 @@
 .portion__notes b { display: block; color: var(--fg); font-weight: 600; }
 .app-frame__bar .pin { position: static; margin-left: auto; translate: none; }
 .crop { position: relative; aspect-ratio: var(--w) / var(--h); overflow: hidden; background: #0b0b0d; }
-.crop img { position: absolute; max-width: none; height: auto; width: calc(2160 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
-.crop .pin { left: calc((var(--mx) - var(--x)) / var(--w) * 100%); top: calc((var(--my) - var(--y)) / var(--h) * 100%); font-style: normal; }
+.crop img { position: absolute; max-width: none; height: auto; width: calc(2160 / var(--w) * 100%); left: calc(var(--cx) / var(--w) * -100%); top: calc(var(--cy) / var(--h) * -100%); }
+.crop .pin { left: calc((var(--mx) - var(--cx)) / var(--w) * 100%); top: calc((var(--my) - var(--cy)) / var(--h) * 100%); font-style: normal; }
 .empty { width: 100%; display: grid; grid-template-columns: 2fr 1fr; gap: 12px 32px; align-items: center; margin-top: 16px; }
 .empty p { margin-top: 6px; color: var(--text-2); }
 
