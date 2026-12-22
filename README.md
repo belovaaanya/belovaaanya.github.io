@@ -96,9 +96,10 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 
 `voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
-synthetic drop chart and the logic scheme drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
-screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
-synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot comes from
+synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
+screen of the case is `assets/alfa/path.webp`, one tall shot of the synthetic demo for the week of the outage: `node tools/capture-dash.mjs --screen` takes it, writes
+the synthetic reviews that fit the story and prints where the blocks are (`REGIONS` in `case.js`). The shared `assets/alfa/dashboard.webp` stays for the cards; the metric-card states are real cards shot from the
+synthetic demo, one WebP per theme in `assets/alfa/states/`. All product data on the page is synthetic, the figures about the work come from the project journal. `dashboard.webp` comes from
 repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks for May, shot at 1440×1170, 1.5x.
 
 The dashboard of the home card is the «Предприниматель» role page of the hosted synthetic demo, taken as it renders with

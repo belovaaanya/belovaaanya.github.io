@@ -1,17 +1,22 @@
 // Takes the role page of the public synthetic VOC demo as it renders (markup, the CSS rules it uses, its pictures)
 // into assets/dash/ for the home card:   node tools/capture-dash.mjs [demo url]
+// With --screen it shoots the same page for the week of the outage into assets/alfa/path.webp, the screen of the VOC case (needs cwebp).
 // Rerun after the demo changes. Needs Google Chrome. Prints the visible texts that js/dash.js has no English for.
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
-const url = process.argv[2] || `${DEMO}?page=role-owner&channel=%D0%90%D0%91%D0%9C&preset=month&from=2026-05-01&to=2026-05-31`;
+const SCREEN = process.argv.includes("--screen");
+const PERIOD = SCREEN ? "preset=custom&from=2026-05-18&to=2026-05-24" : "preset=month&from=2026-05-01&to=2026-05-31";
+const url = process.argv.slice(2).find((a) => a.startsWith("http")) || `${DEMO}?page=role-owner&channel=%D0%90%D0%91%D0%9C&${PERIOD}`;
 const KEEP_ROWS = 6;
 // The demo has no survey audience yet, so its funnel waits for data; the card shows it built by the demo's own code on synthetic counts.
-const FUNNEL = { mau: 1184000, sent: 41300, rated: 4025, negative: 112, feedback: 70 };
+const FUNNEL = SCREEN ? { mau: 1184000, sent: 9600, rated: 935, negative: 81, feedback: 68 } : { mau: 1184000, sent: 41300, rated: 4025, negative: 112, feedback: 70 };
+// The demo deals its synthetic reviews at random; under the first problem the case needs reviews about that problem: [text, stars].
+const REVIEWS = [["Выписка снова без НДС, вписываю руками", 2], ["Бухгалтер вернула файл, в нём нет строки с НДС", 3], ["Скачал выписку за неделю, а НДС отдельно не выделен", 2], ["Хочу НДС сразу в выписке, а не в отдельной справке", 3], ["Экспорт есть, но без НДС он бесполезен", 1]];
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const dir = fileURLToPath(new URL("../assets/dash/", import.meta.url));
 mkdirSync(join(dir, "img"), { recursive: true });
@@ -48,7 +53,7 @@ const evaluate = async (expression) => {
 
 try {
   await page("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }, { name: "prefers-color-scheme", value: "dark" }] });
-  await page("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false });
+  await page("Emulation.setDeviceMetricsOverride", { width: 1440, height: SCREEN ? 2760 : 1100, deviceScaleFactor: SCREEN ? 1.5 : 1, mobile: false });
   await page("Page.navigate", { url });
   for (let i = 0; i < 120 && !(await evaluate("document.querySelectorAll('.card--antidrivers .segmented__tab').length > 0 && document.querySelectorAll('#metrics .card').length > 0 && !!document.querySelector('.card--conversion .funnel')")); i++) await wait(250);
   await evaluate("document.fonts.ready");
@@ -56,6 +61,7 @@ try {
   if (!(await evaluate("!!document.querySelector('.card--conversion .funnel')"))) throw new Error("the demo did not render the role page in time, run again");
   await evaluate(`(${fillFunnel})(${JSON.stringify(FUNNEL)})`);
   await wait(300);
+  if (SCREEN) await shoot(); else {
   const out = await evaluate(`(${capture})(${KEEP_ROWS})`);
   for (const [name, src] of Object.entries(out.files)) {
     const res = await fetch(src);
@@ -68,11 +74,37 @@ try {
   const missing = out.texts.filter((t) => !known.has(t.replace(/\u00a0/g, " ")));
   if (missing.length) console.log("no English in js/dash.js for", missing);
   console.log(`wrote role.html ${out.html.length} B, role.css ${out.css.length} B, ${Object.keys(out.files).length} pictures, ${out.height}px tall`);
+  }
 } finally {
   browser.close();
   proc.kill();
   await wait(300);
   rmSync(profile, { recursive: true, force: true });
+}
+
+async function shoot() {
+  const places = await evaluate(`(${tellReviews})(${JSON.stringify(REVIEWS)})`);
+  await wait(300);
+  const png = join(profile, "path.png"), { data } = await page("Page.captureScreenshot", { format: "png" });
+  writeFileSync(png, Buffer.from(data, "base64"));
+  execFileSync("cwebp", ["-quiet", "-q", "82", png, "-o", fileURLToPath(new URL("../assets/alfa/path.webp", import.meta.url))]);
+  console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
+}
+
+// Runs in the demo page: writes the reviews of the case and measures the blocks the case points at.
+function tellReviews(reviews) {
+  document.querySelectorAll("canvas, [class*='snow']").forEach((n) => n.remove());
+  const items = [...document.querySelectorAll(".verbatim-feed__item")];
+  items.slice(reviews.length).forEach((n) => n.remove());
+  reviews.forEach(([text, stars], i) => {
+    if (!items[i]) return;
+    items[i].querySelector(".verbatim-feed__quote").textContent = `«${text}»`;
+    items[i].querySelectorAll(".verbatim-card__star").forEach((n, k) => n.classList.toggle("verbatim-card__star--filled", k < stars));
+  });
+  return Object.fromEntries([...document.querySelectorAll(".card, .problem-spotlight, .card--verbatim table, .card--antidrivers table")].filter((n) => n.getClientRects().length).map((n) => {
+    const b = n.getBoundingClientRect();
+    return [String(n.className).trim() + " " + (n.querySelector("h2, h3")?.textContent ?? ""), [b.left, b.top, b.width, b.height].map((v) => Math.round(v * 1.5)).join(",")];
+  }));
 }
 
 // Runs in the demo page: keeps the analysis part of the page, drops what is hidden or interactive-only, and keeps only CSS rules that match.
