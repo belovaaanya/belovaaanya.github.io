@@ -66,6 +66,14 @@
 
 /* portions of the path: the base is css/case-flow.css, here are pieces of the dashboard instead of phones */
 .portion__claim h3 { font-size: 21px; }
+.portion__media { grid-area: screens; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; min-width: 0; }
+.portion__media > .portion__screens { grid-area: auto; }
+.loops { display: grid; align-items: start; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.loop { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0b0b0d; cursor: pointer; }
+.loop video { display: block; width: 100%; height: auto; }
+.loop:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+.loop.is-paused::after { content: ""; position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.loop.is-paused::before { content: ""; position: absolute; z-index: 1; right: 28px; bottom: 28px; width: 14px; height: 16px; background: #0b0b0d; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .portion__screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .portion--2 .portion__screens { grid-template-columns: 5fr 4fr; }
 .portion--3 .portion__screens { grid-template-rows: auto 1fr; }
@@ -73,8 +81,8 @@
 .portion__notes b { display: block; color: var(--fg); font-weight: 600; }
 .app-frame__bar .pin { position: static; margin-left: auto; translate: none; }
 .crop { position: relative; aspect-ratio: var(--w) / var(--h); overflow: hidden; background: #0b0b0d; }
-.crop img { position: absolute; max-width: none; height: auto; width: calc(2160 / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
-.crop .pin { left: calc((var(--mx) - var(--x)) / var(--w) * 100%); top: calc((var(--my) - var(--y)) / var(--h) * 100%); font-style: normal; }
+.crop img { position: absolute; max-width: none; height: auto; width: calc(2160 / var(--w) * 100%); left: calc(var(--cx) / var(--w) * -100%); top: calc(var(--cy) / var(--h) * -100%); }
+.crop .pin { left: calc((var(--mx) - var(--cx)) / var(--w) * 100%); top: calc((var(--my) - var(--cy)) / var(--h) * 100%); font-style: normal; }
 .empty { width: 100%; display: grid; grid-template-columns: 2fr 1fr; gap: 12px 32px; align-items: center; margin-top: 16px; }
 .empty p { margin-top: 6px; color: var(--text-2); }
 
@@ -202,6 +210,7 @@
   .voc-bar { margin-bottom: 32px; }
   .app-frame { border-radius: 16px; }
   .portion__screens, .portion--2 .portion__screens { grid-template-columns: minmax(0, 1fr); }
+  .loops { grid-auto-flow: row; }
   .portion--3 .app-frame:nth-child(2) { grid-area: auto; }
   .app-frame .states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; padding: 8px 8px 14px; }
   .app-frame .state figcaption { font-size: 13px; }
