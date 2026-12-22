@@ -29,13 +29,18 @@ const T = {
     parts: [
       ["Заметить просадку", "Ответ на вопрос «всё ли в порядке» есть ещё до чтения цифр"],
       ["Проверить, с чем совпало", "График и события стоят рядом, чтобы не искать даты в другом отчёте"],
-      ["Дойти до слов клиента", "От темы к конкретной поломке и отзывам. Другой пример, тема «Вход в приложение»"],
+      ["Дойти до слов клиента", "От среза к конкретной поломке и отзыву. Под роликами другой пример, тема «Вход в приложение»"],
     ],
     notes: [
       [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата события, с которых стоит начать проверку"]],
       [["Коридор плана", "фон графика, поэтому выход за него заметен сразу"], ["Красный отрезок", "только там, где оценка ниже плана"], ["Фильтр событий", "аварии, раскатки и снижения включаются отдельно"], ["Авария и снижение", "стоят рядом в ленте. Совпадение по дате это подсказка, вывод делает продакт"]],
       [["Обычная доля", "отмечена прямо на полосе, поэтому рост виден без второй таблицы"], ["Конкретная поломка", "отзывы размечены по справочнику проблем, а не по общим темам"], ["Прямая речь", "продакт читает проблему словами клиента и проверяет вывод сам"]],
     ],
+    loops: {
+      chart: ["Роль «Предприниматель», по дням", "Ролик. График переключается на дни, у просадки 21 мая подсказка показывает аварию. Нажмите, чтобы остановить или запустить"],
+      heat: ["Та же роль, срезы по продуктам", "Ролик. В таблице продуктов выбраны платежи за 21 мая, оценка 4,62 ниже плана. Нажмите, чтобы остановить или запустить"],
+      review: ["Проблема и отзыв", "Ролик. Выбрана проблема «Платёж висит в обработке», клиент пишет, что платёж второй час в обработке. Нажмите, чтобы остановить или запустить"],
+    },
     widgets: ["Антидрайверы", "Топ проблем", "Прямая речь"],
     m: {
       trigger: "Вход в приложение", share: "доля в оценках 1–2", was: "обычно",
@@ -110,13 +115,18 @@ const T = {
     parts: [
       ["Notice the drop", "You know whether things are fine before you read the numbers"],
       ["Check what it coincided with", "The chart and the events sit side by side, so nobody hunts for dates in another report"],
-      ["Get to the customer’s words", "From a topic to the exact failure and the reviews. A different example, the topic is signing in"],
+      ["Get to the customer’s words", "From a slice to the exact failure and the review. Below the clips is a different example, signing in"],
     ],
     notes: [
       [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the event date to start checking from"]],
       [["Plan band", "is the chart background, so leaving it stands out"], ["Red stretch", "only where the score is below plan"], ["Event filter", "outages, rollouts and drops switch on separately"], ["Outage and drop", "sit next to each other. A matching date is a hint, the product manager draws the conclusion"]],
       [["Usual share", "is marked right on the bar, so the growth needs no second table"], ["Exact failure", "reviews are tagged against a catalogue of problems, not broad topics"], ["Customers’ words", "the product manager reads the problem first-hand and checks the finding"]],
     ],
+    loops: {
+      chart: ["The Entrepreneur role, by day", "Clip. The chart switches to days, and the tooltip on the 21 May drop shows an outage. Press to pause or play"],
+      heat: ["Same role, product slices", "Clip. Payments on 21 May are selected in the product table, the score of 4.62 is below plan. Press to pause or play"],
+      review: ["Problem and review", "Clip. The problem “Payment stuck in processing” is selected, a customer says the payment has been processing for over an hour. Press to pause or play"],
+    },
     widgets: ["Antidrivers", "Top problems", "Verbatim"],
     m: {
       trigger: "Signing in", share: "share of 1–2 scores", was: "usually",
@@ -189,13 +199,15 @@ function build(lang) {
   `<div class="mock quotes">${m.quotes.map((q) => `<p>${lang === "en" ? `“${q}”` : `«${nbsp(q)}»`}</p>`).join("")}</div>`,
   ];
   // A piece of the real screenshot; pins and the crop are in screenshot pixels
-  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--x:${x};--y:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
+  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--cx:${x};--cy:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
   const views = [
     crop([1178, 268, 456, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
     crop([226, 1120, 800, 462], [[1, 900, 1385], [2, 372, 1395]]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
     t.widgets.map((name, i) => frame(name, mocks[i], i + 1)).join(""),
   ];
-  const parts = views.map((view, i) => `<article class="portion portion--${i + 1}"><div class="portion__claim"><h3>${nbsp(t.parts[i][0])}</h3><p>${nbsp(t.parts[i][1])}</p></div><div class="portion__screens ${rv(0)}">${view}</div><ol class="portion__notes">${t.notes[i].map(([h, text]) => `<li><b>${h}</b> ${nbsp(text)}</li>`).join("")}</ol></article>`).join("");
+  const loop = (name) => frame(t.loops[name][0], `<button type="button" class="loop" aria-label="${t.loops[name][1]}"><video muted loop playsinline preload="none" width="1080" height="810" poster="../assets/alfa/loops/${name}.webp" src="../assets/alfa/loops/${name}.mp4"></video></button>`);
+  const LOOPS = [[], ["chart"], ["heat", "review"]];
+  const parts = views.map((view, i) => `<article class="portion portion--${i + 1}"><div class="portion__claim"><h3>${nbsp(t.parts[i][0])}</h3><p>${nbsp(t.parts[i][1])}</p></div><div class="portion__media">${LOOPS[i].length ? `<div class="loops ${rv(0)}">${LOOPS[i].map(loop).join("")}</div>` : ""}<div class="portion__screens ${rv(0)}">${view}</div></div><ol class="portion__notes">${t.notes[i].map(([h, text]) => `<li><b>${h}</b> ${nbsp(text)}</li>`).join("")}</ol></article>`).join("");
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
     <video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
     ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
@@ -257,6 +269,20 @@ setLanguage(start);
 app.append(build(start));
 const sticker = app.querySelector(".voc-sticker");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
+// Clips play only on screen; a press pauses one, and with reduced motion they wait for a press
+{
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  app.querySelectorAll(".loop").forEach((button) => {
+    const video = button.firstElementChild;
+    let wanted = !calm, visible = false;
+    const run = () => {
+      button.classList.toggle("is-paused", !wanted);
+      if (wanted && visible) video.play().catch(() => {}); else video.pause();
+    };
+    button.addEventListener("click", () => { wanted = !wanted; run(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(video);
+  });
+}
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
