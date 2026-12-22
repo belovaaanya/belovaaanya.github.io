@@ -96,7 +96,7 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 
 `voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
-synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
+synthetic drop chart and the logic scheme drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
 screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
 synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot comes from
 repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks for May, shot at 1440×1170, 1.5x.

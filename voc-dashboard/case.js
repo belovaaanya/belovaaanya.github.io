@@ -21,33 +21,27 @@ const T = {
       ["Календарь", "Видно, что совпало по датам"],
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
-    labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
-    phrase: "Опросила 19 продактов, с пятью поговорила подробно и собрала метрики, причины и отзывы на одном экране",
-    facts: [["Задача", "Почему изменился VOC, продакт узнавал через неделю, из общего апдейта. Данные лежали в разных отчётах"], ["Моя роль", "Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза"], ["Срок", "Семь недель от реальных данных до релиза"], ["Результат", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса, а не через неделю"]],
+    labels: { about: "О проекте", problem: "Проблема", logic: "Логика", solution: "Решение", check: "Проверка", result: "Результат" },
+    phrase: "Один инструмент, в котором команды видят, почему изменилась оценка клиентов",
+    facts: [["Задача", "Собрать единый инструмент для работы с VOC. Продакт узнавал причину через неделю, данные лежали в разных отчётах"], ["Что сделала", "Провела исследование, придумала логику и расчёты, спроектировала интерфейс и довела его до релиза"], ["Результат", "Дашборд вышел в релиз. Ответ продакт получает в день вопроса, а не через неделю"]],
+    proofs: [["8+ → 1", "отчёты собраны в одном окне"], ["19", "продактов опросила, с пятью поговорила подробно"], ["7 недель", "от реальных данных до релиза"]],
+    quote: ["Это улучшение процесса работы с VOC для всех команд", "Продакт B2B"],
     takeaway: "Блоки на экране идут в том же порядке, в каком продакт задаёт вопросы",
-    walk: ["Увидел просадку, ", "что дальше"], walkLead: "Путь продакта от красной карточки до слов клиента. Номера на экране ведут к пояснениям",
-    parts: [
-      ["Заметить просадку", "Ответ на вопрос «всё ли в порядке» есть ещё до чтения цифр"],
-      ["Проверить, с чем совпало", "График и события стоят рядом, чтобы не искать даты в другом отчёте"],
-      ["Дойти до слов клиента", "От среза к конкретной поломке и отзыву. Под роликами другой пример, тема «Вход в приложение»"],
+    screen: ["Вся картина ", "на одном экране"], screenLead: "Выберите шаг, и на экране подсветится его блок",
+    flow: ["От красной карточки ", "до слов клиента"], flowLead: "Четыре шага, когда оценка просела. В роликах роль «Предприниматель» и день 21 мая",
+    flowSteps: [
+      ["Заметить", "Красный угол видно раньше цифры"],
+      ["Найти день", "На графике просадка и авария в одной точке"],
+      ["Найти продукт", "В таблице срезов ниже плана платежи"],
+      ["Прочитать отзыв", "Конкретная проблема и слова клиента"],
     ],
-    notes: [
-      [["Красный угол", "статус читается боковым зрением, раньше цифры"], ["Число оценок", "стоит под оценкой, чтобы было понятно, можно ли ей верить"], ["Причина", "одна фраза вместо таблицы, потому что за ней продакт и пришёл"], ["Где искать", "система и дата события, с которых стоит начать проверку"]],
-      [["Коридор плана", "фон графика, поэтому выход за него заметен сразу"], ["Красный отрезок", "только там, где оценка ниже плана"], ["Фильтр событий", "аварии, раскатки и снижения включаются отдельно"], ["Авария и снижение", "стоят рядом в ленте. Совпадение по дате это подсказка, вывод делает продакт"]],
-      [["Обычная доля", "отмечена прямо на полосе, поэтому рост виден без второй таблицы"], ["Конкретная поломка", "отзывы размечены по справочнику проблем, а не по общим темам"], ["Прямая речь", "продакт читает проблему словами клиента и проверяет вывод сам"]],
-    ],
+    cardAlt: "Карточка VOC СБ, 4,86, ниже плана, красное свечение в углу",
     loops: {
-      chart: ["Роль «Предприниматель», по дням", "Ролик. График переключается на дни, у просадки 21 мая подсказка показывает аварию. Нажмите, чтобы остановить или запустить"],
-      heat: ["Та же роль, срезы по продуктам", "Ролик. В таблице продуктов выбраны платежи за 21 мая, оценка 4,62 ниже плана. Нажмите, чтобы остановить или запустить"],
-      review: ["Проблема и отзыв", "Ролик. Выбрана проблема «Платёж висит в обработке», клиент пишет, что платёж второй час в обработке. Нажмите, чтобы остановить или запустить"],
+      chart: "Ролик. График переключается на дни, у просадки 21 мая подсказка показывает аварию. Нажмите, чтобы остановить или запустить",
+      heat: "Ролик. В таблице продуктов выбраны платежи за 21 мая, оценка 4,62 ниже плана. Нажмите, чтобы остановить или запустить",
+      review: "Ролик. Выбрана проблема «Платёж висит в обработке», клиент пишет, что платёж второй час в обработке. Нажмите, чтобы остановить или запустить",
     },
-    widgets: ["Антидрайверы", "Топ проблем", "Прямая речь"],
-    m: {
-      trigger: "Вход в приложение", share: "доля в оценках 1–2", was: "обычно",
-      cats: [["Не приходит код подтверждения", 41], ["Забыл пароль", 18], ["Вылетает при входе", 12]],
-      quotes: ["Третий раз запрашиваю код, а его всё нет", "Код пришёл через десять минут, когда уже не действовал"],
-    },
-    states: ["Карточка ", "в разных состояниях"], statesLead: "Цвет только у хорошего и плохого. Если оценка в плане, угол и статус нейтральные, чтобы глаз не цеплялся",
+    states: ["Цвет только ", "у хорошего и плохого"], statesLead: "Если оценка в плане, угол и статус нейтральные, чтобы глаз не цеплялся",
     stateList: [
       ["in", "В плане", "нейтральное стекло", "Карточка VOC ММБ, 4,92, в плане"],
       ["above", "Выше плана", "зелёный угол", "Карточка VOC СБ, 4,90, выше плана, зелёное свечение в углу"],
@@ -55,9 +49,8 @@ const T = {
       ["few", "Мало оценок", "без свечения", "Карточка VOC КИБ, 4,83 по 12 оценкам, статус ниже плана без свечения"],
     ],
     statesNote: "Есть и «Сильно ниже плана» с плотным свечением, в демо-данных такого случая нет",
-    empty: ["Данных ещё нет", "Блок остаётся на месте и прямо говорит, что данные собираются. Пустой график можно принять за ноль"], emptyAlt: "Блок «Конверсия опроса» с надписью «Данные в процессе сбора»",
     learned: "Что узнала", changed: "Что изменила",
-    res: ["Исследование ", "стало блоками дашборда"], resLead: "Опросила 19 продактов и поговорила с пятью подробно. На каждую боль в дашборде есть ответ",
+    res: ["На каждую боль ", "в дашборде есть ответ"], resLead: "",
     resRows: [
       ["Отчёты грузились долго, и продакты фильтровали выгрузки в Excel", "Быстрый экран на готовых расчётах"],
       ["Нестандартный вопрос превращался в запрос аналитику", "Фильтры по сегменту, теме и периоду, срез открывается по ссылке"],
@@ -65,27 +58,30 @@ const T = {
       ["Оценку двигает не только продукт, но и сбои и релизы", "Календарь событий рядом с графиком"],
       ["Выводы делали по горстке оценок", "Карточка без свечения, пока оценок мало"],
     ],
-    cmp: ["Путь продакта, ", "было и стало"], cmpLead: "По исследованию собрала, как продакт искал причину раньше, и по этому пути разложила экран",
+    cmp: ["Причину просадки ", "искали неделю"], cmpLead: "Опросила 19 продактов и поговорила с пятью подробно. Собрала, как они искали причину раньше, и по этому пути разложила экран",
     asis: ["Было", "ответ через неделю"], asisNodes: { p: "Продакт", a: "Таблицы", b: "Свои дашборды", c: "Запрос аналитику", d: "Выгрузки отзывов", e: "Недельный апдейт" },
     tobe: ["Стало", "ответ в день вопроса"], tobeSteps: [["Общая метрика", "VOC канала и сегментов к плану"], ["Динамика", "когда началось и не шум ли это"], ["Антидрайверы и события", "что тянет оценку вниз и с чем совпало"], ["Обратная связь", "топ проблем и слова клиентов"]],
-    cmpWhy: ["Ответ собирали по частям из таблиц, выгрузок и запросов", "Блоки на экране идут в том же порядке, в каком продакт задаёт вопросы"],
+    logic: ["Каждый блок отвечает ", "на один вопрос продакта"], logicLead: "Выберите блок, и загорится его путь от данных до экрана",
+    logicCols: [
+      ["Данные", [["plan", "План", "коридор для канала и сегментов"], ["scores", "Оценки", "от 1 до 5"], ["events", "События", "аварии и раскатки"], ["reviews", "Отзывы", "слова клиентов"]]],
+      ["Расчёты", [["compare", "Сравнение с планом", "ниже, в плане или выше"], ["signal", "Сигнал о просадке", "отделяет падение от шума"], ["dates", "Лента по датам", "ставит просадки и события рядом"], ["anti", "Антидрайверы", "что тянет оценку вниз"], ["catalogue", "Справочник проблем", "о какой поломке отзыв"]]],
+      ["Экран", [["cards", "Карточки метрик", "Всё ли в порядке?"], ["trend", "Динамика", "Когда началось?"], ["calendar", "Календарь событий", "С чем совпало?"], ["finding", "Главный вывод", "Где искать причину?"], ["top", "Топ проблем и отзывы", "Что говорят клиенты?"]]],
+    ],
     calc: ["Как отличить просадку ", "от шума"], calcLead: "Тревога должна означать проблему. Иначе продакт перестанет смотреть на красный",
     calcSteps: [
       ["Привычный уровень", "Средняя всех оценок за последние дни, окно сдвигается каждый день"],
       ["Обычные колебания", "Чем меньше оценок за день, тем шире коридор. Одна четвёрка в тихий день тревоги не вызовет"],
       ["Сигнал", "День вышел за коридор, и такое падение случайно почти не бывает. Среди отмеченных снижений случайных меньше 5 %"],
     ],
-    calcWhy: ["В тихие дни оценка прыгает сама по себе", "Порог тревоги зависит от числа оценок, а не стоит на одной цифре"],
     chart: { avg: "привычный уровень", band: "обычные колебания", small: "мало оценок, в коридоре", crit: "критическое снижение", aria: "Дневной VOC, скользящее среднее и коридор обычных колебаний", n: "оценок" },
-    out: ["Что ", "получилось"],
-    outLead: "Семь недель от реальных данных до релиза",
+    out: ["Дашборд в релизе, ", "расчёты взяли коллеги"],
     done: [
       ["Требования", "52", "замечания руководителей, все закрыты"],
       ["Расчёты", "66 → 1,5 с", "повторная сборка данных"],
       ["Дизайн", "12 из 12", "блоков сверены с Figma"],
       ["Качество", "2165", "автотестов на каждое слияние"],
     ],
-    cycle: ["Как шла ", "каждая правка"], cycleLead: "610 доработок с 27 встреч и разборов, у каждой один путь",
+    cycle: ["Каждая правка ", "прошла один путь"], cycleLead: "610 доработок с 27 встреч и разборов",
     me: "Я", agent: "Агент",
     cycleSteps: [["me", "Встреча", "записываю просьбу"], ["agent", "Оценка", "польза и трудоёмкость"], ["me", "ТЗ и макет", "критерии и экран в Figma"], ["agent", "Код и тесты", "по ТЗ и макету"], ["agent", "Ревью", "второй агент"], ["me", "Приёмка", "запись «было → стало»"]],
     synthNote: "Агенты работают только на синтетике",
@@ -106,33 +102,27 @@ const T = {
       ["Calendar", "You see which dates match"],
     ],
     pause: "Pause", play: "Show the path", next: "Next", tourAria: "A product manager’s path across the dashboard screen",
-    labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
-    phrase: "I surveyed 19 product managers, talked to five in depth and put metrics, causes and reviews on one screen",
-    facts: [["Problem", "Product managers learned why VOC changed a week later, from a general update. The data sat in separate reports"], ["My role", "I ran the research, worked out the logic and calculations, designed the interface and took it to release"], ["Timeline", "Seven weeks from real data to release"], ["Outcome", "The dashboard is released. A product manager gets the answer on the day they ask, not a week later"]],
+    labels: { about: "About", problem: "Problem", logic: "Logic", solution: "Solution", check: "Checks", result: "Outcome" },
+    phrase: "One tool where teams see why the customer score changed",
+    facts: [["Task", "Build a single tool for working with VOC. Product managers learned the cause a week later, and the data sat in separate reports"], ["What I did", "I ran the research, worked out the logic and calculations, designed the interface and took it to release"], ["Outcome", "The dashboard is released. A product manager gets the answer on the day they ask, not a week later"]],
+    proofs: [["8+ → 1", "reports brought into one view"], ["19", "product managers surveyed, five interviewed in depth"], ["7 weeks", "from real data to release"]],
+    quote: ["This improves how every team works with VOC", "B2B product manager"],
     takeaway: "Blocks on the screen follow the order in which a product manager asks questions",
-    walk: ["Saw a drop, ", "now what"], walkLead: "A product manager’s path from a red card to the customer’s words. Numbers on the screen lead to the notes",
-    parts: [
-      ["Notice the drop", "You know whether things are fine before you read the numbers"],
-      ["Check what it coincided with", "The chart and the events sit side by side, so nobody hunts for dates in another report"],
-      ["Get to the customer’s words", "From a slice to the exact failure and the review. Below the clips is a different example, signing in"],
+    screen: ["The whole picture ", "on one screen"], screenLead: "Pick a step and its block lights up on the screen",
+    flow: ["From a red card ", "to the customer’s words"], flowLead: "Four steps after a score drops. The clips show the Entrepreneur role on 21 May",
+    flowSteps: [
+      ["Notice", "You catch the red corner before the number"],
+      ["Find the day", "The drop and the outage share one point on the chart"],
+      ["Find the product", "In the table of slices, payments are below plan"],
+      ["Read the review", "An exact problem in the customer’s words"],
     ],
-    notes: [
-      [["Red corner", "you catch the status out of the corner of your eye, before the number"], ["Number of scores", "sits under the score, so you know whether to trust it"], ["The cause", "one sentence instead of a table, because that is what the product manager came for"], ["Where to look", "the OS and the event date to start checking from"]],
-      [["Plan band", "is the chart background, so leaving it stands out"], ["Red stretch", "only where the score is below plan"], ["Event filter", "outages, rollouts and drops switch on separately"], ["Outage and drop", "sit next to each other. A matching date is a hint, the product manager draws the conclusion"]],
-      [["Usual share", "is marked right on the bar, so the growth needs no second table"], ["Exact failure", "reviews are tagged against a catalogue of problems, not broad topics"], ["Customers’ words", "the product manager reads the problem first-hand and checks the finding"]],
-    ],
+    cardAlt: "Mid-sized business VOC card, 4.86, below plan, red glow in the corner",
     loops: {
-      chart: ["The Entrepreneur role, by day", "Clip. The chart switches to days, and the tooltip on the 21 May drop shows an outage. Press to pause or play"],
-      heat: ["Same role, product slices", "Clip. Payments on 21 May are selected in the product table, the score of 4.62 is below plan. Press to pause or play"],
-      review: ["Problem and review", "Clip. The problem “Payment stuck in processing” is selected, a customer says the payment has been processing for over an hour. Press to pause or play"],
+      chart: "Clip. The chart switches to days, and the tooltip on the 21 May drop shows an outage. Press to pause or play",
+      heat: "Clip. Payments on 21 May are selected in the product table, the score of 4.62 is below plan. Press to pause or play",
+      review: "Clip. The problem “Payment stuck in processing” is selected, a customer says the payment has been processing for over an hour. Press to pause or play",
     },
-    widgets: ["Antidrivers", "Top problems", "Verbatim"],
-    m: {
-      trigger: "Signing in", share: "share of 1–2 scores", was: "usually",
-      cats: [["Confirmation code doesn’t arrive", 41], ["Forgot password", 18], ["Crashes on sign-in", 12]],
-      quotes: ["Third time I’m asking for the code and it’s still not here", "The code came ten minutes later, when it had already expired"],
-    },
-    states: ["The card ", "in different states"], statesLead: "Only good and bad get colour. On plan, the corner and the status stay neutral, so the eye moves on",
+    states: ["Only good and bad ", "get colour"], statesLead: "On plan, the corner and the status stay neutral, so the eye moves on",
     stateList: [
       ["in", "On plan", "neutral glass", "Small business VOC card, 4.92, on plan"],
       ["above", "Above plan", "green corner", "Mid-sized business VOC card, 4.90, above plan, green glow in the corner"],
@@ -140,9 +130,8 @@ const T = {
       ["few", "Few scores", "no glow", "Corporate VOC card, 4.83 from 12 scores, below plan without a glow"],
     ],
     statesNote: "There is also “Far below plan” with a denser glow. The demo data has no such case",
-    empty: ["No data yet", "The block stays in place and says plainly that data is being collected. An empty chart could be read as zero"], emptyAlt: "The “Survey conversion” block with the message “Data is being collected”",
     learned: "What I learned", changed: "What I changed",
-    res: ["The research ", "became dashboard blocks"], resLead: "I surveyed 19 product managers and talked to five in depth. The dashboard answers each pain they named",
+    res: ["Every pain ", "has an answer on the dashboard"], resLead: "",
     resRows: [
       ["Reports loaded slowly, so product managers filtered exports in Excel", "A fast screen on precomputed data"],
       ["Any unusual question became a request to an analyst", "Filters by segment, topic and period, and a link to any slice"],
@@ -150,27 +139,30 @@ const T = {
       ["Outages and releases move the score, not only the product", "An events calendar next to the chart"],
       ["Conclusions were drawn from a handful of scores", "A card without the glow while scores are few"],
     ],
-    cmp: ["A product manager’s path, ", "before and after"], cmpLead: "From the research I mapped how product managers used to look for the cause, then laid out the screen along that path",
+    cmp: ["Finding the cause of a drop ", "took a week"], cmpLead: "I surveyed 19 product managers and talked to five in depth. I mapped how they used to look for the cause, then laid out the screen along that path",
     asis: ["Before", "an answer in a week"], asisNodes: { p: "Product manager", a: "Spreadsheets", b: "Own dashboards", c: "Ask an analyst", d: "Review exports", e: "Weekly update" },
     tobe: ["After", "an answer the same day"], tobeSteps: [["Overall metric", "channel and segment VOC against plan"], ["Trend", "when it started and whether it’s noise"], ["Antidrivers and events", "what drags the score down and what it coincided with"], ["Feedback", "top problems and customers’ words"]],
-    cmpWhy: ["The answer was pieced together from spreadsheets, exports and requests", "Blocks on the screen follow the order in which a product manager asks questions"],
+    logic: ["Each block answers ", "one question"], logicLead: "Pick a block and its path from data to screen lights up",
+    logicCols: [
+      ["Data", [["plan", "Plan", "a band for the channel and segments"], ["scores", "Scores", "from 1 to 5"], ["events", "Events", "outages and rollouts"], ["reviews", "Reviews", "customers’ words"]]],
+      ["Calculations", [["compare", "Score against plan", "below, on or above"], ["signal", "Drop signal", "tells a fall from noise"], ["dates", "Timeline", "puts drops and events side by side"], ["anti", "Antidrivers", "what drags the score down"], ["catalogue", "Problem catalogue", "which failure a review is about"]]],
+      ["Screen", [["cards", "Metric cards", "Is everything fine?"], ["trend", "Trend", "When did it start?"], ["calendar", "Events calendar", "What did it coincide with?"], ["finding", "Key finding", "Where to look for the cause?"], ["top", "Top problems and reviews", "What do customers say?"]]],
+    ],
     calc: ["Telling a drop ", "from noise"], calcLead: "An alarm has to mean a problem. Otherwise people stop looking at red",
     calcSteps: [
       ["Usual level", "The average of all scores over recent days, the window moves every day"],
       ["Normal swings", "The fewer scores a day has, the wider the band. One 4 on a quiet day is not an alarm"],
       ["Signal", "The day leaves the band, and a drop like that almost never happens by chance. Under 5% of flagged drops are false"],
     ],
-    calcWhy: ["On quiet days the score jumps on its own", "The alarm threshold depends on how many scores there are, it isn’t one fixed number"],
     chart: { avg: "usual level", band: "normal swings", small: "few scores, inside the band", crit: "critical drop", aria: "Daily VOC, rolling average and the band of normal swings", n: "scores" },
-    out: ["How it ", "turned out"],
-    outLead: "Seven weeks from real data to release",
+    out: ["Released, and colleagues ", "reuse the calculations"],
     done: [
       ["Requirements", "52", "review comments from managers, all closed"],
       ["Calculations", "66 → 1.5 s", "to rebuild the data"],
       ["Design", "12 of 12", "blocks checked against Figma"],
       ["Quality", "2165", "automated tests on every merge"],
     ],
-    cycle: ["How each ", "change went"], cycleLead: "610 changes from 27 meetings and reviews, each on the same path",
+    cycle: ["Every change ", "took the same path"], cycleLead: "610 improvements from 27 meetings and reviews",
     me: "Me", agent: "Agent",
     cycleSteps: [["me", "Meeting", "I log the request"], ["agent", "Estimate", "value and effort"], ["me", "Spec and mockup", "criteria and a Figma screen"], ["agent", "Code and tests", "to the spec and mockup"], ["agent", "Review", "a second agent"], ["me", "Acceptance", "a “before → after” entry"]],
     synthNote: "Agents work on synthetic data only",
@@ -182,8 +174,8 @@ const T = {
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const rv = (i) => `reveal" style="--i:${i}`;
 
-const piece = (...crop) => ({ as: "piece", src: "assets/alfa/dashboard.webp", size: [2160, 1755], crop });
-const COLLAGE = [[piece(1185, 276, 446, 294), piece(226, 1140, 760, 440)], [piece(1642, 595, 444, 286), piece(728, 276, 446, 294)], piece(1570, 1000, 512, 755)];
+const cutout = (...crop) => ({ as: "piece", src: "assets/alfa/dashboard.webp", size: [2160, 1755], crop });
+const COLLAGE = [[cutout(1185, 276, 446, 294), cutout(226, 1140, 760, 440)], [cutout(1642, 595, 444, 286), cutout(728, 276, 446, 294)], cutout(1570, 1000, 512, 755)];
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -192,29 +184,18 @@ function build(lang) {
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
 
-  const m = t.m, pct = (v) => (lang === "en" ? `${v}%` : `${v} %`);
-  const frame = (label, body, n) => `<div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${label}</span>${n ? `<b class="pin" aria-hidden="true">${n}</b>` : ""}</div>${body}</div>`;
-  const mocks = [
-  `<div class="mock"><div class="mrow"><b>${m.trigger}</b><b class="bad">${pct(14)}</b></div><div class="bar"><i class="bar__now" style="width:70%"></i><i class="bar__mark" style="left:30%"></i></div><span class="mock-note">${m.share} · ${m.was} ${pct(6)}</span></div>`,
-  `<div class="mock">${m.cats.map(([n, v], i) => `<div class="mrow"><span>${n}</span><b class="${i ? "" : "bad"}">${pct(v)}</b></div><div class="bar"><i class="${i ? "bar__was" : "bar__now"}" style="width:${v * 2}%"></i></div>`).join("")}</div>`,
-  `<div class="mock quotes">${m.quotes.map((q) => `<p>${lang === "en" ? `“${q}”` : `«${nbsp(q)}»`}</p>`).join("")}</div>`,
-  ];
-  // A piece of the real screenshot; pins and the crop are in screenshot pixels
-  const crop = ([x, y, w, h], marks, alt = "") => frame(t.app, `<div class="crop" style="--cx:${x};--cy:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async">${marks.map(([n, mx, my]) => `<i class="pin" aria-hidden="true" style="--mx:${mx};--my:${my}">${n}</i>`).join("")}</div>`);
-  const views = [
-    crop([1178, 268, 456, 312], [[1, 1590, 372], [2, 1440, 525]]) + crop([1636, 588, 456, 300], [[3, 2040, 762], [4, 1985, 837]]),
-    crop([226, 1120, 800, 462], [[1, 900, 1385], [2, 372, 1395]]) + crop([1576, 1000, 512, 756], [[3, 2020, 1145], [4, 2040, 1400]]),
-    t.widgets.map((name, i) => frame(name, mocks[i], i + 1)).join(""),
-  ];
-  const loop = (name) => frame(t.loops[name][0], `<button type="button" class="loop" aria-label="${t.loops[name][1]}"><video muted loop playsinline preload="none" width="1080" height="810" poster="../assets/alfa/loops/${name}.webp" src="../assets/alfa/loops/${name}.mp4"></video></button>`);
-  const LOOPS = [[], ["chart"], ["heat", "review"]];
-  const parts = views.map((view, i) => `<article class="portion portion--${i + 1}"><div class="portion__claim"><h3>${nbsp(t.parts[i][0])}</h3><p>${nbsp(t.parts[i][1])}</p></div><div class="portion__media">${LOOPS[i].length ? `<div class="loops ${rv(0)}">${LOOPS[i].map(loop).join("")}</div>` : ""}<div class="portion__screens ${rv(0)}">${view}</div></div><ol class="portion__notes">${t.notes[i].map(([h, text]) => `<li><b>${h}</b> ${nbsp(text)}</li>`).join("")}</ol></article>`).join("");
+  const frame = (label, body) => `<div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${label}</span></div>${body}</div>`;
+  // A piece of the real screenshot, in screenshot pixels
+  const piece = ([x, y, w, h], alt) => `<div class="crop" style="--cx:${x};--cy:${y};--w:${w};--h:${h}"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${alt}" loading="lazy" decoding="async"></div>`;
+  const loop = (name) => `<button type="button" class="loop" aria-label="${t.loops[name]}"><video muted loop playsinline preload="none" width="1080" height="810" poster="../assets/alfa/loops/${name}.webp" src="../assets/alfa/loops/${name}.mp4"></video></button>`;
+  const flow = `<ol class="flow">${[piece([1186, 252, 448, 336], t.cardAlt), loop("chart"), loop("heat"), loop("review")].map((view, i) => `<li class="flow__step ${rv(i)}"><div class="flow__screen">${view}</div><b>${nbsp(t.flowSteps[i][0])}</b><span>${nbsp(t.flowSteps[i][1])}</span></li>`).join("")}</ol>`;
+  const proofs = `<div class="proofs">${t.proofs.map(([v, cap], i) => `<p class="proof ${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></p>`).join("")}<figure class="proof proof--quote ${rv(3)}"><blockquote>${lang === "en" ? `“${t.quote[0]}”` : `«${nbsp(t.quote[0])}»`}</blockquote><figcaption>${t.quote[1]}</figcaption></figure></div>`;
+  const logic = `<div class="logic ${rv(0)}"><svg aria-hidden="true" data-live></svg>${t.logicCols.map(([name, nodes]) => `<div class="logic__col"><p class="logic__name">${name}</p>${nodes.map(([k, h, text]) => `<button type="button" class="logic__node" data-k="${k}"><b>${h}</b><span>${nbsp(text)}</span></button>`).join("")}</div>`).join("")}</div>`;
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
     <video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
     ${frame(t.app, `<div class="tour__view"><div class="tour__canvas"><img src="../assets/alfa/dashboard.webp" width="2160" height="1755" alt="${t.alt}"><span class="tour__hole"></span></div></div>`)}
     <div class="tour__bar"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div></div>`;
-  const why = ([a, b]) => `<dl class="why"><div><dt>${t.learned}</dt><dd>${nbsp(a)}</dd></div><div><dt>${t.changed}</dt><dd>${nbsp(b)}</dd></div></dl>`;
   const findings = `<div class="finds ${rv(0)}"><div class="finds__head" aria-hidden="true"><span>${t.learned}</span><span>${t.changed}</span></div><ul>${t.resRows.map(([a, b]) => `<li><p><span class="finds__tag">${t.learned}</span>${nbsp(a)}</p><p><span class="finds__tag">${t.changed}</span>${nbsp(b)}</p></li>`).join("")}</ul></div>`;
   const cmp = `<div class="cmp">
     <figure class="scheme scheme--asis ${rv(0)}"><figcaption><b>${t.asis[0]}</b> · ${t.asis[1]}</figcaption>
@@ -232,28 +213,28 @@ function build(lang) {
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
   </header>
-  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts })}
-  <section class="block voc-demo">${tour}
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p></section>
-  <section class="block case">${sectionLabel(t.labels.process)}${head(t.res, t.resLead)}${findings}</section>
-  <section class="block case">${head(t.cmp, t.cmpLead)}${cmp}${why(t.cmpWhy)}</section>
-  <section class="block case">${sectionLabel(t.labels.solution)}${head(t.walk, t.walkLead)}${parts}</section>
-  <section class="block case">${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p>
-    <div class="empty">${crop([722, 588, 916, 300], [], t.emptyAlt)}<div><h3>${t.empty[0]}</h3><p>${nbsp(t.empty[1])}</p></div></div></section>
+  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: proofs })}
+  <section class="block case">${sectionLabel(t.labels.problem)}${head(t.cmp, t.cmpLead)}${cmp}</section>
+  <section class="block case">${head(t.res, t.resLead)}${findings}</section>
+  <section class="block case">${sectionLabel(t.labels.logic)}${head(t.logic, t.logicLead)}${logic}</section>
   <section class="block case">${head(t.calc, t.calcLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
-      <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>${why(t.calcWhy)}</section>
-  ${caseTakeaway(t.takeaway, COLLAGE)}
-  <section class="block case">${sectionLabel(t.labels.result)}${head(t.out, t.outLead)}
-    <ul class="done">${t.done.map(([role, v, cap], i) => `<li class="${rv(i)}"><span class="done__role">${role}</span><b>${v}</b><span class="done__cap">${nbsp(cap)}</span></li>`).join("")}</ul>
-    <p class="as-of">${t.asOf}</p>
-    <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
-      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, text], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(text)}</span></div>`).join("")}</div></div></section>
+      <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div></section>
+  <section class="block case voc-demo">${sectionLabel(t.labels.solution)}${head(t.screen, t.screenLead)}${tour}
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a><span>${t.synth}</span></p></section>
+  <section class="block case">${head(t.flow, t.flowLead)}${flow}</section>
+  <section class="block case">${sectionLabel(t.labels.check)}${head(t.states, t.statesLead)}${frame(t.app, `<div class="states">${states}</div>`)}<p class="states-note">${nbsp(t.statesNote)}</p></section>
   <section class="block case">${head(t.cycle, t.cycleLead)}
     <p class="cycle__key"><span class="cycle__dot cycle__dot--me"></span>${t.me}<span class="cycle__dot"></span>${t.agent}</p>
     <ol class="cycle">${t.cycleSteps.map(([who, h, text], i) => `<li class="cycle__step${who === "me" ? " cycle__step--me" : ""} ${rv(i)}"><span class="cycle__dot${who === "me" ? " cycle__dot--me" : ""}" aria-hidden="true"></span><span class="cycle__who">${who === "me" ? t.me : t.agent}</span><b>${h}</b><span>${nbsp(text)}</span></li>`).join("")}</ol>
-    <p class="how">${nbsp(t.synthNote)}</p>
+    <p class="how">${nbsp(t.synthNote)}</p></section>
+  ${caseTakeaway(t.takeaway, COLLAGE)}
+  <section class="block case">${sectionLabel(t.labels.result)}${head(t.out)}
+    <ul class="done">${t.done.map(([role, v, cap], i) => `<li class="${rv(i)}"><span class="done__role">${role}</span><b>${v}</b><span class="done__cap">${nbsp(cap)}</span></li>`).join("")}</ul>
+    <p class="as-of">${t.asOf}</p>
+    <div class="reuse"><div class="rnode rnode--src ${rv(0)}"><b>${t.reuseNodes[0][0]}</b><span>${t.reuseNodes[0][1]}</span></div><span class="rarrow" aria-hidden="true"></span>
+      <div class="rnodes">${t.reuseNodes.slice(1).map(([h, text], i) => `<div class="rnode ${rv(i + 1)}"><b>${h}</b><span>${nbsp(text)}</span></div>`).join("")}</div></div>
     <p class="next"><b>${t.next}</b> ${nbsp(t.nextText)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").before(moreCases("voc", lang));
@@ -348,6 +329,7 @@ let showStep;
     if (playing && visible && !held && !document.hidden) timer = setInterval(() => showStep((step + 1) % steps.length), HOLD);
   };
   steps.forEach((b, i) => b.addEventListener("click", () => { playing = false; showStep(i); run(); }));
+  steps.forEach((b, i) => b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showStep(i); }));
   button.addEventListener("click", () => { playing = !calm && !playing; if (calm) showStep((step + 1) % steps.length); if (playing) showStep((step + 1) % steps.length); run(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(view);
   tour.addEventListener("pointerenter", (e) => { held = e.pointerType === "mouse"; run(); });
@@ -374,6 +356,34 @@ let drawMess;
   new ResizeObserver(drawMess).observe(mess);
 }
 
+// The logic scheme: lines between the real positions of the nodes; a node lights its whole path, back to the data and on to the screen
+let drawLogic;
+{
+  const LINKS = [["plan", "compare"], ["scores", "compare"], ["scores", "signal"], ["scores", "anti"], ["reviews", "catalogue"], ["compare", "cards"], ["compare", "trend"], ["signal", "calendar"], ["events", "dates"], ["dates", "calendar"], ["anti", "finding"], ["catalogue", "top"]];
+  const logic = app.querySelector(".logic"), svg = logic.querySelector("svg"), nodes = [...logic.querySelectorAll(".logic__node")];
+  const node = (k) => nodes.find((n) => n.dataset.k === k);
+  const reach = (k, from, to, seen = new Set([k])) => { LINKS.forEach((l) => { if (l[from] === k && !seen.has(l[to])) reach(l[to], from, to, seen.add(l[to])); }); return seen; };
+  let pinned = null;
+  const light = (k) => {
+    const on = k && new Set([...reach(k, 0, 1), ...reach(k, 1, 0)]);
+    logic.classList.toggle("is-lit", Boolean(k));
+    nodes.forEach((n) => n.classList.toggle("is-on", Boolean(on && on.has(n.dataset.k))));
+    [...svg.children].forEach((p, i) => p.classList.toggle("is-on", Boolean(on && LINKS[i].every((x) => on.has(x)))));
+  };
+  drawLogic = () => {
+    const box = logic.getBoundingClientRect(), at = (k) => { const r = node(k).getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, y: r.top - box.top + r.height / 2 }; };
+    svg.innerHTML = LINKS.map(([from, to]) => { const a = at(from), b = at(to), bend = (b.l - a.r) / 2; return `<path d="M${a.r} ${a.y}C${a.r + bend} ${a.y} ${b.l - bend} ${b.y} ${b.l} ${b.y}"/>`; }).join("");
+    light(pinned);
+  };
+  nodes.forEach((n) => {
+    const k = n.dataset.k;
+    n.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") light(k); });
+    n.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") light(pinned); });
+    n.addEventListener("click", () => { pinned = pinned === k ? null : k; nodes.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.k === pinned))); light(pinned); });
+  });
+  new ResizeObserver(drawLogic).observe(logic);
+}
+
 document.documentElement.classList.add("js");
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
@@ -381,5 +391,5 @@ app.querySelectorAll(".block").forEach((b) => io.observe(b));
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
   toggle.dispatchEvent(new Event("langchange"));
-  swapLanguage(app, build(lang), () => { drawChart(); drawMess(); showStep(); });
+  swapLanguage(app, build(lang), () => { drawChart(); drawMess(); drawLogic(); showStep(); });
 });

@@ -87,6 +87,8 @@ never invent one, ask Anna. No perspective mockups, no caps.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
+Its order is the model for the other cases: «О проекте» for a hiring manager (task, what I did, result, then `proofs` and a real `quote`), then problem, logic, solution,
+checks, result; a section title says the conclusion. `logicCols` and `LINKS` draw the scheme from data to screen, `flowSteps` caption the screen flow; choosing a node or a step lights it and dims the rest.
 All its numbers are synthetic, and red / green mean only bad / good. Every home card with screens says under its text that their data is synthetic (`mock: true`). On the case page the metric-card states are
 screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each).
 
