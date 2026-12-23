@@ -37,11 +37,12 @@
 .app-frame__bar i { width: 9px; height: 9px; border-radius: 50%; background: light-dark(#c4c4cc, #45454c); }
 .app-frame__bar span { margin-left: 6px; }
 
-/* the joke by the cashback switch of the cover */
-.voc-sticker { position: absolute; left: 62.5%; top: 13.2%; width: 12%; height: auto; aspect-ratio: 384 / 260; border-radius: var(--radius-8); translate: 0 -50%; }
+/* the joke peeks out from behind the top edge of the panel, over the cashback switch, and rises under the pointer */
+.voc-peek { position: absolute; left: 55.6%; bottom: calc(100% - 3.6%); width: 7.6%; aspect-ratio: 384 / 260; overflow: hidden; }
+.voc-sticker { display: block; width: 100%; height: 100%; border-radius: var(--radius-8) var(--radius-8) 0 0; transform: translateY(24%); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .voc-sticker { transform-origin: 0 30%; transition: transform var(--t-slow) var(--ease-out); }
-  .voc-sticker:hover { transform: scale(1.8); }
+  .voc-sticker { transition: transform var(--t-base) var(--ease-out); }
+  .voc-peek:hover .voc-sticker { transform: none; }
 }
 
 /* the tour: the path plays over the real screenshot */
@@ -169,11 +170,11 @@ h3 + .cols { margin-top: 0; }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .voc-sticker { width: 15%; }
   .duties, .road { grid-template: none; gap: var(--space-10); }
   .duties li { display: block; }
 }
 @media (max-width: 560px) {
+  .voc-peek { width: 12%; }
   .voc-bar { margin-bottom: 32px; }
   .app-frame { border-radius: 16px; }
   .states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); }

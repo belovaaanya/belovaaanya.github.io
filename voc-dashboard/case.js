@@ -180,7 +180,7 @@ const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items
 
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
 // The joke sits by the cashback switch of the screen and nowhere else
-const STICKER = `<video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>`;
+const STICKER = `<span class="voc-peek"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
 const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692], over: STICKER };
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
