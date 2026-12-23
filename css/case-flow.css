@@ -20,12 +20,13 @@
 
 /* ── a live portion: the area of the chosen comment stays sharp, the rest goes to blur and shade ── */
 .veil { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; visibility: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; transition: opacity var(--t-base) var(--ease-out), visibility var(--t-base); }
-.veil--near { background: color-mix(in srgb, var(--night) 40%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
-.veil--far { background: color-mix(in srgb, var(--night) 50%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.veil--near { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); }
+.veil--far { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.veil--shade { background: color-mix(in srgb, var(--night) 64%, transparent); }
 .veil.is-on { opacity: 1; visibility: visible; }
 @media (min-width: 1001px) { .portion--live .portion__screens { position: sticky; top: var(--space-6); align-self: start; } } /* a long list of comments keeps its screens in view */
 .portion--live .shot { cursor: pointer; transition: opacity var(--t-base) var(--ease-out); }
-.portion--live.is-lit .shot:not(.is-on) { opacity: 0.3; }
+.portion--live.is-lit .shot:not(.is-on) { opacity: 0.4; }
 .portion--live .pin { transition: opacity var(--t-base) var(--ease-out), scale var(--t-base) var(--ease-out); }
 .portion--live .pin::after { content: ""; position: absolute; inset: calc(-1 * var(--space-3)); border-radius: 50%; }
 .portion--live.is-lit .pin:not(.is-on) { opacity: 0; }
