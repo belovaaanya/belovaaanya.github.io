@@ -179,7 +179,9 @@ const rv = (i) => `reveal" style="--i:${i}`;
 const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items.map(([h, text], i) => `<li class="${rv(i)}"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>`;
 
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
-const COVER = { src: "assets/alfa/cover.webp", size: [2160, 807] };
+// The joke sits by the cashback switch of the screen and nowhere else
+const STICKER = `<video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>`;
+const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692], over: STICKER };
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -196,7 +198,7 @@ function build(lang) {
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
     <div class="tour__side"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div>
-    <div class="tour__screen"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
+    <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
   const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
   const road = `<ol class="road">${t.miles.map(([id, date, h, text], i) => `<li class="${rv(i)}"><img src="../assets/alfa/road/${id}.webp" width="1408" height="756" alt="${t.mileAlt}, ${date}" loading="lazy" decoding="async"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;

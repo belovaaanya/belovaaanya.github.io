@@ -12,7 +12,7 @@ const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
 const SCREEN = process.argv.includes("--screen");
 const PERIOD = SCREEN ? "preset=custom&from=2026-05-18&to=2026-05-24" : "preset=month&from=2026-05-01&to=2026-05-31";
 const url = process.argv.slice(2).find((a) => a.startsWith("http")) || `${DEMO}?page=role-owner&channel=%D0%90%D0%91%D0%9C&${PERIOD}`;
-const KEEP_ROWS = 6;
+const KEEP_ROWS = 6, COVER_WIDTH = 1680;
 // The demo has no survey audience yet, so its funnel waits for data; the card shows it built by the demo's own code on synthetic counts.
 const FUNNEL = SCREEN ? { mau: 1184000, sent: 9600, rated: 935, negative: 81, feedback: 68 } : { mau: 1184000, sent: 41300, rated: 4025, negative: 112, feedback: 70 };
 // The demo deals its synthetic reviews at random; under the first problem the case needs reviews about that problem: [text, stars].
@@ -90,22 +90,14 @@ async function shoot() {
     writeFileSync(png, Buffer.from(data, "base64"));
     execFileSync("cwebp", ["-quiet", "-q", "82", png, "-o", fileURLToPath(new URL(`../assets/alfa/${name}.webp`, import.meta.url))]);
   };
-  await evaluate(`document.querySelector('[data-action="cashback"]').closest("label").style.visibility = "hidden"`);
   await save("path");
-  const height = await evaluate(`(${keepTop})()`);
-  await wait(500);
-  await save("cover", { x: 0, y: 0, width: 1440, height });
-  console.log(`wrote assets/alfa/cover.webp, 2160 × ${height * 1.5}`);
+  // The cover takes a wider window: more of the page in the same height, down to the end of the chart
+  await page("Emulation.setDeviceMetricsOverride", { width: COVER_WIDTH, height: 1600, deviceScaleFactor: 1.5, mobile: false });
+  await wait(1500);
+  const [height, toggle] = await evaluate(`(() => { const box = (sel) => document.querySelector(sel).getBoundingClientRect(), t = document.querySelector('[data-action="cashback"]').closest("label").getBoundingClientRect(); return [2 * Math.ceil(box(".card--dynamics").bottom / 2) + 8, [t.right, t.top + t.height / 2]]; })()`);
+  await save("cover", { x: 0, y: 0, width: COVER_WIDTH, height });
+  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5}, the cashback switch ends at ${(toggle[0] / COVER_WIDTH * 100).toFixed(1)}% ${(toggle[1] / height * 100).toFixed(1)}%`);
   console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
-}
-
-// Runs in the demo page: ends the panel after the metric cards, so the cover shows a whole screen. The cashback switch is seen only here.
-function keepTop() {
-  document.querySelector('[data-action="cashback"]').closest("label").style.visibility = "";
-  const metrics = document.querySelector("#metrics"), panel = metrics.closest("main") ?? metrics.parentElement;
-  for (let n = metrics; n !== panel; n = n.parentElement) while (n.nextElementSibling) n.nextElementSibling.remove();
-  for (let n = panel; n; n = n.parentElement) { n.style.minHeight = "0"; n.style.height = "auto"; }
-  return Math.ceil((panel.getBoundingClientRect().bottom + 24) / 2) * 2;
 }
 
 // Runs in the demo page: writes the reviews of the case and measures the blocks the case points at.

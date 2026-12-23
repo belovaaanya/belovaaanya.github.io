@@ -177,13 +177,13 @@ const ROOT = new URL("../", import.meta.url).href;
 // A small mark over the first section of each part of the case: [ Процесс ].
 export const sectionLabel = (text) => `<p class="case__label">[ ${text} ]</p>`;
 
-// One screen, or a column of them. crop = [x, y, w, h] in pixels of `size` cuts a piece out of a wide screenshot.
+// One screen, or a column of them. crop = [x, y, w, h] in pixels of `size` cuts a piece out of a wide screenshot, over = markup on top of it.
 const ratio = (s) => (Array.isArray(s) ? 1 / s.reduce((sum, x) => sum + 1 / ratio(x), 0) : s.crop ? s.crop[2] / s.crop[3] : s.size[0] / s.size[1]);
 function screenPiece(s) {
   if (Array.isArray(s)) return `<span class="screens__col" style="--ratio:${ratio(s).toFixed(4)}">${s.map(screenPiece).join("")}</span>`;
-  const { as, src, size: [W, H], crop: [x, y, w, h] = [0, 0, W, H], alt = "" } = s;
+  const { as, src, size: [W, H], crop: [x, y, w, h] = [0, 0, W, H], alt = "", over = "" } = s;
   const cut = s.crop ? ` style="width:${(W / w * 100).toFixed(3)}%;left:${(-x / w * 100).toFixed(3)}%;top:${(-y / h * 100).toFixed(3)}%"` : "";
-  return `<span class="screens__item screens__item--${as}" style="--ratio:${(w / h).toFixed(4)}"><img${cut} src="${ROOT}${src}" width="${W}" height="${H}" alt="${alt}" decoding="async"></span>`;
+  return `<span class="screens__item screens__item--${as}" style="--ratio:${(w / h).toFixed(4)}"><img${cut} src="${ROOT}${src}" width="${W}" height="${H}" alt="${alt}" decoding="async">${over}</span>`;
 }
 
 // The wide cover over the title of a case, on the colour of its home card.

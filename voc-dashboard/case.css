@@ -37,12 +37,14 @@
 .app-frame__bar i { width: 9px; height: 9px; border-radius: 50%; background: light-dark(#c4c4cc, #45454c); }
 .app-frame__bar span { margin-left: 6px; }
 
-/* the tour: the path plays over the real screenshot */
-.voc-sticker { position: absolute; z-index: -1; top: 0; right: 13%; width: 96px; height: auto; aspect-ratio: 384 / 260; border-radius: 12px; transform: translateY(-58%); }
+/* the joke by the cashback switch of the cover */
+.voc-sticker { position: absolute; left: 62.5%; top: 13.2%; width: 12%; height: auto; aspect-ratio: 384 / 260; border-radius: var(--radius-8); translate: 0 -50%; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .voc-sticker { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .voc-sticker:hover { transform: translateY(-97%); }
+  .voc-sticker { transform-origin: 0 30%; transition: transform var(--t-slow) var(--ease-out); }
+  .voc-sticker:hover { transform: scale(1.8); }
 }
+
+/* the tour: the path plays over the real screenshot */
 .tour { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: var(--space-8); align-items: stretch; margin-top: var(--space-14); }
 .tour__screen { position: relative; min-width: 0; }
 .tour__view { position: relative; aspect-ratio: 2160 / 1500; overflow: hidden; background: #0b0b0d; }
@@ -167,6 +169,7 @@ h3 + .cols { margin-top: 0; }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .voc-sticker { width: 15%; }
   .duties, .road { grid-template: none; gap: var(--space-10); }
   .duties li { display: block; }
 }
