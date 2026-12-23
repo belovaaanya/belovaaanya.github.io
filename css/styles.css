@@ -220,6 +220,7 @@ html.js .reveal {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
+.case-top .bio__role { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tone) 92%, var(--paper)) 25%, color-mix(in srgb, var(--tone) 70%, var(--night)) 135%); }
 .bio__text { font-size: var(--text-18); color: var(--text-2); max-width: 54ch; }
 .bio .bio__text { font-size: 16px; line-height: 1.5; max-width: 62ch; white-space: pre-line; }
 

@@ -2,7 +2,7 @@ import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
-import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "./components.js";
+import { caseCover, caseAbout, caseTone, caseTakeaway, moreCases, sectionLabel } from "./components.js";
 import { livePin, liveNotes, playPortions } from "./portions.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
@@ -190,7 +190,7 @@ function build(lang) {
   const checks = `<div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h4><i>${i + 1}</i>${n}</h4>${checkFlow(rows, t.no, n)}</div>`).join("")}</div>`;
   const portions = t.portions.map((x) => portion(t, x));
   page.innerHTML = `
-  <header class="case-top">
+  <header class="case-top" style="${caseTone("qr")}">
     <div class="actions qr-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="qr-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     ${caseCover("qr", [still("qr"), lower("atm-scan", 800), still("confirm")])}

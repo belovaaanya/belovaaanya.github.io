@@ -38,7 +38,7 @@ export const bio = {
 
 export const cases = [
   {
-    id: "voc", mock: true, fill: "#1d0b12", ink: "#fff", spot: "#c22a55", href: "voc-dashboard/",
+    id: "voc", mock: true, fill: "#1d0b12", ink: "#fff", spot: "#c22a55", tone: "#bf3f5d", href: "voc-dashboard/",
     title: "Спроектировала дашборд для принятия решений",
     text: "Продакт получает ответ за день вместо недели",
     number: "8+ → 1", fact: "отчёты собраны в одном окне",

@@ -1,7 +1,7 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { SIZE, AREA_SIZE, SCREENS, DEMO } from "./screens.js";
-import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { livePin, liveNotes, playPortions } from "../js/portions.js";
 import { runModels } from "../js/model.js";
@@ -192,7 +192,7 @@ function build(lang) {
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block case-top">
+  <header class="block case-top" style="${caseTone("squeven")}">
     <div class="actions sq-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="sq-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     ${caseCover("squeven", phones("balances", "group", "categories"))}
