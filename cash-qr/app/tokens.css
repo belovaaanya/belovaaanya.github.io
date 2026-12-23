@@ -118,6 +118,7 @@
   --plata-fill-gradient-bill-gold: linear-gradient(90deg, #f4e3c3 0.0%, #e2c48e 100.0%); /* Gradient/Bill gold */
   --plata-fill-glass-surface: linear-gradient(197deg, rgb(255 255 255 / 0.039) 0.0%, rgb(255 255 255 / 0.122) 100.0%); /* Glass/Surface */
   --plata-fill-glass-edge: linear-gradient(136deg, rgb(255 255 255 / 0.4) 0.0%, rgb(255 255 255 / 0.0) 50.0%, rgb(255 255 255 / 0.302) 100.0%); /* Glass/Edge */
+  --plata-fill-glass-qr-plate: linear-gradient(180deg, rgb(255 255 255 / 0.859) 0.0%, rgb(255 255 255 / 0.78) 55.0%, rgb(255 238 228 / 0.722) 100.0%); /* Glass/QR plate */
   --plata-fill-glass-button: linear-gradient(180deg, rgb(255 255 255 / 0.2) 0.0%, rgb(255 255 255 / 0.071) 100.0%); /* Glass/Button */
   --plata-fill-gradient-button-gloss: radial-gradient(79% 79% at 49% 49%, var(--plata-orange-600) 0.0%, var(--plata-orange-400) 74.0%); /* Gradient/Button gloss */
   --plata-fill-gradient-icon-tile-green: radial-gradient(88.6% 88.6% at 49.9% 25.4%, #1abe50 0.0%, #1af175 74.0%); /* Gradient/Icon tile green */
@@ -178,13 +179,11 @@
   --plata-text-title-widget-tracking: -0.01em;
   --plata-text-headline: 590 17px/normal var(--plata-font-sf); /* Headline · SF Pro Semibold */
   --plata-text-headline-tracking: -0.01em;
-  --plata-text-headline-bold: 700 17px/normal var(--plata-font-sf); /* Headline/Bold · SF Pro Bold */
-  --plata-text-headline-bold-tracking: -0.01em;
   --plata-text-footnote: 400 13px/normal var(--plata-font-sf); /* Footnote · SF Pro Regular */
   --plata-text-footnote-tracking: 0;
   --plata-text-footnote-strong: 590 13px/normal var(--plata-font-sf); /* Footnote/Strong · SF Pro Semibold */
   --plata-text-footnote-strong-tracking: 0;
-  --plata-text-keypad: 510 28px/normal var(--plata-font-sf); /* Keypad · SF Pro Medium */
+  --plata-text-keypad: 400 28px/normal var(--plata-font-sf); /* Keypad · SF Pro Regular */
   --plata-text-keypad-tracking: -0.02em;
   --plata-text-status-bar: 590 17px/22px var(--plata-font-sf); /* Status bar · SF Pro Semibold */
   --plata-text-status-bar-tracking: -0.01em;
@@ -200,8 +199,6 @@
   --plata-text-amount-code-tracking: 4.0px;
   --plata-text-amount-hero: 700 64px/normal var(--plata-font-sf); /* Amount/Hero · SF Pro Bold */
   --plata-text-amount-hero-tracking: -0.03em;
-  --plata-text-atm-code: 700 26px/normal var(--plata-font-inter); /* ATM/Code · Inter Bold */
-  --plata-text-atm-code-tracking: 0;
   --plata-text-atm-caption: 400 12px/normal var(--plata-font-inter); /* ATM/Caption · Inter Regular */
   --plata-text-atm-caption-tracking: 0;
   --plata-text-atm-button-small: 600 12px/normal var(--plata-font-inter); /* ATM/Button small · Inter Semi Bold */
@@ -227,7 +224,6 @@
 .plata-text-amount-balance { font: var(--plata-text-amount-balance); letter-spacing: var(--plata-text-amount-balance-tracking); }
 .plata-text-title-widget { font: var(--plata-text-title-widget); letter-spacing: var(--plata-text-title-widget-tracking); }
 .plata-text-headline { font: var(--plata-text-headline); letter-spacing: var(--plata-text-headline-tracking); }
-.plata-text-headline-bold { font: var(--plata-text-headline-bold); letter-spacing: var(--plata-text-headline-bold-tracking); }
 .plata-text-footnote { font: var(--plata-text-footnote); letter-spacing: var(--plata-text-footnote-tracking); }
 .plata-text-footnote-strong { font: var(--plata-text-footnote-strong); letter-spacing: var(--plata-text-footnote-strong-tracking); }
 .plata-text-keypad { font: var(--plata-text-keypad); letter-spacing: var(--plata-text-keypad-tracking); }
@@ -238,7 +234,6 @@
 .plata-text-atm-status { font: var(--plata-text-atm-status); letter-spacing: var(--plata-text-atm-status-tracking); }
 .plata-text-amount-code { font: var(--plata-text-amount-code); letter-spacing: var(--plata-text-amount-code-tracking); }
 .plata-text-amount-hero { font: var(--plata-text-amount-hero); letter-spacing: var(--plata-text-amount-hero-tracking); }
-.plata-text-atm-code { font: var(--plata-text-atm-code); letter-spacing: var(--plata-text-atm-code-tracking); }
 .plata-text-atm-caption { font: var(--plata-text-atm-caption); letter-spacing: var(--plata-text-atm-caption-tracking); }
 .plata-text-atm-button-small { font: var(--plata-text-atm-button-small); letter-spacing: var(--plata-text-atm-button-small-tracking); }
 .plata-text-body { font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }

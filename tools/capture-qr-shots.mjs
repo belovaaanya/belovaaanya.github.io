@@ -48,16 +48,16 @@ const isClear = (name) => name.endsWith("-clear");
 // States the prototype does not have: [prototype step, prototype parts to hide, markup laid over the phone in its 402 px coordinates].
 const box = (style, html = "") => `<div style="position:absolute;box-sizing:border-box;${style}">${html}</div>`;
 export const DRAWN = {
-  "draft-offline": ["happy/S5", ".plata-text-footnote, .p-chip, .p-btn-primary",
-    box("left:286px;top:20px;width:56px;height:26px;background:#f5f6fa") +
-    box("left:20px;top:322px;width:362px;height:102px;padding:18px 24px;border-radius:24px;background:#e6e8ee;color:#111",
-      `<b style="display:block;font-size:17px;line-height:22px;font-weight:600">No internet</b><span style="display:block;margin-top:6px;font-size:14px;line-height:19px">Your amount and account are saved.<br>Create the QR when you’re back online</span>`) +
-    box("left:20px;top:706px;width:362px;height:50px;padding-top:14px;color:#6b6e76;font-size:13px;line-height:18px;text-align:center", "Nothing is on hold yet") +
-    box("left:20px;top:765px;width:362px;height:56px;border-radius:28px;background:#e2e3e6;color:#9b9da3;font-size:17px;font-weight:600;line-height:56px;text-align:center", "Create QR")],
+  "draft-offline": ["happy/S5", ".plata-text-footnote, .p-limit-row, .p-chip, .p-btn-primary",
+    box("left:286px;top:20px;width:56px;height:26px;background:var(--plata-bg)") +
+    box("left:20px;top:325px;width:362px;padding:16px 24px;border-radius:var(--plata-radius-card);background:var(--plata-gray-150);color:var(--plata-ink)",
+      `<b style="display:block;font:var(--plata-text-headline)">No internet</b><span style="display:block;margin-top:8px;font:var(--plata-text-footnote)">Your amount and account are saved.<br>Create the QR when you’re back online</span>`) +
+    box("left:20px;top:720px;width:362px;color:var(--plata-gray-600);font:var(--plata-text-footnote);text-align:center", "Nothing is on hold yet") +
+    box("left:20px;top:765px;width:362px;height:56px;border-radius:var(--plata-radius-card);background:var(--plata-gray-200);color:var(--plata-gray-400);font:var(--plata-text-headline);line-height:56px;text-align:center", "Create QR")],
   "draft-home": ["happy/S1", ".p-cash-widget > *",
-    box("left:20px;top:306px;width:362px;height:86px;padding:19px 20px;border-radius:26px;background:#fff;color:#111",
-      `<b style="display:block;font-size:19px;line-height:24px;font-weight:600">Finish your cash QR</b><span style="display:block;margin-top:3px;font-size:15px;line-height:20px">Draft · $1,000 from Cuenta</span>
-      <span style="position:absolute;right:18px;top:25px;padding:0 15px;border-radius:19px;background:#111;color:#fff;font-size:14px;font-weight:600;line-height:38px">Continue</span>`)],
+    box("left:20px;top:306px;width:362px;height:86px;padding:20px;border-radius:var(--plata-radius-card);background:var(--plata-white);color:var(--plata-ink)",
+      `<b style="display:block;font:var(--plata-text-title-widget);letter-spacing:var(--plata-text-title-widget-tracking)">Finish your cash QR</b><span style="display:block;margin-top:3px;font:var(--plata-text-subhead)">Draft · $1,000 from Cuenta</span>
+      <span style="position:absolute;right:20px;top:29px;padding:0 12px;border-radius:14px;background:var(--plata-ink);color:var(--plata-white);font:var(--plata-text-footnote-strong);line-height:28px">Continue</span>`)],
 };
 
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

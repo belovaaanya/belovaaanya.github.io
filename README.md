@@ -79,7 +79,8 @@ Keep each PDF at two pages: trim copy rather than shrink the print type.
 
 `cash-qr/index.html` is the case page (RU / EN, content in `js/cash-qr.js`, flow diagrams in `js/cash-qr-flow.js`, screens in
 `assets/cash-qr/`). The flow is told in portions: a short claim, its screens and comments tied to numbers on them. `PINS` in
-`cash-qr.js` holds where each number sits on a screen, so check it after reshooting.
+`cash-qr.js` holds where each number sits on a screen and which area stays sharp when its comment is chosen, so check it after reshooting.
+`js/portions.js` lights the areas up under the pointer, on a click, and once by itself when a portion comes into view.
 
 The screens are shot from the hosted prototype with `node tools/capture-qr-shots.mjs` (server on 5555 running, the list is `SHOTS`
 in the script). Two drafts are drawn over it (`DRAWN`), and the Dynamic Island timer is the page in `tools/qr-screens/`, because the prototype has no
@@ -89,6 +90,8 @@ screens, so it uses shots without a background (`*-clear.webp`). Elsewhere take 
 **`cash-qr/app/` has diverged from its source, do not refresh it by plain copying.** It began as a copy of `prototype/app` from the
 private `plata-qr-withdrawal` repo, and the light phone screens, the QR sign with a coin, the ATM pins and statuses exist only here.
 A new build copied over it brings the old dark look back. Edit the copy here, or port a source change by hand, then reshoot the screens.
+Text styles, colours and radii of the screens live in `cash-qr/app/tokens.css`, the parts in `cash-qr/app/components/`: change a style there,
+not in one screen, so that equal things stay equal. The home card uses crops of the ATM screens (`assets/cash-qr/cover/`), renew them after a reshoot.
 The scenarios and their logic are the source's. `layer.css` / `layer.js` are the site's own: the phone layout, the `?embed` view and the
 Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` are older pages kept for links already sent (noindex).
 
@@ -157,6 +160,7 @@ js/dash.js          loads the captured demo dashboard into its card (shadow root
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
 js/shared.js        helpers used by all pages: nbsp(), makeLink(), buildActions(), caseActions(), theme toggle
+js/portions.js      live comments of a case portion: light up their area on the screens
 js/cash-qr.js       the cash QR case page; js/cash-qr-flow.js draws its flow diagrams
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
 tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scale

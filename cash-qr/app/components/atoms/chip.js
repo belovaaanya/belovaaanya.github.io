@@ -8,7 +8,7 @@ css('chip', `
 ${pressFeedback('button.p-chip')}
 .p-chip[data-type=Amount] { height: 40px; padding: 10px 13px; font: var(--plata-text-headline); letter-spacing: var(--plata-text-headline-tracking); }
 .p-chip[data-type=Amount][data-state=Selected] { background: var(--plata-ink); color: var(--plata-white); }
-.p-chip[data-type=Filter] { height: 30px; padding: 7px 12px; box-shadow: var(--plata-effect-shadow-chip); }
+.p-chip[data-type=Filter] { height: 28px; padding: 6px 12px; box-shadow: var(--plata-effect-shadow-chip); }
 .p-chip[data-type=Filter][data-state=Selected] { background: var(--plata-ink); color: var(--plata-white); }
 .p-chip[data-type=Context] { height: 28px; padding: 6px 12px; }
 .p-chip[data-type="Map label"] { height: 24px; padding: 4px 8px; box-shadow: var(--plata-effect-shadow-chip); cursor: default; }

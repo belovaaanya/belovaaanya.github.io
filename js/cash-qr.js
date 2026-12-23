@@ -3,6 +3,7 @@ import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
 import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "./components.js";
+import { playPortions } from "./portions.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
@@ -27,7 +28,7 @@ const T = {
       ["QR вне приложения", "Срок виден, даже когда Plata закрыта", ["lock-screen", "island"], ["QR открывается с экрана блокировки", "Остаток срока идёт в Dynamic Island"]],
       ["Ближайший банкомат", "Видно, где есть наличные, до того как идти", ["map", "atm-card"], ["Сразу сказано, что QR принимают только банкоматы Plata", "У каждого банкомата видно, есть ли в нём деньги", "Остаток, часы работы и купюры собраны под адресом", "Если денег мало, рядом предложен банкомат, где они есть"]],
       ["У банкомата", "Карта не нужна с первого экрана", ["atm-home", "atm-scan"], ["Вход по QR стоит рядом с обычным снятием", "Экран подсказывает, что сканер прямо под ним"]],
-      ["Подтверждение", "Выдачу разрешает только владелец", ["confirm", "atm-code"], ["Банкомат, комиссия и итог видны до подтверждения", "«It wasn’t me» отменяет выдачу и блокирует QR", "Если на телефоне нет интернета, код приходит в SMS. Его набирают на клавиатуре банкомата"]],
+      ["Подтверждение", "Выдачу разрешает только владелец", ["confirm", "atm-code"], ["Банкомат, комиссия и итог видны до подтверждения", "«It wasn’t me» отменяет выдачу и блокирует QR", "Если на телефоне нет интернета, код приходит в SMS. Его набирают на экране банкомата"]],
       ["Выдача", "Деньги на руках, чек в приложении", ["atm-cash", "receipt"], ["Сумма и купюры, которые сейчас выйдут", "Предупреждение, что через 30 секунд банкомат заберёт деньги обратно", "В чеке видно, какими купюрами выданы деньги", "Отсюда сообщают о проблеме со снятием"]],
     ],
     edges: [
@@ -80,7 +81,7 @@ const T = {
       ["The QR outside the app", "The time left is visible even when Plata is closed", ["lock-screen", "island"], ["The QR opens from the lock screen", "The time left runs in the Dynamic Island"]],
       ["The nearest ATM", "You see where there is cash before you go", ["map", "atm-card"], ["It says right away that only Plata ATMs accept the QR", "Every ATM shows whether it has cash", "Cash level, opening hours and bills sit under the address", "If cash is low, a nearby ATM that has it is offered"]],
       ["At the ATM", "No card needed from the first screen", ["atm-home", "atm-scan"], ["The QR entry sits next to the usual withdrawal", "The screen says the scanner is right below it"]],
-      ["Confirmation", "Only the owner can release the cash", ["confirm", "atm-code"], ["The ATM, the fee and the total are visible before confirming", "“It wasn’t me” cancels the withdrawal and blocks the QR", "If the phone is offline, a code comes by SMS. It is typed on the ATM keypad"]],
+      ["Confirmation", "Only the owner can release the cash", ["confirm", "atm-code"], ["The ATM, the fee and the total are visible before confirming", "“It wasn’t me” cancels the withdrawal and blocks the QR", "If the phone is offline, a code comes by SMS. It is typed on the ATM screen"]],
       ["Cash out", "Cash in hand, receipt in the app", ["atm-cash", "receipt"], ["The amount and the bills about to come out", "A warning that the ATM takes the bills back in 30 seconds", "The receipt shows which bills were given out", "A problem with the withdrawal is reported from here"]],
     ],
     edges: [
@@ -118,15 +119,17 @@ const nbsp = (text) => joinShort(text).replace(/(\d) (?=[a-zа-яё])/gi, "$1\u0
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
 const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";
-// Where a comment points on its screen, design px [x, y] (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments.
+// Where a comment points on its screen, design px (phone 402 × 874, ATM 540 × 960), in the order of the portion's comments:
+// the number [x, y], then the area that stays sharp [x, y, w, h].
 const PINS = {
-  "home": [[2, 349]], "payments": [[2, 713]], "amount": [[62, 295], [40, 727]], "creating": [[38, 584]], "qr": [[104, 528]],
-  "home-qr": [[2, 349], [2, 667]], "qr-list": [[2, 413]], "lock-screen": [[2, 329]], "island": [[201, 120]],
-  "map": [[74, 543], [2, 638]], "atm-card": [[50, 346], [150, 590]],
-  "atm-home": [[326, 918]], "atm-scan": [[92, 850]], "confirm": [[2, 590], [2, 800]], "atm-code": [[76, 715]],
-  "atm-cash": [[54, 739], [142, 799]], "receipt": [[2, 392], [50, 556]],
-  "amount-over": [[2, 380]], "amount-limit": [[2, 380]], "draft-offline": [[2, 373], [106, 734]], "draft-home": [[2, 349]], "not-me": [[2, 478], [2, 732]], "atm-locked": [[108, 690]],
-  "atm-checking": [[100, 752]], "refunded": [[2, 412]],
+  "home": [[2, 349, 20, 292, 362, 100]], "payments": [[2, 713, 20, 658, 362, 98]],
+  "amount": [[62, 295, 78, 277, 246, 36], [40, 727, 72, 704, 258, 46]], "creating": [[38, 584, 62, 528, 278, 74]], "qr": [[104, 528, 46, 526, 310, 56]],
+  "home-qr": [[2, 349, 20, 306, 362, 86], [2, 667, 20, 624, 362, 86]], "qr-list": [[2, 413, 20, 396, 382, 88]], "lock-screen": [[2, 329, 20, 286, 362, 86]], "island": [[201, 120, 12, 11, 378, 92]],
+  "map": [[74, 543, 108, 530, 184, 28], [2, 638, 20, 580, 362, 72]], "atm-card": [[50, 346, 72, 328, 260, 70], [150, 590, 18, 578, 366, 122]],
+  "atm-home": [[326, 918, 344, 894, 166, 48]], "atm-scan": [[92, 850, 112, 624, 316, 244]], "confirm": [[2, 590, 20, 482, 362, 196], [2, 800, 20, 772, 362, 56]], "atm-code": [[58, 715, 104, 684, 340, 62]],
+  "atm-cash": [[54, 739, 100, 716, 340, 50], [142, 799, 184, 788, 174, 24]], "receipt": [[2, 392, 20, 370, 362, 44], [50, 556, 76, 540, 250, 32]],
+  "amount-over": [[2, 380, 20, 325, 362, 112]], "amount-limit": [[2, 380, 20, 325, 362, 112]], "draft-offline": [[2, 371, 20, 325, 362, 92], [106, 734, 128, 718, 146, 24]], "draft-home": [[2, 349, 20, 306, 362, 86]],
+  "not-me": [[2, 478, 20, 397, 362, 178], [2, 724, 20, 696, 362, 56]], "atm-locked": [[108, 690, 44, 674, 452, 64]], "atm-checking": [[100, 752, 146, 674, 248, 92]], "refunded": [[2, 412, 20, 360, 362, 195]],
 };
 // Shot without a background: the page's silver moves under them.
 const CLEAR = ["qr", "creating", "confirm", "confirmed"];
@@ -139,18 +142,25 @@ const phone = (inside) => `<div class="phone">${inside}</div>`;
 const atm = (inside, step) => `<div class="atm" data-step="${step}"><div class="atm__screen"><div class="atm__view">${inside}</div></div>
   <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
 
+// The sharp area of a comment. Around it the screen goes to blur and shade in two layers: the far one starts later and is stronger, so the edge is soft.
+const softHole = ([x, y, w, h], feather, W, H) => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='none'><filter id='f' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='${feather}'/></filter><mask id='m'><rect width='${W}' height='${H}' fill='#fff'/><rect x='${x - feather * 1.5}' y='${y - feather * 1.5}' width='${w + feather * 3}' height='${h + feather * 3}' rx='${20 + feather}' fill='#000' filter='url(#f)'/></mask><rect width='${W}' height='${H}' mask='url(#m)'/></svg>`;
+  return `url(&quot;data:image/svg+xml,${encodeURIComponent(svg).replaceAll("'", "%27")}&quot;)`;
+};
+const veil = (area, n, W, H) => [["near", 7], ["far", 34]].map(([name, feather]) => { const hole = softHole(area, feather, W, H); return `<i class="veil veil--${name}" data-note="${n}" style="-webkit-mask-image:${hole};mask-image:${hole}"></i>`; }).join("");
+
 // One portion of the flow: a short claim, its screens and comments tied to numbers on the screens.
 const portion = (t, [name, line, list, notes, origin]) => {
   let n = 0;
   const mixed = list.some(isAtm);
   const shots = list.map((id) => {
     const [w, h] = isAtm(id) ? [540, 960] : [402, 874];
-    const inside = image(id, t.alts[id]) + PINS[id].map(([x, y]) => `<i class="pin" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${++n}</i>`).join("");
+    const inside = image(id, t.alts[id]) + PINS[id].map(([x, y, ...area]) => `${veil(area, ++n, w, h)}<i class="pin" data-note="${n}" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${n}</i>`).join("");
     return `<figure class="shot shot--${isAtm(id) ? "atm" : "phone"}"><figcaption>${mixed ? `<span>${t.devices[isAtm(id) ? "atm" : "phone"]}</span>` : ""}<b>${nbsp(t.shots[id])}</b></figcaption>${isAtm(id) ? atm(inside, id.slice(4)) : phone(inside)}</figure>`;
   }).join("");
-  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p>${origin ? `<p class="portion__origin">${nbsp(origin)}</p>` : ""}</div>
+  return `<div class="portion portion--live"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p>${origin ? `<p class="portion__origin">${nbsp(origin)}</p>` : ""}</div>
       <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${name}"><div class="shots">${shots}</div></div>
-      <ol class="portion__notes">${notes.map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
+      <ol class="portion__notes">${notes.map((x, i) => `<li><button type="button" class="note" data-note="${i + 1}">${nbsp(x)}</button></li>`).join("")}</ol></div>`;
 };
 const artifact = (t, key, body) => {
   const [name, learned, changed] = t.artifacts[key];
@@ -268,6 +278,7 @@ app.addEventListener("load", ({ target }) => {
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".qr-bar").append(toggle);
 initTheme();
+playPortions(app);
 const sceneToggle = playScene(app.querySelector(".scene"));
 
 onLanguageLink(app, (lang) => {

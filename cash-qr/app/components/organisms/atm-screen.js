@@ -15,11 +15,11 @@ css('atm-screen', `
 .p-atm-screen__glow { position: absolute; inset: 0; width: 540px; height: 960px; pointer-events: none; }
 .p-atm-screen__banner { position: relative; flex: none; width: 480px; height: 525px; overflow: hidden; border-radius: 30px; background: var(--plata-ink); }
 .p-atm-screen__banner::before { content: ''; position: absolute; left: 0; top: 0; width: 480px; height: 685px; background: var(--portrait) 0 0 / 100% 100% no-repeat; }
-.p-atm-screen__chips { position: relative; display: flex; flex: none; gap: 10px; width: 100%; height: 26px; }
+.p-atm-screen__chips { position: relative; display: flex; flex: none; gap: 10px; width: 100%; height: 28px; }
 .p-atm-screen__chip { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 100%; padding: 7px 10px; border-radius: 250px;
   background: var(--plata-fill-glass-surface); box-shadow: inset 0 0 0 0.25px rgb(255 255 255 / 0.4);
   -webkit-backdrop-filter: var(--plata-effect-glass-blur-backdrop); backdrop-filter: var(--plata-effect-glass-blur-backdrop);
-  color: var(--plata-atm-text); font: var(--plata-text-atm-button-small); font-size: 10px; line-height: 12px; letter-spacing: 0; }
+  color: var(--plata-atm-text); font: var(--plata-text-atm-button-small); line-height: 12px; letter-spacing: 0; }
 .p-atm-screen__zone { position: relative; display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: var(--plata-space-m);
   width: 100%; min-height: 0; overflow: hidden; text-align: center; }
 .p-atm-screen__zone > * { flex: none; }
@@ -35,7 +35,7 @@ css('atm-screen', `
 .p-atm-screen__phone-qr { position: absolute; left: 14px; top: 23px; width: 60px; height: 60px; border-radius: 8px; background: var(--plata-fill-glass-qr-plate); }
 .p-atm-screen__phone-qr img { position: absolute; left: 4px; top: 4px; display: block; }
 .p-atm-screen__phone-amount { position: absolute; left: 44px; top: 89px; width: 90px; margin: 0; transform: translateX(-50%); text-align: center; color: var(--plata-white);
-  font: var(--plata-text-footnote-strong); letter-spacing: var(--plata-text-footnote-strong-tracking); }
+  font: var(--plata-text-atm-button-small); }
 .p-atm-screen__tile { position: relative; flex: none; width: var(--s); height: var(--s); }
 .p-atm-screen__tile::before { content: ''; position: absolute; inset: 0; border-radius: calc(var(--s) * 0.3333); filter: blur(5px); pointer-events: none;
   background: radial-gradient(circle calc(var(--s) * 0.79) at 49% 49%, #ff3d17, #ff5c23 37%, #ff7a2f 74%); box-shadow: inset -2px 2px 8px #ff9f6e; }
@@ -95,7 +95,7 @@ export const AtmScreen = component('Organisms/ATM screen', {
   const heading = text('Instruction', 'Strong', title ?? copy.title, { tag: 'p' });
   heading.classList.add('p-atm-screen__title');
   const line = hint ?? copy.hint;
-  const hintEl = line && text(step === 'Notice' ? 'Status' : 'Body', 'Primary', line, { tag: 'p' });
+  const hintEl = line && text('Body', 'Primary', line, { tag: 'p' });
   hintEl?.classList.add('p-atm-screen__hint');
 
   const zone = {

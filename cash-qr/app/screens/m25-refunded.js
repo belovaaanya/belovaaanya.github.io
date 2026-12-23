@@ -6,7 +6,7 @@ export function render(ctx) {
   done.dataset.primary = "";
   return screen(
     el("div", { position: "relative" }, StatusBar({ theme: "Light" })),
-    el("div", at(20, 62), ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => startOver(ctx) })),
+    el("div", at(20, 68), ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => startOver(ctx) })),
     ...refundGlows(),
     stateTitle(TextTitle({ style: "Large", tone: "Primary", text: "Refunded to Cuenta", align: "center" })),
     stateBody(TextBody({ style: "Body", tone: "Secondary", text: "$400 is back in Cuenta", align: "center" })),

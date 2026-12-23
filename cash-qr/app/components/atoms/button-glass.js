@@ -3,7 +3,7 @@ import { buttonBase } from '../lib/button.js';
 
 css('button-glass', `
 .p-btn-glass { height: 56px; padding: 0 16px; border-radius: var(--plata-radius-full); --p-press-scale: 0.98; background: var(--plata-white); box-shadow: 0 6px 20px rgb(40 48 66 / 0.09); color: var(--plata-ink); }
-.p-btn-glass[data-tone=Danger] { color: #d92d20; }
+.p-btn-glass[data-tone=Danger] { color: var(--plata-red-700); }
 `);
 
 // The white control of the light QR screens: no glass, no rim.
