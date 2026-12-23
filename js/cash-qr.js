@@ -3,7 +3,7 @@ import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
 import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "./components.js";
-import { playPortions } from "./portions.js";
+import { livePin, liveNotes, playPortions } from "./portions.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
 const T = {
@@ -142,25 +142,18 @@ const phone = (inside) => `<div class="phone">${inside}</div>`;
 const atm = (inside, step) => `<div class="atm" data-step="${step}"><div class="atm__screen"><div class="atm__view">${inside}</div></div>
   <div class="atm__deck" aria-hidden="true"><i class="atm__scanner"></i><i class="atm__tray"><i class="atm__cash"></i></i></div></div>`;
 
-// The sharp area of a comment. Around it the screen goes to blur and shade in two layers: the far one starts later and is stronger, so the edge is soft.
-const softHole = ([x, y, w, h], feather, W, H) => {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='none'><filter id='f' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='${feather}'/></filter><mask id='m'><rect width='${W}' height='${H}' fill='#fff'/><rect x='${x - feather * 1.5}' y='${y - feather * 1.5}' width='${w + feather * 3}' height='${h + feather * 3}' rx='${20 + feather}' fill='#000' filter='url(#f)'/></mask><rect width='${W}' height='${H}' mask='url(#m)'/></svg>`;
-  return `url(&quot;data:image/svg+xml,${encodeURIComponent(svg).replaceAll("'", "%27")}&quot;)`;
-};
-const veil = (area, n, W, H) => [["near", 7], ["far", 34]].map(([name, feather]) => { const hole = softHole(area, feather, W, H); return `<i class="veil veil--${name}" data-note="${n}" style="-webkit-mask-image:${hole};mask-image:${hole}"></i>`; }).join("");
-
 // One portion of the flow: a short claim, its screens and comments tied to numbers on the screens.
 const portion = (t, [name, line, list, notes, origin]) => {
   let n = 0;
   const mixed = list.some(isAtm);
   const shots = list.map((id) => {
     const [w, h] = isAtm(id) ? [540, 960] : [402, 874];
-    const inside = image(id, t.alts[id]) + PINS[id].map(([x, y, ...area]) => `${veil(area, ++n, w, h)}<i class="pin" data-note="${n}" style="left:${(x / w * 100).toFixed(2)}%;top:${(y / h * 100).toFixed(2)}%">${n}</i>`).join("");
+    const inside = image(id, t.alts[id]) + PINS[id].map(([x, y, ...area]) => livePin([x / w * 100, y / h * 100], area, ++n, [w, h])).join("");
     return `<figure class="shot shot--${isAtm(id) ? "atm" : "phone"}"><figcaption>${mixed ? `<span>${t.devices[isAtm(id) ? "atm" : "phone"]}</span>` : ""}<b>${nbsp(t.shots[id])}</b></figcaption>${isAtm(id) ? atm(inside, id.slice(4)) : phone(inside)}</figure>`;
   }).join("");
   return `<div class="portion portion--live"><div class="portion__claim"><h3>${nbsp(name)}</h3><p>${nbsp(line)}</p>${origin ? `<p class="portion__origin">${nbsp(origin)}</p>` : ""}</div>
       <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${name}"><div class="shots">${shots}</div></div>
-      <ol class="portion__notes">${notes.map((x, i) => `<li><button type="button" class="note" data-note="${i + 1}">${nbsp(x)}</button></li>`).join("")}</ol></div>`;
+      <ol class="portion__notes">${liveNotes(notes)}</ol></div>`;
 };
 const artifact = (t, key, body) => {
   const [name, learned, changed] = t.artifacts[key];

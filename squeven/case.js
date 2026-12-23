@@ -1,8 +1,9 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { SIZE, SCREENS, DEMO } from "./screens.js";
+import { SIZE, AREA_SIZE, SCREENS, DEMO } from "./screens.js";
 import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
+import { livePin, liveNotes, playPortions } from "../js/portions.js";
 import { runModels } from "../js/model.js";
 
 const APP = "https://squeven.app/";
@@ -159,12 +160,12 @@ const figure = (title, label, inside) => `<figure class="shot shot--phone"><figc
 const portion = ({ title, lead, shots }) => {
   let n = 0;
   const figures = shots.map(([name, label, alt]) => {
-    const inside = screen(name, alt) + SCREENS[name].pins.map((p) => `<i class="pin" style="${at(p)}">${++n}</i>`).join("");
+    const inside = screen(name, alt) + SCREENS[name].pins.map((p, i) => livePin(p, SCREENS[name].areas[i], ++n, AREA_SIZE)).join("");
     return figure(label, "", `<div class="phone">${inside}</div>`);
   }).join("");
-  return `<div class="portion"><div class="portion__claim"><h3>${nbsp(title)}</h3><p>${nbsp(lead)}</p></div>
+  return `<div class="portion portion--live"><div class="portion__claim"><h3>${nbsp(title)}</h3><p>${nbsp(lead)}</p></div>
       <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${title}"><div class="shots">${figures}</div></div>
-      <ol class="portion__notes">${shots.flatMap((s) => s[3]).map((x) => `<li>${nbsp(x)}</li>`).join("")}</ol></div>`;
+      <ol class="portion__notes">${liveNotes(shots.flatMap((s) => s[3]))}</ol></div>`;
 };
 
 const why = (labels, texts) => `<dl class="artifact__why">${labels.map((label, i) => `<div><dt>${label}</dt><dd>${nbsp(texts[i])}</dd></div>`).join("")}</dl>`;
@@ -260,6 +261,7 @@ app.querySelectorAll(".block").forEach((b) => io.observe(b));
 
 runDemo(app.querySelector(".sq-demo"));
 runModels(app);
+playPortions(app);
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);

@@ -23,6 +23,7 @@
 .veil--near { background: color-mix(in srgb, var(--night) 40%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .veil--far { background: color-mix(in srgb, var(--night) 50%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .veil.is-on { opacity: 1; visibility: visible; }
+@media (min-width: 1001px) { .portion--live .portion__screens { position: sticky; top: var(--space-6); align-self: start; } } /* a long list of comments keeps its screens in view */
 .portion--live .shot { cursor: pointer; transition: opacity var(--t-base) var(--ease-out); }
 .portion--live.is-lit .shot:not(.is-on) { opacity: 0.3; }
 .portion--live .pin { transition: opacity var(--t-base) var(--ease-out), scale var(--t-base) var(--ease-out); }
