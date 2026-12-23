@@ -79,9 +79,18 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens and their pins are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
+**Every case page has the same frame**, built by `js/components.js`, styled at the end of `css/styles.css`, shown on `design/`: `caseCover`
+(a wide cover on the colour of the home card, over a centred title), `caseAbout` («[ О проекте ]», the essence in one phrase, the facts «Задача / Моя роль / Срок / Результат»),
+`sectionLabel` on the first section of each part, `caseTakeaway` (a phrase from the case over 3–5 screens, right before the result) and `moreCases` before the contacts
+(built from `cases[]`, so a new case with `href` joins by itself). The words sit in the page's `T` (`labels`, `phrase`, `facts`, `takeaway`). A fact with an empty text is not shown:
+never invent one, ask Anna. No perspective mockups, no caps.
+
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
-All its numbers are synthetic, and red / green mean only bad / good. Every home card with screens says under its text that their data is synthetic (`mock: true`). On the case page the metric-card states are
+It is one story and the model for the other cases: «О проекте» for a hiring manager, then problem, research (who said it, what it became), solution, priorities, process with agents and the roadmap,
+result. Every section follows from the one before and its title says the conclusion; one idea appears once, so the page has no `caseTakeaway`. Plain columns (`columns()`), rows and lines carry the structure, outlined
+cards are only for product screens. `tour` asks the product manager's questions over `assets/alfa/path.webp`; `REGIONS` are pixels of it. Counts, dates and sources of the work come from the public project journal: never invent one, and say plainly that the effect is not measured.
+All its product data is synthetic, and red / green mean only bad / good. Every home card with screens says under its text that their data is synthetic (`mock: true`). On the case page the metric-card states are
 screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each).
 
 **Keep the docs in sync:** when you change the content model, fonts, theming, deploy, or file

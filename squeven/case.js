@@ -1,6 +1,7 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { SIZE, SCREENS, DEMO } from "./screens.js";
+import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { runModels } from "../js/model.js";
 
@@ -12,16 +13,14 @@ const T = {
   ru: {
     back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
-    role: "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж",
     open: "Открыть squeven.app", note: "Это новый вид экранов, в самом приложении его пока нет. Имена и суммы вымышленные",
     kitten: "Котик, один из персонажей для аватарки",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Переводы", "Хватит трёх, чтобы всё закрыть"], ["Готово", "Долг Кати закрыт"]],
-    brief: [
-      ["Проблема", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"],
-      ["Решение", "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет"],
-      ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"],
-    ],
+    labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
+    phrase: "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет",
+    facts: [["Задача", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"], ["Моя роль", "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж"], ["Срок", ""], ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"]],
+    takeaway: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно",
     parts: [["Как пришли ", "к решению"], ["Сценарий ", "по шагам"], ["Когда всё идёт ", "не по плану"]],
     partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
     scenes: [
@@ -81,16 +80,14 @@ const T = {
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
-    role: "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in",
     open: "Open squeven.app", note: "This is a new look, not in the app itself yet. Screens are in Russian, names and amounts are made up",
     kitten: "A kitten, one of the avatar characters",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
     demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfers", "Three are enough to clear it all"], ["Done", "Katya’s debt is cleared"]],
-    brief: [
-      ["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"],
-      ["Solution", "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this"],
-      ["Result", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"],
-    ],
+    labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
+    phrase: "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this",
+    facts: [["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"], ["My role", "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in"], ["Timeline", ""], ["Outcome", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"]],
+    takeaway: "A shared budget is turned on once, with no need to ask about it on every expense",
     parts: [["How we got ", "to the solution"], ["The flow ", "step by step"], ["When things ", "go wrong"]],
     partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
     scenes: [
@@ -186,27 +183,32 @@ const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria
       <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div>
       <div class="sq-kitten" data-model="${IMG}kitten.glb">${img("kitten", 480, 480, t.kitten, true)}</div></div>`;
 
+const phones = (...names) => names.map((name) => ({ as: "phone", src: `assets/squeven/${name}.webp`, size: SIZE }));
+
 // The page in one language, as inert markup: images load only once it is on the page.
 function build(lang) {
   const t = T[lang];
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block bio voc-head">
+  <header class="block case-top">
     <div class="actions sq-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="sq-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
+    ${caseCover("squeven", phones("balances", "group", "categories"))}
     <h1><span class="bio__name">${nbsp(t.title)}</span> <span class="bio__role">${nbsp(t.accent)}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
-    ${demo(t)}
-    <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p>
   </header>
-  <section class="brief">${t.brief.map(([name, text]) => `<div><h2>${name}</h2><p>${nbsp(text)}</p></div>`).join("")}<p class="sq-role">${nbsp(t.role)}</p></section>
-  <section class="case">${head(t.parts[0], t.partLeads[0])}
+  ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts })}
+  <section class="block">${demo(t)}
+    <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p></section>
+  <section class="case">${sectionLabel(t.labels.process)}${head(t.parts[0], t.partLeads[0])}
     ${artifact(t.market, t.marketLead, t.notes, t.marketNotes, market(t))}${artifact(t.split, t.splitLead, t.splitLabels, t.splitNotes, split(t.splitCases))}${artifact(t.picnic, t.picnicLead, t.splitLabels, t.picnicNotes, picnic(t, (n) => (lang === "en" ? `€${n}` : `${n} €`)))}</section>
-  <section class="case">${head(t.parts[1], t.partLeads[1])}${t.scenes.map(portion).join("")}</section>
+  <section class="case">${sectionLabel(t.labels.solution)}${head(t.parts[1], t.partLeads[1])}${t.scenes.map(portion).join("")}</section>
   <section class="case">${head(t.parts[2], t.partLeads[2])}${t.edges.map(portion).join("")}</section>
-  <section class="case">${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
+  ${caseTakeaway(t.takeaway, phones("add", "pair-offer", "balances", "transfers", "settled"))}
+  <section class="case">${sectionLabel(t.labels.result)}${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
+  page.content.querySelector(".footer").before(moreCases("squeven", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }

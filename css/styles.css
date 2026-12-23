@@ -210,7 +210,6 @@ html.js .reveal {
 
 /* ── bio ─────────────────────────────────────────────────────────────── */
 .bio { display: flex; align-items: center; justify-content: space-between; gap: 24px 32px; }
-.voc-head { flex-direction: column; gap: 0; } /* a case header stacks title, text and picture */
 .bio__actions { order: 1; flex: none; justify-content: flex-end; }
 .bio__inner { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 32px; row-gap: 16px; }
 .bio__title { grid-column: 2; align-self: end; font-size: var(--text-display); line-height: 1.08; letter-spacing: -0.015em; }
@@ -268,7 +267,8 @@ html.js .reveal {
 .cover__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 61px; margin-top: 8px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); }
 .cover__fact { flex: 1 1 130px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.3; font-weight: 500; }
 .cover__fact b { font-size: 32px; line-height: 1; font-weight: 400; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: lining-nums; }
-.cover__go { flex: none; padding: 12px 20px; border-radius: var(--radius-pill); background: var(--fg); color: var(--fill); font-size: 14px; line-height: 1.43; font-weight: 600; white-space: nowrap; }
+.cover__go { flex: none; padding: 12px 20px; border-radius: var(--radius-pill); background: var(--fg); color: var(--paper); font-size: 14px; line-height: 1.43; font-weight: 600; white-space: nowrap; }
+.cover[style*="--ink"] .cover__go { color: var(--fill); } /* a card with light text has a light button */
 .cover__go--off { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; opacity: 0.5; cursor: default; user-select: none; } /* disabled, not a control */
 .cover__link { position: absolute; z-index: 4; inset: 0; border-radius: var(--corner); }
 .cover__link:focus-visible { outline: 3px solid var(--fg); outline-offset: -6px; }
@@ -458,11 +458,11 @@ html.js .reveal {
 /* Only clickable things react to the pointer; the photo is the playful exception. */
 @media (prefers-reduced-motion: no-preference) {
   .bio__photo { transition: transform var(--t-base) var(--spring); }
-  html.js .bio__words, html.js .voc-head h1 span { opacity: 0; transform: translateY(0.3em); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+  html.js .bio__words, html.js .case-top.block h1 span { opacity: 0; transform: translateY(0.3em); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
   html.js .bio__photo { opacity: 0; transform: scale(0.6); transition-property: transform, opacity; transition-delay: var(--t-base); }
   html.js .bio__words { transition-delay: calc(var(--line) * var(--t-stagger)); }
-  html.js .voc-head .bio__role { transition-delay: var(--t-base); }
-  .bio.is-in .bio__words, html.js .voc-head.is-in h1 span { opacity: 1; transform: none; }
+  html.js .case-top.block .bio__role { transition-delay: var(--t-base); }
+  .bio.is-in .bio__words, html.js .case-top.is-in h1 span { opacity: 1; transform: none; }
   html.js .bio.is-in .bio__photo { opacity: 1; transform: none; }
   @media (hover: hover) and (pointer: fine) { html.js .bio.is-in .bio__photo:hover { transform: rotate(-4deg) scale(1.05); transition-delay: 0s; } }
 
@@ -515,4 +515,70 @@ html.js .reveal {
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { min-height: 150px; padding: 16px; }
   .stat:nth-child(even) { margin-top: 0; }
+}
+
+/* ── case page: cover, about, takeaway, other cases ──────────────────── */
+.case-top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.case-top .actions { align-self: stretch; margin-bottom: var(--space-8); }
+.case-top h1 { max-width: 20ch; margin-top: var(--space-14); font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
+.case-top h1 span { display: inline-block; }
+.case-top .bio__text { max-width: 60ch; margin: var(--space-5) 0 0; font-size: var(--text-18); text-wrap: balance; }
+
+/* both panels are as wide as the home page, wider than the column of the case */
+.case-cover, .takeaway { --wide: min(1200px, 100vw - 2 * var(--gutter)); width: var(--wide); margin-inline: calc(50% - var(--wide) / 2); overflow: hidden; border-radius: var(--radius-32); container-type: inline-size; }
+.screens__item, .screens__col { flex: none; aspect-ratio: var(--ratio); }
+.screens__item { position: relative; display: block; overflow: hidden; border-radius: var(--radius-16); }
+.screens__item img { position: absolute; max-width: none; width: 100%; height: auto; }
+.screens__col { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); }
+.screens__col .screens__item { width: 100%; }
+/* @product-screen: device frames keep the colours of their product */
+.screens__item--phone { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 6px #050506, 0 24px 60px -12px rgb(0 0 0 / 0.35); }
+.takeaway .screens__item--phone { box-shadow: 0 0 0 5px #0c0c0e, 0 0 0 6px #55555c; }
+/* @end */
+.screens__item--atm { box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.4); }
+.screens__item--piece { box-shadow: 0 0 0 1px var(--edge); }
+
+.case-cover { display: flex; justify-content: center; align-items: flex-start; gap: 4cqi; height: clamp(320px, 40vw, 480px); padding-top: var(--space-14); background: var(--fill); }
+.case-cover > .screens__item { width: clamp(168px, 22cqi, 264px); }
+.case-cover > .screens__item--atm { width: clamp(300px, 36cqi, 432px); }
+.case-cover--phone > :nth-child(odd) { margin-top: var(--space-10); }
+.case-cover--window { height: auto; padding-top: var(--space-10); }
+.case-cover--window > .screens__item { overflow: visible; }
+.case-cover--window .screens__item img { border-radius: var(--radius-16) var(--radius-16) 0 0; }
+.case-cover--window > .screens__item { width: 88cqi; }
+
+.case__label { color: var(--text-3); font-size: var(--text-14); line-height: 1.4; }
+.case > .case__label + .case__title { margin-top: calc(-1 * var(--space-1)); }
+.about__phrase { max-width: 28ch; font: 500 var(--text-heading) / 1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6) var(--space-8); margin: var(--space-6) 0 0; }
+.facts > div { padding-top: var(--space-4); border-top: 1px solid var(--pill-line); }
+.facts dt { color: var(--text-2); font-size: var(--text-14); }
+.facts dd { margin: var(--space-2) 0 0; font-weight: 400; line-height: 1.45; }
+.about .action { margin-top: var(--space-4); }
+
+/* the row is as tall as its screens fit the panel; on a phone the middle ones stay whole and the outer ones leave the panel */
+.takeaway { background: var(--night-card); box-shadow: inset 0 0 0 1px var(--edge); color: var(--on-night); }
+.takeaway__screens { --row: clamp(384px, (100cqi - 2 * var(--space-8) - (var(--count) - 1) * var(--space-4)) / var(--total), 520px); display: flex; justify-content: center; gap: var(--space-4); height: calc(var(--row) + var(--space-10)); padding-top: var(--space-10); }
+.takeaway__screens > * { height: var(--row); }
+.takeaway__phrase { position: relative; margin-top: -144px; padding: 112px var(--space-6) var(--space-14); background: linear-gradient(transparent, color-mix(in srgb, var(--night) 88%, transparent) 88px, var(--night)); font-size: var(--text-heading); line-height: 1.2; letter-spacing: -0.01em; text-align: center; }
+
+.more__title { color: var(--fg); }
+.more__cards { --gap: 4px; --corner: 32px; --phone: 184px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--space-4); }
+.more__cards .cover { --pad: 24px; grid-column: auto; }
+.more__cards .cover__scene { align-items: start; }
+.more__cards .cover__title { margin: 0; font: var(--display-weight) var(--text-24) / 1.18 var(--font-display); } /* a case page has its own h3 */
+/* the dashboard is shown close up, from the red card to the finding */
+.more__cards .pic--window { width: 100%; height: calc(var(--phone) * 2.17); overflow: hidden; border-radius: var(--radius-16); }
+.more__cards .pic--window > img { width: auto; max-width: none; height: 160%; translate: -54% -10%; border-radius: 0; }
+@media (max-width: 860px) {
+  .case-top .actions { margin-bottom: var(--space-5); }
+  .case-top h1 { margin-top: var(--space-8); }
+  .case-top .bio__text { font-size: var(--text-16); }
+  .case-cover { padding-top: var(--space-8); }
+  .more__cards { grid-template-columns: minmax(0, 1fr); }
+  .takeaway__phrase { padding-bottom: var(--space-8); }
+}
+@media (max-width: 560px) {
+  .case-cover--window { justify-content: flex-start; padding: var(--space-6) 0 0 var(--space-5); }
+  .case-cover--window > .screens__item { width: 120cqi; }
 }

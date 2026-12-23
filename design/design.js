@@ -1,7 +1,7 @@
 // The design system, live: every token is read from :root of css/styles.css and every component is built by the site's own code.
 import { bio, cases } from "../js/data.js";
 import { buildActions } from "../js/shared.js";
-import { box, textEl, caseButton, paint, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
+import { box, textEl, caseButton, caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel, paint, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
 import { runLive } from "../js/live.js";
 import { runModels } from "../js/model.js";
 import { runDashes } from "../js/dash.js";
@@ -141,6 +141,18 @@ function cardStates() {
     ...pair(() => renderExtra(deck, voc), "Колода отзывов"));
 }
 
+// The frame of a case page, on the statement case.
+function casePage() {
+  const phones = (...names) => names.map((name) => ({ as: "phone", src: `assets/statement/${name}-ru.webp`, size: [750, 1624] }));
+  const live = (html) => { const t = document.createElement("template"); t.innerHTML = html; return t.content.firstElementChild; };
+  return box("div", "ds-stack ds-case",
+    label("Обложка"), live(caseCover("statement", phones("home", "hub", "preview"))),
+    label("О проекте, факт без текста не показывается"), live(caseAbout({ label: "О проекте", phrase: "Фраза, в которой вся суть кейса", facts: [["Задача", "Что было не так"], ["Моя роль", "Что сделала сама"], ["Срок", "Сколько заняло"], ["Результат", "Чем закончилось"]] })),
+    label("Подпись раздела"), live(sectionLabel("Процесс")),
+    label("Вывод поверх экранов"), live(caseTakeaway("Готовая выписка ждёт там, откуда клиент начал", phones("hub", "setup", "ready", "preview", "send"))),
+    label("Другие кейсы"), moreCases("statement", "ru"));
+}
+
 function home() {
   return box("div", "covers", ...cases.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))]));
 }
@@ -155,6 +167,7 @@ app.append(
   section("Кнопки и переключатель", "Наведение работает только с мышью", buttons()),
   section("Маленькие карточки", "Свечение под курсором мягкое и одинаковое у всех карточек, сама карточка не двигается", cardStates()),
   section("Карточки главной", "Живые, как на главной. На компьютере история идёт, пока на карточке мышь, на телефоне один раз при появлении", home()),
+  section("Страница кейса", "Общий каркас четырёх кейсов. Обложка берёт цвет карточки на главной", casePage()),
   section("Подвал", "Белый на главной, тёмный на страницах кейсов", box("div", "ds-stack", renderFooter(bio, "light"), renderFooter(bio, "dark"))),
 );
 app.querySelectorAll(".block").forEach((b) => b.classList.add("is-in"));

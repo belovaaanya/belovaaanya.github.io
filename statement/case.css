@@ -1,4 +1,4 @@
-/* Statement export case, builds on styles.css: the same header, brief and tables as the cash QR case */
+/* Statement export case, builds on styles.css: the same tables as the cash QR case */
 /* this page's palette */
 :root { --accent: light-dark(#1eb574, #5fdca5); }
 .st-page :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
@@ -7,17 +7,11 @@
 
 .st-bar { margin-bottom: 56px; }
 .st-space { flex: 1; }
-.st-head h1 { font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
-.st-head .bio__text { margin: 20px 0; }
 .st-proto { display: block; width: 100%; height: 880px; border: 0; color-scheme: inherit; }
 .st-note { color: var(--text-2); text-align: center; }
 .st-page .case__title { font-weight: 800; }
 .st-page h3 { margin: 0; font: 800 24px/1.3 var(--font-display); }
 
-.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
-.brief h2 { font: 600 16px/1.4 var(--font-body); }
-.brief p { margin-top: 8px; font-size: 18px; font-weight: 400; line-height: 1.4; }
-.brief .action { justify-self: start; }
 .lanes + .stats { margin-top: 56px; }
 .stat span { max-width: 20ch; }
 /* the outlined card of the «Итоги 2026» page */
@@ -98,7 +92,6 @@
   .callouts p, .shot:last-child .callouts p { padding: 0; }
 }
 @media (max-width: 860px) {
-  .brief { grid-template-columns: 1fr; gap: 20px; }
   .portion { padding-top: 56px; }
   .st-proto { height: 900px; }
   .timeline, .track ol, .lane, .hyps { grid-template-columns: 1fr; }

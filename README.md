@@ -97,8 +97,11 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 `voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it
 keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy in its `T` object, the
 synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
-screenshot is the shared `assets/alfa/dashboard.webp`; the metric-card states are real cards shot from the
-synthetic demo, one WebP per theme in `assets/alfa/states/`. Every number on the page is synthetic. The screenshot comes from
+screen of the case is `assets/alfa/path.webp`, one tall shot of the synthetic demo for the week of the outage: `node tools/capture-dash.mjs --screen` takes it, writes
+the synthetic reviews that fit the story and prints where the blocks are (`REGIONS` in `case.js`). The same run
+makes `assets/alfa/cover.webp`, the same screen in a wider window down to the end of the chart, and prints where the cashback switch is: the sticker in `case.css` stands by it.
+`assets/alfa/road/` holds real past versions of the dashboard on synthetic data for the roadmap, shot from the public repositories by date. The shared `assets/alfa/dashboard.webp` stays for the cards; the metric-card states are real cards shot from the
+synthetic demo, one WebP per theme in `assets/alfa/states/`. All product data on the page is synthetic, the figures about the work come from the project journal. `dashboard.webp` comes from
 repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks for May, shot at 1440×1170, 1.5x.
 
 The dashboard of the home card is the «Предприниматель» role page of the hosted synthetic demo, taken as it renders with
@@ -140,15 +143,16 @@ cv.html             CV page shell (#cv); content from data.js `cv` (?lang=en for
 css/styles.css      tokens and all shared styles: fonts, buttons, home cards, reveal, theming, responsive
 css/dash.css        the frame of the VOC dashboard on its home card
 css/cv.css          CV page layout + print/PDF styles
-css/case-flow.css   shared parts of a case page: brief, portions of the flow, numbered comments
-css/cash-qr.css     the cash QR case: ATM body, diagrams, the first-screen scene
+css/case-flow.css   shared parts of a case page: portions of the flow, numbered comments
+css/cash-qr.css     the cash QR case: ATM body, diagrams, the scene on two devices
 js/data.js          ALL content — edit here (bio + cases[] + en + cv)
 js/live.js          plays the home cards in turn, moves the pictures and components of a card through the same steps
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
 js/model.js         the 3D character on a home card: peeks out from behind the phone on its card's turn; loads js/three/
                     (three.js and its loader, MIT) when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
-js/components.js    building blocks of the home page: cards, pictures, footer, RU | EN switch, pointer glow
+js/components.js    building blocks of the home page (cards, pictures, footer, RU | EN switch, pointer glow) and of the case pages
+                    (cover, about with the facts, section label, takeaway, other cases)
 js/dash.js          loads the captured demo dashboard into its card (shadow root) and translates it
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
