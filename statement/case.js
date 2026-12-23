@@ -1,7 +1,7 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { MARKS } from "./marks.js";
-import { caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const T = {
@@ -167,7 +167,7 @@ function build(lang) {
   const tr = (s) => (lang === "en" && EN[s]) || s;
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block case-top">
+  <header class="block case-top" style="${caseTone("statement")}">
     <div class="actions st-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="st-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     ${caseCover("statement", phones(lang, "home", "hub", "preview"))}

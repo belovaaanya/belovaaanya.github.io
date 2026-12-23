@@ -1,6 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { caseCover, caseAbout, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, moreCases, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -205,7 +205,7 @@ function build(lang) {
 
   const page = document.createElement("template");
   page.innerHTML = `
-  <header class="block case-top">
+  <header class="block case-top" style="${caseTone("voc")}">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     ${caseCover("voc", [{ as: "window", ...COVER }])}
