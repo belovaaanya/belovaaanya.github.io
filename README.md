@@ -46,7 +46,7 @@ content. `js/main.js` renders the home page from it with the blocks of `js/compo
   - `text` — the bio paragraph. The header is one compact row: the round photo, `role` as the `h1`, name and text,
     so the first case shows on the first screen
 - `en` — the **English version of the portfolio page** (the **RU | EN** switch next to the
-  theme toggle). Keys are the exact Russian strings from `bio` / `cases`, values their English
+  theme toggle). Keys are the exact Russian strings from `bio` / `cases` / `game`, values their English
   versions, written natively. A string with no entry stays Russian, so **when you edit Russian copy,
   update its key in `en` too**. A `?lang=en` link opens it in English, then the choice is saved in `localStorage` (`lang`); in English the
   «View CV» button opens `cv.html?lang=en`, and opening the CV in a language switches the page to it.
@@ -56,6 +56,8 @@ content. `js/main.js` renders the home page from it with the blocks of `js/compo
   at the top of `data.js`, the grid and the places of the pictures are in `.covers` and `.cover--<id>` in `styles.css`.
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard and statement case pages.
+
+- `game` — the low card under the cases that opens `friday/`: title, text, button and the row of characters.
 
 ### CV page
 
@@ -94,6 +96,16 @@ Text styles, colours and radii of the screens live in `cash-qr/app/tokens.css`, 
 not in one screen, so that equal things stay equal. The home card uses crops of the ATM screens (`assets/cash-qr/cover/`), renew them after a reshoot.
 The scenarios and their logic are the source's. `layer.css` / `layer.js` are the site's own: the phone layout, the `?embed` view and the
 Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` are older pages kept for links already sent (noindex).
+
+### Game (`friday/`)
+
+`friday/index.html` is the page of the card game «Дожить до пятницы» (RU / EN via `?lang=en`): the live game on the first screen, then
+its idea, rules, endings, achievements and characters that introduce themselves. Copy is in `friday/text.js`, markup and behaviour in
+`friday/friday.js`, styles in `friday/friday.css`, the characters in `assets/friday/`.
+The game stands in an iframe from `friday/play/`, a copy of the standalone game. To update it, copy the game's `cats/` there and run
+`python3 tools/embed-game.py <index.html of the game> friday/play/index.html`: the tool makes the background transparent, lets the page
+scroll under a finger and loads the pictures of the deck after the first touch. It stops if the game has changed in a place it patches.
+The game saves its progress in `localStorage` under `dp-*` keys, apart from the site's `lang` and `theme`.
 
 ### VOC dashboard case (`voc-dashboard/`)
 
@@ -165,10 +177,12 @@ js/cash-qr.js       the cash QR case page; js/cash-qr-flow.js draws its flow dia
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)
 tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scale
 tools/capture-*.mjs     reshoot the QR and statement screens and take the demo dashboard; tools/qr-screens/ draws the Dynamic Island timer
+tools/embed-game.py     fits the game into friday/play/
 design/             the design system, live (noindex, not linked)
 cash-qr/            hosted copy of the cash QR prototype (see above)
 statement/          statement export case page and its clickable prototype in app/
 squeven/            Squeven case page, screens and pins in screens.js
+friday/             page of the card game and the game itself in play/
 voc-dashboard/      VOC dashboard case page with its own case.js / case.css (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server

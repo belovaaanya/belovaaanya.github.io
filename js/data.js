@@ -18,6 +18,8 @@
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //    href leads to the work; href: "" keeps the place for a link that is not there yet and shows nothing.
 //
+//  game — the low card under the cases, it opens the page friday/: { id, title, text, action, href, fill, ink, spot, cast[] }. cast = the characters on the card.
+//
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
 //                    the footer shows all of them under bio.contactTitle.
@@ -127,14 +129,24 @@ export const cases = [
   },
 ];
 
+export const game = {
+  id: "game", fill: "#1d1b15", ink: "#fff", spot: "#f8951f", href: "friday/", action: "Открыть игру",
+  title: "Дожить до пятницы",
+  text: "Моя карточная игра про офис, где работают котики",
+  cast: ["07", "02", "04", "05", "03", "24"].map((n) => `assets/friday/${n}.webp`),
+};
+
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / cases above, values are their
+//  Keys are the exact Russian strings from bio / cases / game above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
 //  the matching key here too.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Дожить до пятницы": "Survive till Friday",
+  "Моя карточная игра про офис, где работают котики": "My card game about an office where cats work. Playable in Russian",
+  "Открыть игру": "Open the game",
   "Точка входа": "Entry point",
   "Налог и копилка": "Tax and savings",
   "Дела с заданиями": "Tasks with quests",

@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
-and the white contact footer (the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
+and the low card of a game, then the white contact footer (the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -45,7 +45,7 @@ joined in the `h1`; then photo, name, text; the header stays compact, so the fir
 `{ label, href, variant: "ghost" | "primary", inHeader? }`) plus `contactTitle`. The header shows the buttons flagged
 `inHeader`; the footer shows all of them under `contactTitle`.
 
-**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` to
+**RU / EN on the portfolio page.** `en` in `data.js` maps each Russian string of `bio` / `cases` / `game` to
 its English version (keys must match the Russian text exactly — edit both together; a missing key
 silently stays Russian). `main.js` deep-copies the content through `tr()` and switches the page when
 an option of the `.lang-switch` RU | EN segmented control is clicked (`buildLangSwitch` in `components.js`, placed before `#theme-toggle`; `cv.js` renders the same control as links — one component, styles in `styles.css`); a `?lang=en|ru` link wins, then the choice
@@ -78,6 +78,11 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 `case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
+
+**Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
+card (`renderGame`) closes the home grid. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
+`friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The game is in Russian only and the English page says so.
+The page tells a few endings and no more, the winning one stays a secret.
 
 **Every case page has the same frame**, built by `js/components.js`, styled at the end of `css/styles.css`, shown on `design/`: `caseCover`
 (a wide cover on the colour of the home card, over a centred title), `caseAbout` («[ О проекте ]», the essence in one phrase, the facts «Задача / Моя роль / Срок / Результат»),

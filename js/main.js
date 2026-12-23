@@ -1,10 +1,10 @@
-import { bio, cases } from "./data.js";
+import { bio, cases, game } from "./data.js";
 import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
 import { runLive } from "./live.js";
 import { runModels } from "./model.js";
 import { runDashes } from "./dash.js";
-import { setLang, tr, reveal, box, renderCase, renderExtra, renderFooter, buildLangSwitch, markLang, followGlow } from "./components.js";
+import { setLang, tr, reveal, box, renderCase, renderExtra, renderGame, renderFooter, buildLangSwitch, markLang, followGlow } from "./components.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -79,12 +79,12 @@ function renderBio(b) {
 
 function buildPage() {
   const page = document.createElement("main");
-  const b = tr(bio), cs = tr(cases);
+  const b = tr(bio), cs = tr(cases), g = tr(game);
   // the CV opens in the same language as the page
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
-  if (LANG === "en") cs.forEach((c) => { if (c.href) c.href += "?lang=en"; });
+  if (LANG === "en") [...cs, g].forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))])));
+  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))]), renderGame(g)));
   page.appendChild(renderFooter(b, "light"));
   return page;
 }

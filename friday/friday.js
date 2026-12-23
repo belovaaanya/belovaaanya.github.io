@@ -1,0 +1,152 @@
+import { bio, en as EN } from "../js/data.js";
+import { nbsp, caseActions, initTheme } from "../js/shared.js";
+import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
+import { CAST, T } from "./text.js";
+
+const PICTURES = "../assets/friday/";
+const SCALES = [
+  "M23 3L7 23h10l-3 14 19-21H22z",
+  "M2 20C10 6 30 6 38 20C30 34 10 34 2 20zM20 13a7 7 0 1 0 0 14a7 7 0 1 0 0-14z",
+  "M20 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM4 37a16 14 0 0 1 32 0z",
+  "M20 4a16 16 0 1 0 0 32a16 16 0 1 0 0-32zM17 12h6v16h-6z",
+];
+const ENDINGS = [["goat", 0], ["bali", 0], ["ai", 1], ["threat", 1], ["nanny", 2], ["audit", 3]]; // the picture of the game and the scale that led there
+const WIN_ICONS = [
+  "M4 20c6-10 18-10 24 0c-6 10-18 10-24 0zM28 20l8-7v14zM12 18.5v.1",
+  "M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM20 15a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM9 13c6-5 16-5 22 0",
+  "M7 10h26v23H7zM7 17h26M14 6v7M26 6v7M17 25h6",
+  "", // the gradient is its own icon
+  "M12 25h16l-2 10H14zM20 25V13M20 17c-8 0-10-4-10-9c7 0 10 3 10 9zM20 14c0-6 3-9 10-9c0 6-3 9-10 9z",
+  "M14 18h12v17H14zM20 18v-3M20 4c4 5 4 10 0 10c-4 0-4-5 0-10z",
+  "M6 21h28v13H6zM6 27c4 3 6-2 9 0s6 2 10 0s6 2 9 0M13 21v-7M20 21v-7M27 21v-7M13 9v.1M20 9v.1M27 9v.1",
+  "M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5",
+];
+const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "4%", 14, 142, -7], ["17", "55%", 34, 126, 10]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]] };
+const CROWD = ["10", "04", "01", "13", "15", "11", "02", "23", "08", "14", "25", "09", "20", "12", "26", "16", "03", "18", "24", "22"];
+const touch = matchMedia("(hover: none)").matches;
+
+const shape = (d) => `<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
+const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const speech = (lang, id) => { const [name, role, line] = CAST[lang][id]; return `${name}, ${role}. ${line}`; };
+const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}.webp" width="320" height="320" alt="" decoding="async"></button>`;
+
+// Pure markup of the page in one language; the crowd is filled later, it depends on the width.
+function build(lang) {
+  const t = T[lang], page = document.createElement("template");
+  const part = ([title, lead], body, aside) => `<section class="part${aside ? " part--side" : ""}"><div class="part__head"><h2>${nbsp(title)}</h2><p class="part__lead">${nbsp(lead)}</p></div>${aside ? `<div class="part__aside">${aside.map((c) => cat(lang, c)).join("")}</div>` : ""}${body}</section>`;
+  page.innerHTML = `
+  <section class="stage"><header class="top">
+      <a class="action action--ghost" href="../${lang === "en" ? "?lang=en" : ""}">← ${t.back}</a><h1>${nbsp(t.title)}</h1>
+      <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div>
+    </header><p class="stage__note">${t.language}</p>
+    <iframe class="game" src="play/index.html" title="${t.frame}"></iframe></section>
+  ${part(t.idea, "", ASIDES.idea)}
+  ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`)}
+  ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
+  ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
+  ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
+  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></li>`).join("")}</ul>`)}
+  ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
+  <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
+  page.content.querySelector(".footer").append(caseActions(bio, (s) => tr(s, lang), lang));
+  return page.content;
+}
+const tr = (s, lang) => (lang === "en" && EN[s]) || s;
+
+// Every cat drops at random until it finds a free place. The seed is fixed, so the crowd looks the same on every visit.
+function scatter(width) {
+  let seed = 29;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const base = Math.min(150, Math.max(84, width * 0.17)), placed = [];
+  const cats = CROWD.map((id) => ({ id, w: base * (0.72 + random() * 0.68) })).sort((a, b) => b.w - a.w);
+  let height = (cats.reduce((sum, c) => sum + c.w * c.w, 0) / width) * 1.75;
+  for (const c of cats) {
+    for (let tries = 0; ; tries++) {
+      if (tries > 400) { height += 24; tries = 0; }
+      const x = random() * (width - c.w), y = random() * (height - c.w);
+      if (placed.some((p) => Math.hypot(x + c.w / 2 - p.x - p.w / 2, y + c.w / 2 - p.y - p.w / 2) <= (c.w + p.w) * 0.53)) continue;
+      placed.push({ ...c, x, y });
+      break;
+    }
+  }
+  const top = Math.min(...placed.map((p) => p.y)), bottom = Math.max(...placed.map((p) => p.y + p.w));
+  return { height: bottom - top, places: placed.sort((a, b) => a.y - b.y).map((p) => [p.id, `${Math.round(p.x)}px`, Math.round(p.y - top), Math.round(p.w), Math.round(random() * 44 - 22)]) };
+}
+
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
+function setLanguage(lang) {
+  LANG = lang;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.title = `${T[lang].title} — ${lang === "en" ? "Anna Belova" : "Анна Белова"}`;
+}
+
+const app = document.getElementById("app");
+setLanguage(LANG);
+app.append(build(LANG));
+const toggle = document.getElementById("theme-toggle");
+app.querySelector(".top").append(toggle);
+initTheme();
+
+const crowd = app.querySelector(".crowd");
+let drawnFor = 0;
+function fillCrowd() {
+  const width = crowd.clientWidth;
+  if (width === drawnFor) return;
+  drawnFor = width;
+  const focused = crowd.contains(document.activeElement) && document.activeElement.dataset.id;
+  const { height, places } = scatter(width);
+  crowd.style.height = `${height}px`;
+  crowd.innerHTML = places.map((p) => cat(LANG, p)).join("");
+  if (focused) crowd.querySelector(`[data-id="${focused}"]`).focus({ preventScroll: true });
+}
+
+const bubble = document.getElementById("bubble");
+let speaker = null;
+function hush() {
+  speaker?.classList.remove("is-on");
+  speaker?.classList.add("is-swaying");
+  speaker = null;
+  bubble.hidden = true;
+}
+function say(el) {
+  if (el === speaker) return;
+  hush();
+  speaker = el;
+  el.classList.add("is-on");
+  const [name, role, line] = CAST[LANG][el.dataset.id];
+  bubble.innerHTML = `<small>${name}, ${role}</small>${nbsp(line)}`;
+  bubble.hidden = false;
+  const r = el.getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight, page = document.documentElement.clientWidth;
+  const middle = r.left + r.width / 2, left = Math.min(Math.max(16, middle - w / 2), page - w - 16), above = r.top - h > 24;
+  bubble.style.left = `${left + scrollX}px`;
+  bubble.style.top = `${(above ? r.top - h - 12 : r.bottom + 12) + scrollY}px`;
+  bubble.style.setProperty("--tail", `${Math.min(Math.max(24, middle - left), w - 24)}px`);
+  bubble.classList.toggle("is-below", !above);
+}
+const catAt = (e) => e.target.closest?.(".cat");
+const sayOrHush = (el) => (el ? say(el) : hush());
+document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") sayOrHush(catAt(e)); });
+document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hush(); });
+document.addEventListener("click", (e) => sayOrHush(catAt(e)));
+document.addEventListener("focusin", (e) => { const el = catAt(e); if (el?.matches(":focus-visible")) say(el); });
+document.addEventListener("focusout", (e) => { if (catAt(e) === speaker) hush(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") hush(); });
+document.addEventListener("animationend", (e) => { if (e.animationName === "sway") catAt(e).classList.remove("is-swaying"); });
+
+fillCrowd();
+let pageWidth = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === pageWidth) return; // a phone hides its address bar
+  pageWidth = innerWidth;
+  hush();
+  fillCrowd();
+});
+
+onLanguageLink(app, (lang) => {
+  hush();
+  setLanguage(lang);
+  toggle.dispatchEvent(new Event("langchange"));
+  crowd.querySelectorAll(".cat").forEach((el) => el.setAttribute("aria-label", speech(lang, el.dataset.id)));
+  swapLanguage(app, build(lang));
+});

@@ -91,11 +91,11 @@ export function box(tag, className, ...children) {
 }
 
 // The link covers the whole card, the pill in the corner only shows it.
-export function caseLink({ href, title, media }) {
+export function caseLink({ href, title, media, action = "Смотреть кейс" }) {
   const link = document.createElement("a");
   link.className = "cover__link";
   link.href = href;
-  link.setAttribute("aria-label", `${tr("Смотреть кейс")}, ${title || media[0].alt}`);
+  link.setAttribute("aria-label", `${tr(action)}, ${title || media[0].alt}`);
   return link;
 }
 
@@ -149,7 +149,7 @@ export function renderExtra(x, c) {
 
 // The button of a case card: «Смотреть кейс» repeats the card's link (read once, through the link), «Кейс в процессе» is read as plain text.
 export function caseButton(c) {
-  if (c.href) { const go = textEl("span", "cover__go", tr("Смотреть кейс")); go.setAttribute("aria-hidden", "true"); return go; }
+  if (c.href) { const go = textEl("span", "cover__go", tr(c.action || "Смотреть кейс")); go.setAttribute("aria-hidden", "true"); return go; }
   return c.soon && textEl("span", "cover__go cover__go--off", tr("Кейс в процессе"));
 }
 
@@ -167,6 +167,15 @@ export function renderCase(c, heading = "h2") {
   const card = box("article", `block tile cover cover--${c.id}${c.live ? " is-live" : ""}`, reveal(inner, 0));
   if (c.still) card.dataset.still = c.still;
   paint(card, c);
+  return card;
+}
+
+// The low card of the game: its words and a row of its characters.
+export function renderGame(g) {
+  const cast = box("div", "cover__cast", ...g.cast.map((src) => Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", width: 320, height: 320, src, alt: "" })));
+  const words = box("div", "cover__words", textEl("h2", "cover__title", g.title), textEl("p", "cover__text", g.text), caseButton(g));
+  const card = box("article", `block tile cover cover--${g.id}`, reveal(box("div", "tile__inner", words, cast, caseLink(g)), 0));
+  paint(card, g);
   return card;
 }
 
