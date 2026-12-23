@@ -24,7 +24,7 @@ export function render(ctx) {
     maskImage: "linear-gradient(#000 308.6px, transparent 649px)", webkitMaskImage: "linear-gradient(#000 308.6px, transparent 649px)" });
   const chips = el("div", { position: "absolute", left: "30px", top: "585px", display: "flex", gap: "10px", height: "28px" },
     ...["ENG", "Support"].map(label => el("span", { ...GLASS, display: "flex", alignItems: "center", boxSizing: "border-box", padding: "7px 10px", borderRadius: "250px", color: "var(--plata-atm-text)",
-      font: "var(--plata-text-atm-button-small)", fontSize: "10px", lineHeight: "12px" }, label)));
+      font: "var(--plata-text-atm-button-small)", lineHeight: "12px" }, label)));
   let views;
   const scan = () => {
     if (ctx.emit("scan.started")) return;

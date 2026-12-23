@@ -19,7 +19,7 @@ css('code-field', `
 .p-code-field[data-surface=Light] .p-code-field__message { font: var(--plata-text-footnote); letter-spacing: 0; }
 .p-code-field[data-surface=ATM] { --gap: 12px; --cell-w: 52px; --cell-h: 64px; --active-w: 52px; --cell-empty: var(--plata-glass-white-8);
   --cell-done: var(--plata-glass-white-12); --active: var(--plata-atm-glow); --digit: var(--plata-atm-text-strong);
-  font: var(--plata-text-atm-code); letter-spacing: var(--plata-text-atm-code-tracking); }
+  font: var(--plata-text-atm-instruction); letter-spacing: var(--plata-text-atm-instruction-tracking); }
 .p-code-field[data-surface=ATM] .p-code-field__message { font: var(--plata-text-atm-body); }
 `);
 

@@ -6,7 +6,7 @@ css('detail-row', `
 .p-detail-row__label { flex: none; color: var(--plata-gray-600); font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }
 .p-detail-row__value { flex: 1; min-width: 0; text-align: right; color: var(--plata-ink); font: var(--plata-text-headline); letter-spacing: var(--plata-text-headline-tracking); }
 .p-detail-row[data-type=Total] .p-detail-row__label, .p-detail-row[data-type=Total] .p-detail-row__value {
-  color: var(--plata-ink); font: var(--plata-text-headline-bold); letter-spacing: var(--plata-text-headline-bold-tracking); }
+  color: var(--plata-ink); font: var(--plata-text-headline); letter-spacing: var(--plata-text-headline-tracking); }
 .p-detail-row__divider { height: 1px; background: var(--plata-gray-100); }
 `);
 

@@ -6,10 +6,10 @@ css('plain-words', `
 .p-plain-words { color: var(--plata-ink); text-align: center; }
 .p-plain-words__sum { position: absolute; left: 20px; right: 20px; top: 148px; }
 .p-plain-words__lead { display: block; color: var(--plata-gray-700); font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }
-.p-plain-words__amount { display: block; margin-top: 4px; white-space: nowrap; font: 600 34px/40px var(--plata-font-sf); letter-spacing: -0.02em; }
+.p-plain-words__amount { display: block; margin-top: 4px; white-space: nowrap; font: var(--plata-text-title-large); line-height: 40px; letter-spacing: var(--plata-text-title-large-tracking); }
 .p-plain-words__lines { white-space: pre-line; position: absolute; left: 20px; right: 20px; top: var(--state-top, 528px); display: grid; gap: 6px; justify-items: center;
   color: var(--plata-gray-700); font: var(--plata-text-body); letter-spacing: var(--plata-text-body-tracking); }
-.p-plain-words__title { color: var(--plata-ink); font: 600 20px/26px var(--plata-font-sf); letter-spacing: -0.01em; }
+.p-plain-words__title { color: var(--plata-ink); font: var(--plata-text-title-widget); letter-spacing: var(--plata-text-title-widget-tracking); }
 `);
 
 // Status line change of Plain Words: the old line leaves 6 px up with blur 4, the new one enters from 6 px below 130 ms later; shift and blur 320 ms

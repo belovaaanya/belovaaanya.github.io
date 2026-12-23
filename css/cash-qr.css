@@ -45,32 +45,31 @@
 .qr-proto:not(.is-ready) { opacity: 0; }
 
 /* @product-screen — the ATM and the app background are drawn in the colours of the real devices */
-/* ── ATM: light metal, so it never looks like the black phone ── */
-.atm__view img { display: block; width: 100%; height: auto; }
+/* ── ATM: one graphite body around a glass screen; only the reader and the cash slot stand out ── */
+.atm__view img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .atm {
-  --metal: #d3d6dc; --metal-dark: #a3a7b0; --groove: #16171a; --signal: #ff6a2b;
-  container-type: inline-size; width: 100%; padding: 0 6% 5%; border-radius: 0 0 24px 24px;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 5%, transparent 95%, rgb(0 0 0 / 0.16)), linear-gradient(#b9bdc5, var(--metal) 60%, #c4c8cf);
-  box-shadow: 0 0 0 1px light-dark(#8f949e, transparent), 0 24px 48px -28px rgb(0 0 0 / 0.7);
+  --body: #1b1c1f; --body-low: #131416; --well: #08090a; --edge: rgb(255 255 255 / 0.09); --signal: #ff6a2b;
+  container-type: inline-size; width: 100%; padding: 0 5% 6%; border-radius: 0 0 28px 28px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.06), transparent 4%, transparent 96%, rgb(255 255 255 / 0.06)), linear-gradient(var(--body), var(--body) 55%, var(--body-low));
+  box-shadow: inset 0 0 0 1px var(--edge), 0 24px 48px -28px rgb(0 0 0 / 0.8);
   -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%);
 }
-.atm__screen { position: relative; aspect-ratio: 540 / 625; overflow: hidden; border: 1.6cqw solid #1b1c20; border-top: 0; border-radius: 0 0 3cqw 3cqw; background: #000; }
-.atm__view { position: absolute; inset: auto 0 0; }
-.atm__deck { display: grid; grid-template-columns: 34cqw 1fr; gap: 3.5cqw; margin-top: 4cqw; }
-.atm__scanner, .atm__keys { height: 25cqw; border-radius: 2.6cqw; background: linear-gradient(var(--metal-dark), #b7bbc3); box-shadow: inset 0 0.5cqw 1cqw rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 255 255 / 0.7); }
-.atm__scanner { position: relative; }
-.atm__scanner::before { content: ""; position: absolute; inset: 3.4cqw; border-radius: 1.4cqw; background: linear-gradient(140deg, #34363d, var(--groove) 55%); }
-.atm__scanner::after { content: ""; position: absolute; left: 6.5cqw; right: 6.5cqw; top: 50%; height: 0.9cqw; margin-top: -0.45cqw; border-radius: 1cqw; background: #6b2c14; }
-.atm__deck .atm__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3cqw; padding: 2.4cqw 9cqw; }
-.atm__keys b { border-radius: 0.9cqw; background: linear-gradient(#f6f7f9, #dfe2e7); box-shadow: 0 0.5cqw 0 #7f848e; }
-.atm__keys b:nth-child(10) { background: #e2574c; } .atm__keys b:nth-child(12) { background: #46a86b; }
-.atm__tray { position: relative; grid-column: 1 / -1; height: 15cqw; border-radius: 2.6cqw; background: linear-gradient(var(--metal-dark), #c3c7ce); box-shadow: inset 0 0.5cqw 1cqw rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 255 255 / 0.7); }
-.atm__tray::before { content: ""; position: absolute; left: 12cqw; right: 12cqw; top: 3cqw; height: 2.4cqw; border-radius: 1.2cqw; background: var(--groove); }
+/* No overflow here: Chrome drops the mask of a blur inside a rounded clip; the mask of .atm cuts the top off. */
+.atm__screen { position: relative; aspect-ratio: 540 / 625; border-radius: 0 0 3.4cqw 3.4cqw; background: #000; box-shadow: 0 0 0 0.5cqw #0b0b0d, 0 0 0 0.8cqw var(--edge); }
+.atm__view { position: absolute; inset: auto 0 0; border-radius: 0 0 3.4cqw 3.4cqw; }
+.atm__deck { display: grid; justify-items: center; margin-top: 6cqw; padding: 0 6cqw; }
+.atm__scanner { position: relative; justify-self: center; width: 22cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #1d1e21, var(--well) 70%);
+  box-shadow: inset 0 0.4cqw 1cqw rgb(0 0 0 / 0.8), 0 0 0 0.5cqw var(--edge); }
+.atm__scanner::before { content: ""; position: absolute; inset: 7.5cqw; border: 0.5cqw solid rgb(255 255 255 / 0.22); border-radius: 1.4cqw; }
+.atm__scanner::after { content: ""; position: absolute; left: 4cqw; right: 4cqw; top: 50%; height: 0.6cqw; margin-top: -0.3cqw; border-radius: 1cqw; background: rgb(255 106 43 / 0.35); }
+.atm__tray { position: relative; justify-self: stretch; height: 9cqw; margin-top: 3cqw; }
+.atm__tray::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: 3cqw; height: 2.2cqw; border-radius: 1.1cqw; background: var(--well); box-shadow: inset 0 0.5cqw 0.8cqw #000, 0 0.4cqw 0 var(--edge); }
 .atm__cash { display: none; }
 /* The part that works at this step lights up */
 .atm[data-step=scan] .atm__scanner::after { background: var(--signal); box-shadow: 0 0 2cqw 0.6cqw rgb(255 106 43 / 0.75); }
-.atm[data-step=scan] .atm__scanner, .atm[data-step=code] .atm__keys, .atm[data-step=cash] .atm__tray { outline: 0.8cqw solid var(--signal); outline-offset: 0.8cqw; }
-.atm[data-step=cash] .atm__cash { display: block; position: absolute; left: 17cqw; right: 17cqw; top: 4.4cqw; height: 12.5cqw; border-radius: 0 0 0.8cqw 0.8cqw; background: radial-gradient(circle at 50% 58%, #d9efdf 0 2.6cqw, transparent 2.7cqw), linear-gradient(#5f9c76, #8cc3a0 30%); box-shadow: inset 0 0 0 0.7cqw #b9dcc5, 0.8cqw 0.8cqw 0 #6fa985, 1.6cqw 1.6cqw 0 #578f6d, 0 3cqw 3cqw -1cqw rgb(0 0 0 / 0.5); }
+.atm[data-step=scan] .atm__scanner, .atm[data-step=cash] .atm__tray::before { outline: 0.6cqw solid var(--signal); outline-offset: 1cqw; }
+.atm[data-step=cash] .atm__tray::before { box-shadow: inset 0 0.5cqw 0.8cqw #000, 0 0 2.4cqw 0.4cqw rgb(255 106 43 / 0.45); }
+.atm[data-step=cash] .atm__cash { display: block; position: absolute; left: 14cqw; right: 14cqw; top: 4.2cqw; height: 9.5cqw; border-radius: 0 0 0.8cqw 0.8cqw; background: radial-gradient(circle at 50% 58%, #d9efdf 0 2.2cqw, transparent 2.3cqw), linear-gradient(#5f9c76, #8cc3a0 30%); box-shadow: inset 0 0 0 0.7cqw #b9dcc5, 0.8cqw 0.8cqw 0 #6fa985, 1.6cqw 1.6cqw 0 #578f6d, 0 3cqw 3cqw -1cqw rgb(0 0 0 / 0.6); }
 
 /* ── the app's background: large silver patches wider than the phone; screens with a transparent background lie on it ── */
 .qr-page .phone {

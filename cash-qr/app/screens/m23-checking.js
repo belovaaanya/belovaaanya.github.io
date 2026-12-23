@@ -11,7 +11,7 @@ export function render(ctx) {
   const root = screen(
     el("div", { position: "relative" }, StatusBar({ theme: "Light" })),
     ...refundGlows(),
-    el("div", at(20, 62), ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => startOver(ctx) })),
+    el("div", at(20, 68), ButtonIcon({ tone: "Light", icon: "Close", label: "Close", onClick: () => startOver(ctx) })),
     clock,
     stateTitle(TextTitle({ style: "Large", text: "Checking your withdrawal", align: "center" })),
     stateBody(TextBody({ style: "Body", tone: "Secondary", text: "The ATM didn’t confirm how much cash came out. We’re asking it now.", align: "center" })),

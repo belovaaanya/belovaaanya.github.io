@@ -21,14 +21,14 @@ export function render(ctx) {
     el("div", { position: "relative" }, StatusBar({ theme: "Light" })),
     shield,
     stateTitle(TextTitle({ style: "Large", tone: "Primary", text: "We stopped it", align: "center" })),
-    stateBody(TextBody({ style: "Body", tone: "Primary", color: "var(--plata-gray-700)", align: "center",
+    stateBody(TextBody({ style: "Body", tone: "Secondary", align: "center",
       text: "Someone scanned your QR at Plata ATM · Polanco. Nothing was withdrawn." }), 36, 330),
     el("div", { ...box(20, 396, 362, 179), borderRadius: "var(--plata-radius-card)", background: "var(--plata-white)" }),
     ...items,
-    el("div", { ...box(20, 595, 362, 80), borderRadius: "24px", background: "#fff4ee" }),
-    el("div", at(40, 615), TextBody({ style: "Headline bold", tone: "Primary", text: "What’s next" })),
-    el("div", at(40, 639, 322), TextCaption({ style: "Footnote", tone: "Primary", color: "var(--plata-gray-700)", text: "Security will message you in the chat." })),
+    el("div", { ...box(20, 595, 362, 80), borderRadius: "var(--plata-radius-card)", background: "var(--plata-orange-100)" }),
+    el("div", at(40, 615), TextBody({ style: "Headline", tone: "Primary", text: "What’s next" })),
+    el("div", at(40, 639, 322), TextCaption({ style: "Footnote", tone: "Secondary", text: "Security will message you in the chat." })),
     actions(ctx,
       primary(ctx, onClick => ButtonDark({ size: "Large", label: "Chat with security", onClick })),
-      ButtonSecondary({ size: "Medium", label: "Create a new QR", onClick: () => ctx.emit("amount.opened", fresh) })));
+      ButtonSecondary({ size: "Large", label: "Create a new QR", onClick: () => ctx.emit("amount.opened", fresh) })));
 }

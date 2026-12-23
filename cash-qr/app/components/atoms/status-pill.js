@@ -4,7 +4,7 @@ css('status-pill', `
 .p-status-pill { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; white-space: nowrap;
   border-radius: var(--plata-radius-full); background: radial-gradient(90% 180% at 100% 100%, color-mix(in srgb, var(--tint) 42%, #fff), color-mix(in srgb, var(--tint) 22%, #fff) 80%); font: var(--plata-text-footnote-strong); letter-spacing: var(--plata-text-footnote-strong-tracking); }
 .p-status-pill[data-size=Small] { height: 22px; padding: 3px 8px; }
-.p-status-pill[data-size=Large] { height: 30px; padding: 7px 12px; }
+.p-status-pill[data-size=Large] { height: 28px; padding: 6px 12px; }
 .p-status-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
 .p-status-pill[data-status="Cash available"] { --dot: radial-gradient(88.6% 88.6% at 50% 25%, #1abe50, #1af175 74%); --tint: #1af175; color: var(--plata-green-800); }
 .p-status-pill[data-status="Low on cash"] { --dot: radial-gradient(88.6% 88.6% at 50% 25%, #ffb300, #ffd84d 74%); --tint: #ffc93d; color: #8a4e00; }

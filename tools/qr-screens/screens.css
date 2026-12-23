@@ -6,9 +6,16 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 .shade { position: absolute; inset: 0; background: linear-gradient(rgb(8 10 16 / 0.3), rgb(8 10 16 / 0.12)); }
 .live { position: absolute; left: 12px; top: 11px; width: 378px; height: 92px; padding: 0 24px 0 20px; border-radius: 44px; background: #000; color: #fff; display: flex; align-items: center; gap: 12px; }
 .live img { flex: none; width: 52px; height: 52px; padding: 6px; border-radius: 14px; background: #fff; }
-.live p { flex: 1; margin: 0; font-size: 16px; line-height: 21px; font-weight: 600; }
-.live p span { display: block; color: #a5a9b0; font-size: 14px; line-height: 18px; font-weight: 400; }
-.live b { color: #ff8a5b; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.apps { position: absolute; left: 28px; right: 28px; top: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 28px; }
-.apps > i { aspect-ratio: 1; border-radius: 16px; background: rgb(255 255 255 / 0.2); }
-.apps > i.plata { background: linear-gradient(#ff7a2f, #ff3d17); display: grid; place-items: center; color: #fff; }
+.live p { flex: 1; margin: 0; font-size: 17px; line-height: 21px; font-weight: 590; }
+.live p span { display: block; color: #a5a9b0; font-size: 15px; line-height: 18px; font-weight: 400; }
+.live b { color: #ff8a5b; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.apps { position: absolute; left: 26px; right: 26px; top: 136px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 24px; margin: 0; padding: 0; list-style: none; }
+.apps li { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 12px; line-height: 14px; }
+.apps li > i { position: relative; display: grid; place-content: center; justify-items: center; width: 64px; height: 64px; border-radius: 16px; overflow: hidden; font-style: normal; }
+.apps svg { width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.apps small { color: #ff3b30; font-size: 11px; line-height: 13px; font-weight: 600; }
+.apps b { color: #0b0b0d; font-size: 32px; line-height: 34px; font-weight: 400; }
+.apps .plata { background: linear-gradient(#ff7a2f, #ff3d17); color: #fff; }
+.apps .plata .icon { width: 32px; height: 32px; }
+.apps--dock { left: 12px; right: 12px; top: auto; bottom: 12px; padding: 16px 14px; border-radius: 36px; background: rgb(255 255 255 / 0.16); }
+.apps--dock span { display: none; }

@@ -9,7 +9,7 @@ css('toast', `
 .p-toast__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--plata-radius-tile);
   background: var(--plata-orange-100); color: var(--plata-orange-500); }
 .p-toast__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.p-toast__title { color: var(--plata-ink); font: var(--plata-text-headline-bold); letter-spacing: var(--plata-text-headline-bold-tracking); }
+.p-toast__title { color: var(--plata-ink); font: var(--plata-text-headline); letter-spacing: var(--plata-text-headline-tracking); }
 .p-toast__body { color: var(--plata-gray-700); font: var(--plata-text-footnote); }
 
 @keyframes p-toast-in { from { opacity: 0; transform: translateY(var(--motion-shift)); } }
