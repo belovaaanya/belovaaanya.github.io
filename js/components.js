@@ -176,7 +176,7 @@ export function renderGame(g) {
   const words = box("div", "cover__words", textEl("h2", "cover__title", g.title), textEl("p", "cover__text", g.text), caseButton(g));
   const card = box("article", `block tile cover cover--${g.id}`, reveal(box("div", "tile__inner", words, cast, caseLink(g)), 0));
   paint(card, g);
-  return card;
+  return box("div", "game-row", card, ...g.tiles.map(renderDrawing));
 }
 
 // ── the blocks of a case page: they return markup, because the case pages are built from strings ──

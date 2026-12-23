@@ -57,7 +57,7 @@ content. `js/main.js` renders the home page from it with the blocks of `js/compo
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard and statement case pages.
 
-- `game` — the low card under the cases that opens `friday/`: title, text, button and the row of characters.
+- `game` — the last row of the grid: the card that opens `friday/` (title, text, button, characters) and `tiles`, the drawings beside it.
 
 ### CV page
 

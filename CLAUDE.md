@@ -80,7 +80,7 @@ the screens in `assets/statement/` are shot from it, and the home card plays som
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
-card (`renderGame`) closes the home grid. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
+card (`renderGame`) with three drawings beside it (`game.tiles`) closes the home grid. The characters on the card are scattered on purpose and go over its edges. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
 `friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The tool also drops the cards that joke about customer data, the church and swearing: they stay in the game but not on the site, and the tool stops if their text has changed. The game is in Russian only and the English page says so.
 The page tells a few endings and no more, the winning one stays a secret.
 
