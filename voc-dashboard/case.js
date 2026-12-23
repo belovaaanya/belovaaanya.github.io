@@ -70,13 +70,19 @@ const T = {
     rules: [["Доверие к цифрам", "Ошибки в расчётах чинились вне очереди"], ["Быстрые победы", "Большой вклад и мало работы. Вклад выше, если просили несколько ролей или это подтвердило исследование"], ["Одна крупная задача", "Большой вклад и много работы, поэтому только по одной за раз"]],
     journal: "Журнал проекта",
 
-    process: ["Агенты писали код, ", "решения и приёмка были за мной"], processLead: "Каждая правка проходила один путь, от просьбы на встрече до записи в журнале",
+    process: ["Агенты писали код, ", "решения и приёмка были за мной"], processLead: "Каждая правка проходила три шага, и на каждом последнее слово за мной",
     me: "Я", agent: "Агенты",
-    steps: [["me", "Встреча", "кто, когда и о чём попросил"], ["agent", "Оценка", "вклад и трудоёмкость, я подтверждаю"], ["me", "ТЗ и макет", "критерии и экран в Figma"], ["agent", "Код и тесты", "по ТЗ и макету"], ["agent", "Ревью", "ошибки ищет другой агент"], ["me", "Приёмка", "проверяю и записываю «было → стало»"]],
-    setup: [["33 документа", "База знаний, по которой работают агенты и команда"], ["2165 автотестов", "Запускаются перед каждым слиянием. Код ломали нарочно, чтобы проверить сами тесты"], ["65 решений", "Записаны с обоснованием, чтобы новая просьба не отменила старую молча"], ["Только синтетика", "Данные клиентов агентам не передавались"]],
+    steps: [
+      ["Понять", "Записываю, кто, когда и о чём попросил, и выбираю, что делать первым", "Предлагают оценку пользы и трудоёмкости"],
+      ["Сделать", "Пишу критерии готовности и рисую экран в Figma", "Пишут код и тесты"],
+      ["Проверить", "Принимаю работу и записываю в журнал, что изменилось", "Другой агент ищет ошибки в коде"],
+    ],
+    setup: [["33", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2165", "автотестов проверяют каждую правку до выпуска"]],
+    safe: "Данные клиентов агентам не передавались, они работали только на синтетике",
 
-    road: ["Выпускала ", "короткими шагами"], roadLead: "Каждый шаг открывал дашборд новым людям или давал ему новые данные",
-    miles: [["2 квартал", "Исследование", "опрос и пять интервью"], ["Сентябрь", "Прототип", "страница по макету на синтетике"], ["26 октября", "Реальные данные", "первая сборка на выгрузке оценок"], ["3 ноября", "Приложение", "продакты ставят его на компьютер"], ["17 ноября", "Режим разработки", "продакты видят только проверенное"], ["1 декабря", "Внутри банка", "открывается по ссылке"], ["10 декабря", "Роли", "главная начинается с роли клиента"]],
+    road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "Так выглядел дашборд на каждом шаге",
+    miles: [["sep", "Сентябрь", "Прототип", "Собрала первый экран по итогам опроса и пяти интервью"], ["nov3", "3 ноября", "Приложение", "Подключила выгрузку оценок, и продакты поставили дашборд на компьютер"], ["nov17", "17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["dec10", "10 декабря", "Роли клиентов", "Дашборд открывается по ссылке внутри банка, а главная начинается с роли клиента"]],
+    mileAlt: "Экран дашборда",
 
     result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Эффект пока не измерен. Чтобы не судить по ощущениям, записала, что сравнить до запуска и через месяц после",
     measures: [["Запросы аналитикам", "Сколько их в месяц и сколько дней продакт ждёт ответа"], ["Свои дашборды", "Сколько продактов всё ещё собирают их сами"], ["Привычка", "Сколько продактов открывают дашборд каждую неделю"], ["Точность вывода", "Как часто аналитик согласен с главным выводом"]],
@@ -146,13 +152,19 @@ const T = {
     rules: [["Trust in the numbers", "Calculation errors were fixed out of turn"], ["Quick wins", "High value, little work. Value is higher when several roles asked or the research confirmed it"], ["One big task", "High value and a lot of work, so only one at a time"]],
     journal: "Project log",
 
-    process: ["Agents wrote the code, ", "I made the decisions and accepted the work"], processLead: "Every change took the same path, from a request at a meeting to an entry in the log",
+    process: ["Agents wrote the code, ", "I made the decisions and accepted the work"], processLead: "Every change went through three steps, and the last word in each was mine",
     me: "Me", agent: "Agents",
-    steps: [["me", "Meeting", "who asked, when and for what"], ["agent", "Estimate", "value and effort, I confirm"], ["me", "Spec and mockup", "criteria and a Figma screen"], ["agent", "Code and tests", "to the spec and mockup"], ["agent", "Review", "another agent looks for errors"], ["me", "Acceptance", "I check and log “before → after”"]],
-    setup: [["33 documents", "A knowledge base that agents and the team work from"], ["2165 automated tests", "They run before every merge. The code was broken on purpose to check the tests themselves"], ["65 decisions", "Recorded with reasons, so a new request can’t silently undo an old one"], ["Synthetic data only", "Customer data was never passed to agents"]],
+    steps: [
+      ["Understand", "I log who asked, when and for what, and choose what goes first", "Suggest an estimate of value and effort"],
+      ["Build", "I write the acceptance criteria and draw the screen in Figma", "Write the code and the tests"],
+      ["Check", "I accept the work and log what has changed", "Another agent looks for errors in the code"],
+    ],
+    setup: [["33", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2165", "automated tests check every change before release"]],
+    safe: "Customer data was never passed to agents, they worked only on synthetic data",
 
-    road: ["I shipped ", "in short steps"], roadLead: "Each step opened the dashboard to new people or gave it new data",
-    miles: [["Q2", "Research", "a survey and five interviews"], ["September", "Prototype", "a page from the mockup on synthetic data"], ["26 October", "Real data", "the first build on exported scores"], ["3 November", "App", "product managers install it on a computer"], ["17 November", "Development mode", "product managers see only what is verified"], ["1 December", "Inside the bank", "opens by link"], ["10 December", "Roles", "the home page starts from the customer’s role"]],
+    road: ["In three months ", "from a prototype to a working tool"], roadLead: "This is how the dashboard looked at each step",
+    miles: [["sep", "September", "Prototype", "I built the first screen from the survey and five interviews"], ["nov3", "3 November", "App", "I connected the exported scores, and product managers installed the dashboard"], ["nov17", "17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["dec10", "10 December", "Customer roles", "The dashboard opens by link inside the bank, and the home page starts from the customer’s role"]],
+    mileAlt: "Dashboard screen",
 
     result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "The effect hasn’t been measured yet. To avoid judging by feel, I wrote down what to compare before the launch and a month after",
     measures: [["Requests to analysts", "How many a month, and how many days a product manager waits"], ["Own dashboards", "How many product managers still build them"], ["Habit", "How many product managers open the dashboard every week"], ["Accuracy", "How often an analyst agrees with the key finding"]],
@@ -167,6 +179,7 @@ const rv = (i) => `reveal" style="--i:${i}`;
 const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items.map(([h, text], i) => `<li class="${rv(i)}"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>`;
 
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
+const COVER = { src: "assets/alfa/cover.webp", size: [2160, 807] };
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -184,19 +197,16 @@ function build(lang) {
     <div class="tour__side"><ol class="tour__steps">${t.tour.map(([h, text], i) => `<li><button type="button" class="tour__step"><i aria-hidden="true">${i + 1}</i><b>${nbsp(h)}</b><span>${nbsp(text)}</span></button></li>`).join("")}</ol><p class="tour__caption" aria-hidden="true" data-live></p>
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div>
     <div class="tour__screen"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video>
-      <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="2160" height="4140" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
-  const lanes = `<ol class="lanes">${t.steps.map(([who, h, text], i) => {
-    const near = (k) => t.steps[k] && t.steps[k][0] !== who && who === "me"; // the upper lane draws the lines down to the lower one
-    return `<li class="lanes__step lanes__step--${who}${near(i - 1) ? " from-below" : ""}${near(i + 1) ? " to-below" : ""} ${rv(i)}"><span class="lanes__who">${t[who]}</span><b>${h}</b><span>${nbsp(text)}</span></li>`;
-  }).join("")}</ol>`;
-  const road = `<ol class="road">${t.miles.map(([date, h, text], i) => `<li class="${rv(i)}"><span class="road__date">${nbsp(date)}</span><b>${h}</b><span>${nbsp(text)}</span></li>`).join("")}</ol>`;
+      <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
+  const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
+  const road = `<ol class="road">${t.miles.map(([id, date, h, text], i) => `<li class="${rv(i)}"><img src="../assets/alfa/road/${id}.webp" width="1408" height="756" alt="${t.mileAlt}, ${date}" loading="lazy" decoding="async"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
   <header class="block case-top">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("voc", [{ as: "window", ...PATH }])}
+    ${caseCover("voc", [{ as: "window", ...COVER }])}
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
@@ -215,7 +225,7 @@ function build(lang) {
     <ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol>
     <h3>${t.order}</h3>${columns(t.rules)}
     <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a></p></section>
-  <section class="block case">${sectionLabel(t.labels.process)}${head(t.process, t.processLead)}${lanes}${columns(t.setup)}</section>
+  <section class="block case">${sectionLabel(t.labels.process)}${head(t.process, t.processLead)}${duties}<ul class="proofs">${t.setup.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul><p class="as-of">${t.safe}</p></section>
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
   <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}${columns(t.measures)}
     <h3>${t.reuse}</h3>${columns(t.reuses)}<p class="as-of">${t.asOf}</p></section>
@@ -255,15 +265,20 @@ let drawChart;
     const lang = document.documentElement.lang;
     const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520, P = { l: narrow ? 8 : 44, r: 12, t: 24, b: 30 };
     const x = (i) => P.l + (i / (DAYS.length - 1)) * (W - P.l - P.r), y = (v) => P.t + ((5.06 - v) / 0.58) * (H - P.t - P.b);
-    const line = (pts) => pts.map(([a, b], i) => `${i ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`).join("");
-    const band = line(avg.map((a, i) => [x(i), y(a + hw[i])])) + line(avg.map((a, i) => [x(i), y(a - hw[i])]).reverse()).replace("M", "L") + "Z";
+    // A monotone curve: smooth, but it never overshoots the days it passes through
+    const smooth = (pts) => {
+      const d = pts.slice(1).map(([a, b], i) => (b - pts[i][1]) / (a - pts[i][0]));
+      const m = pts.map((_, i) => (i === 0 ? d[0] : i === pts.length - 1 ? d[i - 1] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+      return pts.map(([a, b], i) => { if (!i) return `${a.toFixed(1)} ${b.toFixed(1)}`; const [p, q] = pts[i - 1], h = (a - p) / 3; return `C${(p + h).toFixed(1)} ${(q + m[i - 1] * h).toFixed(1)} ${(a - h).toFixed(1)} ${(b - m[i] * h).toFixed(1)} ${a.toFixed(1)} ${b.toFixed(1)}`; }).join("");
+    };
+    const band = `M${smooth(avg.map((a, i) => [x(i), y(a + hw[i])]))}L${smooth(avg.map((a, i) => [x(i), y(a - hw[i])]).reverse())}Z`;
     const ticks = narrow ? "" : [4.6, 4.7, 4.8].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v, lang)}</text>`).join("");
     const out = (i) => DAYS[i][0] < avg[i] - hw[i];
-    const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === 8 ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === 8 ? 5 : 3}"><title>VOC ${fmt(v, lang)} · ${DAYS[i][1]} ${T[lang].chart.n}</title></circle>`).join("");
+    const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === 8 ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === 8 ? 5 : 8}"><title>VOC ${fmt(v, lang)} · ${DAYS[i][1]} ${T[lang].chart.n}</title></circle>`).join("");
     const c = T[lang].chart, lx = (i, anchor) => `x="${x(i)}" text-anchor="${anchor}"`;
     svg.setAttribute("aria-label", c.aria);
-    svg.innerHTML = `${ticks}<path class="band" d="${band}"/><path class="avg" d="${line(avg.map((a, i) => [x(i), y(a)]))}"/>
-      <path class="voc" d="${line(DAYS.map(([v], i) => [x(i), y(v)]))}"/>${dots}
+    svg.innerHTML = `${ticks}<path class="band" d="${band}"/><path class="avg" d="M${smooth(avg.map((a, i) => [x(i), y(a)]))}"/>
+      <path class="voc" d="M${smooth(DAYS.map(([v], i) => [x(i), y(v)]))}"/>${dots}
       ${narrow ? "" : `<text class="lbl" ${lx(8, "middle")} y="${y(DAYS[8][0]) + 22}">${c.small}</text>
       <text class="lbl lbl--crit" ${lx(23, "end")} y="${y(DAYS[23][0]) + 24}">${c.crit}</text>`}`;
   };

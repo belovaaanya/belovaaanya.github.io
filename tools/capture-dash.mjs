@@ -85,10 +85,27 @@ try {
 async function shoot() {
   const places = await evaluate(`(${tellReviews})(${JSON.stringify(REVIEWS)})`);
   await wait(300);
-  const png = join(profile, "path.png"), { data } = await page("Page.captureScreenshot", { format: "png" });
-  writeFileSync(png, Buffer.from(data, "base64"));
-  execFileSync("cwebp", ["-quiet", "-q", "82", png, "-o", fileURLToPath(new URL("../assets/alfa/path.webp", import.meta.url))]);
+  const save = async (name, clip) => {
+    const png = join(profile, `${name}.png`), { data } = await page("Page.captureScreenshot", { format: "png", ...(clip && { clip: { ...clip, scale: 1 } }) });
+    writeFileSync(png, Buffer.from(data, "base64"));
+    execFileSync("cwebp", ["-quiet", "-q", "82", png, "-o", fileURLToPath(new URL(`../assets/alfa/${name}.webp`, import.meta.url))]);
+  };
+  await evaluate(`document.querySelector('[data-action="cashback"]').closest("label").style.visibility = "hidden"`);
+  await save("path");
+  const height = await evaluate(`(${keepTop})()`);
+  await wait(500);
+  await save("cover", { x: 0, y: 0, width: 1440, height });
+  console.log(`wrote assets/alfa/cover.webp, 2160 × ${height * 1.5}`);
   console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
+}
+
+// Runs in the demo page: ends the panel after the metric cards, so the cover shows a whole screen. The cashback switch is seen only here.
+function keepTop() {
+  document.querySelector('[data-action="cashback"]').closest("label").style.visibility = "";
+  const metrics = document.querySelector("#metrics"), panel = metrics.closest("main") ?? metrics.parentElement;
+  for (let n = metrics; n !== panel; n = n.parentElement) while (n.nextElementSibling) n.nextElementSibling.remove();
+  for (let n = panel; n; n = n.parentElement) { n.style.minHeight = "0"; n.style.height = "auto"; }
+  return Math.ceil((panel.getBoundingClientRect().bottom + 24) / 2) * 2;
 }
 
 // Runs in the demo page: writes the reviews of the case and measures the blocks the case points at.

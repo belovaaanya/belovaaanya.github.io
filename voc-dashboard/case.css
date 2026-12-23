@@ -103,30 +103,21 @@ h3 + .cols { margin-top: 0; }
 .funnel b { font: var(--display-weight) var(--text-heading) / 1.1 var(--font-display); }
 .funnel span { color: var(--text-2); font-size: var(--text-16); }
 
-/* the pipeline in two lanes: mine above, the agents' below */
-.lanes { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: var(--space-8); margin: var(--space-8) 0 var(--space-8); padding: 0 0 0 var(--space-2); list-style: none; }
-.lanes__step { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-4) 0 var(--space-4); background: linear-gradient(var(--text-3), var(--text-3)) 0 0 / 100% 1px no-repeat; }
-.lanes__step:last-child { background: none; }
-.lanes__step--me { grid-row: 1; }
-.lanes__step--agent { grid-row: 2; }
-.lanes__step:nth-child(1) { grid-column: 1; } .lanes__step:nth-child(2) { grid-column: 2; } .lanes__step:nth-child(3) { grid-column: 3; }
-.lanes__step:nth-child(4) { grid-column: 4; } .lanes__step:nth-child(5) { grid-column: 5; } .lanes__step:nth-child(6) { grid-column: 6; }
-.lanes__who::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; translate: -50% -50%; background: var(--fg); }
-.lanes__step--agent .lanes__who::before { background: var(--bg); box-shadow: inset 0 0 0 2px var(--fg); }
-.lanes__step:is(.from-below)::before, .lanes__step:is(.to-below)::after { content: ""; position: absolute; top: 0; bottom: calc(-1 * var(--space-8)); width: 1px; background: var(--text-3); }
-.lanes__step.from-below::before { left: 0; }
-.lanes__step.to-below::after { left: 100%; }
-.lanes__who { color: var(--text-2); font-size: var(--text-14); }
-.lanes b { font-size: var(--text-18); font-weight: 600; line-height: 1.3; }
-.lanes b + span { color: var(--text-2); font-size: var(--text-14); line-height: 1.4; }
+/* three steps of a change: what I do, under it what the agents do */
+.duties { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.duties li { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.duties h3 { margin: 0 0 var(--space-5); font: var(--display-weight) var(--text-32) / 1.2 var(--font-display); }
+.duties p { margin: 0; padding: var(--space-4) var(--space-4) var(--space-6) 0; border-top: 1px solid var(--fg); font-size: var(--text-18); line-height: 1.45; }
+.duties b { display: block; margin-bottom: var(--space-2); font-size: var(--text-14); font-weight: 600; }
+.duties .duties__agent { border-color: var(--pill-line); color: var(--text-2); font-size: var(--text-16); }
 
-/* the roadmap */
-.road { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
-.road li { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-3) 0 0; border-top: 1px solid var(--text-3); }
-.road li::before { content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; translate: 0 -50%; background: var(--fg); }
-.road__date { color: var(--text-2); font-size: var(--text-14); }
-.road b { font-size: var(--text-16); font-weight: 600; line-height: 1.3; }
-.road b + span { color: var(--text-2); font-size: var(--text-14); line-height: 1.4; }
+/* the roadmap: real screens of each version, the right column runs lower */
+.road { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-14) var(--space-8); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
+.road img { display: block; width: 100%; height: auto; border-radius: var(--radius-16); }
+.road p { max-width: 44ch; margin: 0; color: var(--text-2); font-size: var(--text-16); line-height: 1.45; }
+.road h3 { margin: var(--space-1) 0 var(--space-2); font: var(--display-weight) var(--text-24) / 1.2 var(--font-display); }
+.road .road__date { margin-top: var(--space-5); color: var(--fg); }
+@media (min-width: 861px) { .road li:nth-child(even) { translate: 0 var(--space-18); } .road { padding-bottom: var(--space-18); } }
 
 /* how a drop is calculated */
 .calc { width: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-10); align-items: stretch; margin-top: var(--space-6); }
@@ -137,7 +128,7 @@ h3 + .cols { margin-top: 0; }
 .fig .band { fill: var(--pill-bg); stroke: var(--pill-line); stroke-dasharray: 3 4; }
 .fig .avg { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 5; }
 .fig .voc { fill: none; stroke: var(--fg); stroke-width: 1.5; }
-.fig .dot { fill: var(--fg); }
+.fig .dot { fill: transparent; }
 .fig .dot--small { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
 .fig .dot--crit { fill: var(--red); }
 .fig .lbl { fill: var(--text-2); font-size: 14px; }
@@ -148,6 +139,7 @@ h3 + .cols { margin-top: 0; }
 .k-avg { height: 0 !important; border-top: 2px dashed var(--text-2); border-radius: 0 !important; }
 .k-band { background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
 .k-crit { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: var(--red); }
+@media (min-width: 861px) { .fig__legend li:nth-child(n + 3) { display: none; } } /* the chart names these days itself */
 .k-small { width: 10px !important; height: 10px !important; border-radius: 50% !important; box-shadow: inset 0 0 0 2px var(--text-2); }
 .calc__steps { display: grid; align-content: center; gap: var(--space-8); margin: 0; padding: 0; list-style: none; counter-reset: st; }
 .calc__steps li { counter-increment: st; color: var(--text-2); font-size: 16px; line-height: 1.45; }
@@ -175,12 +167,8 @@ h3 + .cols { margin-top: 0; }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .lanes, .road { grid-template: none; row-gap: 0; padding-left: var(--space-2); }
-  .lanes__step.lanes__step { grid-area: auto; }
-  .lanes__step, .lanes__step:last-child { padding: 0 0 var(--space-6) var(--space-6); background: linear-gradient(var(--text-3), var(--text-3)) 0 0 / 1px 100% no-repeat; }
-  .lanes__step.lanes__step::before, .lanes__step.lanes__step::after { display: none; }
-  .lanes__who::before, .road li::before { left: 0; top: var(--space-2); translate: -50% 0; }
-  .road li { padding: 0 0 var(--space-6) var(--space-6); border: 0; background: linear-gradient(var(--text-3), var(--text-3)) 0 0 / 1px 100% no-repeat; }
+  .duties, .road { grid-template: none; gap: var(--space-10); }
+  .duties li { display: block; }
 }
 @media (max-width: 560px) {
   .voc-bar { margin-bottom: 32px; }
