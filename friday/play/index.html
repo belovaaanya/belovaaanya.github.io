@@ -42,6 +42,10 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 .badge .art{margin:0;border-radius:28px 28px 24px 24px;background-image:none;perspective:850px;perspective-origin:calc(50% + var(--viewX,0px)) calc(50% + var(--viewY,0px))}
 .art .paperPlane{pointer-events:none;position:absolute;inset:-30px;background:inherit;background-image:url(cats/paper.webp);background-size:cover;background-blend-mode:hard-light;opacity:.60;transform:translateZ(-344px) scale(1.40471)}
 .badge .art img{transform:translate(var(--slide,0px),var(--sink,0px))}
+.art .cat3d{position:absolute;left:50%;bottom:0;width:min(74cqw,88cqh);translate:calc(-50% + var(--x)) 7%;rotate:var(--a);transform:translate(var(--slide,0px),var(--sink,0px));transform-origin:50% 100%;transition:scale .28s var(--out),translate .28s var(--out);pointer-events:none;visibility:hidden}
+.cat3d canvas{position:absolute;aspect-ratio:1}
+.art.is-3d .cat3d{visibility:visible}
+.art.is-3d img{visibility:hidden}
 .board{position:absolute;inset:28px 0 0;border-radius:28px;pointer-events:none;background:var(--card);backface-visibility:hidden;mask:linear-gradient(#000 0 0) 50% 9px/104px 25px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
 .board:nth-of-type(1){transform:translateZ(-1px);background:#e4d5b7}
 .board:nth-of-type(2){transform:translateZ(-2px);background:#cbbba1}
@@ -1306,6 +1310,42 @@ function hang(phase,pitch){
   t.style.setProperty('--fan',8+phase*3+'deg')
 }
 const pose=(x,y=0)=>`translate3d(${x*dragScale}px,${y}px,0px) rotateZ(${-sweep(x)*3.7}deg) rotateX(${pullAngle()*Math.abs(sweep(x))}deg)`,soft=d=>Math.sign(d)*5*(1-Math.exp(-Math.abs(d)/80));
+const MODEL={bird:'26',hr:'02',it:'03',sale:'04',boss:'05',mark:'06',kos:'07',rob:'08',kla:'09',asya:'10',bor:'11',ele:'12',acc:'13',vip:'14',mar:'15',mish:'16',aud:'17',gen:'18',gad:'19',rec:'20',tol:'21',kol:'22',zoya:'23',bot:'24',net:'25'}
+let cats3d=null,solid=null
+import('../cats3d.js').then(m=>{cats3d=m.createCats3D({still});embody()}).catch(()=>{})
+async function embody(){
+ solid=null
+ const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who],src='cats/'+who+'.webp'
+ if(!cats3d||!id||art.querySelector('.cat3d')||img.getAttribute('src')!=src)return
+ const body=document.createElement('div'),c=document.createElement('canvas');body.className='cat3d';body.dataset.src=src;body.append(c);art.append(body)
+ const drop=()=>{art.classList.remove('is-3d');body.remove();if(solid?.canvas===c)solid=null}
+ try{
+  const cat=await cats3d.hold(c,id,drop)
+  if(img.getAttribute('src')!=src)return drop()
+  const{x,bottom,w,h}=cat.box
+  body.style.aspectRatio=w/h
+  Object.assign(c.style,{width:100/w+'%',left:50-100*x/w+'%',bottom:-100*bottom/h+'%'})
+  solid={...cat,canvas:c}
+  if(!sharpen())return drop()
+  art.classList.add('is-3d');follow(img)
+ }catch{drop()}
+}
+// The model takes the place the game gives to the picture. A drawn face has no model.
+function follow(img){
+ const art=img.parentNode,body=art.querySelector('.cat3d')
+ if(!body)return
+ body.style.scale=img.style.scale;body.style.translate=img.style.translate
+ if(img.getAttribute('src')!=body.dataset.src)art.classList.remove('is-3d')
+}
+function sharpen(){
+ const c=solid?.canvas,side=c&&Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
+ if(!side)return false
+ if(c.width!=side)c.width=c.height=side
+ turnCat(Number(card.dataset.view||0))
+ return true
+}
+addEventListener('resize',sharpen)
+const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
 let turnFrame=0
 function shiftCat(x){
  cancelAnimationFrame(turnFrame)
@@ -1319,6 +1359,7 @@ function shiftCat(x){
   // A front-facing figurine slides within the badge. Only the paper recedes.
   const travel=Math.abs(phase)
   hang(phase,travel*pullAngle())
+  turnCat(phase)
   card.style.setProperty('--viewX',-27*phase+'px')
   card.style.setProperty('--slide',17*phase+'px')
   card.style.setProperty('--sink',travel*(13+5*grip)+'px')
@@ -1340,7 +1381,7 @@ function lean(x){shiftCat(x);const dir=x<-14?'l':x>14?'r':'',a=dir?Math.min(1,(M
   for(const k in BAR){const v=d?d[k]:0,e=$('a'+k),on=Math.abs(v)>=.5;const n=S[k]+v,edge=on&&(n<=0||n>=100);e.className='ar'+(v<0?' dn':'')+(Math.abs(v)>=20||edge?' big':'')+'';$('b'+k).classList.toggle('edge',edge);e.innerHTML=on?tri:''}
   for(const b of $('perks').querySelectorAll('button'))b.classList.toggle('use',!!d&&d.use.includes(b.dataset.p));
   if(dir)card.querySelector('.pick').innerHTML=S.cur[dir].t+(risk(S,S.cur[dir])>=.2?'<small>'+({jbet:'добром не кончится',sbet:'всё или ничего'}[S.cur[dir].fx]||odds(risk(S,S.cur[dir])))+'</small>':vow(S.cur[dir])?`<small>${vow(S.cur[dir])}</small>`:'')}
- const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${7*(1-a)}% + ${y*a}px)`}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
+ const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${7*(1-a)}% + ${y*a}px)`;follow(cat)}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
 function peek(dir){if(dir)grip=.5;card.className=dir?'anim':'back';const x=dir=='l'?-64:dir=='r'?64:0;card.style.transform=pose(x);lean(x)}
 const NOTE={crown:'Последний шаг',demo:'Проект сдан',whisper:'Это правда?',mirror:'Знакомая ситуация',memory:'Здесь помнят',save:'Последний шанс',rumor:'Слух подтвердился'};
 const odds=q=>q<.4?'скорее выйдет':q<.6?'пятьдесят на пятьдесят':q<.75?'скорее провал':'почти без шансов';
@@ -1364,7 +1405,7 @@ function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';st
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?o.x+' ':''):'')+e;if($('text').textContent!=k.text){$('text').textContent=k.text;$('text').classList.toggle('long',k.text.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?S.wk+'-й месяц':S.from?'Собеседование':'1-й день';{const n=promises(S);$('grade').textContent=g+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`<span class="vow" role="img" aria-label="Обещаний: ${n}">${mark('prom')}${n}</span>`)}
  $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
  card.innerHTML=`<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge"><div class="art" style="background-color:${bg};--on:${hush||/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><div class="paperPlane"></div><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"><div class="pick"></div></div><div class="who"><div><strong>${n}</strong><span>${hush?'шепчет по секрету':role}</span></div>${tag(k.who)}</div></div>`;
- $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0)}
+ $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0);embody()}
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b)hint(b,PERK[b.dataset.p][0],`<p>${PERK[b.dataset.p][1].replace(/\.$/,'')}</p>`)};
 const weeks=n=>n+' '+(n%10==1&&n%100!=11?'месяц':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'месяца':'месяцев');
 function finish(){const b=Math.max(+store('dp-best')||0,S.wk),e=ending(S);store('dp-best',b);
@@ -1390,7 +1431,7 @@ const pulse=old=>{for(const k in BAR){const v=clamp(S[k],0,100)-clamp(old[k],0,1
  $('b'+k).firstElementChild.animate([{color:c,filter:`drop-shadow(0 0 7px ${c})`},{color:c,filter:`drop-shadow(0 0 7px ${c})`,offset:.45},{}],{duration:900,easing:'ease-out'});
  const y=still.matches?0:up?10:-10;a.animate([{opacity:0,translate:`0 ${y}px`},{opacity:1,translate:'0 0',offset:.25},{opacity:1,translate:'0 0',offset:.6},{opacity:0,translate:`0 ${-y}px`}],{duration:900,easing:'ease-out'})}};
 function go(dir){if(busy||S.over)return;busy=true;drag=null;shut();const s=dir=='l'?-1:1,was=S.cur,old={E:S.E,V:S.V,P:S.P,B:S.g<LEAD?50:S.B};choose(S,dir);collect();if(S.rom)career(L=>L.love.includes(S.rom.who)||L.love.push(S.rom.who));const o=S.out?.big?S.out:null;
- if(o){card.className='anim';card.style.transform=pose(s*64);shiftCat(s*64);const b=card.querySelector('.badge');b.classList.add('done',o.k);b.insertAdjacentHTML('beforeend',`<div class="fate"><strong>${mark(o.k)}${OUT[o.k][0]}</strong>${o.x||was[dir].t}</div>`);const f=b.querySelector('.fate'),cat=b.querySelector('img');if(cat){cat.src=face(cast(was),['bad','broke'].includes(o.k)?upset(o.k):'ok');const[z,y]=fit(cat,cat.parentNode.clientHeight-f.offsetTop-f.offsetHeight-10,cast(was));cat.style.translate=`calc(-50% + var(--x)) ${y}px`;cat.style.scale=z}}
+ if(o){card.className='anim';card.style.transform=pose(s*64);shiftCat(s*64);const b=card.querySelector('.badge');b.classList.add('done',o.k);b.insertAdjacentHTML('beforeend',`<div class="fate"><strong>${mark(o.k)}${OUT[o.k][0]}</strong>${o.x||was[dir].t}</div>`);const f=b.querySelector('.fate'),cat=b.querySelector('img');if(cat){cat.src=face(cast(was),['bad','broke'].includes(o.k)?upset(o.k):'ok');const[z,y]=fit(cat,cat.parentNode.clientHeight-f.offsetTop-f.offsetHeight-10,cast(was));cat.style.translate=`calc(-50% + var(--x)) ${y}px`;cat.style.scale=z;follow(cat)}}
  setTimeout(()=>{card.className='out';card.style.transform=`translateX(${s*(innerWidth/2+240)}px) rotate(${-s*4}deg)`;
  setTimeout(()=>{if(S.over){draw();pulse(old);$('bye').src=bye();$('text').textContent=S.why.t;$('echo').textContent='';busy=false;setTimeout(finish,1400);return}card.className='';draw();pulse(old);card.style.transform=still.matches?'':'translateY(-105%)';card.getBoundingClientRect();card.className='anim';card.style.transform='';busy=false;mile()},still.matches?0:220)},o?1700:0)}
 card.addEventListener('pointerdown',e=>{if(busy||drag||S.over||e.button)return;const m=new DOMMatrix(getComputedStyle(card).transform),x0=m.m41/dragScale,y0=m.m42,r=card.querySelector('.badge').getBoundingClientRect();grip=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);drag={id:e.pointerId,y:e.clientY,y0,x:e.clientX-x0,x0,t:e.timeStamp,dx:x0};card.style.transform=pose(x0,y0);try{card.setPointerCapture(e.pointerId)}catch{}card.className=''});

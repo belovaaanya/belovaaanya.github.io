@@ -1,4 +1,4 @@
-// The characters in 3D, for the game page and the home card. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
+// The characters in 3D, for the game page, the badges of the game and the home card. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
 const FILES = new URL("../assets/friday/3d/", import.meta.url).href, SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
 const KEEP = 8; // models in memory; the others wait in the browser cache, their last frame stays on the page
 const PATIENCE = 15000, TRIES = 3; // milliseconds for one file, attempts for one cat
@@ -110,7 +110,7 @@ export function createCats3D({ still }) {
   async function forgetOld() {
     for (const [id, ready] of [...loaded].slice(0, -KEEP)) {
       const old = await ready.catch(() => null);
-      if (!old || [...swaying.values()].some((s) => s.model === old) || loaded.get(id) !== ready || [...loaded.keys()].indexOf(id) >= loaded.size - KEEP) continue;
+      if (!old || [...swaying.values()].some((s) => s.model === old) || held?.model === old || loaded.get(id) !== ready || [...loaded.keys()].indexOf(id) >= loaded.size - KEEP) continue;
       loaded.delete(id);
       gl.deleteTexture(old.texture);
       gl.deleteVertexArray(old.vao);
@@ -137,12 +137,18 @@ export function createCats3D({ still }) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return { vao, buffers, texture, fit: mesh.fit, count: mesh.index.length };
+    return { vao, buffers, texture, fit: mesh.fit, box: boxOf(mesh), count: mesh.index.length };
+  }
+
+  // Where the cat stands on its canvas, in shares of the canvas: the middle, the bottom, the size.
+  function boxOf({ p, fit }) {
+    const ends = [0, 1].map((k) => { let a = Infinity, b = -Infinity; for (let i = k; i < p.length; i += 3) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); } return [a, b].map((v) => 0.5 + (v * fit[0] + fit[k + 1]) / 2 / SPACE); });
+    return { x: (ends[0][0] + ends[0][1]) / 2, bottom: ends[1][0], w: ends[0][1] - ends[0][0], h: ends[1][1] - ends[1][0] };
   }
 
   const swaying = new Map(); // cat -> { model, time, size, on }
-  function draw(cat, model, yaw, tilt) {
-    const canvas = cat.querySelector("canvas"), side = canvas.width;
+  function draw(canvas, model, yaw, tilt) {
+    const side = canvas.width;
     if (Math.min(stage.width, stage.height) < side) stage.width = stage.height = side;
     gl.viewport(0, 0, side, side);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -169,7 +175,7 @@ export function createCats3D({ still }) {
       s.size += ((s.on ? 1 : 0) - s.size) * (1 - Math.exp(-seconds / (s.on ? SWAY.rise : SWAY.fade)));
       const over = !s.on && s.size < 0.01, size = over ? 0 : s.size, phase = s.time / SWAY.seconds * 2 * Math.PI;
       if (cat.isConnected) {
-        draw(cat, s.model, size * SWAY.turn * Math.sin(phase), size * SWAY.nod * Math.sin(2 * phase));
+        draw(cat.querySelector("canvas"), s.model, size * SWAY.turn * Math.sin(phase), size * SWAY.nod * Math.sin(2 * phase));
         cat.querySelector("canvas").style.rotate = `${size * SWAY.lean * Math.sin(phase - 0.5)}deg`; // the body follows the face a little later
       }
       if (over || !cat.isConnected) swaying.delete(cat);
@@ -193,6 +199,16 @@ export function createCats3D({ still }) {
     if (s) s.on = false;
   }
   still.addEventListener?.("change", () => { if (still.matches) [...swaying.keys()].forEach(calm); });
+
+  // The badge of the game turns its cat itself. `gone` is called when the graphics are lost.
+  let held = null;
+  async function hold(canvas, id, gone) {
+    const model = await load(id);
+    if (!canvas.isConnected || gl.isContextLost()) throw Error("too late");
+    held = { canvas, model, gone };
+    forgetOld();
+    return { box: model.box, turn: (yaw, tilt) => { if (held?.canvas === canvas && !gl.isContextLost()) draw(canvas, model, yaw, tilt); } };
+  }
 
   // Cats turn into 3D one after another, before they come into view.
   let queue = Promise.resolve();
@@ -218,7 +234,7 @@ export function createCats3D({ still }) {
     canvas.style.setProperty("--space", SPACE);
     canvas.width = canvas.height = Math.round(cat.clientWidth * SPACE * Math.min(devicePixelRatio, 2));
     cat.append(canvas);
-    draw(cat, model, 0, 0);
+    draw(canvas, model, 0, 0);
     cat.classList.add("is-3d");
     if (cat.classList.contains("is-on")) sway(cat);
     forgetOld();
@@ -230,6 +246,8 @@ export function createCats3D({ still }) {
     e.preventDefault();
     loaded.clear();
     swaying.clear();
+    held?.gone();
+    held = null;
     for (const cat of asked) {
       cat.classList.remove("is-3d");
       cat.querySelector("canvas")?.remove();
@@ -245,5 +263,5 @@ export function createCats3D({ still }) {
     root.querySelectorAll(".cat").forEach((cat) => { if (!asked.has(cat)) { asked.add(cat); near.observe(cat); } });
   }
 
-  return { sway, calm, watch };
+  return { sway, calm, watch, hold };
 }
