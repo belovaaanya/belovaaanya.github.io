@@ -192,6 +192,7 @@ export function createCats3D({ still }) {
     const s = swaying.get(cat);
     if (s) s.on = false;
   }
+  still.addEventListener?.("change", () => { if (still.matches) [...swaying.keys()].forEach(calm); });
 
   // Cats turn into 3D one after another, before they come into view.
   let queue = Promise.resolve();
