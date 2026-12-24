@@ -1,5 +1,5 @@
-// The characters of the page in 3D. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
-const FILES = "../assets/friday/3d/", SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
+// The characters in 3D, for the game page and the home card. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
+const FILES = new URL("../assets/friday/3d/", import.meta.url).href, SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
 const KEEP = 8; // models in memory; the others wait in the browser cache, their last frame stays on the page
 const PATIENCE = 15000, TRIES = 3; // milliseconds for one file, attempts for one cat
 const AHEAD = "1200px"; // how far below the screen a cat gets ready
@@ -192,6 +192,7 @@ export function createCats3D({ still }) {
     const s = swaying.get(cat);
     if (s) s.on = false;
   }
+  still.addEventListener?.("change", () => { if (still.matches) [...swaying.keys()].forEach(calm); });
 
   // Cats turn into 3D one after another, before they come into view.
   let queue = Promise.resolve();

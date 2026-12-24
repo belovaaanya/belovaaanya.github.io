@@ -57,7 +57,7 @@ content. `js/main.js` renders the home page from it with the blocks of `js/compo
 
   The stat cards (`.stats` / `.stat` in `styles.css`) are used on the VOC dashboard and statement case pages.
 
-- `game` — the last row of the grid: the card that opens `friday/` (title, text, button, characters) and `tiles`, the drawings beside it.
+- `game` — the card that opens `friday/` (title, text, button) with its 3D characters: `cast` lists their ids, `before` names the case it stands over.
 
 ### CV page
 
@@ -165,6 +165,7 @@ js/live.js          plays the home cards in turn, moves the pictures and compone
 js/lang-swap.js     switches RU / EN in place: changes only the texts, links and pictures that differ
 js/model.js         the 3D character on a home card: peeks out from behind the phone on its card's turn; loads js/three/
                     (three.js and its loader, MIT) when the card is near
+js/cast.js          makes the characters on the game card 3D with friday/cats3d.js; loads when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
 js/components.js    building blocks of the home page (cards, pictures, footer, RU | EN switch, pointer glow) and of the case pages
                     (cover, about with the facts, section label, takeaway, other cases)

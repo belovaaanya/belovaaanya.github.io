@@ -18,7 +18,8 @@
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //    href leads to the work; href: "" keeps the place for a link that is not there yet and shows nothing.
 //
-//  game — the low card under the cases, it opens the page friday/: { id, title, text, action, href, fill, ink, spot, cast[] }. cast = the characters on the card.
+//  game — the wide low card over the case named in `before`, it opens the page friday/: { id, before, title, text, action, href, fill, ink, spot, cast[] }.
+//    cast = ids of the characters on the card, five at most (names in friday/text.js, models in assets/friday/3d/).
 //
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
@@ -125,20 +126,17 @@ export const cases = [
       { href: "https://vk.ru/brotherthunder", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "14 000", text: "подписчиков ВКонтакте, органический рост почти без рекламы" },
       { href: "", src: "assets/illustrations/p257.webp", alt: "Портрет девушки под дождём" },
       { href: "", live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p255.webp"], alt: "Портреты в фиолетовых и персиковых тонах" },
+      { href: "", src: "assets/illustrations/p260.webp", alt: "Девушка с рыжими волосами на синем фоне" },
+      { href: "", live: true, frames: ["assets/illustrations/p262.webp", "assets/illustrations/p261.webp"], alt: "Девушка с радужными волосами и девушка в белой косынке на розовом фоне" },
     ],
   },
 ];
 
 export const game = {
-  id: "game", fill: "#1d1b15", ink: "#fff", spot: "#f8951f", href: "friday/", action: "Открыть игру",
+  id: "game", before: "qr", fill: "#1d1b15", ink: "#fff", spot: "#f8951f", href: "friday/", action: "Открыть игру",
   title: "Дожить до пятницы",
   text: "Моя карточная игра про офис, где работают котики",
-  cast: ["07", "02", "04", "05", "03", "24"].map((n) => `assets/friday/${n}.webp`),
-  tiles: [
-    { href: "", src: "assets/illustrations/p260.webp", alt: "Девушка с рыжими волосами на синем фоне" },
-    { href: "", src: "assets/illustrations/p261.webp", alt: "Девушка в белой косынке на розовом фоне" },
-    { href: "", src: "assets/illustrations/p262.webp", alt: "Девушка с радужными волосами" },
-  ],
+  cast: ["07", "05", "04", "06", "02"],
 };
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -173,8 +171,7 @@ export const en = {
   "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
   "Портрет девушки под дождём": "A portrait of a girl in the rain",
   "Девушка с рыжими волосами на синем фоне": "A red-haired girl on blue",
-  "Девушка в белой косынке на розовом фоне": "A girl in a white headscarf on pink",
-  "Девушка с радужными волосами": "A girl with rainbow hair",
+  "Девушка с радужными волосами и девушка в белой косынке на розовом фоне": "A girl with rainbow hair and a girl in a white headscarf on pink",
   "Портреты в фиолетовых и персиковых тонах": "Portraits in violet and in peach",
   "аудитория No Kids Stickers, где мои паки из временной коллекции до сих пор в продаже": "the No Kids Stickers audience, where my packs from a limited collection are still on sale",
   "Альфа-Банк": "Alfa-Bank",
