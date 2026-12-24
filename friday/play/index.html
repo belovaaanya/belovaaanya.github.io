@@ -966,6 +966,12 @@ function risk(S,c){if(c.act=='raw')return c.fx=='deny'?clamp((S.rom.heat-35)/100
 const honest=p=>p.burned?.1:clamp(.3+.6*p.tr+(p.t=='loyal'?.2:p.t=='temp'?-.15:0),.1,.95);
 const ally=S=>S.rom?.who||FOLK.find(f=>S.ppl[f].own)||S.proj.find(p=>S.ppl[p.who].t=='temp')?.who||S.pals?.[0];
 const raw=(t,d,fx,r)=>({t,act:'raw',d,fx,r});
+const caught=S=>make('hr','Вы с '+INS[S.rom.who]+' каждое утро приходите с одинаковым кофе и по очереди краснеете. У вас роман?',raw('Всё отрицать',[-6,4,0,0,0],'deny'),raw('Признаться',[-4,12,4,0,0],'confess',.15),'rom');
+const ripe=(S,k)=>S.due.findIndex(d=>d.k==k&&d.at<=S.wk);
+// Обещание, которому вышел срок, ждёт только разговора с Жанной про роман. Самое старое приходит первым
+function owed(S){const i=ripe(S,'p');if(i<0)return null;if(S.rom?.heat>=60)return caught(S);
+ const d=S.due.splice(i,1)[0],x=CARDS[d.c][7];S.echo='Уговор был такой: «'+CARDS[d.c][1]+'»';return make(d.who,x[0],side(x[1],'keep',H),side(x[2],'break',Q),'due')}
+function mirror(S){if(S.g<LEAD||S.wk<S.nextMir||S.rom?.heat>=60||ripe(S,'t')>=0)return null;const i=MIRROR.findIndex((m,i)=>!S.mir.includes(i)&&S.seen.some(c=>CARDS[c][1].includes(m.src)));if(i>=0){const m=MIRROR[i];S.mir.push(i);S.nextMir=S.wk+4;return make(m.who,m.t,raw(m.a[0],m.a[1],'same'),raw(m.b[0],m.b[1],'other'),'mirror')}return null}
 function deal(S){S.arc??={};S.pals??=[];if(!S.qr&&S.jest<0){S.wk++;S.gw++;for(const p of S.proj)p.left--;if(S.rom)S.rom.heat+=S.V>60?4:2;if((S.rom||S.pair)&&S.E<T.cosy)S.E=Math.min(T.cosy,S.E+T.love)}const lead=S.g>=LEAD,L=lead?1:0;
  // Сцена сразу после выходки
  if(S.jest>=0){const j=JEST[S.jest];return make(j.then[0],j.then[1],raw(j.fix[0],j.fix[1],'jfix'),raw(j.bet,[5,10,12,16,6],'jbet',.7),'jest')}
@@ -973,7 +979,9 @@ function deal(S){S.arc??={};S.pals??=[];if(!S.qr&&S.jest<0){S.wk++;S.gw++;for(co
  if(S.wk>=S.nextQ&&!S.qr)S.qr={n:0,score:S.q>=3?1:S.q<=0?-1.5:0};
  if(S.qr){const n=S.qr.n++;if(n<1){const ids=all(QUARTER).filter(i=>QUARTER[i].when(S.qs,L)),own=ids.filter(i=>i<8),x=[...QUARTER[fresh(S,'q',own)??fresh(S,'q',ids)??pick(ids)].x];x[0]=x[0].replace(/{(\w+)}/,(_,w)=>S.qs[w]);return{...make(S.g==5?'ele':'boss',x[0],raw(x[1],x[2],x[3],x[4]),raw(x[5],x[6],x[7]),'quarter'),n:n+1}}
   const s=S.qr.score,k=s>=2?'good':s<0?'bad':'mid',ids=all(VERDICT[k]).filter(i=>VERDICT[k][i][0]==2||VERDICT[k][i][0]==L),x=VERDICT[k][fresh(S,'v'+k,ids)??pick(ids)].slice(1);S.qr=null;S.q=0;S.qs=tally();S.nextQ=S.wk+T.quarter;if(lead&&k=='bad')S.B=Math.min(S.B,Math.max(18,S.B-12));return make(chief(S,'boss'),x[0],raw(x[1],x[2]),raw(x[3],x[4]),'verdict')}
+ const debt=owed(S);if(debt){S.air=true;return debt}
  if(S.X>=T.need[S.g]){if(S.g==5)return make('ele','Генеральный уходит. Кресло свободно. Совет смотрит на тебя, и впервые без вопросов.',side('Сесть в кресло','top',C),side('Ещё поработать','stay',Q),'crown');return make('boss',UP[S.g+1],side('Согласиться','up',C),side('Пока рано','stay',Q),'up')}
+ const turn=mirror(S);if(turn){S.air=true;return turn}
  // После особой сцены чаще всего идёт обычная ситуация из колоды
  const ev=S.air&&Math.random()<.6?null:Math.random()<.45?plain(S)||event(S,lead,L):event(S,lead,L)||plain(S);S.air=!!ev;return ev||daily(S)}
 function event(S,lead,L){
@@ -982,15 +990,13 @@ function event(S,lead,L){
  if(i>=0&&!(S.rom?.heat>=60)){const d=S.due.splice(i,1)[0],p=S.ppl[d.who];
   if(d.k=='w'){const x=WHISPER[d.i][d.o],v=PEOPLE[d.V][0];S.echo='Источник слуха: '+PEOPLE[d.who][0]+'.';p.tr=clamp(p.tr+(d.o=='lie'?-.25:.15),0,1);return make(x[0]=='{V}'?d.V:chief(S,x[0]),x[1].replace('{V}',v),raw(x[2],x[3]),raw(x[4],x[5]),'rumor',d.o)}
   if(d.k=='m'){const m=CARDS[d.c],x=m[7][d.y];S.echo='Здесь помнят твоё «'+m[d.y=='y'?3:5]+'».';return make(d.who,x[0],raw(x[1],x[2]),raw(x[3],x[4]),'memory')}
-  if(d.k=='p'){const x=CARDS[d.c][7];S.echo='Уговор был такой: «'+CARDS[d.c][1]+'»';return make(d.who,x[0],side(x[1],'keep',H),side(x[2],'break',Q),'due')}
   const good=p.t=='loyal'?!p.burned:p.t=='temp'?S.proj.some(q=>q.who==d.who)||Math.random()<.35:S.V>=40;
   const A=good?GOOD:BAD,x=A[fresh(S,good?'g':'b',all(A))??pick(all(A))];return good?make(d.who,x[0],side(x[1],'rest',Q),side(x[2],'praise',C),'good'):make(d.who,x[0],side(x[1],'object',C),side(x[2],'swallow',Q),'bad')}
- if(lead&&S.wk>=S.nextMir){const i=MIRROR.findIndex((m,i)=>!S.mir.includes(i)&&S.seen.some(c=>CARDS[c][1].includes(m.src)));if(i>=0){const m=MIRROR[i];S.mir.push(i);S.nextMir=S.wk+3;return make(m.who,m.t,raw(m.a[0],m.a[1],'same'),raw(m.b[0],m.b[1],'other'),'mirror')}}
  // Начатая линия коллеги продолжается сама, иначе развязка не успевает прийти
  if(Object.values(S.arc).some(q=>q.n&&!q.end&&S.wk>=q.at+2)){const x=story(S,1);if(x)return x}
  // Роман: кадры, потом сцены
  if(S.rom){const w=S.rom.who,hn=HINTS[S.rom.hn||0];if(S.rom.heat<60&&hn&&S.rom.heat>=hn[0]){S.rom.hn=(S.rom.hn||0)+1;return make(hn[1],hn[2].replace('{R}',INS[w]),raw(hn[3],hn[4],'h'+hn[5]),raw(hn[6],hn[7],'h'+hn[8]),'hint')}
-  if(S.rom.heat>=60)return make('hr','Вы с '+INS[w]+' каждое утро приходите с одинаковым кофе и по очереди краснеете. У вас роман?',raw('Всё отрицать',[-6,4,0,0,0],'deny'),raw('Признаться',[-4,12,4,0,0],'confess',.15),'rom');
+  if(S.rom.heat>=60)return caught(S);
   if(S.wk>=S.rom.at){S.rom.at=S.wk+3;if(S.romN>=ROM.length||S.rom.n>3)return make(w,'Прятаться надоело. Или говорим всем, что мы вместе, или мы просто коллеги.',raw('Объявить всем',[6,16,6,0,0],'confess',.1),raw('Расстаться',[-16,-3,-10,0,0],'split'),'rom');
    S.rom.n++;const x=ROM[S.romN++];return make(w,x[0],raw(x[1],x[2],'h'+x[3]),raw(x[4],x[5],'h'+x[6]),'rom')}}
  else if(S.wk>=S.nextRom){S.nextRom=S.wk+18;const w=pick(['acc','it','sale','mark'].filter(f=>!S.ppl[f].burned)),i=w&&fresh(S,'rom',all(ROM0).filter(i=>!ROM0[i][0]||ROM0[i][0]==w));if(i!=null){const x=ROM0[i];return make(w,x[1],raw(x[2],[10,3,8,0,0],'love'),raw(x[3],[4,-2,-3,0,0]),'rom')}}
