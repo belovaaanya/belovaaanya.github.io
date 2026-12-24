@@ -179,6 +179,7 @@ tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scal
 tools/capture-*.mjs     reshoot the QR and statement screens and take the demo dashboard; tools/qr-screens/ draws the Dynamic Island timer
 tools/embed-game.py     fits the game into friday/play/
 tools/pack-cats.mjs     makes light copies of the 3D characters for friday/
+tools/shoot-cats.mjs    shoots their front pictures with the shader of the page
 design/             the design system, live (noindex, not linked)
 cash-qr/            hosted copy of the cash QR prototype (see above)
 statement/          statement export case page and its clickable prototype in app/

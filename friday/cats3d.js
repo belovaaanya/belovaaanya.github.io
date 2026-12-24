@@ -1,6 +1,7 @@
 // The cats of the crowd in 3D. One canvas with one WebGL context moves to the cat that is pointed at and stands exactly over its picture. The files come from tools/pack-cats.mjs.
 const FILES = "../assets/friday/3d/", SPACE = 1.5; // the canvas is wider than the picture, a turned cat needs room
-const REACH = 0.5, EASE = 0.16, EASE_BACK = 0.3, KEEP = 6;
+const REACH = 0.32, KEEP = 6; // how far a cat looks after the pointer, how many models stay in memory
+const SPRING = { follow: 6, held: 24, back: 8, hurry: 14 }; // speed of the turn; it starts and stops softly, without overshoot
 
 const VERTEX = `#version 300 es
 in vec3 p,n;in vec2 uv;in vec4 lc;out vec4 Lc;uniform float yaw,tilt,space;uniform vec3 fit;out vec3 P,V;out vec2 U;
@@ -9,6 +10,10 @@ void main(){P=p;Lc=lc;V=turn(n);U=uv;vec3 q=turn(p);gl_Position=vec4((q.xy*fit.x
 // The glaze of the models: paint, cracks, grain and studio lights.
 const FRAGMENT = `#version 300 es
 precision highp float;
+// Chosen by Anna on the sliders of the model viewer, 1. is the look of the source models.
+#define GLAZE 1.5
+#define CRACKS .36
+#define GRAIN .59
 in vec3 P,V;in vec2 U;in vec4 Lc;out vec4 color;uniform sampler2D map;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float noise(vec3 v){vec3 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);vec2 q=vec2(1.,0.);
@@ -20,8 +25,8 @@ void main(){
  vec3 n=normalize(V);float nz=clamp(n.z,0.,1.);
  vec3 col=texture(map,U).rgb;
  float speck=noise(P*78.),fine=noise(P*165.),wash=noise(P*21.);
- float hair=clamp(hairs(P,22.)+.85*hairs(P+4.,29.),0.,1.);
- col+=.030*(speck-.5)+.026*(fine-.5);
+ float hair=CRACKS*clamp(hairs(P,22.)+.85*hairs(P+4.,29.),0.,1.);
+ col+=GRAIN*(.030*(speck-.5)+.026*(fine-.5));
  col+=hair*mix(vec3(.040,.035,.031),vec3(.058,.052,.044),dot(col,vec3(.3,.6,.1)));
  float shade=.80+.215*max(0.,dot(n,vec3(-.23,.50,.835)));
  vec3 rgb=col*shade+.31*(.5+.5*smoothstep(-.9,-.1,n.y))*pow(1.-nz,2.3)*vec3(.95,1.,.88);
@@ -35,9 +40,9 @@ void main(){
  s+=smoothstep(.42,.54,Lc.y)*left*outer*(1.-bowl)*strip(h,vec2(-.63,.40),vec2(.42,.907),vec2(.13,.030),rag);
  s+=(1.-cup)*(1.-smoothstep(-.28,-.18,Lc.y))*strip(n.xy+bend*vec2(.012,.05),vec2(-.905,-.03),vec2(.0,1.),vec2(.075,.014),rag*.55);
  s+=cup*strip(h,vec2(-.60,.05),vec2(.12,.99),vec2(.13,.036),rag);
- rgb=mix(rgb,vec3(1.,.992,.975),clamp(s*chip,0.,1.)*.96);
+ rgb=mix(rgb,vec3(1.,.992,.975),clamp(s*chip*GLAZE,0.,1.)*.96);
  float sheen=pow(max(0.,dot(normalize(n+vec3(wash-.5,speck-.5,0.)*.06),normalize(vec3(-.30,.62,.72)))),26.);
- rgb+=sheen*(.035+.07*hair)*vec3(1.,.95,.87);
+ rgb+=GLAZE*sheen*(.035+.07*hair)*vec3(1.,.95,.87);
  color=vec4(rgb,1.);
 }`;
 
@@ -60,10 +65,9 @@ async function unpack(url) {
   return { fit: [8, 12, 16].map((i) => head.getFloat32(i, true)), p: read(vertices, 3, Float32Array, 28000), n: read(vertices, 3, Float32Array, 8000), uv: read(vertices, 2, Float32Array, 32000), lc: read(vertices, 4, Float32Array, 16000), index: read(indices, 1, Uint16Array) };
 }
 async function paint(url) {
-  const img = new Image();
-  img.src = url;
-  await img.decode();
-  return img;
+  const file = await fetch(url);
+  if (!file.ok) throw Error(`${file.status} ${url}`);
+  return createImageBitmap(await file.blob()); // decoded off the main thread, so the page does not stutter
 }
 
 // Returns null where there is no WebGL 2: the pictures stay.
@@ -133,8 +137,8 @@ export function createCats3D({ still }) {
     return { vao, buffers, texture, fit: mesh.fit, count: mesh.index.length };
   }
 
-  let wanted = null, on = null, model = null, next = null, frame = 0, held = null, dragged = false, left = false;
-  const now = { yaw: 0, tilt: 0 }, aim = { yaw: 0, tilt: 0 };
+  let wanted = null, on = null, model = null, next = null, frame = 0, last = 0, held = null, dragged = false, left = false;
+  const now = { yaw: 0, tilt: 0 }, aim = { yaw: 0, tilt: 0 }, speed = { yaw: 0, tilt: 0 };
   function draw() {
     const side = Math.round(on.clientWidth * SPACE * Math.min(devicePixelRatio, 2));
     if (canvas.width !== side) canvas.width = canvas.height = side;
@@ -152,19 +156,31 @@ export function createCats3D({ still }) {
     canvas.remove();
     on = model = null;
   }
-  function step() {
+  function step(time) {
     frame = 0;
     if (!on) return;
-    const ease = still.matches || held ? 1 : on === wanted ? EASE : EASE_BACK;
-    now.yaw += (aim.yaw - now.yaw) * ease;
-    now.tilt += (aim.tilt - now.tilt) * ease;
-    const settled = Math.abs(aim.yaw - now.yaw) + Math.abs(aim.tilt - now.tilt) < 0.004;
+    const seconds = Math.min(last ? (time - last) / 1000 : 1 / 60, 1 / 30), w = held ? SPRING.held : on === wanted ? SPRING.follow : wanted ? SPRING.hurry : SPRING.back;
+    let settled = true;
+    for (const k of ["yaw", "tilt"]) {
+      if (still.matches) { now[k] = aim[k]; speed[k] = 0; continue; }
+      speed[k] += (w * w * (aim[k] - now[k]) - 2 * w * speed[k]) * seconds;
+      now[k] += speed[k] * seconds;
+      settled &&= Math.abs(aim[k] - now[k]) < 0.002 && Math.abs(speed[k]) < 0.01;
+    }
+    last = settled ? 0 : time;
     if (settled && on !== wanted) { take(); return put(); }
     draw();
     if (!settled) run();
   }
   const run = () => { frame ||= requestAnimationFrame(step); };
   const turnTo = (yaw, tilt) => { aim.yaw = yaw; aim.tilt = Math.max(-0.5, Math.min(0.6, tilt)); run(); };
+
+  let mouse = null;
+  function look() {
+    if (!mouse || dragged || still.matches || !on.contains(mouse.over)) return;
+    const r = on.getBoundingClientRect();
+    turnTo((mouse.x - r.left - r.width / 2) / r.width * 2 * REACH, (mouse.y - r.top - r.height / 2) / r.height * REACH);
+  }
 
   async function show(cat) {
     if (wanted === cat) return;
@@ -175,7 +191,7 @@ export function createCats3D({ still }) {
     try { ready = await load(cat.dataset.id); } catch (e) { return; }
     if (wanted !== cat || on === cat) return;
     next = ready;
-    if (!on) put();
+    requestAnimationFrame(() => { if (!on && next === ready) put(); }); // the upload has its own frame
   }
   function put() {
     if (!next || !wanted?.isConnected || gl.isContextLost()) return;
@@ -183,10 +199,11 @@ export function createCats3D({ still }) {
     model = next;
     next = null;
     dragged = false;
-    now.yaw = now.tilt = aim.yaw = aim.tilt = 0;
+    now.yaw = now.tilt = aim.yaw = aim.tilt = speed.yaw = speed.tilt = last = 0;
     draw();
     on.append(canvas);
     on.classList.add("is-3d");
+    look();
     forgetOld();
   }
   function hide() {
@@ -200,16 +217,14 @@ export function createCats3D({ still }) {
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); held = null; loaded.clear(); drop(); });
   canvas.addEventListener("webglcontextrestored", init);
   document.addEventListener("pointermove", (e) => {
+    mouse = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY, over: e.target } : null;
     if (!on || on !== wanted) return;
     if (held) {
       if (e.pointerId !== held.id) return;
       const dx = e.clientX - held.x, dy = e.clientY - held.y;
       dragged ||= Math.hypot(dx, dy) > 6 && (e.pointerType === "mouse" || Math.abs(dx) > Math.abs(dy));
       if (dragged) turnTo(held.yaw + dx * 4 / held.width, held.tilt + dy * 2 / held.width);
-    } else if (e.pointerType === "mouse" && !dragged && !still.matches && on.contains(e.target)) {
-      const r = on.getBoundingClientRect();
-      turnTo((e.clientX - r.left - r.width / 2) / r.width * 2 * REACH, (e.clientY - r.top - r.height / 2) / r.height * REACH);
-    }
+    } else look();
   });
   document.addEventListener("pointerdown", (e) => {
     dragged = left = false;

@@ -78,13 +78,14 @@
 .fine { font-size: var(--text-14); color: var(--text-2); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cat { transition: rotate var(--t-base) var(--ease-out); }
+  .cat { transition: rotate var(--t-slow) var(--ease-out); }
   .cat.is-on { rotate: 0deg; }
   .cat img { transform-origin: 50% 92%; }
-  .cat__model { transform-origin: 50% 78%; } /* the same point of the bigger canvas */
-  .cat.is-swaying :is(img, .cat__model) { animation: sway var(--t-slow) var(--ease-in-out); }
+  .cat.is-3d img { transition: visibility 0s var(--t-base); } /* stays until the model has faded in over it */
+  .cat__model { transform-origin: 50% 78%; animation: say var(--t-base) var(--ease-out); } /* the same point of the bigger canvas */
+  .cat.is-swaying :is(img, .cat__model) { animation: sway calc(2 * var(--t-slow)) var(--ease-swing); }
   #bubble { animation: say var(--t-fast) var(--ease-out); }
-  @keyframes sway { 35% { rotate: calc(var(--side) * 6deg); } 70% { rotate: calc(var(--side) * -3deg); } }
+  @keyframes sway { 22% { rotate: calc(var(--side) * 5deg); } 48% { rotate: calc(var(--side) * -3deg); } 74% { rotate: calc(var(--side) * 1.2deg); } }
   @keyframes say { from { opacity: 0; } }
 }
 
