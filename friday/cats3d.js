@@ -1,6 +1,7 @@
 // The characters of the page in 3D. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
 const FILES = "../assets/friday/3d/", SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
 const KEEP = 8; // models in memory; the others wait in the browser cache, their last frame stays on the page
+const PATIENCE = 15000, TRIES = 3; // milliseconds for one file, attempts for one cat
 const AHEAD = "1200px"; // how far below the screen a cat gets ready
 const SWAY = { seconds: 2.4, turn: 0.3, lean: 2.6, nod: 0.05, rise: 0.45, fade: 0.75 }; // one swing, its angles, how fast it grows and calms down
 
@@ -50,7 +51,7 @@ void main(){
 }`;
 
 async function unpack(url) {
-  const file = await fetch(url);
+  const file = await fetch(url, { signal: AbortSignal.timeout(PATIENCE) });
   if (!file.ok) throw Error(`${file.status} ${url}`);
   const bytes = new Uint8Array(await new Response(file.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   const head = new DataView(bytes.buffer), vertices = head.getUint32(0, true), indices = head.getUint32(4, true);
@@ -68,7 +69,7 @@ async function unpack(url) {
   return { fit: [8, 12, 16].map((i) => head.getFloat32(i, true)), p: read(vertices, 3, Float32Array, 28000), n: read(vertices, 3, Float32Array, 8000), uv: read(vertices, 2, Float32Array, 32000), lc: read(vertices, 4, Float32Array, 16000), index: read(indices, 1, Uint16Array) };
 }
 async function paint(url) {
-  const file = await fetch(url);
+  const file = await fetch(url, { signal: AbortSignal.timeout(PATIENCE) });
   if (!file.ok) throw Error(`${file.status} ${url}`);
   return createImageBitmap(await file.blob()); // decoded off the main thread, so the page does not stutter
 }
@@ -117,6 +118,7 @@ export function createCats3D({ still }) {
     }
   }
   function upload([mesh, img]) {
+    if (gl.isContextLost()) throw Error("no context");
     const vao = gl.createVertexArray(), buffers = [];
     const buffer = (type, data) => { gl.bindBuffer(type, buffers[buffers.push(gl.createBuffer()) - 1]); gl.bufferData(type, data, gl.STATIC_DRAW); };
     gl.bindVertexArray(vao);
@@ -158,6 +160,7 @@ export function createCats3D({ still }) {
   let frame = 0, last = 0;
   function step(now) {
     frame = 0;
+    if (gl.isContextLost()) return;
     const seconds = Math.min(last ? (now - last) / 1000 : 1 / 60, 1 / 20);
     last = now;
     for (const [cat, s] of swaying) {
@@ -192,14 +195,19 @@ export function createCats3D({ still }) {
 
   // Cats turn into 3D one after another, before they come into view.
   let queue = Promise.resolve();
+  const tries = new WeakMap();
   const near = new IntersectionObserver((entries) => {
     for (const { target: cat, isIntersecting } of entries) if (isIntersecting) {
       near.unobserve(cat);
-      queue = queue.then(() => appear(cat)).catch(() => {}); // a cat that failed to load stays a picture
+      queue = queue.then(() => appear(cat)).catch(() => {
+        if (gl.isContextLost()) return; // all cats start over when it is back
+        tries.set(cat, (tries.get(cat) ?? 0) + 1);
+        if (tries.get(cat) < TRIES) setTimeout(() => near.observe(cat), 2000 * tries.get(cat));
+      });
     }
   }, { rootMargin: `${AHEAD} 0px` });
   async function appear(cat) {
-    if (!cat.isConnected) return;
+    if (!cat.isConnected || cat.classList.contains("is-3d")) return;
     const model = await load(cat.dataset.id);
     await new Promise(requestAnimationFrame); // the upload has its own frame
     if (!cat.isConnected || gl.isContextLost()) return;
@@ -215,8 +223,26 @@ export function createCats3D({ still }) {
     forgetOld();
   }
 
-  stage.addEventListener("webglcontextlost", (e) => { e.preventDefault(); loaded.clear(); swaying.clear(); });
-  stage.addEventListener("webglcontextrestored", init);
+  // A crash of the graphics takes the last frames too, so the pictures come back until the cats are drawn again.
+  const asked = new Set();
+  stage.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    loaded.clear();
+    swaying.clear();
+    for (const cat of asked) {
+      cat.classList.remove("is-3d");
+      cat.querySelector("canvas")?.remove();
+    }
+  });
+  stage.addEventListener("webglcontextrestored", () => {
+    stage.width = stage.height = 1; // without a new size Chrome keeps copying an empty stage
+    loaded.clear();
+    if (init()) asked.forEach((cat) => near.observe(cat));
+  });
+  function watch(root) {
+    for (const cat of asked) if (!cat.isConnected) { near.unobserve(cat); asked.delete(cat); }
+    root.querySelectorAll(".cat").forEach((cat) => { if (!asked.has(cat)) { asked.add(cat); near.observe(cat); } });
+  }
 
-  return { sway, calm, watch: (root) => root.querySelectorAll(".cat:not(.is-3d)").forEach((cat) => near.observe(cat)) };
+  return { sway, calm, watch };
 }
