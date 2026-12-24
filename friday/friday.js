@@ -1,7 +1,7 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
-import { CAST, T } from "./text.js";
+import { CAST, T, TALE } from "./text.js";
 import { createCats3D } from "./cats3d.js";
 
 const PICTURES = "../assets/friday/3d/"; // the models seen from the front, so the change to 3D does not show
@@ -11,7 +11,7 @@ const SCALES = [
   "M20 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM4 37a16 14 0 0 1 32 0z",
   "M20 4a16 16 0 1 0 0 32a16 16 0 1 0 0-32zM17 12h6v16h-6z",
 ];
-const ENDINGS = [["goat", 0], ["bali", 0], ["ai", 1], ["threat", 1], ["nanny", 2], ["audit", 3]]; // the picture of the game and the scale that led there
+const ENDINGS = [["lighthouse", 0], ["bali", 0], ["ai", 1], ["threat", 1], ["nanny", 2], ["audit", 3]]; // the picture of the game and the scale that led there
 const WIN_ICONS = [
   "M4 20c6-10 18-10 24 0c-6 10-18 10-24 0zM28 20l8-7v14zM12 18.5v.1",
   "M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM20 15a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM9 13c6-5 16-5 22 0",
@@ -32,6 +32,11 @@ const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor"
 const speech = (lang, id) => { const [name, role, line] = CAST[lang][id]; return `${name}, ${role}. ${line}`; };
 const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}-front.webp" width="480" height="480" alt="" decoding="async"></button>`;
 
+const tale = (i) => {
+  const [id, who, words, ...answers] = TALE[i];
+  return `<img src="${PICTURES}${id}-front.webp" width="480" height="480" alt=""><div class="tale__card"><div aria-live="polite" aria-atomic="true"><p class="tale__who">${who}</p><p class="tale__words">${nbsp(words)}</p></div><div class="tale__answers">${answers.map(([text, next]) => `<button type="button" class="action" data-next="${next}">${text}</button>`).join("")}</div></div>`;
+};
+
 // Pure markup of the page in one language; the crowd is filled later, it depends on the width.
 function build(lang) {
   const t = T[lang], page = document.createElement("template");
@@ -40,12 +45,12 @@ function build(lang) {
   <section class="stage"><header class="top">
       <a class="action action--ghost" href="../${lang === "en" ? "?lang=en" : ""}">← ${t.back}</a><h1>${nbsp(t.title)}</h1>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div>
-    </header><p class="stage__note">${t.language}</p>
+    </header><div class="tale">${lang === "en" ? tale(0) : ""}</div><p class="stage__note">${t.language}</p>
     <iframe class="game" src="play/index.html" title="${t.frame}"></iframe></section>
   ${part(t.idea, "", ASIDES.idea)}
   ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`)}
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
-  ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
+  ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol><div class="twist"><h3>${nbsp(t.twist[0])}</h3><p>${nbsp(t.twist[1])}</p></div>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
   ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`, ASIDES.wins)}
   ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
@@ -151,6 +156,20 @@ addEventListener("resize", () => {
   hush();
   fillCrowd();
 });
+
+app.addEventListener("click", (e) => {
+  const next = e.target.closest("[data-next]")?.dataset.next;
+  if (!next || e.detail > 1) return; // a double click would skip a scene
+  const box = app.querySelector(".tale"), fresh = document.createElement("template");
+  fresh.innerHTML = tale(next);
+  const [img, card] = fresh.content.children;
+  if (box.querySelector("img").getAttribute("src") !== img.getAttribute("src")) box.querySelector("img").src = img.getAttribute("src");
+  for (const part of [".tale__who", ".tale__words"]) box.querySelector(part).textContent = card.querySelector(part).textContent; // the same node, so a screen reader hears the new words
+  box.querySelector(".tale__answers").replaceChildren(...card.querySelector(".tale__answers").children);
+  box.querySelector("button").focus({ preventScroll: true });
+});
+
+app.addEventListener("keydown", (e) => { if (e.repeat && e.target.closest("[data-next]")) e.preventDefault(); });
 
 onLanguageLink(app, (lang) => {
   hush();
