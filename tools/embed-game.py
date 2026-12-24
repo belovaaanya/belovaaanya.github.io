@@ -118,31 +118,43 @@ sub("card.style.transform=pose(s*64);const b=", "card.style.transform=pose(s*64)
 sub("rotate(${-s*24}deg)", "rotate(${-s*4}deg)")
 sub("x0=m.m41/.2,y0=m.m42;", "x0=m.m41/dragScale,y0=m.m42,r=card.querySelector('.badge').getBoundingClientRect();grip=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);")
 # A cat on the badge is a 3D model from friday/cats3d.js: it faces you and turns after the card. Its still picture is shot from the model by tools/shoot-cats.mjs.
-sub(".board{position:absolute;", """.art .cat3d{position:absolute;left:50%;bottom:0;width:calc(min(74cqw,88cqh)*var(--wide));aspect-ratio:1;translate:calc(var(--cx) + var(--x)/var(--wide)) var(--cy);rotate:var(--a);transform-origin:var(--ox) var(--oy);transform:translate(var(--slide,0px),var(--sink,0px));pointer-events:none;visibility:hidden}
+sub(".board{position:absolute;", """.art .cat3d{position:absolute;left:50%;bottom:0;width:min(74cqw,88cqh);translate:calc(-50% + var(--x)) 7%;rotate:var(--a);transform:translate(var(--slide,0px),var(--sink,0px));transform-origin:50% 100%;transition:scale .28s var(--out),translate .28s var(--out);pointer-events:none;visibility:hidden}
+.cat3d canvas{position:absolute;aspect-ratio:1}
 .art.is-3d .cat3d{visibility:visible}
 .art.is-3d img{visibility:hidden}
-.badge.done .art.is-3d img{visibility:visible}
-.badge.done .art.is-3d .cat3d{visibility:hidden}
 .board{position:absolute;""")
-sub("let turnFrame=0", """const MODEL={bird:'26'}
+sub("let turnFrame=0", """const MODEL={bird:'26',hr:'02',it:'03',sale:'04',boss:'05',mark:'06',kos:'07',rob:'08',kla:'09',asya:'10',bor:'11',ele:'12',acc:'13',vip:'14',mar:'15',mish:'16',aud:'17',gen:'18',gad:'19',rec:'20',tol:'21',kol:'22',zoya:'23',bot:'24',net:'25'}
 let cats3d=null,solid=null
 import('../cats3d.js').then(m=>{cats3d=m.createCats3D({still});embody()}).catch(()=>{})
 async function embody(){
  solid=null
- const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who]
- if(!cats3d||!id||art.querySelector('canvas')||img.getAttribute('src')!='cats/'+who+'.webp')return
- const c=document.createElement('canvas');c.className='cat3d';art.append(c)
- const drop=()=>{art.classList.remove('is-3d');c.remove();solid=null}
+ const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who],src='cats/'+who+'.webp'
+ if(!cats3d||!id||art.querySelector('.cat3d')||img.getAttribute('src')!=src)return
+ const body=document.createElement('div'),c=document.createElement('canvas');body.className='cat3d';body.dataset.src=src;body.append(c);art.append(body)
+ let cat=null
+ const drop=()=>{art.classList.remove('is-3d');body.remove();if(solid===cat)solid=null}
  try{
-  const cat=await cats3d.hold(c,id,drop),{x,bottom,w,h}=cat.box
-  for(const[k,v]of Object.entries({'--wide':1/w,'--cx':-100*x+'%','--cy':100*(bottom+.07*h)+'%','--ox':100*x+'%','--oy':100*(1-bottom-h/2)+'%'}))c.style.setProperty(k,v)
+  cat=await cats3d.hold(c,id,drop)
+  if(img.getAttribute('src')!=src)return drop()
+  const{x,bottom,w,h}=cat.box
+  body.style.aspectRatio=w/h
+  Object.assign(c.style,{width:100/w+'%',left:50-100*x/w+'%',bottom:-100*bottom/h+'%'})
   c.width=c.height=Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
-  solid=cat;turnCat(Number(card.dataset.view||0));art.classList.add('is-3d')
+  solid=cat;turnCat(Number(card.dataset.view||0));art.classList.add('is-3d');follow(img)
  }catch{drop()}
+}
+// The model takes the place the game gives to the picture. A drawn face has no model.
+function follow(img){
+ const art=img.parentNode,body=art.querySelector('.cat3d')
+ if(!body)return
+ body.style.scale=img.style.scale;body.style.translate=img.style.translate
+ if(img.getAttribute('src')!=body.dataset.src)art.classList.remove('is-3d')
 }
 const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
 let turnFrame=0""")
 sub("  card.style.setProperty('--viewX',-27*phase+'px')", "  turnCat(phase)\n  card.style.setProperty('--viewX',-27*phase+'px')")
+sub("${y*a}px)`}p.style.opacity=a", "${y*a}px)`;follow(cat)}p.style.opacity=a")
+sub("${y}px`;cat.style.scale=z}}", "${y}px`;cat.style.scale=z;follow(cat)}}")
 sub("side0='';lean(0)}", "side0='';lean(0);embody()}")
 # The cats of the whole deck are megabytes, so they load after the first touch of the game.
 i = s.index("for(const w in LOOK)for(const m of['',...MOODS])new Image()"); j = s.index("\n", i)
