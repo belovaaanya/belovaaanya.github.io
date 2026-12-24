@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
-and the low card of a game, then the white contact footer (the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
+and the low card of a game, then the white contact footer (`friday/` has it too, the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -85,7 +85,8 @@ so measure `shots[].lift` of the home card again when it changes.
 
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
 card (`renderGame`) with three drawings beside it (`game.tiles`) closes the home grid. The characters on the card are scattered on purpose and go over its edges. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
-`friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The tool also drops the cards that joke about customer data, the church and swearing: they stay in the game but not on the site, and the tool stops if their text has changed. The game is in Russian only and the English page says so.
+The characters of the page are 3D from the start (`friday/cats3d.js`: one hidden WebGL canvas draws them all, each keeps its last frame), the ones near the screen load one by one. A character that is pointed at, tapped or focused sways by itself with a small turn and calms down after; it cannot be turned by hand, that was Anna's decision. `NN-front.webp`, shot by `tools/shoot-cats.mjs`, stands in until the model loads and without WebGL 2: after any change of a model (`tools/pack-cats.mjs`, the back is cut off) or of the light and glaze shoot them again. The sizes in the crowd are set by hand in `CROWD`. The home card shows the drawings, `assets/friday/NN.webp`.
+`friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The tool also drops the cards that joke about customer data, the church and swearing: they stay in the game but not on the site, and the tool stops if their text has changed. It also adds the swipe of the badge from the ceramic version of the game. The game is in Russian only and the English page says so.
 The page tells a few endings and no more, the winning one stays a secret.
 
 **Every case page has the same frame**, built by `js/components.js`, styled at the end of `css/styles.css`, shown on `design/`: `caseCover`

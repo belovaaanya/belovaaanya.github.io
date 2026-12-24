@@ -2,8 +2,9 @@ import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { CAST, T } from "./text.js";
+import { createCats3D } from "./cats3d.js";
 
-const PICTURES = "../assets/friday/";
+const PICTURES = "../assets/friday/3d/"; // the models seen from the front, so the change to 3D does not show
 const SCALES = [
   "M23 3L7 23h10l-3 14 19-21H22z",
   "M2 20C10 6 30 6 38 20C30 34 10 34 2 20zM20 13a7 7 0 1 0 0 14a7 7 0 1 0 0-14z",
@@ -22,13 +23,14 @@ const WIN_ICONS = [
   "M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5",
 ];
 const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "4%", 14, 142, -7], ["17", "55%", 34, 126, 10]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]] };
-const CROWD = ["10", "04", "01", "13", "15", "11", "02", "23", "08", "14", "25", "09", "20", "12", "26", "16", "03", "18", "24", "22"];
+const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, "04": 1.26, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, "08": 0.98, "02": 0.96, "01": 0.94, 14: 0.9, "03": 0.88, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
 const touch = matchMedia("(hover: none)").matches;
+const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)") });
 
 const shape = (d) => `<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
 const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const speech = (lang, id) => { const [name, role, line] = CAST[lang][id]; return `${name}, ${role}. ${line}`; };
-const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}.webp" width="320" height="320" alt="" decoding="async"></button>`;
+const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}-front.webp" width="480" height="480" alt="" decoding="async"></button>`;
 
 // Pure markup of the page in one language; the crowd is filled later, it depends on the width.
 function build(lang) {
@@ -45,9 +47,9 @@ function build(lang) {
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
-  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></li>`).join("")}</ul>`)}
+  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`)}
   ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
-  <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
+  <footer class="footer footer--light"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, (s) => tr(s, lang), lang));
   return page.content;
 }
@@ -58,7 +60,7 @@ function scatter(width) {
   let seed = 29;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const base = Math.min(150, Math.max(84, width * 0.17)), placed = [];
-  const cats = CROWD.map((id) => ({ id, w: base * (0.72 + random() * 0.68) })).sort((a, b) => b.w - a.w);
+  const cats = Object.entries(CROWD).map(([id, size]) => ({ id, w: base * size })).sort((a, b) => b.w - a.w);
   let height = (cats.reduce((sum, c) => sum + c.w * c.w, 0) / width) * 1.75;
   for (const c of cats) {
     for (let tries = 0; ; tries++) {
@@ -98,6 +100,7 @@ function fillCrowd() {
   const { height, places } = scatter(width);
   crowd.style.height = `${height}px`;
   crowd.innerHTML = places.map((p) => cat(LANG, p)).join("");
+  cats?.watch(crowd);
   if (focused) crowd.querySelector(`[data-id="${focused}"]`).focus({ preventScroll: true });
 }
 
@@ -105,7 +108,7 @@ const bubble = document.getElementById("bubble");
 let speaker = null;
 function hush() {
   speaker?.classList.remove("is-on");
-  speaker?.classList.add("is-swaying");
+  if (speaker) cats?.calm(speaker);
   speaker = null;
   bubble.hidden = true;
 }
@@ -114,27 +117,33 @@ function say(el) {
   hush();
   speaker = el;
   el.classList.add("is-on");
-  const [name, role, line] = CAST[LANG][el.dataset.id];
-  bubble.innerHTML = `<small>${name}, ${role}</small>${nbsp(line)}`;
+  if (el.matches(".cat")) cats?.sway(el);
+  const [name, role, line] = CAST[LANG][el.dataset.id] ?? [];
+  bubble.innerHTML = name ? `<small>${name}, ${role}</small>${nbsp(line)}` : nbsp(T[LANG].why[el.dataset.win]);
   bubble.hidden = false;
-  const r = el.getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight, page = document.documentElement.clientWidth;
+  const r = (el.querySelector("i") ?? el).getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight, page = document.documentElement.clientWidth;
   const middle = r.left + r.width / 2, left = Math.min(Math.max(16, middle - w / 2), page - w - 16), above = r.top - h > 24;
   bubble.style.left = `${left + scrollX}px`;
   bubble.style.top = `${(above ? r.top - h - 12 : r.bottom + 12) + scrollY}px`;
   bubble.style.setProperty("--tail", `${Math.min(Math.max(24, middle - left), w - 24)}px`);
   bubble.classList.toggle("is-below", !above);
 }
-const catAt = (e) => e.target.closest?.(".cat");
+const speakerAt = (e) => e.target.closest?.(".cat, .win");
 const sayOrHush = (el) => (el ? say(el) : hush());
-document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") sayOrHush(catAt(e)); });
+let mouse = "";
+document.addEventListener("pointerover", (e) => {
+  const place = `${e.screenX} ${e.screenY}`, scrolled = place === mouse; // the page moved under a still mouse
+  mouse = place;
+  if (e.pointerType === "mouse" && !(scrolled && document.activeElement === speaker)) sayOrHush(speakerAt(e));
+});
 document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hush(); });
-document.addEventListener("click", (e) => sayOrHush(catAt(e)));
-document.addEventListener("focusin", (e) => { const el = catAt(e); if (el?.matches(":focus-visible")) say(el); });
-document.addEventListener("focusout", (e) => { if (catAt(e) === speaker) hush(); });
+document.addEventListener("click", (e) => sayOrHush(speakerAt(e)));
+document.addEventListener("focusin", (e) => { const el = speakerAt(e); if (el?.matches(":focus-visible")) say(el); });
+document.addEventListener("focusout", (e) => { if (speakerAt(e) === speaker) hush(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hush(); });
-document.addEventListener("animationend", (e) => { if (e.animationName === "sway") catAt(e).classList.remove("is-swaying"); });
 
 fillCrowd();
+cats?.watch(app);
 let pageWidth = innerWidth;
 addEventListener("resize", () => {
   if (innerWidth === pageWidth) return; // a phone hides its address bar

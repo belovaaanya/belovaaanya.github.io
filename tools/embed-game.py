@@ -40,6 +40,74 @@ cut("['wax','Покровитель релизов'"); cut("['Обет молч�
 sub("Вы отправили в нейросеть базу клиентов и попросили никому её не рассказывать. Я правильно понял?", "Ваш пароль висит на мониторе. Пароль от сейфа тоже на стикере?")
 sub("Вы отправили в нейросеть базу клиентов и попросили никому не рассказывать. Я правильно понял?','Правильно'", "Ваш пароль висит на мониторе. Пароль от сейфа тоже на стикере?','Снять стикер'")
 sub("Вы написали, что данные никуда не передаются. А куда они передаются на самом деле?", "Вы написали, что пароль никто не видел. А кто его видел на самом деле?")
+# The swipe from the ceramic version of the game: the badge tilts in perspective, its paper goes deeper, the cat slides and the ribbon shifts in the slot.
+sub("#stage{flex:1", "#stage{perspective:850px;perspective-origin:50% 46%;flex:1")
+sub("#card{position:absolute;inset:0;", "#card{transform-style:preserve-3d;position:absolute;inset:0;")
+i = s.index(".tape{position:absolute;"); s = s[:i] + r""".tape{position:absolute;left:50%;width:72px;top:-134px;height:180px;transform-style:preserve-3d;transform-origin:50% 100%;margin-left:-36px;transform:translateX(var(--slip,0px)) rotateZ(var(--sling,0deg)) rotateX(var(--returnPitch,0deg));pointer-events:none}
+.tape span{width:100%;position:absolute;left:0;transform-origin:50% 0;display:block;background:var(--ribbon) url(cats/tape.webp) 50% var(--offset,0px)/72px auto repeat-y;background-blend-mode:hard-light;}
+.tape span:after{content:"";position:absolute;inset:0;background:transparent}
+.tape .strap{height:181px;mask:linear-gradient(transparent 28px,rgb(0 0 0/.35) 70px,#000 128px);transform:translateZ(6px)}
+.tape .lining{height:181px;transform-origin:50% 180px;transform:translateZ(-6px) skewX(var(--fan,8deg)) rotateX(8deg);filter:brightness(.68);mask:linear-gradient(transparent 32px,#000 122px);--offset:21px}
+.tape .seam{width:2px;height:181px;transform:translateZ(6px) rotateY(90deg);background:#602d25;transform-origin:left;mask:linear-gradient(transparent 35px,#000 128px)}
+.tape .seam.end{left:100%}
+.badge .art{margin:0;border-radius:28px 28px 24px 24px;background-image:none;perspective:850px;perspective-origin:calc(50% + var(--viewX,0px)) calc(50% + var(--viewY,0px))}
+.art .paperPlane{pointer-events:none;position:absolute;inset:-30px;background:inherit;background-image:url(cats/paper.webp);background-size:cover;background-blend-mode:hard-light;opacity:.60;transform:translateZ(-344px) scale(1.40471)}
+.badge .art img{transform:translate(var(--slide,0px),var(--sink,0px))}
+.board{position:absolute;inset:28px 0 0;border-radius:28px;pointer-events:none;background:var(--card);backface-visibility:hidden;mask:linear-gradient(#000 0 0) 50% 9px/104px 25px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
+.board:nth-of-type(1){transform:translateZ(-1px);background:#e4d5b7}
+.board:nth-of-type(2){transform:translateZ(-2px);background:#cbbba1}
+.board:nth-of-type(3){transform:translateZ(-3px);background:#aa9270}
+.hush .board{background:#4b487b}""" + s[s.index("\n", i):]
+sub("box-shadow:inset 0 0 0 1.5px rgb(243 230 200/.85),inset 0 -4px 1px -1px rgb(120 88 48/.42)}", "border:1.5px solid #ffefd4}")
+sub(".hush .badge::after{box-shadow:inset 0 0 0 1.5px rgb(207 211 255/.35)}", ".hush .badge::after{border-color:rgb(207 211 255/.35)}")
+sub("const pose=(x,y=0)=>`translate(${x*.2}px,${y}px) rotate(${-x*.065}deg)`,soft=d=>Math.sign(d)*26*(1-Math.exp(-Math.abs(d)/80));", r"""const sweep=x=>still.matches?0:Math.tanh(x/89)
+const dragScale=.38
+let grip=.5
+// Finger height increases the lever arm. The ribbon slides inside a 92px slot.
+const pullAngle=()=>1.1+1.3*grip
+function hang(phase,pitch){
+  const t=card.querySelector('.tape')
+  if(!t)return
+  t.style.setProperty('--slip',-5.6*phase+'px')
+  t.style.setProperty('--sling',-3.8*phase+'deg')
+  t.style.setProperty('--returnPitch',-.67*pitch+'deg')
+  t.style.setProperty('--fan',8+phase*3+'deg')
+}
+const pose=(x,y=0)=>`translate3d(${x*dragScale}px,${y}px,0px) rotateZ(${-sweep(x)*3.7}deg) rotateX(${pullAngle()*Math.abs(sweep(x))}deg)`,soft=d=>Math.sign(d)*5*(1-Math.exp(-Math.abs(d)/80));
+let turnFrame=0
+function shiftCat(x){
+ cancelAnimationFrame(turnFrame)
+ const amount=sweep(x)
+ const from=Number(card.dataset.view||0),target=amount,start=performance.now()
+ const duration=drag||still.matches?0:x?280:420
+ function frame(now){
+  const t=duration?clamp((now-start)/duration,0,1):1
+  const phase=target+(from-target)*Math.pow(1-t,3)
+  card.dataset.view=phase
+  // A front-facing figurine slides within the badge. Only the paper recedes.
+  const travel=Math.abs(phase)
+  hang(phase,travel*pullAngle())
+  card.style.setProperty('--viewX',-27*phase+'px')
+  card.style.setProperty('--slide',17*phase+'px')
+  card.style.setProperty('--sink',travel*(13+5*grip)+'px')
+  if(t<1)turnFrame=requestAnimationFrame(frame)
+ }
+ if(duration&&Math.abs(target-from)>.001)turnFrame=requestAnimationFrame(frame)
+ else frame(start+duration)
+}
+// Half-cylinder of fabric looping through the slot. Back edge is behind the board.
+const ribbonBend=Array.from({length:10},(_,i)=>{
+ const a=i*Math.PI/10, y=180+6*Math.sin(a), z=6*Math.cos(a)
+ return '<span style="top:'+y+'px;height:2.27px;--offset:-'+(180+i*1.88)+'px;transform:translateZ('+z+'px) rotateX('+(-9-18*i)+'deg);filter:brightness('+(1.06-.64*i/9)+')"></span>'
+}).join('')""")
+sub("function lean(x){const dir", "function lean(x){shiftCat(x);const dir")
+sub("function peek(dir){card", "function peek(dir){if(dir)grip=.5;card")
+sub("function draw(){store(", "function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';store(")
+sub('<div class="tape" style="background-color:${tape}"></div><div class="badge">', '<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge">')
+sub('--x:${x}%"><img src="${face(', '--x:${x}%"><div class="paperPlane"></div><img src="${face(')
+sub("card.style.transform=pose(s*64);const b=", "card.style.transform=pose(s*64);shiftCat(s*64);const b=")
+sub("rotate(${-s*24}deg)", "rotate(${-s*4}deg)")
+sub("x0=m.m41/.2,y0=m.m42;", "x0=m.m41/dragScale,y0=m.m42,r=card.querySelector('.badge').getBoundingClientRect();grip=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);")
 # The cats of the whole deck are megabytes, so they load after the first touch of the game.
 i = s.index("for(const w in LOOK)for(const m of['',...MOODS])new Image()"); j = s.index("\n", i)
 s = s[:i] + "const warm=()=>{" + s[i:j].rstrip(";") + "};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});" + s[j:]
