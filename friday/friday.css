@@ -63,12 +63,8 @@
 .wins .is-secret i { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); }
 
 .crowd { --wide: min(1320px, 100vw - 2 * var(--gutter)); position: relative; width: var(--wide); margin-inline: calc(50% - var(--wide) / 2); }
-.cat { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; rotate: var(--turn); }
-.cat img { width: 100%; height: auto; pointer-events: none; }
+.cat { padding: 0; border: 0; background: none; cursor: pointer; }
 .cat:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; border-radius: var(--radius-24); }
-.cat.is-on { z-index: 2; }
-.cat__model { position: absolute; left: 50%; top: 50%; width: calc(100% * var(--space)); height: auto; aspect-ratio: 1; translate: -50% -50%; transform-origin: 50% 85%; pointer-events: none; }
-.cat.is-3d img { visibility: hidden; }
 #bubble { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: 264px; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: var(--radius-16); background: var(--friday-cream); color: var(--friday-ink); line-height: 1.35; font-weight: 500; text-wrap: balance; pointer-events: none; }
 #bubble::after { content: ""; position: absolute; left: var(--tail); bottom: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: var(--radius-4); background: inherit; rotate: 45deg; z-index: -1; }
 #bubble.is-below::after { top: -6px; bottom: auto; }
@@ -76,8 +72,6 @@
 .fine { font-size: var(--text-14); color: var(--text-2); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cat { transition: rotate var(--t-slow) var(--ease-out); }
-  .cat.is-on { rotate: 0deg; }
   #bubble { animation: say var(--t-fast) var(--ease-out); }
   @keyframes say { from { opacity: 0; } }
 }
@@ -101,6 +95,7 @@
   .scales { gap: var(--space-6) var(--space-4); }
   .part--side .part__head { min-height: 0; padding-right: 0; }
   .part__aside { position: relative; justify-self: center; width: 100%; max-width: 340px; height: 160px; }
+  .part__aside .cat:only-child { left: calc(50% - var(--w) / 2); }
   .endings { grid-template-columns: 1fr; gap: var(--space-8); }
   .endings li { grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); }
   .endings img { width: 104px; height: 100px; }

@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
-and the low card of a game, then the white contact footer (`friday/` has it too, the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
+with the low card of a game among them, then the white contact footer (`friday/` has it too, the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -34,7 +34,7 @@ to touch to change content.** `main.js` renders everything from `bio` and
 `cases[]`. Each case is one big card: the interface is the illustration and is shown whole, a title, one line, one number and the link
 stand under it. Only the dashboard is cropped and melts into a blur: it is the role page of the synthetic VOC demo taken as markup and CSS by `tools/capture-dash.mjs` (`as: "dash"`, `js/dash.js`, `assets/dash/`), never a screenshot and never redrawn by hand. `extras[]` adds small cards under a case:
 a metric that changes its state, the finding that answers to it, and a deck of quotes. The metric cards repeat the dark card of the dashboard, the quotes the black cards with a lit edge of the «Итоги» page: measure the source, do not restyle by eye; where a size has a token, the token wins. The fields are described at the top of `data.js`. The grid: the dashboard
-takes the full row, the desktop redesign stands beside the statement, then three columns (QR, where the phone and the ATM screen go through the same steps, Squeven, square drawings from `tiles[]`). Cards sit almost flush and part only at the rounded corners
+takes the full row, the desktop redesign stands beside the statement, then the game over QR (where the phone and the ATM screen go through the same steps) and Squeven, with the drawings from `tiles[]` as the third column. Cards sit almost flush and part only at the rounded corners
 (`--gap`, `--corner`). Every phone has the same width, `--phone`.
 A dark interface stands on a dark `fill`, a light one on a bright `fill`. Each case keeps its own colour, neighbours do not repeat it.
 `spot` is the glow that follows the pointer. `live: true` starts the steps of a card (`js/live.js`): the screen is shown whole, a part of it flies
@@ -84,8 +84,8 @@ The buttons, language switch, section labels, other cases and contacts are the s
 so measure `shots[].lift` of the home card again when it changes.
 
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
-card (`renderGame`) with three drawings beside it (`game.tiles`) closes the home grid. The characters on the card are scattered on purpose and go over its edges. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
-The characters of the page are 3D from the start (`friday/cats3d.js`: one hidden WebGL canvas draws them all, each keeps its last frame), the ones near the screen load one by one. A character that is pointed at, tapped or focused sways by itself with a small turn and calms down after; it cannot be turned by hand, that was Anna's decision. `NN-front.webp`, shot by `tools/shoot-cats.mjs`, stands in until the model loads and without WebGL 2: after any change of a model (`tools/pack-cats.mjs`, the back is cut off) or of the light and glaze shoot them again. The sizes in the crowd are set by hand in `CROWD`. The home card shows the drawings, `assets/friday/NN.webp`.
+card (`renderGame`) stands on the home grid before the case named in `game.before`. Its characters (`game.cast`, five at most) are on the left, away from the drawings, so the two styles do not argue; they are scattered on purpose and go over its edges. `js/cast.js` makes them 3D with the renderer of the game page: they sway in turn, the one under the mouse turns, all of them on keyboard focus. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
+The characters of the page are 3D from the start (`friday/cats3d.js`: one hidden WebGL canvas draws them all, each keeps its last frame), the ones near the screen load one by one. A character that is pointed at, tapped or focused sways by itself with a small turn and calms down after; it cannot be turned by hand, that was Anna's decision. `NN-front.webp`, shot by `tools/shoot-cats.mjs`, stands in until the model loads and without WebGL 2: after any change of a model (`tools/pack-cats.mjs`, the back is cut off) or of the light and glaze shoot them again. The sizes in the crowd are set by hand in `CROWD`. Every character stands on the page once, in `ASIDES` or in `CROWD`. `assets/friday/NN.webp` are the drawings the models are fitted to by the packer, no page shows them.
 `friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The tool also drops the cards that joke about customer data, the church and swearing: they stay in the game but not on the site, and the tool stops if their text has changed. It also adds the swipe of the badge from the ceramic version of the game. The game is in Russian only and the English page says so.
 The page tells a few endings and no more, the winning one stays a secret.
 
@@ -121,7 +121,7 @@ which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next 
 non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
 and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
 
-**Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The drawings stay square and set the height of the last row, keep the QR card no taller than them; on narrower screens they move to a row of their own. On a phone the cards go one under another, each with its own height.
+**Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The game, QR, Squeven and the drawings share their rows (`subgrid`), so the edges of the columns meet; the QR card sets the height and the drawings stay nearly square. On narrower screens the drawings move to rows of their own. On a phone the cards go one under another, each with its own height.
 `assets/alfa/dashboard.webp` (the VOC case page) and `assets/dash/` both come from the public synthetic demo (README says how).
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical

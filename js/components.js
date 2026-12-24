@@ -170,13 +170,22 @@ export function renderCase(c, heading = "h2") {
   return card;
 }
 
-// The low card of the game: its words and a row of its characters.
+// The card of the game: its characters on the left (js/cast.js turns them into 3D), its words on the right.
 export function renderGame(g) {
-  const cast = box("div", "cover__cast", ...g.cast.map((src) => Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", width: 320, height: 320, src, alt: "" })));
+  const cast = box("div", "cover__cast", ...g.cast.map((id) => {
+    const cat = box("span", "cat", Object.assign(document.createElement("img"), { loading: "lazy", decoding: "async", width: 480, height: 480, src: `assets/friday/3d/${id}-front.webp`, alt: "" }));
+    cat.dataset.id = id;
+    return cat;
+  }));
   const words = box("div", "cover__words", textEl("h2", "cover__title", g.title), textEl("p", "cover__text", g.text), caseButton(g));
-  const card = box("article", `block tile cover cover--${g.id}`, reveal(box("div", "tile__inner", words, cast, caseLink(g)), 0));
+  const card = box("article", `block tile cover cover--${g.id}`, reveal(box("div", "tile__inner", cast, words, caseLink(g)), 0));
   paint(card, g);
-  return box("div", "game-row", card, ...g.tiles.map(renderDrawing));
+  return card;
+}
+
+// The grid of the home page: the cases with their extras, the game stands before the case named in `before`.
+export function renderCovers(cs, g) {
+  return box("div", "covers", ...cs.flatMap((c) => [c.id === g.before && renderGame(g), renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))]));
 }
 
 // ── the blocks of a case page: they return markup, because the case pages are built from strings ──
