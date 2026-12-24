@@ -59,6 +59,7 @@ i = s.index(".tape{position:absolute;"); s = s[:i] + r""".tape{position:absolute
 .board:nth-of-type(3){transform:translateZ(-3px);background:#aa9270}
 .hush .board{background:#4b487b}""" + s[s.index("\n", i):]
 sub("box-shadow:inset 0 0 0 1.5px rgb(243 230 200/.85),inset 0 -4px 1px -1px rgb(120 88 48/.42)}", "border:1.5px solid #ffefd4}")
+sub(".hush .badge::after{box-shadow:inset 0 0 0 1.5px rgb(207 211 255/.35)}", ".hush .badge::after{border-color:rgb(207 211 255/.35)}")
 sub("const pose=(x,y=0)=>`translate(${x*.2}px,${y}px) rotate(${-x*.065}deg)`,soft=d=>Math.sign(d)*26*(1-Math.exp(-Math.abs(d)/80));", r"""const sweep=x=>still.matches?0:Math.tanh(x/89)
 const dragScale=.38
 let grip=.5

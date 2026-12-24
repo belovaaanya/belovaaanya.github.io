@@ -1,6 +1,6 @@
 // The cats of the crowd in 3D. One canvas with one WebGL context moves to the cat that is pointed at and stands exactly over its picture. The files come from tools/pack-cats.mjs.
 const FILES = "../assets/friday/3d/", SPACE = 1.5; // the canvas is wider than the picture, a turned cat needs room
-const REACH = 0.5, EASE = 0.16, EASE_BACK = 0.3;
+const REACH = 0.5, EASE = 0.16, EASE_BACK = 0.3, KEEP = 6;
 
 const VERTEX = `#version 300 es
 in vec3 p,n;in vec2 uv;in vec4 lc;out vec4 Lc;uniform float yaw,tilt,space;uniform vec3 fit;out vec3 P,V;out vec2 U;
@@ -74,37 +74,54 @@ export function createCats3D({ still }) {
   canvas.className = "cat__model";
   canvas.style.setProperty("--space", SPACE);
 
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
+  let program, uniform;
+  function init() {
+    program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+    gl.useProgram(program);
+    gl.enable(gl.DEPTH_TEST);
+    uniform = Object.fromEntries(["yaw", "tilt", "space", "fit"].map((k) => [k, gl.getUniformLocation(program, k)]));
+    gl.uniform1f(uniform.space, SPACE);
+    return true;
   }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  gl.enable(gl.DEPTH_TEST);
-  const uniform = Object.fromEntries(["yaw", "tilt", "space", "fit"].map((k) => [k, gl.getUniformLocation(program, k)]));
-  gl.uniform1f(uniform.space, SPACE);
+  if (!init()) return null;
 
   const loaded = new Map();
   const load = (id) => {
-    if (!loaded.has(id)) loaded.set(id, Promise.all([unpack(`${FILES}${id}.bin`), paint(`${FILES}${id}.webp`)]).then(upload).catch((e) => { loaded.delete(id); throw e; }));
-    return loaded.get(id);
+    const ready = loaded.get(id) ?? Promise.all([unpack(`${FILES}${id}.bin`), paint(`${FILES}${id}.webp`)]).then(upload);
+    loaded.delete(id);
+    loaded.set(id, ready); // the latest is the last
+    ready.catch(() => { if (loaded.get(id) === ready) loaded.delete(id); });
+    return ready;
   };
+  async function forgetOld() {
+    for (const [id, ready] of [...loaded].slice(0, -KEEP)) {
+      const old = await ready.catch(() => null);
+      if (!old || old === model || old === next || loaded.get(id) !== ready || [...loaded.keys()].indexOf(id) >= loaded.size - KEEP) continue;
+      loaded.delete(id);
+      gl.deleteTexture(old.texture);
+      gl.deleteVertexArray(old.vao);
+      old.buffers.forEach((b) => gl.deleteBuffer(b));
+    }
+  }
   function upload([mesh, img]) {
-    const vao = gl.createVertexArray();
+    const vao = gl.createVertexArray(), buffers = [];
+    const buffer = (type, data) => { gl.bindBuffer(type, buffers[buffers.push(gl.createBuffer()) - 1]); gl.bufferData(type, data, gl.STATIC_DRAW); };
     gl.bindVertexArray(vao);
     for (const [name, size] of [["p", 3], ["n", 3], ["uv", 2], ["lc", 4]]) {
       const place = gl.getAttribLocation(program, name);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, mesh[name], gl.STATIC_DRAW);
+      buffer(gl.ARRAY_BUFFER, mesh[name]);
       gl.enableVertexAttribArray(place);
       gl.vertexAttribPointer(place, size, gl.FLOAT, false, 0, 0);
     }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.index, gl.STATIC_DRAW);
+    buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.index);
     gl.bindVertexArray(null);
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -113,7 +130,7 @@ export function createCats3D({ still }) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return { vao, texture, fit: mesh.fit, count: mesh.index.length };
+    return { vao, buffers, texture, fit: mesh.fit, count: mesh.index.length };
   }
 
   let wanted = null, on = null, model = null, next = null, frame = 0, held = null, dragged = false, left = false;
@@ -165,10 +182,12 @@ export function createCats3D({ still }) {
     on = wanted;
     model = next;
     next = null;
+    dragged = false;
     now.yaw = now.tilt = aim.yaw = aim.tilt = 0;
     draw();
     on.append(canvas);
     on.classList.add("is-3d");
+    forgetOld();
   }
   function hide() {
     if (held) { left = true; return; }
@@ -178,15 +197,16 @@ export function createCats3D({ still }) {
     turnTo(0, 0);
   }
 
-  canvas.addEventListener("webglcontextlost", () => { held = null; loaded.clear(); drop(); });
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); held = null; loaded.clear(); drop(); });
+  canvas.addEventListener("webglcontextrestored", init);
   document.addEventListener("pointermove", (e) => {
     if (!on || on !== wanted) return;
     if (held) {
       if (e.pointerId !== held.id) return;
       const dx = e.clientX - held.x, dy = e.clientY - held.y;
-      dragged ||= Math.hypot(dx, dy) > 6;
+      dragged ||= Math.hypot(dx, dy) > 6 && (e.pointerType === "mouse" || Math.abs(dx) > Math.abs(dy));
       if (dragged) turnTo(held.yaw + dx * 4 / held.width, held.tilt + dy * 2 / held.width);
-    } else if (e.pointerType === "mouse" && !dragged && !still.matches) {
+    } else if (e.pointerType === "mouse" && !dragged && !still.matches && on.contains(e.target)) {
       const r = on.getBoundingClientRect();
       turnTo((e.clientX - r.left - r.width / 2) / r.width * 2 * REACH, (e.clientY - r.top - r.height / 2) / r.height * REACH);
     }
@@ -197,7 +217,7 @@ export function createCats3D({ still }) {
     held = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: now.yaw, tilt: now.tilt, width: on.clientWidth };
     on.setPointerCapture(e.pointerId);
   });
-  const release = (e) => { if (e.pointerId !== held?.id) return; held = null; if (left) hide(); };
+  const release = (e) => { if (e.pointerId !== held?.id) return; if (e.type === "pointercancel") turnTo(held.yaw, held.tilt); held = null; if (left) hide(); };
   document.addEventListener("pointerup", release);
   document.addEventListener("pointercancel", release);
   function drop() { wanted = next = held = null; take(); }
