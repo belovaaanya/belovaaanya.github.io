@@ -1,4 +1,4 @@
-// Makes light copies of the 3D cats for friday/. Run where `npm i sharp meshoptimizer` was done: node pack-cats.mjs <folder with "NN Name.glb"> <assets/friday> (writes 3d/NN.bin and 3d/NN.webp).
+// Makes light copies of the 3D cats for friday/. Run where `npm i sharp meshoptimizer` was done: node pack-cats.mjs <folder with "NN Name.glb"> <assets/friday> [id] (writes 3d/NN.bin and 3d/NN.webp).
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -27,11 +27,29 @@ async function pictureBox(file) {
   return { x: (l + r) / info.width - 1, y: 1 - (t + b) / info.height, w: (r - l) / info.width * 2, h: (b - t) / info.height * 2 };
 }
 
-for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".glb")).sort()) {
+// The two front cats of the team chat lean towards each other as in the drawing; the black one behind them stays.
+const LEAN = { 26: 0.1 };
+function lean(P, N, angle) {
+  const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < P.length; i += 3) {
+    const [x, y, z] = P.subarray(i, i + 3), side = Math.sign(x), out = Math.abs(x);
+    const black = 0.3 - 1.1 * out * out; // how far forward the black one comes here
+    const turn = side * angle * smooth(black - 0.02, black + 0.05, z) * smooth(0, 0.55, out); // the inner sides already touch
+    P[i] -= turn * Math.max(0, y + 0.8);
+    P[i + 1] += turn * (x - side * 0.49) * smooth(-0.9, -0.2, y);
+    const [nx, ny] = N.subarray(i, i + 2);
+    N[i] = nx * Math.cos(turn) - ny * Math.sin(turn);
+    N[i + 1] = nx * Math.sin(turn) + ny * Math.cos(turn);
+  }
+}
+
+const only = process.argv[4]; // one id, when a single model has changed
+for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".glb") && (!only || f.startsWith(only))).sort()) {
   const id = file.slice(0, 2), g = fs.readFileSync(path.join(src, file)), n = g.readUInt32LE(12), json = JSON.parse(g.subarray(20, 20 + n));
   const view = (i) => { const v = json.bufferViews[i], at = g.byteOffset + 28 + n + (v.byteOffset || 0); return g.buffer.slice(at, at + v.byteLength); };
   const mesh = json.meshes[0].primitives[0], floats = (k) => new Float32Array(view(json.accessors[mesh.attributes[k]].bufferView));
   const P = floats("POSITION"), N = floats("NORMAL"), U = floats("TEXCOORD_0"), L = floats("_LOCAL"), I = new Uint32Array(view(json.accessors[mesh.indices].bufferView));
+  if (LEAN[id]) lean(P, N, LEAN[id]);
   const count = P.length / 3, extra = new Float32Array(count * 9);
   for (let i = 0; i < count; i++) { extra.set(N.subarray(i * 3, i * 3 + 3), i * 9); extra.set(U.subarray(i * 2, i * 2 + 2), i * 9 + 3); extra.set(L.subarray(i * 4, i * 4 + 4), i * 9 + 5); }
   const seen = (a, b, c) => { // some angle of the turn shows the triangle
