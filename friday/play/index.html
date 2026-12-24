@@ -1272,7 +1272,10 @@ const GUEST={'Гадалка':'gad','Новый генеральный':'gen','�
 const MOODS=['ok','bad','mad'],DREW=new Set(['hr','it','sale','boss','mark','kos','rob','zoya','bot','bird']),face=(w,m)=>m&&DREW.has(w)?'cats/'+w+'-'+m+'.webp':'cats/'+w+'.webp';
 // На провале грустный и злой чередуются, нарушенное слово всегда злит
 const upset=o=>o=='broke'||Math.random()<.5?'mad':'bad';
-const warm=()=>{for(const w in LOOK)for(const m of['',...MOODS])new Image().src=face(w,m);new Image().src='cats/paper.webp'};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});
+let touched=false
+const bring=src=>new Promise(done=>{const i=new Image();i.onload=i.onerror=done;i.src=src})
+const faces=()=>{const w=cast(S.cur);if(touched&&DREW.has(w))for(const m of MOODS)bring(face(w,m))}
+const warm=async()=>{if(touched)return;touched=true;faces();for(const w in LOOK)await bring(face(w,''))};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});
 // Котик финала. У каждой выходки свой, порядок как в JEST
 const LAST=['ball','button','poem','song','deal','fish','mail'],WIDE=['ai','threat','love','burn','bali','top'];
 const bye=()=>{const o=S.over;return o=='top'?S.st.same>1&&S.st.same>S.st.other?'cats/end-voice.webp':'cats/win.webp':`cats/end-${o=='jest'?LAST[S.jest]:o=='love'?'love-'+S.rom.who:S.fate?.[2]||o}.webp`};
@@ -1405,7 +1408,7 @@ function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';st
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?o.x+' ':''):'')+e;if($('text').textContent!=k.text){$('text').textContent=k.text;$('text').classList.toggle('long',k.text.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?S.wk+'-й месяц':S.from?'Собеседование':'1-й день';{const n=promises(S);$('grade').textContent=g+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`<span class="vow" role="img" aria-label="Обещаний: ${n}">${mark('prom')}${n}</span>`)}
  $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
  card.innerHTML=`<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge"><div class="art" style="background-color:${bg};--on:${hush||/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><div class="paperPlane"></div><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"><div class="pick"></div></div><div class="who"><div><strong>${n}</strong><span>${hush?'шепчет по секрету':role}</span></div>${tag(k.who)}</div></div>`;
- $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0);embody()}
+ $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0);embody();faces()}
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b)hint(b,PERK[b.dataset.p][0],`<p>${PERK[b.dataset.p][1].replace(/\.$/,'')}</p>`)};
 const weeks=n=>n+' '+(n%10==1&&n%100!=11?'месяц':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'месяца':'месяцев');
 function finish(){const b=Math.max(+store('dp-best')||0,S.wk),e=ending(S);store('dp-best',b);
