@@ -131,16 +131,16 @@ async function embody(){
  const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who],src='cats/'+who+'.webp'
  if(!cats3d||!id||art.querySelector('.cat3d')||img.getAttribute('src')!=src)return
  const body=document.createElement('div'),c=document.createElement('canvas');body.className='cat3d';body.dataset.src=src;body.append(c);art.append(body)
- let cat=null
- const drop=()=>{art.classList.remove('is-3d');body.remove();if(solid===cat)solid=null}
+ const drop=()=>{art.classList.remove('is-3d');body.remove();if(solid?.canvas===c)solid=null}
  try{
-  cat=await cats3d.hold(c,id,drop)
+  const cat=await cats3d.hold(c,id,drop)
   if(img.getAttribute('src')!=src)return drop()
   const{x,bottom,w,h}=cat.box
   body.style.aspectRatio=w/h
   Object.assign(c.style,{width:100/w+'%',left:50-100*x/w+'%',bottom:-100*bottom/h+'%'})
-  c.width=c.height=Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
-  solid=cat;turnCat(Number(card.dataset.view||0));art.classList.add('is-3d');follow(img)
+  solid={...cat,canvas:c}
+  if(!sharpen())return drop()
+  art.classList.add('is-3d');follow(img)
  }catch{drop()}
 }
 // The model takes the place the game gives to the picture. A drawn face has no model.
@@ -150,6 +150,14 @@ function follow(img){
  body.style.scale=img.style.scale;body.style.translate=img.style.translate
  if(img.getAttribute('src')!=body.dataset.src)art.classList.remove('is-3d')
 }
+function sharpen(){
+ const c=solid?.canvas,side=c&&Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
+ if(!side)return false
+ if(c.width!=side)c.width=c.height=side
+ turnCat(Number(card.dataset.view||0))
+ return true
+}
+addEventListener('resize',sharpen)
 const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
 let turnFrame=0""")
 sub("  card.style.setProperty('--viewX',-27*phase+'px')", "  turnCat(phase)\n  card.style.setProperty('--viewX',-27*phase+'px')")
