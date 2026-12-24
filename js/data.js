@@ -18,6 +18,8 @@
 //    The card with tiles[] is the column of square drawings: { src | frames, alt, big?, live? } or a number { number, text, fill, ink, spot }.
 //    href leads to the work; href: "" keeps the place for a link that is not there yet and shows nothing.
 //
+//  game — the low card under the cases, it opens the page friday/: { id, title, text, action, href, fill, ink, spot, cast[] }. cast = the characters on the card.
+//
 //  bio.actions:      contact buttons { label, href, variant: "ghost" | "primary", inHeader? }.
 //                    inHeader:true also shows the button in the top-right header row;
 //                    the footer shows all of them under bio.contactTitle.
@@ -117,24 +119,39 @@ export const cases = [
     id: "drawings", title: "Иллюстрации",
     tiles: [
       { href: "https://nokidsstickers.ru/product/pack-vampire/", fill: "#1301df", ink: "#fff", spot: "#8f7dff", number: "400 000", text: "аудитория No Kids Stickers, где мои паки из временной коллекции до сих пор в продаже" },
-      { href: "", live: true, frames: ["assets/illustrations/p262.webp", "assets/illustrations/p254.webp"], alt: "Портрет в профиль на розовом фоне и девушка с радужными волосами" },
+      { href: "", src: "assets/illustrations/p254.webp", alt: "Девушка со светлыми волосами в профиль на розовом фоне" },
       { href: "", big: true, live: true, frames: ["assets/illustrations/p263.webp", "assets/illustrations/p259.webp"], alt: "Портрет в синих тонах и сейлор-воительницы" },
       { href: "", live: true, frames: ["assets/illustrations/p264.webp", "assets/illustrations/p256.webp"], alt: "Портрет в жёлтых тонах и профиль на красном фоне" },
       { href: "https://vk.ru/brotherthunder", fill: "#110c4f", ink: "#fff", spot: "#5a3dff", number: "14 000", text: "подписчиков ВКонтакте, органический рост почти без рекламы" },
-      { href: "", live: true, frames: ["assets/illustrations/p260.webp", "assets/illustrations/p257.webp"], alt: "Портреты в фиолетовых тонах и на синем фоне" },
-      { href: "", live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p255.webp"], alt: "Девушка в чёрном платье и портрет в персиковых тонах" },
+      { href: "", src: "assets/illustrations/p257.webp", alt: "Портрет девушки под дождём" },
+      { href: "", live: true, frames: ["assets/illustrations/p258.webp", "assets/illustrations/p255.webp"], alt: "Портреты в фиолетовых и персиковых тонах" },
     ],
   },
 ];
 
+export const game = {
+  id: "game", fill: "#1d1b15", ink: "#fff", spot: "#f8951f", href: "friday/", action: "Открыть игру",
+  title: "Дожить до пятницы",
+  text: "Моя карточная игра про офис, где работают котики",
+  cast: ["07", "02", "04", "05", "03", "24"].map((n) => `assets/friday/${n}.webp`),
+  tiles: [
+    { href: "", src: "assets/illustrations/p260.webp", alt: "Девушка с рыжими волосами на синем фоне" },
+    { href: "", src: "assets/illustrations/p261.webp", alt: "Девушка в белой косынке на розовом фоне" },
+    { href: "", src: "assets/illustrations/p262.webp", alt: "Девушка с радужными волосами" },
+  ],
+};
+
 // ─────────────────────────────────────────────────────────────────────────
 //  English version of the portfolio page (RU/EN toggle in the header).
-//  Keys are the exact Russian strings from bio / cases above, values are their
+//  Keys are the exact Russian strings from bio / cases / game above, values are their
 //  English versions (written natively, not translated word-for-word). Any string
 //  without an entry stays Russian — so after editing Russian copy above, update
 //  the matching key here too.
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
+  "Дожить до пятницы": "Survive till Friday",
+  "Моя карточная игра про офис, где работают котики": "My card game about cats at work. In Russian",
+  "Открыть игру": "Open the game",
   "Точка входа": "Entry point",
   "Налог и копилка": "Tax and savings",
   "Дела с заданиями": "Tasks with quests",
@@ -151,11 +168,14 @@ export const en = {
   "Продакт B2B": "B2B product manager",
   "Котик, один из персонажей для аватарки": "A kitten, one of the avatar characters",
   "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
-  "Портрет в профиль на розовом фоне и девушка с радужными волосами": "A profile on pink and a girl with rainbow hair",
+  "Девушка со светлыми волосами в профиль на розовом фоне": "A fair-haired girl in profile on pink",
   "Портрет в синих тонах и сейлор-воительницы": "A portrait in blue and the Sailor Senshi",
   "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
-  "Портреты в фиолетовых тонах и на синем фоне": "Portraits in violet and on blue",
-  "Девушка в чёрном платье и портрет в персиковых тонах": "A girl in a black dress and a portrait in peach",
+  "Портрет девушки под дождём": "A portrait of a girl in the rain",
+  "Девушка с рыжими волосами на синем фоне": "A red-haired girl on blue",
+  "Девушка в белой косынке на розовом фоне": "A girl in a white headscarf on pink",
+  "Девушка с радужными волосами": "A girl with rainbow hair",
+  "Портреты в фиолетовых и персиковых тонах": "Portraits in violet and in peach",
   "аудитория No Kids Stickers, где мои паки из временной коллекции до сих пор в продаже": "the No Kids Stickers audience, where my packs from a limited collection are still on sale",
   "Альфа-Банк": "Alfa-Bank",
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
