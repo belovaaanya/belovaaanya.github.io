@@ -1,9 +1,10 @@
 // The design system, live: every token is read from :root of css/styles.css and every component is built by the site's own code.
 import { bio, cases, game } from "../js/data.js";
 import { buildActions } from "../js/shared.js";
-import { box, textEl, caseButton, caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel, paint, renderCase, renderExtra, renderGame, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
+import { box, textEl, caseButton, caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel, paint, renderExtra, renderCovers, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
 import { runLive } from "../js/live.js";
 import { runModels } from "../js/model.js";
+import { runCast } from "../js/cast.js";
 import { runDashes } from "../js/dash.js";
 
 const app = document.getElementById("app");
@@ -154,7 +155,7 @@ function casePage() {
 }
 
 function home() {
-  return box("div", "covers", ...cases.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))]), renderGame(game));
+  return renderCovers(cases, game);
 }
 
 app.append(
@@ -174,4 +175,5 @@ app.querySelectorAll(".block").forEach((b) => b.classList.add("is-in"));
 followGlow(app);
 runLive(app);
 runModels(app);
+runCast(app);
 runDashes(app);

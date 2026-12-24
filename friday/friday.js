@@ -22,8 +22,8 @@ const WIN_ICONS = [
   "M6 21h28v13H6zM6 27c4 3 6-2 9 0s6 2 10 0s6 2 9 0M13 21v-7M20 21v-7M27 21v-7M13 9v.1M20 9v.1M27 9v.1",
   "M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5",
 ];
-const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "4%", 14, 142, -7], ["17", "55%", 34, 126, 10]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]] };
-const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, "04": 1.26, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, "08": 0.98, "02": 0.96, "01": 0.94, 14: 0.9, "03": 0.88, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
+const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "4%", 14, 142, -7], ["03", "55%", 30, 140, 10]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]], wins: [["04", "44%", 2, 168, 7]] };
+const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, 17: 0.98, "08": 0.97, "02": 0.96, "01": 0.94, 14: 0.9, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
 const touch = matchMedia("(hover: none)").matches;
 const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)") });
 
@@ -52,7 +52,7 @@ function build(lang) {
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol><div class="twist"><h3>${nbsp(t.twist[0])}</h3><p>${nbsp(t.twist[1])}</p></div>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
-  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`)}
+  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`, ASIDES.wins)}
   ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
   <footer class="footer footer--light"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, (s) => tr(s, lang), lang));

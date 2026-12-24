@@ -3,8 +3,9 @@ import { nbsp, buildActions, initTheme } from "./shared.js";
 import { swapLanguage } from "./lang-swap.js";
 import { runLive } from "./live.js";
 import { runModels } from "./model.js";
+import { runCast } from "./cast.js";
 import { runDashes } from "./dash.js";
-import { setLang, tr, reveal, box, renderCase, renderExtra, renderGame, renderFooter, buildLangSwitch, markLang, followGlow } from "./components.js";
+import { setLang, tr, reveal, renderCovers, renderFooter, buildLangSwitch, markLang, followGlow } from "./components.js";
 
 document.documentElement.classList.add("js"); // enables reveal hiding only when JS runs
 // Always start at the top so blocks reveal in sequence (no mid-page restore
@@ -84,7 +85,7 @@ function buildPage() {
   if (LANG === "en") b.actions.forEach((a) => { if (a.href === "cv.html") a.href = "cv.html?lang=en"; });
   if (LANG === "en") [...cs, g].forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
-  page.append(box("div", "covers", ...cs.flatMap((c) => [renderCase(c), c.extras && box("div", "extras is-live", ...c.extras.map((x) => renderExtra(x, c)))]), renderGame(g)));
+  page.append(renderCovers(cs, g));
   page.appendChild(renderFooter(b, "light"));
   return page;
 }
@@ -114,6 +115,7 @@ if (reduce) {
 initTheme();
 runLive(app);
 runModels(app);
+runCast(app);
 runDashes(app);
 
 followGlow(app);
