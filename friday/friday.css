@@ -54,7 +54,8 @@
 .endings svg { flex: none; width: 18px; height: 18px; }
 
 .wins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; }
-.wins li { display: flex; align-items: center; gap: var(--space-4); line-height: 1.3; font-weight: 500; }
+.win { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; line-height: 1.3; font-weight: 500; text-align: left; cursor: default; }
+.win:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
 .wins i { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--friday); color: var(--friday-ink); }
 .wins .is-gradient { background: linear-gradient(90deg, var(--friday-green), var(--friday), var(--friday-coral)); }
 .wins svg { width: 36px; height: 36px; }
@@ -65,7 +66,11 @@
 .cat { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; rotate: var(--turn); }
 .cat img { width: 100%; height: auto; pointer-events: none; }
 .cat:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; border-radius: var(--radius-24); }
-.cat.is-on { z-index: 2; }
+.cat.is-on, .cat.is-3d { z-index: 2; }
+.cat__model { position: absolute; left: 50%; top: 50%; width: calc(100% * var(--space)); height: auto; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.cat.is-3d { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.cat.is-3d:active { cursor: grabbing; }
+.cat.is-3d img { visibility: hidden; }
 #bubble { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: 264px; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: var(--radius-16); background: var(--friday-cream); color: var(--friday-ink); line-height: 1.35; font-weight: 500; text-wrap: balance; pointer-events: none; }
 #bubble::after { content: ""; position: absolute; left: var(--tail); bottom: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: var(--radius-4); background: inherit; rotate: 45deg; z-index: -1; }
 #bubble.is-below::after { top: -6px; bottom: auto; }
@@ -75,7 +80,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .cat { transition: rotate var(--t-base) var(--ease-out); }
   .cat.is-on { rotate: 0deg; }
-  .cat.is-swaying img { transform-origin: 50% 92%; animation: sway var(--t-slow) var(--ease-in-out); }
+  .cat img { transform-origin: 50% 92%; }
+  .cat__model { transform-origin: 50% 78%; } /* the same point of the bigger canvas */
+  .cat.is-swaying :is(img, .cat__model) { animation: sway var(--t-slow) var(--ease-in-out); }
   #bubble { animation: say var(--t-fast) var(--ease-out); }
   @keyframes sway { 35% { rotate: calc(var(--side) * 6deg); } 70% { rotate: calc(var(--side) * -3deg); } }
   @keyframes say { from { opacity: 0; } }
@@ -104,7 +111,7 @@
   .endings li { grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); }
   .endings img { width: 104px; height: 100px; }
   .wins { gap: var(--space-5) var(--space-3); }
-  .wins li { gap: var(--space-3); font-size: var(--text-14); }
+  .win { gap: var(--space-3); font-size: var(--text-14); }
   .wins i { width: 48px; height: 48px; }
   .wins svg { width: 28px; height: 28px; }
 }

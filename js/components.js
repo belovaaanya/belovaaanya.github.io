@@ -226,7 +226,7 @@ export function moreCases(current, lang) {
   return box("section", "case more", textEl("h2", "case__title more__title", tr("Другие кейсы")), box("div", "more__cards", ...cards));
 }
 
-// The contact footer: white on the home page, dark on the case pages.
+// The contact footer: white on the home page and in the game, dark on the case pages.
 export function renderFooter(b, variant) {
   const f = box("footer", `block footer${variant === "light" ? " footer--light" : ""}`);
   const title = textEl("h2", "footer__title", b.contactTitle);

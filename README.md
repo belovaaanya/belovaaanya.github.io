@@ -101,7 +101,7 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 
 `friday/index.html` is the page of the card game «Дожить до пятницы» (RU / EN via `?lang=en`): the live game on the first screen, then
 its idea, rules, endings, achievements and characters that introduce themselves. Copy is in `friday/text.js`, markup and behaviour in
-`friday/friday.js`, styles in `friday/friday.css`, the characters in `assets/friday/`.
+`friday/friday.js`, styles in `friday/friday.css`, the characters in `assets/friday/`, their 3D models in `assets/friday/3d/` (shown by `friday/cats3d.js`, packed by `tools/pack-cats.mjs`).
 The game stands in an iframe from `friday/play/`, a copy of the standalone game. To update it, copy the game's `cats/` there and run
 `python3 tools/embed-game.py <index.html of the game> friday/play/index.html`: the tool makes the background transparent, lets the page
 scroll under a finger and loads the pictures of the deck after the first touch. It stops if the game has changed in a place it patches.
@@ -178,6 +178,7 @@ tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv
 tools/check-tokens.mjs  fails when a stylesheet steps off the design-system scale
 tools/capture-*.mjs     reshoot the QR and statement screens and take the demo dashboard; tools/qr-screens/ draws the Dynamic Island timer
 tools/embed-game.py     fits the game into friday/play/
+tools/pack-cats.mjs     makes light copies of the 3D characters for friday/
 design/             the design system, live (noindex, not linked)
 cash-qr/            hosted copy of the cash QR prototype (see above)
 statement/          statement export case page and its clickable prototype in app/
