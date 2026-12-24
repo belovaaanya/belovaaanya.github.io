@@ -18,6 +18,17 @@
 .stage__note:empty { display: none; }
 .game { display: block; width: 100vw; height: max(700px, 100svh - 104px); margin: var(--space-3) calc(50% - 50vw) 0; border: 0; background: transparent; color-scheme: dark; }
 
+/* the story in English: a cat over its badge, as in the game */
+.tale { width: min(440px, 100%); margin: var(--space-8) auto var(--space-10); }
+.tale:empty { display: none; }
+.tale img { position: relative; display: block; width: 200px; height: 200px; margin: 0 auto calc(-1 * var(--space-6)); }
+.tale__card { display: grid; grid-template-rows: auto 1fr auto; min-height: 268px; padding: var(--space-10) var(--space-6) var(--space-6); border-radius: var(--radius-24); background: var(--friday-cream); color: var(--friday-ink); }
+.tale__who { font-size: var(--text-14); color: var(--friday-ink-2); }
+.tale__words { margin-top: var(--space-2); font-size: var(--text-18); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.tale__answers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-5); }
+.tale .action { justify-content: center; height: auto; min-height: 48px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-24); background: var(--friday-ink); color: var(--friday-cream); box-shadow: none; font-family: inherit; line-height: 1.25; white-space: normal; text-wrap: balance; cursor: pointer; }
+.tale .action:focus-visible { outline-color: var(--friday-ink); }
+
 .part { position: relative; display: grid; gap: var(--space-8); }
 .part__head { display: grid; gap: var(--space-4); }
 .part h2 { max-width: 20ch; font-size: var(--text-display); line-height: 1.14; letter-spacing: -0.01em; }
@@ -25,6 +36,9 @@
 .part__lead { max-width: 56ch; font-size: var(--text-18); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .part--side .part__head { min-height: 190px; padding-right: 344px; align-content: start; }
 .part__aside { position: absolute; top: 0; right: 0; width: 320px; height: 190px; }
+
+.twist { max-width: 56ch; padding: var(--space-6); border-radius: var(--radius-24); background: var(--friday-cream); color: var(--friday-ink); }
+.twist p { line-height: 1.5; color: var(--friday-ink-2); text-wrap: pretty; }
 
 .scales, .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
 .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }

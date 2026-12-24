@@ -40,6 +40,14 @@ cut("['wax','Покровитель релизов'"); cut("['Обет молч�
 sub("Вы отправили в нейросеть базу клиентов и попросили никому её не рассказывать. Я правильно понял?", "Ваш пароль висит на мониторе. Пароль от сейфа тоже на стикере?")
 sub("Вы отправили в нейросеть базу клиентов и попросили никому не рассказывать. Я правильно понял?','Правильно'", "Ваш пароль висит на мониторе. Пароль от сейфа тоже на стикере?','Снять стикер'")
 sub("Вы написали, что данные никуда не передаются. А куда они передаются на самом деле?", "Вы написали, что пароль никто не видел. А кто его видел на самом деле?")
+# The ending with the goats is out for now: the happy face next to a screaming goat reads wrong.
+if "['Двенадцать коз'," in s:
+    cut("['Двенадцать коз',")
+    sub("['goat','lighthouse','garden'].every", "['pottery','lighthouse','garden'].every")
+# The team chat piles up unread messages as the career goes on; skipped once the game itself counts them.
+if "const unread=" not in s:
+    sub("[n,job]=k.as||PEOPLE[k.who],", "[n,job]=k.as||(k.who=='bird'?[PEOPLE.bird[0],unread(S.wk)]:PEOPLE[k.who]),")
+    sub("function draw(){store(", "const unread=m=>{const n=Math.floor(3*1.12**m);return n>9999?'9999+ непрочитанных':n.toLocaleString('ru')+(n%10==1&&n%100!=11?' непрочитанное':' непрочитанных')}\nfunction draw(){store(")
 # The swipe from the ceramic version of the game: the badge tilts in perspective, its paper goes deeper, the cat slides and the ribbon shifts in the slot.
 sub("#stage{flex:1", "#stage{perspective:850px;perspective-origin:50% 46%;flex:1")
 sub("#card{position:absolute;inset:0;", "#card{transform-style:preserve-3d;position:absolute;inset:0;")

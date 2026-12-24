@@ -1160,7 +1160,7 @@ const SECRET=[
 ['same3','Стабильность','На собеседованиях это называют системностью.',L=>Object.values(L.over).some(n=>n>=3)],
 ['jobs','Опыт в разных компаниях','Лица почему-то знакомые.',L=>L.jobs>=5],
 ['tinder','Корпоративный Tinder','Жанна больше не ведёт таблицу. Ей тяжело.',L=>['acc','it','sale','mark'].every(w=>L.love.includes(w))],
-['farm','Смена сферы','В IT возвращаться пока не планируешь.',L=>['goat','lighthouse','garden'].every(x=>L.fate.includes(x))],
+['farm','Смена сферы','В IT возвращаться пока не планируешь.',L=>['pottery','lighthouse','garden'].every(x=>L.fate.includes(x))],
 ['both','В обе стороны','От полного отсутствия сил до билетов на Бали.',L=>L.over.burn&&L.over.bali],
 ['money','Две стороны одной зарплаты','Финансовая грамотность приходит с опытом.',L=>L.over.broke&&L.over.audit],
 ['clay','Своя керамическая мастерская','Так вот откуда мы все.',L=>L.fate.includes('pottery')],
@@ -1177,7 +1177,6 @@ const GEN={boss:'Аркадия',hr:'Жанны',acc:'Натальи',it:'Тим
 // Финалы: чем выше грейд, тем тяжелее. Порядок: до сеньора, сеньор и тимлид, руководитель и директор
 // Выгорание и избыток сил кончаются по-разному, виденное в прошлых играх приходит последним. Третье поле: котик финала
 const FATES={burn:[['Хижина у озера','Ты в Сибири, в хижине у озера, и ловишь рыбу. На двадцать километров вокруг ни души. На двадцать первом ловит связь, туда ты не ходишь.','lake'],
-['Двенадцать коз','Ты держишь козью ферму. Козы тоже кричат без повода, но хотя бы не зовут на созвон.','goat'],
 ['Смотритель маяка','Ты работаешь на маяке. Одна лампа, одна задача. Корабли ещё ни разу не попросили прислать итоги.','lighthouse'],
 ['Гончарный круг','Ты лепишь котиков из глины. Они улыбаются, молчат и ничего не ждут к пятнице.','pottery'],
 ['Бабушкин огород','Ты у бабушки в деревне, полешь грядки. Бабушка тоже ставит задачи без сроков, зато кормит.','garden'],
@@ -1308,7 +1307,8 @@ const tag=w=>{const q=S.ppl[w],k=S.cur,t=x=>`<p class="tag">${x}</p>`,g=x=>`<p c
  if(S.pals?.includes(w)||q?.own)return g('Свой человек');if(q?.kn>=KNOW[1])return g(TIE[q.t]);if(q?.kn>=KNOW[0])return g(TASTE[q.like]);return''};
 // Разгаданные характеры помнятся и в следующей игре
 const recall=()=>{const s=newGame();try{const k=JSON.parse(store('dp-kn'))||{};for(const f of FOLK)s.ppl[f].kn=k[f]||0;s.old=JSON.parse(store('dp-old'))||[]}catch{}return s};
-function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';store('dp-kn',JSON.stringify(Object.fromEntries(FOLK.map(f=>[f,S.ppl[f].kn]))));store('dp-save',S.over?'':JSON.stringify(S));store('dp-old',JSON.stringify([...S.old.filter(x=>!S.used.includes(x)),...S.used].slice(-130)));const k=S.cur,[n,job]=k.as||PEOPLE[k.who],role=k.who!='boss'||k.k=='up'?job:S.g>4?'подчинённый':S.g>3?'директор':job,[g]=GRADES[S.g],[bg,tape,a,x]=LOOK[cast(k)];
+const unread=m=>{const n=Math.floor(3*1.12**m);return n>9999?'9999+ непрочитанных':n.toLocaleString('ru')+(n%10==1&&n%100!=11?' непрочитанное':' непрочитанных')}
+function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';store('dp-kn',JSON.stringify(Object.fromEntries(FOLK.map(f=>[f,S.ppl[f].kn]))));store('dp-save',S.over?'':JSON.stringify(S));store('dp-old',JSON.stringify([...S.old.filter(x=>!S.used.includes(x)),...S.used].slice(-130)));const k=S.cur,[n,job]=k.as||(k.who=='bird'?[PEOPLE.bird[0],unread(S.wk)]:PEOPLE[k.who]),role=k.who!='boss'||k.k=='up'?job:S.g>4?'подчинённый':S.g>3?'директор':job,[g]=GRADES[S.g],[bg,tape,a,x]=LOOK[cast(k)];
  for(const q in BAR){const v=clamp(S[q],0,100),b=$('b'+q),low=v<18,high=v>82;$('f'+q).style.transform=`translateY(${BAR[q][2]*(1-v/100)}px)`;b.hidden=q=='B'&&S.g<LEAD;b.classList.toggle('warn',low||high);b.setAttribute('aria-label',BAR[q][3]+(low?': почти пусто':high?': почти полно':v<40?': мало':v>60?': много':': средне'))}
  {const w=S.rom?.who||S.pair,h=$('heart');h.hidden=!w;h.classList.toggle('hot',S.rom?.heat>=42);if(w)$('bE').setAttribute('aria-label',$('bE').getAttribute('aria-label')+'. '+(S.rom?'Роман':'Вы вместе')+' с '+INS[w])}
  const hush=k.k=='whisper',o=S.out;document.body.classList.toggle('hush',hush);const own=['whisper','rumor','memory','due','save'].includes(k.k),e=hush?'':S.echo;
