@@ -79,6 +79,10 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
+**Bank home page case.** `bank-home/index.html` is a light page in Russian and English with its own script and the live mockup as data inside.
+The buttons, language switch, section labels, other cases and contacts are the shared ones. Its English texts live in the page, in `<script id="en">`. Bank, company, names and amounts are invented. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
+so measure `shots[].lift` of the home card again when it changes.
+
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
 card (`renderGame`) with three drawings beside it (`game.tiles`) closes the home grid. The characters on the card are scattered on purpose and go over its edges. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
 The characters of the page are 3D from the start (`friday/cats3d.js`: one hidden WebGL canvas draws them all, each keeps its last frame), the ones near the screen load one by one. A character that is pointed at, tapped or focused sways by itself with a small turn and calms down after; it cannot be turned by hand, that was Anna's decision. `NN-front.webp`, shot by `tools/shoot-cats.mjs`, stands in until the model loads and without WebGL 2: after any change of a model (`tools/pack-cats.mjs`, the back is cut off) or of the light and glaze shoot them again. The sizes in the crowd are set by hand in `CROWD`. The home card shows the drawings, `assets/friday/NN.webp`.

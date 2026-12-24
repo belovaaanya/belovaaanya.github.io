@@ -185,6 +185,7 @@ cash-qr/            hosted copy of the cash QR prototype (see above)
 statement/          statement export case page and its clickable prototype in app/
 squeven/            Squeven case page, screens and pins in screens.js
 friday/             page of the card game and the game itself in play/
+bank-home/          bank home page case: one self-contained light page in Russian and English (see CLAUDE.md)
 voc-dashboard/      VOC dashboard case page with its own case.js / case.css (see above)
 assets/<case-id>/   case images (WebP)
 serve.py            no-cache static dev server
