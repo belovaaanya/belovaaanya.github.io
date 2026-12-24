@@ -164,7 +164,12 @@ sub("  card.style.setProperty('--viewX',-27*phase+'px')", "  turnCat(phase)\n  c
 sub("${y*a}px)`}p.style.opacity=a", "${y*a}px)`;follow(cat)}p.style.opacity=a")
 sub("${y}px`;cat.style.scale=z}}", "${y}px`;cat.style.scale=z;follow(cat)}}")
 sub("side0='';lean(0)}", "side0='';lean(0);embody()}")
-# The cats of the whole deck are megabytes, so they load after the first touch of the game.
+# The cats of the whole deck are megabytes: after the first touch their usual faces load one by one, the other faces only for the card on the table.
 i = s.index("for(const w in LOOK)for(const m of['',...MOODS])new Image()"); j = s.index("\n", i)
-s = s[:i] + "const warm=()=>{" + s[i:j].rstrip(";") + "};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});" + s[j:]
+s = s[:i] + """let touched=false
+const bring=src=>new Promise(done=>{const i=new Image();i.onload=i.onerror=done;i.src=src})
+const faces=()=>{const w=cast(S.cur);if(touched&&DREW.has(w))for(const m of MOODS)bring(face(w,m))}
+const warm=async()=>{if(touched)return;touched=true;faces();for(const w in LOOK)await bring(face(w,''))};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});""" + s[j:]
+sub("lean(0);embody()}", "lean(0);embody();faces()}")
+sub("choose(S,dir);collect()", "choose(S,dir);faces();collect()")
 open(dst, "w", encoding="utf-8").write(s)

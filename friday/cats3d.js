@@ -2,7 +2,7 @@
 const FILES = new URL("../assets/friday/3d/", import.meta.url).href, SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
 const KEEP = 8; // models in memory; the others wait in the browser cache, their last frame stays on the page
 const PATIENCE = 15000, TRIES = 3; // milliseconds for one file, attempts for one cat
-const AHEAD = "1200px"; // how far below the screen a cat gets ready
+const AHEAD = "300px"; // how far below the screen a cat gets ready
 const SWAY = { seconds: 2.4, turn: 0.3, lean: 2.6, nod: 0.05, rise: 0.45, fade: 0.75 }; // one swing, its angles, how fast it grows and calms down
 
 const VERTEX = `#version 300 es
@@ -74,13 +74,20 @@ async function paint(url) {
   return createImageBitmap(await file.blob()); // decoded off the main thread, so the page does not stutter
 }
 
-// Returns null where there is no WebGL 2: the pictures stay.
-export function createCats3D({ still }) {
-  if (!("DecompressionStream" in window)) return null;
-  const stage = document.createElement("canvas"), gl = stage.getContext("webgl2", { antialias: true });
-  if (!gl) return null;
+// The page comes first: graphics and models wait until it has loaded and the browser has nothing to do.
+const quiet = new Promise((done) => { if (document.readyState === "complete") done(); addEventListener("load", done, { once: true }); setTimeout(done, 5000); }) // a file that hangs does not hold them back forever
+  .then(() => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 2000 }) : setTimeout(done, 200))));
 
-  let program, uniform;
+// Returns null in old browsers: the pictures stay, as they do when the graphics do not start.
+export function createCats3D({ still }) {
+  if (!("DecompressionStream" in window && "WebGL2RenderingContext" in window)) return null;
+  const stage = document.createElement("canvas");
+  let gl = null, program, uniform, refused = false;
+  function start() {
+    gl ??= stage.getContext("webgl2", { antialias: true });
+    refused = !gl;
+    if (refused || !(uniform || init())) throw Error("no WebGL 2");
+  }
   function init() {
     program = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
@@ -97,11 +104,9 @@ export function createCats3D({ still }) {
     gl.uniform1f(uniform.space, SPACE);
     return true;
   }
-  if (!init()) return null;
-
   const loaded = new Map();
   const load = (id) => {
-    const ready = loaded.get(id) ?? Promise.all([unpack(`${FILES}${id}.bin`), paint(`${FILES}${id}.webp`)]).then(upload);
+    const ready = loaded.get(id) ?? quiet.then(start).then(() => Promise.all([unpack(`${FILES}${id}.bin`), paint(`${FILES}${id}.webp`)])).then(upload);
     loaded.delete(id);
     loaded.set(id, ready); // the latest is the last
     ready.catch(() => { if (loaded.get(id) === ready) loaded.delete(id); });
@@ -185,7 +190,11 @@ export function createCats3D({ still }) {
   const run = () => { frame ||= requestAnimationFrame(step); };
 
   async function sway(cat) {
-    if (still.matches || !cat.classList.contains("is-3d")) return;
+    if (still.matches) return;
+    if (!cat.classList.contains("is-3d")) {
+      if (cat.classList.contains("is-on")) appear(cat).catch(() => {}); // the one that is pointed at does not wait for the others
+      return;
+    }
     const s = swaying.get(cat) ?? { model: null, time: 0, size: 0 };
     s.on = true;
     swaying.set(cat, s);
@@ -217,7 +226,7 @@ export function createCats3D({ still }) {
     for (const { target: cat, isIntersecting } of entries) if (isIntersecting) {
       near.unobserve(cat);
       queue = queue.then(() => appear(cat)).catch(() => {
-        if (gl.isContextLost()) return; // all cats start over when it is back
+        if (refused || gl?.isContextLost()) return; // all cats start over when it is back
         tries.set(cat, (tries.get(cat) ?? 0) + 1);
         if (tries.get(cat) < TRIES) setTimeout(() => near.observe(cat), 2000 * tries.get(cat));
       });
@@ -227,7 +236,7 @@ export function createCats3D({ still }) {
     if (!cat.isConnected || cat.classList.contains("is-3d")) return;
     const model = await load(cat.dataset.id);
     await new Promise(requestAnimationFrame); // the upload has its own frame
-    if (!cat.isConnected || gl.isContextLost()) return;
+    if (!cat.isConnected || cat.classList.contains("is-3d") || gl.isContextLost()) return;
     const canvas = document.createElement("canvas");
     canvas.className = "cat__model";
     canvas.dataset.live = "";

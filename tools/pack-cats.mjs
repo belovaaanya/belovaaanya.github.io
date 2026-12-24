@@ -5,7 +5,7 @@ import zlib from "node:zlib";
 import sharp from "sharp";
 import { MeshoptSimplifier, MeshoptEncoder } from "meshoptimizer";
 
-const [src, dst] = process.argv.slice(2), KEEP = 0.12, TEXTURE = 1152, TURN = 0.45; // a cat never turns further than TURN, so its back stays out of the file
+const [src, dst] = process.argv.slice(2), KEEP = 0.04, TEXTURE = 1152, TURN = 0.45; // a cat never turns further than TURN, so its back stays out of the file
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
 fs.mkdirSync(path.join(dst, "3d"), { recursive: true });
 
