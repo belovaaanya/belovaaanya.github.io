@@ -3,13 +3,10 @@ import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-const [site, dst] = process.argv.slice(2), SIZE = 480, SPACE = 1.5;
+const [site, dst] = process.argv.slice(2), SIZE = 480, SPACE = 1.2;
 const browser = await chromium.launch({ channel: "chrome" }), page = await browser.newPage({ deviceScaleFactor: 2 });
-await page.addInitScript(() => {
-  const get = HTMLCanvasElement.prototype.getContext;
-  HTMLCanvasElement.prototype.getContext = function (type, options) { return get.call(this, type, { ...options, preserveDrawingBuffer: true }); };
-});
 await page.goto(`${site}friday/`);
+await page.evaluate(() => document.body.replaceChildren());
 for (let i = 1; i <= 26; i++) {
   const id = String(i).padStart(2, "0");
   const url = await page.evaluate(async ([id, width]) => {
@@ -19,10 +16,10 @@ for (let i = 1; i <= 26; i++) {
     cat.dataset.id = id;
     cat.style.cssText = `position:absolute;left:0;top:0;width:${width}px;height:${width}px`;
     document.body.append(cat);
-    window.shoot.show(cat);
+    cat.className = "cat";
+    window.shoot.watch(document.body);
     while (!cat.classList.contains("is-3d")) await new Promise(requestAnimationFrame);
     const shot = cat.querySelector("canvas").toDataURL();
-    window.shoot.drop();
     cat.remove();
     return shot;
   }, [id, SIZE / 2]);

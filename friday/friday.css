@@ -66,10 +66,8 @@
 .cat { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; rotate: var(--turn); }
 .cat img { width: 100%; height: auto; pointer-events: none; }
 .cat:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; border-radius: var(--radius-24); }
-.cat.is-on, .cat.is-3d { z-index: 2; }
-.cat__model { position: absolute; left: 50%; top: 50%; width: calc(100% * var(--space)); height: auto; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
-.cat.is-3d { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-.cat.is-3d:active { cursor: grabbing; }
+.cat.is-on { z-index: 2; }
+.cat__model { position: absolute; left: 50%; top: 50%; width: calc(100% * var(--space)); height: auto; aspect-ratio: 1; translate: -50% -50%; transform-origin: 50% 85%; pointer-events: none; }
 .cat.is-3d img { visibility: hidden; }
 #bubble { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: 264px; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: var(--radius-16); background: var(--friday-cream); color: var(--friday-ink); line-height: 1.35; font-weight: 500; text-wrap: balance; pointer-events: none; }
 #bubble::after { content: ""; position: absolute; left: var(--tail); bottom: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: var(--radius-4); background: inherit; rotate: 45deg; z-index: -1; }
@@ -80,12 +78,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .cat { transition: rotate var(--t-slow) var(--ease-out); }
   .cat.is-on { rotate: 0deg; }
-  .cat img { transform-origin: 50% 92%; }
-  .cat.is-3d img { transition: visibility 0s var(--t-base); } /* stays until the model has faded in over it */
-  .cat__model { transform-origin: 50% 78%; animation: say var(--t-base) var(--ease-out); } /* the same point of the bigger canvas */
-  .cat.is-swaying :is(img, .cat__model) { animation: sway calc(2 * var(--t-slow)) var(--ease-swing); }
   #bubble { animation: say var(--t-fast) var(--ease-out); }
-  @keyframes sway { 22% { rotate: calc(var(--side) * 5deg); } 48% { rotate: calc(var(--side) * -3deg); } 74% { rotate: calc(var(--side) * 1.2deg); } }
   @keyframes say { from { opacity: 0; } }
 }
 
