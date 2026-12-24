@@ -100,7 +100,7 @@ Dynamic Island. `full/` shows all scenarios; `flow/`, `qr-screen/` and `first/` 
 ### Game (`friday/`)
 
 `friday/index.html` is the page of the card game «Дожить до пятницы» (RU / EN via `?lang=en`): the live game on the first screen, then
-its idea, rules, endings, achievements and characters that introduce themselves. Copy is in `friday/text.js`, markup and behaviour in
+its idea, rules, endings, achievements and characters that introduce themselves. The game is in Russian, so the English page opens with a small story from it (`TALE`). Copy is in `friday/text.js`, markup and behaviour in
 `friday/friday.js`, styles in `friday/friday.css`, the characters in `assets/friday/`, their 3D models in `assets/friday/3d/` (shown by `friday/cats3d.js`, packed by `tools/pack-cats.mjs`).
 The game stands in an iframe from `friday/play/`, a copy of the standalone game. To update it, copy the game's `cats/` there and run
 `python3 tools/embed-game.py <index.html of the game> friday/play/index.html`: the tool makes the background transparent, lets the page

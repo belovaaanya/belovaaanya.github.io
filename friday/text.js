@@ -31,7 +31,7 @@ export const CAST = {
   },
   en: {
     "01": ["The Hero", "junior", "First day at work. Already need a vacation"],
-    "02": ["Zhanna", "HR", "Everyone has filled in the anonymous survey except you"],
+    "02": ["Zhanna", "HR", "Everyone has filled out the anonymous survey except you"],
     "03": ["Timur", "DevOps", "The server is up. Nobody breathe"],
     "04": ["Gleb", "sales", "Sold a one-year subscription. Can we build the product by Monday?"],
     "05": ["Arkady", "manager", "I don’t believe in overtime. Everyone out by 10 p.m."],

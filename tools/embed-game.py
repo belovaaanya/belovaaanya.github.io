@@ -43,6 +43,7 @@ sub("Вы написали, что данные никуда не передаю
 # The ending with the goats is out for now: the happy face next to a screaming goat reads wrong.
 if "['Двенадцать коз'," in s:
     cut("['Двенадцать коз',")
+if "['goat','lighthouse','garden'].every" in s:
     sub("['goat','lighthouse','garden'].every", "['pottery','lighthouse','garden'].every")
 # The team chat piles up unread messages as the career goes on; skipped once the game itself counts them.
 if "const unread=" not in s:

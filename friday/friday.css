@@ -22,7 +22,7 @@
 .tale { width: min(440px, 100%); margin: var(--space-8) auto var(--space-10); }
 .tale:empty { display: none; }
 .tale img { position: relative; display: block; width: 200px; height: 200px; margin: 0 auto calc(-1 * var(--space-6)); }
-.tale__card { display: grid; grid-template-rows: auto 1fr auto; min-height: 268px; padding: var(--space-10) var(--space-6) var(--space-6); border-radius: var(--radius-24); background: var(--friday-cream); color: var(--friday-ink); }
+.tale__card { display: grid; grid-template-rows: 1fr auto; min-height: 268px; padding: var(--space-10) var(--space-6) var(--space-6); border-radius: var(--radius-24); background: var(--friday-cream); color: var(--friday-ink); }
 .tale__who { font-size: var(--text-14); color: var(--friday-ink-2); }
 .tale__words { margin-top: var(--space-2); font-size: var(--text-18); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
 .tale__answers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-5); }

@@ -34,7 +34,7 @@ const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" da
 
 const tale = (i) => {
   const [id, who, words, ...answers] = TALE[i];
-  return `<img src="${PICTURES}${id}-front.webp" width="480" height="480" alt=""><div class="tale__card"><p class="tale__who">${who}</p><p class="tale__words" aria-live="polite">${nbsp(words)}</p><div class="tale__answers">${answers.map(([text, next]) => `<button type="button" class="action" data-next="${next}">${text}</button>`).join("")}</div></div>`;
+  return `<img src="${PICTURES}${id}-front.webp" width="480" height="480" alt=""><div class="tale__card"><div aria-live="polite" aria-atomic="true"><p class="tale__who">${who}</p><p class="tale__words">${nbsp(words)}</p></div><div class="tale__answers">${answers.map(([text, next]) => `<button type="button" class="action" data-next="${next}">${text}</button>`).join("")}</div></div>`;
 };
 
 // Pure markup of the page in one language; the crowd is filled later, it depends on the width.
@@ -159,7 +159,7 @@ addEventListener("resize", () => {
 
 app.addEventListener("click", (e) => {
   const next = e.target.closest("[data-next]")?.dataset.next;
-  if (!next) return;
+  if (!next || e.detail > 1) return; // a double click would skip a scene
   const box = app.querySelector(".tale"), fresh = document.createElement("template");
   fresh.innerHTML = tale(next);
   const [img, card] = fresh.content.children;
@@ -168,6 +168,8 @@ app.addEventListener("click", (e) => {
   box.querySelector(".tale__answers").replaceChildren(...card.querySelector(".tale__answers").children);
   box.querySelector("button").focus({ preventScroll: true });
 });
+
+app.addEventListener("keydown", (e) => { if (e.repeat && e.target.closest("[data-next]")) e.preventDefault(); });
 
 onLanguageLink(app, (lang) => {
   hush();
