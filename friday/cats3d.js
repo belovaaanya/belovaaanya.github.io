@@ -75,17 +75,18 @@ async function paint(url) {
 }
 
 // The page comes first: graphics and models wait until it has loaded and the browser has nothing to do.
-const quiet = new Promise((done) => (document.readyState === "complete" ? done() : addEventListener("load", done, { once: true })))
+const quiet = new Promise((done) => { if (document.readyState === "complete") done(); addEventListener("load", done, { once: true }); setTimeout(done, 5000); }) // a file that hangs does not hold them back forever
   .then(() => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 2000 }) : setTimeout(done, 200))));
 
 // Returns null in old browsers: the pictures stay, as they do when the graphics do not start.
 export function createCats3D({ still }) {
   if (!("DecompressionStream" in window && "WebGL2RenderingContext" in window)) return null;
   const stage = document.createElement("canvas");
-  let gl = null, program, uniform;
+  let gl = null, program, uniform, refused = false;
   function start() {
     gl ??= stage.getContext("webgl2", { antialias: true });
-    if (!gl || !(uniform || init())) throw Error("no WebGL 2");
+    refused = !gl;
+    if (refused || !(uniform || init())) throw Error("no WebGL 2");
   }
   function init() {
     program = gl.createProgram();
@@ -225,7 +226,7 @@ export function createCats3D({ still }) {
     for (const { target: cat, isIntersecting } of entries) if (isIntersecting) {
       near.unobserve(cat);
       queue = queue.then(() => appear(cat)).catch(() => {
-        if (gl?.isContextLost()) return; // all cats start over when it is back
+        if (refused || gl?.isContextLost()) return; // all cats start over when it is back
         tries.set(cat, (tries.get(cat) ?? 0) + 1);
         if (tries.get(cat) < TRIES) setTimeout(() => near.observe(cat), 2000 * tries.get(cat));
       });

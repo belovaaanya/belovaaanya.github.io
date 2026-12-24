@@ -171,4 +171,5 @@ const bring=src=>new Promise(done=>{const i=new Image();i.onload=i.onerror=done;
 const faces=()=>{const w=cast(S.cur);if(touched&&DREW.has(w))for(const m of MOODS)bring(face(w,m))}
 const warm=async()=>{if(touched)return;touched=true;faces();for(const w in LOOK)await bring(face(w,''))};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});""" + s[j:]
 sub("lean(0);embody()}", "lean(0);embody();faces()}")
+sub("choose(S,dir);collect()", "choose(S,dir);faces();collect()")
 open(dst, "w", encoding="utf-8").write(s)
