@@ -62,14 +62,14 @@ export const cases = [
     ],
   },
   {
-    id: "desktop", mock: true, soon: true, fill: "#c9bcff", spot: "#ffc2ea", live: true,
+    id: "desktop", mock: true, fill: "#c9bcff", spot: "#ffc2ea", href: "bank-home/", live: true,
     title: "Редизайн главной страницы",
     text: "Знакомство с банком прямо в делах",
     number: "7", fact: "шагов знакомства с банком",
     media: [
       { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1264], shots: [
-        { frame: 0, lift: [336, 754, 415, 452], note: "Налог и копилка", tap: [643, 1165] },
-        { frame: 0, lift: [768, 754, 542, 452], note: "Дела с заданиями", tap: [1105, 856] },
+        { frame: 0, lift: [337, 753, 381, 476], note: "Налог и копилка", tap: [508, 1036] },
+        { frame: 0, lift: [734, 753, 576, 476], note: "Дела с заданиями", tap: [946, 931] },
         { frame: 0 },
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
     ],

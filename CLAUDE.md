@@ -79,6 +79,10 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
+**Bank home page case.** `bank-home/index.html` is one self-contained light page in Russian: its own styles, script and the live mockup as data inside,
+without the shared case frame. Bank, company, names and amounts are invented. `assets/desktop/main.webp` is a shot of the same mockup,
+so measure `shots[].lift` of the home card again when it changes.
+
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
 card (`renderGame`) with three drawings beside it (`game.tiles`) closes the home grid. The characters on the card are scattered on purpose and go over its edges. The words of the page are in `friday/text.js` (the lines of the characters are Anna's, do not rewrite them), the pictures of the characters in `assets/friday/`.
 `friday/play/` is a copy of the game fitted into the page by `tools/embed-game.py`: never edit it by hand, take the new game and run the tool again. The tool also drops the cards that joke about customer data, the church and swearing: they stay in the game but not on the site, and the tool stops if their text has changed. The game is in Russian only and the English page says so.
