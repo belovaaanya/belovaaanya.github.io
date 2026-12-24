@@ -2,6 +2,7 @@ import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { CAST, T } from "./text.js";
+import { createCats3D } from "./cats3d.js";
 
 const PICTURES = "../assets/friday/";
 const SCALES = [
@@ -24,6 +25,7 @@ const WIN_ICONS = [
 const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "4%", 14, 142, -7], ["17", "55%", 34, 126, 10]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]] };
 const CROWD = ["10", "04", "01", "13", "15", "11", "02", "23", "08", "14", "25", "09", "20", "12", "26", "16", "03", "18", "24", "22"];
 const touch = matchMedia("(hover: none)").matches;
+const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)") });
 
 const shape = (d) => `<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
 const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -45,9 +47,9 @@ function build(lang) {
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
-  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></li>`).join("")}</ul>`)}
-  ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
-  <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
+  ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`)}
+  ${part([t.cast[0], t.cast[touch ? 2 : 1] + (cats ? t.spin : "")], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
+  <footer class="footer footer--light"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, (s) => tr(s, lang), lang));
   return page.content;
 }
@@ -97,6 +99,7 @@ function fillCrowd() {
   const focused = crowd.contains(document.activeElement) && document.activeElement.dataset.id;
   const { height, places } = scatter(width);
   crowd.style.height = `${height}px`;
+  cats?.drop();
   crowd.innerHTML = places.map((p) => cat(LANG, p)).join("");
   if (focused) crowd.querySelector(`[data-id="${focused}"]`).focus({ preventScroll: true });
 }
@@ -105,34 +108,45 @@ const bubble = document.getElementById("bubble");
 let speaker = null;
 function hush() {
   speaker?.classList.remove("is-on");
-  speaker?.classList.add("is-swaying");
+  if (speaker?.matches(".cat")) speaker.classList.add("is-swaying");
   speaker = null;
   bubble.hidden = true;
+  cats?.hide();
 }
 function say(el) {
   if (el === speaker) return;
   hush();
   speaker = el;
   el.classList.add("is-on");
-  const [name, role, line] = CAST[LANG][el.dataset.id];
-  bubble.innerHTML = `<small>${name}, ${role}</small>${nbsp(line)}`;
+  if (el.matches(".cat")) cats?.show(el);
+  const [name, role, line] = CAST[LANG][el.dataset.id] ?? [];
+  bubble.innerHTML = name ? `<small>${name}, ${role}</small>${nbsp(line)}` : nbsp(T[LANG].why[el.dataset.win]);
   bubble.hidden = false;
-  const r = el.getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight, page = document.documentElement.clientWidth;
+  const r = (el.querySelector("i") ?? el).getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight, page = document.documentElement.clientWidth;
   const middle = r.left + r.width / 2, left = Math.min(Math.max(16, middle - w / 2), page - w - 16), above = r.top - h > 24;
   bubble.style.left = `${left + scrollX}px`;
   bubble.style.top = `${(above ? r.top - h - 12 : r.bottom + 12) + scrollY}px`;
   bubble.style.setProperty("--tail", `${Math.min(Math.max(24, middle - left), w - 24)}px`);
   bubble.classList.toggle("is-below", !above);
 }
-const catAt = (e) => e.target.closest?.(".cat");
+const speakerAt = (e) => e.target.closest?.(".cat, .win");
 const sayOrHush = (el) => (el ? say(el) : hush());
-document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") sayOrHush(catAt(e)); });
+let mouse = "";
+document.addEventListener("pointerover", (e) => {
+  const place = `${e.screenX} ${e.screenY}`, scrolled = place === mouse; // the page moved under a still mouse
+  mouse = place;
+  if (e.pointerType === "mouse" && !(scrolled && document.activeElement === speaker)) sayOrHush(speakerAt(e));
+});
 document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hush(); });
-document.addEventListener("click", (e) => sayOrHush(catAt(e)));
-document.addEventListener("focusin", (e) => { const el = catAt(e); if (el?.matches(":focus-visible")) say(el); });
-document.addEventListener("focusout", (e) => { if (catAt(e) === speaker) hush(); });
+document.addEventListener("click", (e) => sayOrHush(speakerAt(e)));
+document.addEventListener("focusin", (e) => { const el = speakerAt(e); if (el?.matches(":focus-visible")) say(el); });
+document.addEventListener("focusout", (e) => { if (speakerAt(e) === speaker) hush(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hush(); });
-document.addEventListener("animationend", (e) => { if (e.animationName === "sway") catAt(e).classList.remove("is-swaying"); });
+document.addEventListener("keydown", (e) => {
+  const by = { ArrowLeft: -0.4, ArrowRight: 0.4 }[e.key];
+  if (by && speaker && speaker === speakerAt(e)) { e.preventDefault(); cats?.turn(by); }
+});
+document.addEventListener("animationend", (e) => { if (e.animationName === "sway") speakerAt(e).classList.remove("is-swaying"); });
 
 fillCrowd();
 let pageWidth = innerWidth;
@@ -145,6 +159,7 @@ addEventListener("resize", () => {
 
 onLanguageLink(app, (lang) => {
   hush();
+  cats?.drop();
   setLanguage(lang);
   toggle.dispatchEvent(new Event("langchange"));
   crowd.querySelectorAll(".cat").forEach((el) => el.setAttribute("aria-label", speech(lang, el.dataset.id)));

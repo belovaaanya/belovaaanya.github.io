@@ -29,10 +29,24 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 .m b{position:absolute;left:2px;top:0;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--ink);font:800 13px/18px "Golos Text",sans-serif;text-align:center;visibility:hidden}
 .m.warn b{visibility:visible}
 #help{width:44px;height:44px;border-radius:12px;font-weight:700;font-size:22px;color:inherit}
-#stage{flex:1 1 0;min-height:250px;position:relative;clip-path:inset(-134px -100vw -100vh)}
-#card{position:absolute;inset:0;transform-origin:50% -134px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage{perspective:850px;perspective-origin:50% 46%;flex:1 1 0;min-height:250px;position:relative;clip-path:inset(-134px -100vw -100vh)}
+#card{transform-style:preserve-3d;position:absolute;inset:0;transform-origin:50% -134px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #card.anim{transition:transform .28s var(--out)}#card.back{transition:transform .42s var(--out);transition-timing-function:var(--sway)}#card.out{transition:transform .22s cubic-bezier(.3,.2,.5,1)}
-.tape{position:absolute;z-index:1;top:-134px;left:50%;width:72px;height:189px;margin-left:-36px;background:url(cats/tape.webp) 50% 100%/72px auto repeat-y;background-blend-mode:hard-light;border-radius:0 0 3px 3px;-webkit-mask:linear-gradient(transparent 28px,rgb(0 0 0/.35) 70px,#000 128px);mask:linear-gradient(transparent 28px,rgb(0 0 0/.35) 70px,#000 128px)}
+.tape{position:absolute;left:50%;width:72px;top:-134px;height:180px;transform-style:preserve-3d;transform-origin:50% 100%;margin-left:-36px;transform:translateX(var(--slip,0px)) rotateZ(var(--sling,0deg)) rotateX(var(--returnPitch,0deg));pointer-events:none}
+.tape span{width:100%;position:absolute;left:0;transform-origin:50% 0;display:block;background:var(--ribbon) url(cats/tape.webp) 50% var(--offset,0px)/72px auto repeat-y;background-blend-mode:hard-light;}
+.tape span:after{content:"";position:absolute;inset:0;background:transparent}
+.tape .strap{height:181px;mask:linear-gradient(transparent 28px,rgb(0 0 0/.35) 70px,#000 128px);transform:translateZ(6px)}
+.tape .lining{height:181px;transform-origin:50% 180px;transform:translateZ(-6px) skewX(var(--fan,8deg)) rotateX(8deg);filter:brightness(.68);mask:linear-gradient(transparent 32px,#000 122px);--offset:21px}
+.tape .seam{width:2px;height:181px;transform:translateZ(6px) rotateY(90deg);background:#602d25;transform-origin:left;mask:linear-gradient(transparent 35px,#000 128px)}
+.tape .seam.end{left:100%}
+.badge .art{margin:0;border-radius:28px 28px 24px 24px;background-image:none;perspective:850px;perspective-origin:calc(50% + var(--viewX,0px)) calc(50% + var(--viewY,0px))}
+.art .paperPlane{pointer-events:none;position:absolute;inset:-30px;background:inherit;background-image:url(cats/paper.webp);background-size:cover;background-blend-mode:hard-light;opacity:.60;transform:translateZ(-344px) scale(1.40471)}
+.badge .art img{transform:translate(var(--slide,0px),var(--sink,0px))}
+.board{position:absolute;inset:28px 0 0;border-radius:28px;pointer-events:none;background:var(--card);backface-visibility:hidden;mask:linear-gradient(#000 0 0) 50% 9px/104px 25px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
+.board:nth-of-type(1){transform:translateZ(-1px);background:#e4d5b7}
+.board:nth-of-type(2){transform:translateZ(-2px);background:#cbbba1}
+.board:nth-of-type(3){transform:translateZ(-3px);background:#aa9270}
+.hush .board{background:#4b487b}
 .badge{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='16'%3E%3Crect width='92' height='16' rx='8'/%3E%3C/svg%3E") 50% 14px/92px 16px no-repeat;position:absolute;inset:28px 0 0;overflow:hidden;border-radius:28px;background:var(--card) url(cats/paper.webp) 50%/cover;background-blend-mode:soft-light;color:var(--ink);display:flex;flex-direction:column;-webkit-mask:var(--hole),linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:var(--hole),linear-gradient(#000 0 0);mask-composite:exclude}
 .art{background:url(cats/paper.webp) 50%/cover;background-blend-mode:hard-light;container-type:size;position:relative;flex:1;min-height:0;overflow:hidden;border-radius:0 0 24px 24px}
 .art img{position:absolute;left:50%;bottom:0;width:min(74cqw,88cqh);max-width:none;height:auto;translate:calc(-50% + var(--x)) 7%;rotate:var(--a);pointer-events:none}
@@ -43,7 +57,7 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 .res.ok{background:var(--known)}.res.bad,.res.broke{background:var(--fail);color:#fff}.res.kept{background:var(--known)}.res.prom{background:#a9c4ff}.res.ally{background:var(--exp)}
 /* Бумажный срез: по краю, вокруг прорези и тень снизу */
 .badge::before{content:"";position:absolute;z-index:1;left:50%;top:12px;width:96px;height:20px;margin-left:-48px;border-radius:10px;background:#efe2c4}
-.badge::after{content:"";position:absolute;z-index:3;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgb(243 230 200/.85),inset 0 -4px 1px -1px rgb(120 88 48/.42)}
+.badge::after{content:"";position:absolute;z-index:3;inset:0;border-radius:inherit;pointer-events:none;border:1.5px solid #ffefd4}
 .hush .badge::before{background:#6d6ba0}.hush .badge::after{box-shadow:inset 0 0 0 1.5px rgb(207 211 255/.35)}
 /* Исход: цвет меняет верх бейджа, подпись остаётся */
 .badge .art img{transition:scale .28s var(--out),translate .28s var(--out);transform-origin:50% 100%}
@@ -1224,17 +1238,56 @@ $('bE').insertAdjacentHTML('beforeend','<i id="heart" hidden><svg viewBox="0 0 2
 // Что сейчас даёт роман и насколько близко Жанна
 const amour=()=>{const h=S.rom?.heat;return S.rom?`<p class="amour">Роман с ${INS[S.rom.who]} прибавляет сил каждый месяц. Жанна ${h>=42?'почти всё поняла':h>=24?'что-то подозревает':'пока ничего не знает'}.</p>`:S.pair?`<p class="amour">Вы с ${INS[S.pair]} вместе официально. Силы прибавляются каждый месяц.</p>`:''};
 for(const k in BAR)$('b'+k).onclick=e=>hint(e.currentTarget,BAR[k][3],rows(k)+(k=='E'?amour():''));
-const pose=(x,y=0)=>`translate(${x*.2}px,${y}px) rotate(${-x*.065}deg)`,soft=d=>Math.sign(d)*26*(1-Math.exp(-Math.abs(d)/80));
+const sweep=x=>still.matches?0:Math.tanh(x/89)
+const dragScale=.38
+let grip=.5
+// Finger height increases the lever arm. The ribbon slides inside a 92px slot.
+const pullAngle=()=>1.1+1.3*grip
+function hang(phase,pitch){
+  const t=card.querySelector('.tape')
+  if(!t)return
+  t.style.setProperty('--slip',-5.6*phase+'px')
+  t.style.setProperty('--sling',-3.8*phase+'deg')
+  t.style.setProperty('--returnPitch',-.67*pitch+'deg')
+  t.style.setProperty('--fan',8+phase*3+'deg')
+}
+const pose=(x,y=0)=>`translate3d(${x*dragScale}px,${y}px,0px) rotateZ(${-sweep(x)*3.7}deg) rotateX(${pullAngle()*Math.abs(sweep(x))}deg)`,soft=d=>Math.sign(d)*5*(1-Math.exp(-Math.abs(d)/80));
+let turnFrame=0
+function shiftCat(x){
+ cancelAnimationFrame(turnFrame)
+ const amount=sweep(x)
+ const from=Number(card.dataset.view||0),target=amount,start=performance.now()
+ const duration=drag||still.matches?0:x?280:420
+ function frame(now){
+  const t=duration?clamp((now-start)/duration,0,1):1
+  const phase=target+(from-target)*Math.pow(1-t,3)
+  card.dataset.view=phase
+  // A front-facing figurine slides within the badge. Only the paper recedes.
+  const travel=Math.abs(phase)
+  hang(phase,travel*pullAngle())
+  card.style.setProperty('--viewX',-27*phase+'px')
+  card.style.setProperty('--slide',17*phase+'px')
+  card.style.setProperty('--sink',travel*(13+5*grip)+'px')
+  if(t<1)turnFrame=requestAnimationFrame(frame)
+ }
+ if(duration&&Math.abs(target-from)>.001)turnFrame=requestAnimationFrame(frame)
+ else frame(start+duration)
+}
+// Half-cylinder of fabric looping through the slot. Back edge is behind the board.
+const ribbonBend=Array.from({length:10},(_,i)=>{
+ const a=i*Math.PI/10, y=180+6*Math.sin(a), z=6*Math.cos(a)
+ return '<span style="top:'+y+'px;height:2.27px;--offset:-'+(180+i*1.88)+'px;transform:translateZ('+z+'px) rotateX('+(-9-18*i)+'deg);filter:brightness('+(1.06-.64*i/9)+')"></span>'
+}).join('')
 // Под текстом котик не съёживается, а выглядывает из-за нижнего края. В чате лица и внизу, его прячем меньше
 const fit=(cat,room,w)=>{const h=cat.offsetHeight,s=Math.min(1,room/(h*(w=='bird'?.88:.72)));return[s,Math.max(0,h*s-room)]};
 // Сдвиг карточки: ответ, стрелки направления и опыт, который поможет
-function lean(x){const dir=x<-14?'l':x>14?'r':'',a=dir?Math.min(1,(Math.abs(x)-14)/36):0;
+function lean(x){shiftCat(x);const dir=x<-14?'l':x>14?'r':'',a=dir?Math.min(1,(Math.abs(x)-14)/36):0;
  if(dir!=side0){side0=dir;const d=dir&&delta(S,S.cur[dir]);
   for(const k in BAR){const v=d?d[k]:0,e=$('a'+k),on=Math.abs(v)>=.5;const n=S[k]+v,edge=on&&(n<=0||n>=100);e.className='ar'+(v<0?' dn':'')+(Math.abs(v)>=20||edge?' big':'')+'';$('b'+k).classList.toggle('edge',edge);e.innerHTML=on?tri:''}
   for(const b of $('perks').querySelectorAll('button'))b.classList.toggle('use',!!d&&d.use.includes(b.dataset.p));
   if(dir)card.querySelector('.pick').innerHTML=S.cur[dir].t+(risk(S,S.cur[dir])>=.2?'<small>'+({jbet:'добром не кончится',sbet:'всё или ничего'}[S.cur[dir].fx]||odds(risk(S,S.cur[dir])))+'</small>':vow(S.cur[dir])?`<small>${vow(S.cur[dir])}</small>`:'')}
  const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${7*(1-a)}% + ${y*a}px)`}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
-function peek(dir){card.className=dir?'anim':'back';const x=dir=='l'?-64:dir=='r'?64:0;card.style.transform=pose(x);lean(x)}
+function peek(dir){if(dir)grip=.5;card.className=dir?'anim':'back';const x=dir=='l'?-64:dir=='r'?64:0;card.style.transform=pose(x);lean(x)}
 const NOTE={crown:'Последний шаг',demo:'Проект сдан',whisper:'Это правда?',mirror:'Знакомая ситуация',memory:'Здесь помнят',save:'Последний шанс',rumor:'Слух подтвердился'};
 const odds=q=>q<.4?'скорее выйдет':q<.6?'пятьдесят на пятьдесят':q<.75?'скорее провал':'почти без шансов';
 const vow=c=>/^h-?\d/.test(c.fx||'')?c.fx[1]=='-'?'Жанна успокоится':'Жанна насторожится':VOW[c.fx]||VOW[c.act];
@@ -1249,13 +1302,13 @@ const tag=w=>{const q=S.ppl[w],k=S.cur,t=x=>`<p class="tag">${x}</p>`,g=x=>`<p c
  if(S.pals?.includes(w)||q?.own)return g('Свой человек');if(q?.kn>=KNOW[1])return g(TIE[q.t]);if(q?.kn>=KNOW[0])return g(TASTE[q.like]);return''};
 // Разгаданные характеры помнятся и в следующей игре
 const recall=()=>{const s=newGame();try{const k=JSON.parse(store('dp-kn'))||{};for(const f of FOLK)s.ppl[f].kn=k[f]||0;s.old=JSON.parse(store('dp-old'))||[]}catch{}return s};
-function draw(){store('dp-kn',JSON.stringify(Object.fromEntries(FOLK.map(f=>[f,S.ppl[f].kn]))));store('dp-save',S.over?'':JSON.stringify(S));store('dp-old',JSON.stringify([...S.old.filter(x=>!S.used.includes(x)),...S.used].slice(-130)));const k=S.cur,[n,job]=k.as||PEOPLE[k.who],role=k.who!='boss'||k.k=='up'?job:S.g>4?'подчинённый':S.g>3?'директор':job,[g]=GRADES[S.g],[bg,tape,a,x]=LOOK[cast(k)];
+function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';store('dp-kn',JSON.stringify(Object.fromEntries(FOLK.map(f=>[f,S.ppl[f].kn]))));store('dp-save',S.over?'':JSON.stringify(S));store('dp-old',JSON.stringify([...S.old.filter(x=>!S.used.includes(x)),...S.used].slice(-130)));const k=S.cur,[n,job]=k.as||PEOPLE[k.who],role=k.who!='boss'||k.k=='up'?job:S.g>4?'подчинённый':S.g>3?'директор':job,[g]=GRADES[S.g],[bg,tape,a,x]=LOOK[cast(k)];
  for(const q in BAR){const v=clamp(S[q],0,100),b=$('b'+q),low=v<18,high=v>82;$('f'+q).style.transform=`translateY(${BAR[q][2]*(1-v/100)}px)`;b.hidden=q=='B'&&S.g<LEAD;b.classList.toggle('warn',low||high);b.setAttribute('aria-label',BAR[q][3]+(low?': почти пусто':high?': почти полно':v<40?': мало':v>60?': много':': средне'))}
  {const w=S.rom?.who||S.pair,h=$('heart');h.hidden=!w;h.classList.toggle('hot',S.rom?.heat>=42);if(w)$('bE').setAttribute('aria-label',$('bE').getAttribute('aria-label')+'. '+(S.rom?'Роман':'Вы вместе')+' с '+INS[w])}
  const hush=k.k=='whisper',o=S.out;document.body.classList.toggle('hush',hush);const own=['whisper','rumor','memory','due','save'].includes(k.k),e=hush?'':S.echo;
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?o.x+' ':''):'')+e;if($('text').textContent!=k.text){$('text').textContent=k.text;$('text').classList.toggle('long',k.text.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?S.wk+'-й месяц':S.from?'Собеседование':'1-й день';{const n=promises(S);$('grade').textContent=g+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`<span class="vow" role="img" aria-label="Обещаний: ${n}">${mark('prom')}${n}</span>`)}
  $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
- card.innerHTML=`<div class="tape" style="background-color:${tape}"></div><div class="badge"><div class="art" style="background-color:${bg};--on:${hush||/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"${cast(k)=='kol'?' class="aside"':''}><div class="pick"></div></div><div class="who"><div><strong>${n}</strong><span>${hush?'шепчет по секрету':role}</span></div>${tag(k.who)}</div></div>`;
+ card.innerHTML=`<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge"><div class="art" style="background-color:${bg};--on:${hush||/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><div class="paperPlane"></div><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"${cast(k)=='kol'?' class="aside"':''}><div class="pick"></div></div><div class="who"><div><strong>${n}</strong><span>${hush?'шепчет по секрету':role}</span></div>${tag(k.who)}</div></div>`;
  $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0)}
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b)hint(b,PERK[b.dataset.p][0],`<p>${PERK[b.dataset.p][1].replace(/\.$/,'')}</p>`)};
 const weeks=n=>n+' '+(n%10==1&&n%100!=11?'месяц':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'месяца':'месяцев');
@@ -1282,10 +1335,10 @@ const pulse=old=>{for(const k in BAR){const v=clamp(S[k],0,100)-clamp(old[k],0,1
  $('b'+k).firstElementChild.animate([{color:c,filter:`drop-shadow(0 0 7px ${c})`},{color:c,filter:`drop-shadow(0 0 7px ${c})`,offset:.45},{}],{duration:900,easing:'ease-out'});
  const y=still.matches?0:up?10:-10;a.animate([{opacity:0,translate:`0 ${y}px`},{opacity:1,translate:'0 0',offset:.25},{opacity:1,translate:'0 0',offset:.6},{opacity:0,translate:`0 ${-y}px`}],{duration:900,easing:'ease-out'})}};
 function go(dir){if(busy||S.over)return;busy=true;drag=null;shut();const s=dir=='l'?-1:1,was=S.cur,old={E:S.E,V:S.V,P:S.P,B:S.g<LEAD?50:S.B};choose(S,dir);collect();if(S.rom)career(L=>L.love.includes(S.rom.who)||L.love.push(S.rom.who));const o=S.out?.big?S.out:null;
- if(o){card.className='anim';card.style.transform=pose(s*64);const b=card.querySelector('.badge');b.classList.add('done',o.k);b.insertAdjacentHTML('beforeend',`<div class="fate"><strong>${mark(o.k)}${OUT[o.k][0]}</strong>${o.x||was[dir].t}</div>`);const f=b.querySelector('.fate'),cat=b.querySelector('img');if(cat){cat.src=face(cast(was),['bad','broke'].includes(o.k)?upset(o.k):'ok');const[z,y]=fit(cat,cat.parentNode.clientHeight-f.offsetTop-f.offsetHeight-10,cast(was));cat.style.translate=`calc(-50% + var(--x)) ${y}px`;cat.style.scale=z}}
- setTimeout(()=>{card.className='out';card.style.transform=`translateX(${s*(innerWidth/2+240)}px) rotate(${-s*24}deg)`;
+ if(o){card.className='anim';card.style.transform=pose(s*64);shiftCat(s*64);const b=card.querySelector('.badge');b.classList.add('done',o.k);b.insertAdjacentHTML('beforeend',`<div class="fate"><strong>${mark(o.k)}${OUT[o.k][0]}</strong>${o.x||was[dir].t}</div>`);const f=b.querySelector('.fate'),cat=b.querySelector('img');if(cat){cat.src=face(cast(was),['bad','broke'].includes(o.k)?upset(o.k):'ok');const[z,y]=fit(cat,cat.parentNode.clientHeight-f.offsetTop-f.offsetHeight-10,cast(was));cat.style.translate=`calc(-50% + var(--x)) ${y}px`;cat.style.scale=z}}
+ setTimeout(()=>{card.className='out';card.style.transform=`translateX(${s*(innerWidth/2+240)}px) rotate(${-s*4}deg)`;
  setTimeout(()=>{if(S.over){draw();pulse(old);$('bye').src=bye();$('text').textContent=S.why.t;$('echo').textContent='';busy=false;setTimeout(finish,1400);return}card.className='';draw();pulse(old);card.style.transform=still.matches?'':'translateY(-105%)';card.getBoundingClientRect();card.className='anim';card.style.transform='';busy=false;mile()},still.matches?0:220)},o?1700:0)}
-card.addEventListener('pointerdown',e=>{if(busy||drag||S.over||e.button)return;const m=new DOMMatrix(getComputedStyle(card).transform),x0=m.m41/.2,y0=m.m42;drag={id:e.pointerId,y:e.clientY,y0,x:e.clientX-x0,x0,t:e.timeStamp,dx:x0};card.style.transform=pose(x0,y0);try{card.setPointerCapture(e.pointerId)}catch{}card.className=''});
+card.addEventListener('pointerdown',e=>{if(busy||drag||S.over||e.button)return;const m=new DOMMatrix(getComputedStyle(card).transform),x0=m.m41/dragScale,y0=m.m42,r=card.querySelector('.badge').getBoundingClientRect();grip=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);drag={id:e.pointerId,y:e.clientY,y0,x:e.clientX-x0,x0,t:e.timeStamp,dx:x0};card.style.transform=pose(x0,y0);try{card.setPointerCapture(e.pointerId)}catch{}card.className=''});
 card.addEventListener('pointermove',e=>{if(busy||drag?.id!=e.pointerId)return;const x=drag.dx=e.clientX-drag.x;card.style.transform=pose(x,drag.y0+soft(e.clientY-drag.y));lean(x)});
 const drop=e=>{if(drag?.id!=e.pointerId)return;const{dx,x0,t}=drag,v=Math.abs(dx-x0)/Math.max(1,e.timeStamp-t);drag=null;if(e.type=='pointerup'&&(Math.abs(dx)>90||Math.abs(dx)>32&&v>.35&&(dx-x0)*dx>0))return go(dx<0?'l':'r');peek('')};
 card.addEventListener('pointerup',drop);card.addEventListener('pointercancel',drop);

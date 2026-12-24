@@ -87,7 +87,9 @@ export const T = {
     ],
     wins: ["Достижения за самые странные решения", "Часть видна сразу, секретные открываются, если играть ещё и ещё"],
     win: ["Рыбная тревога", "Эксперт по пылесосам", "Повелитель среды", "Именной градиент", "Зелёный кадровик", "Деплой на глаз", "Торт по расписанию", "Секретное"],
+    why: ["Предупредить этаж, что кто-то греет рыбу", "Объяснить HR, почему ты шесть часов выбираешь пылесос", "Впихнуть два дня в одну среду", "Перекрасить планы так плавно, что градиент назовут в твою честь", "Оформить фикус в штат", "Нажать на релиз за Тимура, у которого дёргается глаз", "Заказать торт к новому генеральному", "За что, узнаешь в игре"],
     cast: ["А ещё тут есть персонажи", "У каждого не только роль, но и свой характер. Наведи на котика, и он представится", "У каждого не только роль, но и свой характер. Нажми на котика, и он представится"],
+    spin: ". Потяни, и он покрутится",
     fine: "Любые совпадения с реальными коллегами случайны",
   },
   en: {
@@ -117,7 +119,9 @@ export const T = {
     ],
     wins: ["Achievements for the oddest decisions", "Some are visible from the start, the secret ones open as you keep playing"],
     win: ["Fish alert", "Vacuum cleaner expert", "Lord of Wednesday", "A gradient of your own", "Green recruiter", "Deploy by eye", "Cake on schedule", "Secret"],
+    why: ["Warn the whole floor that someone is heating up fish", "Explain to HR why you spent six hours choosing a vacuum cleaner", "Squeeze two days into one Wednesday", "Recolour the plans so smoothly that the gradient gets your name", "Put the ficus on the payroll", "Press release for Timur, whose eye won’t stop twitching", "Order a cake for the new CEO", "Play to find out what it’s for"],
     cast: ["And then there are the characters", "Each one has a role and a personality. Point at a cat and it will introduce itself", "Each one has a role and a personality. Tap a cat and it will introduce itself"],
+    spin: ". Drag it to spin it around",
     fine: "Any resemblance to real coworkers is accidental",
   },
 };
