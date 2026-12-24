@@ -5,7 +5,7 @@ import zlib from "node:zlib";
 import sharp from "sharp";
 import { MeshoptSimplifier, MeshoptEncoder } from "meshoptimizer";
 
-const [src, dst] = process.argv.slice(2), KEEP = 0.12, TEXTURE = 1536;
+const [src, dst] = process.argv.slice(2), KEEP = 0.12, TEXTURE = 1152, TURN = 0.45; // a cat never turns further than TURN, so its back stays out of the file
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
 fs.mkdirSync(path.join(dst, "3d"), { recursive: true });
 
@@ -34,7 +34,11 @@ for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".glb")).sort())
   const P = floats("POSITION"), N = floats("NORMAL"), U = floats("TEXCOORD_0"), L = floats("_LOCAL"), I = new Uint32Array(view(json.accessors[mesh.indices].bufferView));
   const count = P.length / 3, extra = new Float32Array(count * 9);
   for (let i = 0; i < count; i++) { extra.set(N.subarray(i * 3, i * 3 + 3), i * 9); extra.set(U.subarray(i * 2, i * 2 + 2), i * 9 + 3); extra.set(L.subarray(i * 4, i * 4 + 4), i * 9 + 5); }
-  const [index] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, extra, 9, [0.5, 0.5, 0.5, 1, 1, 0.2, 0.2, 0.2, 0.2], null, Math.floor(I.length * KEEP / 3) * 3, 0.01, []);
+  const seen = (a, b, c) => { // some angle of the turn shows the triangle
+    const e = (k, i, j) => P[i * 3 + k] - P[j * 3 + k], nx = e(1, b, a) * e(2, c, a) - e(2, b, a) * e(1, c, a), ny = e(2, b, a) * e(0, c, a) - e(0, b, a) * e(2, c, a), nz = e(0, b, a) * e(1, c, a) - e(1, b, a) * e(0, c, a);
+    return nz * Math.cos(TURN) + Math.abs(nx) * Math.sin(TURN) + 0.15 * Math.abs(ny) > 0;
+  };
+  const [whole] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, extra, 9, [0.5, 0.5, 0.5, 1, 1, 0.2, 0.2, 0.2, 0.2], null, Math.floor(I.length * KEEP / 3) * 3, 0.01, []), index = whole.filter((_, i) => { const t = i - i % 3; return seen(whole[t], whole[t + 1], whole[t + 2]); });
   const [order, used] = MeshoptEncoder.reorderMesh(index, true, true);
   if (used > 65535) throw Error(`${file}: ${used} vertices`);
   const take = (a, s) => { const out = new Float32Array(used * s); order.forEach((to, from) => { if (to < used) for (let k = 0; k < s; k++) out[to * s + k] = a[from * s + k]; }); return out; };

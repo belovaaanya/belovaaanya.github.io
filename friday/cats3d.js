@@ -1,7 +1,8 @@
-// The cats of the crowd in 3D. One canvas with one WebGL context moves to the cat that is pointed at and stands exactly over its picture. The files come from tools/pack-cats.mjs.
-const FILES = "../assets/friday/3d/", SPACE = 1.5; // the canvas is wider than the picture, a turned cat needs room
-const REACH = 0.32, KEEP = 6; // how far a cat looks after the pointer, how many models stay in memory
-const SPRING = { follow: 6, held: 24, back: 8, hurry: 14 }; // speed of the turn; it starts and stops softly, without overshoot
+// The characters of the page in 3D. One hidden WebGL canvas draws them all, every cat keeps its own flat canvas with the last frame. The files come from tools/pack-cats.mjs.
+const FILES = "../assets/friday/3d/", SPACE = 1.2; // the canvas is wider than the picture, a turned cat needs room
+const KEEP = 8; // models in memory; the others wait in the browser cache, their last frame stays on the page
+const AHEAD = "1200px"; // how far below the screen a cat gets ready
+const SWAY = { seconds: 2.4, turn: 0.3, lean: 2.6, nod: 0.05, rise: 0.45, fade: 0.75 }; // one swing, its angles, how fast it grows and calms down
 
 const VERTEX = `#version 300 es
 in vec3 p,n;in vec2 uv;in vec4 lc;out vec4 Lc;uniform float yaw,tilt,space;uniform vec3 fit;out vec3 P,V;out vec2 U;
@@ -14,6 +15,7 @@ precision highp float;
 #define GLAZE 1.5
 #define CRACKS .36
 #define GRAIN .59
+#define DEPTH .56 // how dark the bottom gets under the light from above
 in vec3 P,V;in vec2 U;in vec4 Lc;out vec4 color;uniform sampler2D map;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float noise(vec3 v){vec3 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);vec2 q=vec2(1.,0.);
@@ -28,8 +30,9 @@ void main(){
  float hair=CRACKS*clamp(hairs(P,22.)+.85*hairs(P+4.,29.),0.,1.);
  col+=GRAIN*(.030*(speck-.5)+.026*(fine-.5));
  col+=hair*mix(vec3(.040,.035,.031),vec3(.058,.052,.044),dot(col,vec3(.3,.6,.1)));
- float shade=.80+.215*max(0.,dot(n,vec3(-.23,.50,.835)));
- vec3 rgb=col*shade+.31*(.5+.5*smoothstep(-.9,-.1,n.y))*pow(1.-nz,2.3)*vec3(.95,1.,.88);
+ float light=smoothstep(-1.,.35,P.y)*.6+smoothstep(-.95,.45,n.y)*.4;
+ float shade=(.80+.26*max(0.,dot(n,vec3(-.22,.68,.70))))*mix(1.-DEPTH,1.03,light);
+ vec3 rgb=col*shade*mix(vec3(.94,.92,1.),vec3(1.),light)+.31*mix(.12,1.,light)*pow(1.-nz,2.3)*vec3(.95,1.,.88);
  float cup=Lc.w;vec2 bend=vec2(noise(P*9.5)-.5,noise(P*9.5+8.)-.5);
  vec2 h=n.xy+bend*.055+vec2(wash-.5,speck-.5)*.017+.02*hair;
  float rag=(fine-.5)*.42+(speck-.5)*.42,chip=1.-.6*smoothstep(.62,.76,.5*speck+.5*noise(P*41.+3.));
@@ -73,10 +76,8 @@ async function paint(url) {
 // Returns null where there is no WebGL 2: the pictures stay.
 export function createCats3D({ still }) {
   if (!("DecompressionStream" in window)) return null;
-  const canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", { antialias: true });
+  const stage = document.createElement("canvas"), gl = stage.getContext("webgl2", { antialias: true });
   if (!gl) return null;
-  canvas.className = "cat__model";
-  canvas.style.setProperty("--space", SPACE);
 
   let program, uniform;
   function init() {
@@ -108,7 +109,7 @@ export function createCats3D({ still }) {
   async function forgetOld() {
     for (const [id, ready] of [...loaded].slice(0, -KEEP)) {
       const old = await ready.catch(() => null);
-      if (!old || old === model || old === next || loaded.get(id) !== ready || [...loaded.keys()].indexOf(id) >= loaded.size - KEEP) continue;
+      if (!old || [...swaying.values()].some((s) => s.model === old) || loaded.get(id) !== ready || [...loaded.keys()].indexOf(id) >= loaded.size - KEEP) continue;
       loaded.delete(id);
       gl.deleteTexture(old.texture);
       gl.deleteVertexArray(old.vao);
@@ -137,108 +138,85 @@ export function createCats3D({ still }) {
     return { vao, buffers, texture, fit: mesh.fit, count: mesh.index.length };
   }
 
-  let wanted = null, on = null, model = null, next = null, frame = 0, last = 0, held = null, dragged = false, left = false;
-  const now = { yaw: 0, tilt: 0 }, aim = { yaw: 0, tilt: 0 }, speed = { yaw: 0, tilt: 0 };
-  function draw() {
-    const side = Math.round(on.clientWidth * SPACE * Math.min(devicePixelRatio, 2));
-    if (canvas.width !== side) canvas.width = canvas.height = side;
+  const swaying = new Map(); // cat -> { model, time, size, on }
+  function draw(cat, model, yaw, tilt) {
+    const canvas = cat.querySelector("canvas"), side = canvas.width;
+    if (Math.min(stage.width, stage.height) < side) stage.width = stage.height = side;
     gl.viewport(0, 0, side, side);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(uniform.yaw, now.yaw);
-    gl.uniform1f(uniform.tilt, now.tilt);
+    gl.uniform1f(uniform.yaw, yaw);
+    gl.uniform1f(uniform.tilt, tilt);
     gl.uniform3fv(uniform.fit, model.fit);
     gl.bindTexture(gl.TEXTURE_2D, model.texture);
     gl.bindVertexArray(model.vao);
     gl.drawElements(gl.TRIANGLES, model.count, gl.UNSIGNED_SHORT, 0);
+    const flat = canvas.getContext("2d");
+    flat.clearRect(0, 0, side, side);
+    flat.drawImage(stage, 0, stage.height - side, side, side, 0, 0, side, side);
   }
-  function take() {
-    on?.classList.remove("is-3d");
-    canvas.remove();
-    on = model = null;
-  }
-  function step(time) {
+
+  let frame = 0, last = 0;
+  function step(now) {
     frame = 0;
-    if (!on) return;
-    const seconds = Math.min(last ? (time - last) / 1000 : 1 / 60, 1 / 30), w = held ? SPRING.held : on === wanted ? SPRING.follow : wanted ? SPRING.hurry : SPRING.back;
-    let settled = true;
-    for (const k of ["yaw", "tilt"]) {
-      if (still.matches) { now[k] = aim[k]; speed[k] = 0; continue; }
-      speed[k] += (w * w * (aim[k] - now[k]) - 2 * w * speed[k]) * seconds;
-      now[k] += speed[k] * seconds;
-      settled &&= Math.abs(aim[k] - now[k]) < 0.002 && Math.abs(speed[k]) < 0.01;
+    const seconds = Math.min(last ? (now - last) / 1000 : 1 / 60, 1 / 20);
+    last = now;
+    for (const [cat, s] of swaying) {
+      if (!s.model) continue;
+      s.time += seconds;
+      s.size += ((s.on ? 1 : 0) - s.size) * (1 - Math.exp(-seconds / (s.on ? SWAY.rise : SWAY.fade)));
+      const over = !s.on && s.size < 0.01, size = over ? 0 : s.size, phase = s.time / SWAY.seconds * 2 * Math.PI;
+      if (cat.isConnected) {
+        draw(cat, s.model, size * SWAY.turn * Math.sin(phase), size * SWAY.nod * Math.sin(2 * phase));
+        cat.querySelector("canvas").style.rotate = `${size * SWAY.lean * Math.sin(phase - 0.5)}deg`; // the body follows the face a little later
+      }
+      if (over || !cat.isConnected) swaying.delete(cat);
     }
-    last = settled ? 0 : time;
-    if (settled && on !== wanted) { take(); return put(); }
-    draw();
-    if (!settled) run();
+    if ([...swaying.values()].some((s) => s.model)) run(); else last = 0;
   }
   const run = () => { frame ||= requestAnimationFrame(step); };
-  const turnTo = (yaw, tilt) => { aim.yaw = yaw; aim.tilt = Math.max(-0.5, Math.min(0.6, tilt)); run(); };
 
-  let mouse = null;
-  function look() {
-    if (!mouse || dragged || still.matches || !on.contains(mouse.over)) return;
-    const r = on.getBoundingClientRect();
-    turnTo((mouse.x - r.left - r.width / 2) / r.width * 2 * REACH, (mouse.y - r.top - r.height / 2) / r.height * REACH);
-  }
-
-  async function show(cat) {
-    if (wanted === cat) return;
-    wanted = cat;
-    next = null;
-    if (on === cat) return;
-    let ready;
-    try { ready = await load(cat.dataset.id); } catch (e) { return; }
-    if (wanted !== cat || on === cat) return;
-    next = ready;
-    requestAnimationFrame(() => { if (!on && next === ready) put(); }); // the upload has its own frame
-  }
-  function put() {
-    if (!next || !wanted?.isConnected || gl.isContextLost()) return;
-    on = wanted;
-    model = next;
-    next = null;
-    dragged = false;
-    now.yaw = now.tilt = aim.yaw = aim.tilt = speed.yaw = speed.tilt = last = 0;
-    draw();
-    on.append(canvas);
-    on.classList.add("is-3d");
-    look();
+  async function sway(cat) {
+    if (still.matches || !cat.classList.contains("is-3d")) return;
+    const s = swaying.get(cat) ?? { model: null, time: 0, size: 0 };
+    s.on = true;
+    swaying.set(cat, s);
+    if (s.model) return;
+    s.model = await load(cat.dataset.id).catch(() => null);
+    if (!s.model || !s.on || gl.isContextLost()) swaying.delete(cat); else run();
     forgetOld();
   }
-  function hide() {
-    if (held) { left = true; return; }
-    wanted = next = null;
-    if (!on) return;
-    now.yaw = Math.atan2(Math.sin(now.yaw), Math.cos(now.yaw)); // the short way back to the face
-    turnTo(0, 0);
+  function calm(cat) {
+    const s = swaying.get(cat);
+    if (s) s.on = false;
   }
 
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); held = null; loaded.clear(); drop(); });
-  canvas.addEventListener("webglcontextrestored", init);
-  document.addEventListener("pointermove", (e) => {
-    mouse = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY, over: e.target } : null;
-    if (!on || on !== wanted) return;
-    if (held) {
-      if (e.pointerId !== held.id) return;
-      const dx = e.clientX - held.x, dy = e.clientY - held.y;
-      dragged ||= Math.hypot(dx, dy) > 6 && (e.pointerType === "mouse" || Math.abs(dx) > Math.abs(dy));
-      if (dragged) turnTo(held.yaw + dx * 4 / held.width, held.tilt + dy * 2 / held.width);
-    } else look();
-  });
-  document.addEventListener("pointerdown", (e) => {
-    dragged = left = false;
-    if (!on || on !== wanted || e.button || !on.contains(e.target)) return;
-    held = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: now.yaw, tilt: now.tilt, width: on.clientWidth };
-    on.setPointerCapture(e.pointerId);
-  });
-  const release = (e) => { if (e.pointerId !== held?.id) return; if (e.type === "pointercancel") turnTo(held.yaw, held.tilt); held = null; if (left) hide(); };
-  document.addEventListener("pointerup", release);
-  document.addEventListener("pointercancel", release);
-  function drop() { wanted = next = held = null; take(); }
+  // Cats turn into 3D one after another, before they come into view.
+  let queue = Promise.resolve();
+  const near = new IntersectionObserver((entries) => {
+    for (const { target: cat, isIntersecting } of entries) if (isIntersecting) {
+      near.unobserve(cat);
+      queue = queue.then(() => appear(cat)).catch(() => {}); // a cat that failed to load stays a picture
+    }
+  }, { rootMargin: `${AHEAD} 0px` });
+  async function appear(cat) {
+    if (!cat.isConnected) return;
+    const model = await load(cat.dataset.id);
+    await new Promise(requestAnimationFrame); // the upload has its own frame
+    if (!cat.isConnected || gl.isContextLost()) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "cat__model";
+    canvas.dataset.live = "";
+    canvas.style.setProperty("--space", SPACE);
+    canvas.width = canvas.height = Math.round(cat.clientWidth * SPACE * Math.min(devicePixelRatio, 2));
+    cat.append(canvas);
+    draw(cat, model, 0, 0);
+    cat.classList.add("is-3d");
+    if (cat.classList.contains("is-on")) sway(cat);
+    forgetOld();
+  }
 
-  return {
-    show, hide, drop,
-    turn: (by) => { if (on && on === wanted) turnTo(aim.yaw + by, aim.tilt); },
-  };
+  stage.addEventListener("webglcontextlost", (e) => { e.preventDefault(); loaded.clear(); swaying.clear(); });
+  stage.addEventListener("webglcontextrestored", init);
+
+  return { sway, calm, watch: (root) => root.querySelectorAll(".cat:not(.is-3d)").forEach((cat) => near.observe(cat)) };
 }
