@@ -4,7 +4,7 @@ import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { CAST, T } from "./text.js";
 import { createCats3D } from "./cats3d.js";
 
-const PICTURES = "../assets/friday/";
+const PICTURES = "../assets/friday/3d/"; // the models seen from the front, so the change to 3D does not show
 const SCALES = [
   "M23 3L7 23h10l-3 14 19-21H22z",
   "M2 20C10 6 30 6 38 20C30 34 10 34 2 20zM20 13a7 7 0 1 0 0 14a7 7 0 1 0 0-14z",
@@ -30,7 +30,7 @@ const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)"
 const shape = (d) => `<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
 const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const speech = (lang, id) => { const [name, role, line] = CAST[lang][id]; return `${name}, ${role}. ${line}`; };
-const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}.webp" width="320" height="320" alt="" decoding="async"></button>`;
+const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}-front.webp" width="480" height="480" alt="" decoding="async"></button>`;
 
 // Pure markup of the page in one language; the crowd is filled later, it depends on the width.
 function build(lang) {
