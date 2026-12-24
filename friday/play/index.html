@@ -42,6 +42,11 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 .badge .art{margin:0;border-radius:28px 28px 24px 24px;background-image:none;perspective:850px;perspective-origin:calc(50% + var(--viewX,0px)) calc(50% + var(--viewY,0px))}
 .art .paperPlane{pointer-events:none;position:absolute;inset:-30px;background:inherit;background-image:url(cats/paper.webp);background-size:cover;background-blend-mode:hard-light;opacity:.60;transform:translateZ(-344px) scale(1.40471)}
 .badge .art img{transform:translate(var(--slide,0px),var(--sink,0px))}
+.art .cat3d{position:absolute;left:50%;bottom:0;width:calc(min(74cqw,88cqh)*var(--wide));aspect-ratio:1;translate:calc(var(--cx) + var(--x)/var(--wide)) var(--cy);rotate:var(--a);transform-origin:var(--ox) var(--oy);transform:translate(var(--slide,0px),var(--sink,0px));pointer-events:none;visibility:hidden}
+.art.is-3d .cat3d{visibility:visible}
+.art.is-3d img{visibility:hidden}
+.badge.done .art.is-3d img{visibility:visible}
+.badge.done .art.is-3d .cat3d{visibility:hidden}
 .board{position:absolute;inset:28px 0 0;border-radius:28px;pointer-events:none;background:var(--card);backface-visibility:hidden;mask:linear-gradient(#000 0 0) 50% 9px/104px 25px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
 .board:nth-of-type(1){transform:translateZ(-1px);background:#e4d5b7}
 .board:nth-of-type(2){transform:translateZ(-2px);background:#cbbba1}
@@ -1306,6 +1311,23 @@ function hang(phase,pitch){
   t.style.setProperty('--fan',8+phase*3+'deg')
 }
 const pose=(x,y=0)=>`translate3d(${x*dragScale}px,${y}px,0px) rotateZ(${-sweep(x)*3.7}deg) rotateX(${pullAngle()*Math.abs(sweep(x))}deg)`,soft=d=>Math.sign(d)*5*(1-Math.exp(-Math.abs(d)/80));
+const MODEL={bird:'26'}
+let cats3d=null,solid=null
+import('../cats3d.js').then(m=>{cats3d=m.createCats3D({still});embody()}).catch(()=>{})
+async function embody(){
+ solid=null
+ const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who]
+ if(!cats3d||!id||art.querySelector('canvas')||img.getAttribute('src')!='cats/'+who+'.webp')return
+ const c=document.createElement('canvas');c.className='cat3d';art.append(c)
+ const drop=()=>{art.classList.remove('is-3d');c.remove();solid=null}
+ try{
+  const cat=await cats3d.hold(c,id,drop),{x,bottom,w,h}=cat.box
+  for(const[k,v]of Object.entries({'--wide':1/w,'--cx':-100*x+'%','--cy':100*(bottom+.07*h)+'%','--ox':100*x+'%','--oy':100*(1-bottom-h/2)+'%'}))c.style.setProperty(k,v)
+  c.width=c.height=Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
+  solid=cat;turnCat(Number(card.dataset.view||0));art.classList.add('is-3d')
+ }catch{drop()}
+}
+const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
 let turnFrame=0
 function shiftCat(x){
  cancelAnimationFrame(turnFrame)
@@ -1319,6 +1341,7 @@ function shiftCat(x){
   // A front-facing figurine slides within the badge. Only the paper recedes.
   const travel=Math.abs(phase)
   hang(phase,travel*pullAngle())
+  turnCat(phase)
   card.style.setProperty('--viewX',-27*phase+'px')
   card.style.setProperty('--slide',17*phase+'px')
   card.style.setProperty('--sink',travel*(13+5*grip)+'px')
@@ -1364,7 +1387,7 @@ function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';st
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?o.x+' ':''):'')+e;if($('text').textContent!=k.text){$('text').textContent=k.text;$('text').classList.toggle('long',k.text.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?S.wk+'-й месяц':S.from?'Собеседование':'1-й день';{const n=promises(S);$('grade').textContent=g+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`<span class="vow" role="img" aria-label="Обещаний: ${n}">${mark('prom')}${n}</span>`)}
  $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
  card.innerHTML=`<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge"><div class="art" style="background-color:${bg};--on:${hush||/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><div class="paperPlane"></div><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"><div class="pick"></div></div><div class="who"><div><strong>${n}</strong><span>${hush?'шепчет по секрету':role}</span></div>${tag(k.who)}</div></div>`;
- $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0)}
+ $('L').textContent='Влево: '+k.l.t;$('R').textContent='Вправо: '+k.r.t;side0='';lean(0);embody()}
 $('perks').onclick=e=>{const b=e.target.closest('button');if(b)hint(b,PERK[b.dataset.p][0],`<p>${PERK[b.dataset.p][1].replace(/\.$/,'')}</p>`)};
 const weeks=n=>n+' '+(n%10==1&&n%100!=11?'месяц':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'месяца':'месяцев');
 function finish(){const b=Math.max(+store('dp-best')||0,S.wk),e=ending(S);store('dp-best',b);

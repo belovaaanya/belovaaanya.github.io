@@ -117,6 +117,33 @@ sub('--x:${x}%"><img src="${face(', '--x:${x}%"><div class="paperPlane"></div><i
 sub("card.style.transform=pose(s*64);const b=", "card.style.transform=pose(s*64);shiftCat(s*64);const b=")
 sub("rotate(${-s*24}deg)", "rotate(${-s*4}deg)")
 sub("x0=m.m41/.2,y0=m.m42;", "x0=m.m41/dragScale,y0=m.m42,r=card.querySelector('.badge').getBoundingClientRect();grip=clamp((e.clientY-r.top)/Math.max(1,r.height),0,1);")
+# A cat on the badge is a 3D model from friday/cats3d.js: it faces you and turns after the card. Its still picture is shot from the model by tools/shoot-cats.mjs.
+sub(".board{position:absolute;", """.art .cat3d{position:absolute;left:50%;bottom:0;width:calc(min(74cqw,88cqh)*var(--wide));aspect-ratio:1;translate:calc(var(--cx) + var(--x)/var(--wide)) var(--cy);rotate:var(--a);transform-origin:var(--ox) var(--oy);transform:translate(var(--slide,0px),var(--sink,0px));pointer-events:none;visibility:hidden}
+.art.is-3d .cat3d{visibility:visible}
+.art.is-3d img{visibility:hidden}
+.badge.done .art.is-3d img{visibility:visible}
+.badge.done .art.is-3d .cat3d{visibility:hidden}
+.board{position:absolute;""")
+sub("let turnFrame=0", """const MODEL={bird:'26'}
+let cats3d=null,solid=null
+import('../cats3d.js').then(m=>{cats3d=m.createCats3D({still});embody()}).catch(()=>{})
+async function embody(){
+ solid=null
+ const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who]
+ if(!cats3d||!id||art.querySelector('canvas')||img.getAttribute('src')!='cats/'+who+'.webp')return
+ const c=document.createElement('canvas');c.className='cat3d';art.append(c)
+ const drop=()=>{art.classList.remove('is-3d');c.remove();solid=null}
+ try{
+  const cat=await cats3d.hold(c,id,drop),{x,bottom,w,h}=cat.box
+  for(const[k,v]of Object.entries({'--wide':1/w,'--cx':-100*x+'%','--cy':100*(bottom+.07*h)+'%','--ox':100*x+'%','--oy':100*(1-bottom-h/2)+'%'}))c.style.setProperty(k,v)
+  c.width=c.height=Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
+  solid=cat;turnCat(Number(card.dataset.view||0));art.classList.add('is-3d')
+ }catch{drop()}
+}
+const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
+let turnFrame=0""")
+sub("  card.style.setProperty('--viewX',-27*phase+'px')", "  turnCat(phase)\n  card.style.setProperty('--viewX',-27*phase+'px')")
+sub("side0='';lean(0)}", "side0='';lean(0);embody()}")
 # The cats of the whole deck are megabytes, so they load after the first touch of the game.
 i = s.index("for(const w in LOOK)for(const m of['',...MOODS])new Image()"); j = s.index("\n", i)
 s = s[:i] + "const warm=()=>{" + s[i:j].rstrip(";") + "};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});" + s[j:]
