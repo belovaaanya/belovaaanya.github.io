@@ -62,7 +62,7 @@ export const CAST = {
 export const T = {
   ru: {
     back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
-    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Вместо трона у меня офис, а вместо подданных коллеги с просьбами"],
+    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Там к нему приходят генералы и правители соседних королевств, а здесь к тебе коллеги с просьбами"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
     scale: [["Силы", "ты выгораешь", "энергия срывает тебя с места"], ["Заметность", "о тебе забывают", "в тебе видят соперника"], ["Отношения", "команда живёт без тебя", "тебе отдают все задачи"], ["Бюджет", "отдел распускают", "приходит аудит"]],
@@ -93,7 +93,7 @@ export const T = {
   },
   en: {
     back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
-    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. Instead of a throne you get an office, and instead of subjects, coworkers with a few quick favors to ask"],
+    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. He gets visits from generals and neighboring rulers. You get coworkers with a few quick favors to ask"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
     scale: [["Energy", "you burn out", "you’re too restless to stay"], ["Visibility", "people forget you exist", "the bosses see a rival"], ["Relationships", "the team moves on without you", "everyone hands you their tasks"], ["Budget", "the department is dissolved", "the auditors arrive"]],
