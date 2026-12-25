@@ -11,7 +11,7 @@ const T = {
   ru: {
     back: "Портфолио", home: "Вернуться на главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
-    labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", priority: "Приоритеты", process: "Процесс", result: "Результат" },
+    labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам видит, почему изменилась оценка клиентов",
     facts: [["Задача", "Дать командам один инструмент для работы с VOC. Оценку смотрели больше чем в восьми отчётах, и цифры в них расходились"], ["Что сделала", "Опросила продактов, придумала логику и расчёты, спроектировала интерфейс и довела дашборд до релиза"], ["Результат", "Дашборд открывается по ссылке внутри банка и отвечает на частые вопросы без запроса аналитику"]],
     proofs: [["8+ → 1", "отчёты собраны на одном экране"], ["19 + 5", "продактов в опросе и подробных интервью"], ["27", "встреч и разборов с продактами, аналитиками и руководителями"]],
@@ -80,11 +80,11 @@ const T = {
       ["10 декабря", "Дизайнер", "Таблица проблем и отзывы сливаются", "Их разделила линия, а сортировка включается кликом по столбцу"],
     ],
     funnel: [["747", "записей со встреч"], ["335", "задач в бэклоге"], ["90", "уже сделаны"]],
-    order: "Что шло в работу первым",
+    order: "Всё сразу не сделать, поэтому порядок такой",
     rules: [["Доверие к цифрам", "Ошибки в расчётах чинились вне очереди"], ["Быстрые победы", "Большой вклад и мало работы. Вклад выше, если просили несколько ролей или это подтвердило исследование"], ["Одна крупная задача", "Большой вклад и много работы, поэтому только по одной за раз"]],
     journal: "Журнал проекта",
 
-    diamond: ["Прошла двойной алмаз ", "от жалоб продактов до релиза"], diamondLead: "На каждом этапе оставался артефакт, на который опирался следующий",
+    diamond: ["Сначала нашла проблему, ", "потом рисовала решение"], diamondLead: "Шла по двойному алмазу. На каждом этапе оставался артефакт, на который опирался следующий",
     halves: ["Проблема", "Решение"], diamondAria: "Двойной алмаз: первый про проблему, второй про решение",
     phases: [
       ["Исследовать", "Собрала, что болит", ["Опрос 19 продактов", "5 подробных интервью", "Разбор отчётов, где живёт оценка"]],
@@ -103,19 +103,19 @@ const T = {
     setup: [["34", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2223", "автотестов проверяют каждую правку до выпуска"]],
     safe: "Экраны и демо собраны на синтетических данных",
 
-    road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "В декабре дашборд развернулся от каналов к ролям клиентов",
+    road: ["Вводная изменилась, ", "и за девять дней дашборд перестроился"], roadLead: "За три месяца прототип стал рабочим инструментом, а в декабре развернулся от каналов к ролям клиентов",
     miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["26 октября", "Реальные данные", "Подключила выгрузку оценок двух каналов"], ["3 ноября", "Приложение", "Продакты поставили дашборд на компьютер"], ["17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["1 декабря", "Новая вводная", "Смотреть на оценку через роли клиентов, а не через каналы", "turn"], ["4 декабря", "Первая версия", "Страница ролей открыта всем с меткой «Бета»"], ["10 декабря", "Дашборд от ролей", "Перестроила главную, дашборд показали Customer Journey Owners"]],
 
-    result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Эффект пока не измерен. Чтобы не судить по ощущениям, записала, что сравнить до запуска и через месяц после",
+    result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Расчёты уже пригодились коллегам. Эффект пока не измерен, поэтому заранее записала, по чему его проверить",
     measures: [["Запросы аналитикам", "Сколько их в месяц и сколько дней продакт ждёт ответа"], ["Свои дашборды", "Сколько продактов всё ещё собирают их сами"], ["Привычка", "Сколько продактов открывают дашборд каждую неделю"], ["Точность вывода", "Как часто аналитик согласен с главным выводом"]],
-    reuse: "Где расчёты уже пригодились",
+    compare: "Что сравнить до запуска и через месяц после", reuse: "Где расчёты уже пригодились",
     reuses: [["Инцидент-менеджмент", "Коллеги взяли расчёты и графики в свои виджеты и алерты"], ["Прототип подсказок", "Советует продакту, что поправить, ещё до просадки"]],
     asOf: "Документы, решения и автотесты посчитаны на 25 декабря 2026, встречи и задачи на 15 декабря",
   },
   en: {
     back: "Portfolio", home: "Back to portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
-    labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", priority: "Priorities", process: "Process", result: "Outcome" },
+    labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", process: "Process", result: "Outcome" },
     phrase: "Product managers see for themselves why the customer score changed",
     facts: [["Task", "Give teams one tool for working with VOC. The score lived in more than eight reports, and their numbers disagreed"], ["What I did", "I surveyed product managers, worked out the logic and calculations, designed the interface and took the dashboard to release"], ["Outcome", "The dashboard opens by link inside the bank and answers common questions without a request to an analyst"]],
     proofs: [["8+ → 1", "reports brought onto one screen"], ["19 + 5", "product managers surveyed and in-depth interviews"], ["27", "meetings and reviews with product managers, analysts and executives"]],
@@ -184,11 +184,11 @@ const T = {
       ["10 December", "Designer", "The table of problems and the reviews blend together", "A line parts them, and a click on a column sorts the table"],
     ],
     funnel: [["747", "notes from meetings"], ["335", "tasks in the backlog"], ["90", "already done"]],
-    order: "What went first",
+    order: "Not everything fits at once, so this is the order",
     rules: [["Trust in the numbers", "Calculation errors were fixed out of turn"], ["Quick wins", "High value, little work. Value is higher when several roles asked or the research confirmed it"], ["One big task", "High value and a lot of work, so only one at a time"]],
     journal: "Project log",
 
-    diamond: ["A double diamond, ", "from complaints to a release"], diamondLead: "Every stage left an artefact that the next one stood on",
+    diamond: ["First I found the problem, ", "then I drew the solution"], diamondLead: "I followed the double diamond. Every stage left an artefact that the next one stood on",
     halves: ["Problem", "Solution"], diamondAria: "Double diamond: the first is about the problem, the second about the solution",
     phases: [
       ["Discover", "Gathered what hurts", ["A survey of 19 product managers", "5 in-depth interviews", "A review of the reports with the score"]],
@@ -207,12 +207,12 @@ const T = {
     setup: [["34", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2223", "automated tests check every change before release"]],
     safe: "The screens and the demo are built on synthetic data",
 
-    road: ["In three months ", "from a prototype to a working tool"], roadLead: "In December the dashboard turned from channels to customer roles",
+    road: ["The brief changed, ", "and in nine days the dashboard was rebuilt"], roadLead: "In three months a prototype became a working tool, and in December it turned from channels to customer roles",
     miles: [["September", "Prototype", "The first screen, based on the survey and interviews"], ["26 October", "Real data", "I connected the exported scores of two channels"], ["3 November", "App", "Product managers installed the dashboard"], ["17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["1 December", "A new brief", "Look at the score through customer roles, not channels", "turn"], ["4 December", "First version", "The roles page opened to everyone, marked “Beta”"], ["10 December", "Built around roles", "I rebuilt the home page, and the dashboard was shown to Customer Journey Owners"]],
 
-    result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "The effect hasn’t been measured yet. To avoid judging by feel, I wrote down what to compare before the launch and a month after",
+    result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "Colleagues already use the calculations. The effect hasn’t been measured yet, so I wrote down in advance how to check it",
     measures: [["Requests to analysts", "How many a month, and how many days a product manager waits"], ["Own dashboards", "How many product managers still build them"], ["Habit", "How many product managers open the dashboard every week"], ["Accuracy", "How often an analyst agrees with the key finding"]],
-    reuse: "Where the calculations are already used",
+    compare: "What to compare before the launch and a month after", reuse: "Where the calculations are already used",
     reuses: [["Incident management", "Colleagues took the calculations and charts into their widgets and alerts"], ["Tips prototype", "Tells a product manager what to fix before the score drops"]],
     asOf: "Documents, decisions and tests are counted as of 25 December 2026, meetings and tasks as of 15 December",
   },
@@ -282,15 +282,16 @@ function build(lang) {
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>
     <div class="states">${states}</div></section>
-  <section class="block case">${sectionLabel(t.labels.priority)}${head(t.priority, t.priorityLead)}${log}
+  <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
+  <section class="block case">${head(t.priority, t.priorityLead)}${log}
     <ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol>
     <h3>${t.order}</h3>${columns(t.rules)}
     <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a></p></section>
-  <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
   <section class="block case">${head(t.process, t.processLead)}${duties}<ul class="proofs">${t.setup.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul><p class="as-of">${t.safe}</p></section>
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
-  <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}${columns(t.measures)}
-    <h3>${t.reuse}</h3>${columns(t.reuses)}<p class="as-of">${t.asOf}</p></section>
+  <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}
+    <h3>${t.reuse}</h3>${columns(t.reuses)}
+    <h3>${t.compare}</h3>${columns(t.measures)}<p class="as-of">${t.asOf}</p></section>
   <p class="voc-home"><a class="action action--ghost" href="../">← ${t.home}</a></p>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
