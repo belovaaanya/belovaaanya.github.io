@@ -238,7 +238,7 @@ function build(lang) {
   const proofs = `<ul class="proofs">${t.proofs.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul>
     <figure class="voice ${rv(3)}"><blockquote>${lang === "en" ? `“${t.quote[0]}”` : `«${nbsp(t.quote[0])}»`}</blockquote><figcaption>${t.quote[1]}</figcaption></figure>`;
   const pains = `<div class="rows rows--pains ${rv(0)}"><p class="rows__head" aria-hidden="true">${t.heads.map((h) => `<span>${h}</span>`).join("")}</p><ul>${t.pains.map(([n, of, pain, answer]) => `<li>
-    <p class="count"><b>${n} ${t.of} ${of}</b><span class="count__kind">${of === 19 ? t.survey : t.interview}</span><span class="count__dots" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ' class="is-on"' : ""}></i>`).join("")}</span></p>
+    <p class="count"><b>${n} ${t.of} ${of}</b><span class="count__kind">${of === 19 ? t.survey : t.interview}</span><span class="count__dots" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ` class="is-on" style="--i:${i};--near:${(i + 1) / n}"` : ""}></i>`).join("")}</span></p>
     <p>${nbsp(pain)}</p><p class="rows__answer">${nbsp(answer)}</p></li>`).join("")}</ul></div>`;
   const log = `<div class="rows rows--log ${rv(0)}"><ul>${t.log.map(([date, who, ask, done]) => `<li><p class="count"><b>${date}</b><span class="count__kind">${who}</span></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(done)}</p></li>`).join("")}</ul></div>`;
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
@@ -251,10 +251,10 @@ function build(lang) {
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
   const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
-      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.4" stop-opacity="0.6"/><stop class="lit" offset="0.6" stop-opacity="0.2"/><stop class="lit" offset="1" stop-opacity="0"/></radialGradient>
+      <defs><radialGradient id="ring-light">${[[0.3, 0.7], [0.4, 0.42], [0.5, 0.24], [0.6, 0.13], [0.7, 0.065], [0.8, 0.028], [0.9, 0.008], [1, 0]].map(([at, light]) => `<stop class="lit" offset="${at}" stop-opacity="${light}"/>`).join("")}</radialGradient>
         <linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0.08"/><stop class="lit" offset="1" stop-opacity="0.6"/></linearGradient>
         <filter id="ring-grain"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="SourceGraphic" operator="arithmetic" k1="0.5" k2="0.55"/></filter></defs>
-      <circle cx="200" cy="200" r="150" fill="url(#ring-light)" filter="url(#ring-grain)"/>
+      <circle cx="200" cy="200" r="196" fill="url(#ring-light)" filter="url(#ring-grain)"/>
       <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring" cx="200" cy="200" r="134"/>
       ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => {
         const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.39 + i * 0.22), at = (R) => [Math.cos(a), Math.sin(a)].map((v) => (200 + R * v).toFixed(1)), [x, y] = at(kind === "use" ? 134 : 196), [x0, y0] = at(58);
@@ -415,9 +415,11 @@ let showStep;
 document.documentElement.classList.add("js");
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
+const watchDots = () => app.querySelectorAll(".count__dots").forEach((d) => io.observe(d));
+watchDots();
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
   toggle.dispatchEvent(new Event("langchange"));
-  swapLanguage(app, build(lang), () => { drawChart(); showStep(); });
+  swapLanguage(app, build(lang), () => { drawChart(); showStep(); watchDots(); });
 });
