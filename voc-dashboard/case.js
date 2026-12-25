@@ -5,7 +5,7 @@ import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 // The stakeholder group open at first: "use", "near" or "" for both folded
 const OPEN_GROUP = "use";
-const ASKED = 19;
+const ASKED = 19, FIRST_STAGE = 0;
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
 const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
@@ -260,16 +260,17 @@ function build(lang) {
       ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<g class="rings__label rings__label--${kind}" role="button" tabindex="0" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><rect class="rings__hit" x="${200 - w / 2}" y="${y - 28}" width="${w}" height="56"/><rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text></g>`; }).join("")}</svg>
     <div class="rows rows--people">${["use", "near"].map((kind) => `<section class="people__group people__group--${kind}"><h3><button class="people__toggle" type="button" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><span>${t.rings[kind]}</span></button></h3><div class="people__body" id="people-${kind}"><div><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul></div></div></section>`).join("")}</div></div>`;
   // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
+  const arc = (i, y) => (i % 2 ? `M${i * 200} ${y}c84 0 116 ${100 - y} 200 ${100 - y}` : `M${i * 200} 100c84 0 116 ${y - 100} 200 ${y - 100}`);
   const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
-  const diamond = `<div class="diamond"><div class="diamond__view ${rv(0)}">${t.phases.map((_, i) => ["near", "far"].map((reach) => `<svg class="diamond__light diamond__light--${reach}${i === 1 ? " is-on" : ""}" data-stage-of="${i}" style="--at:${i}" viewBox="${i * 200} -50 200 230" aria-hidden="true"><clipPath id="diamond-${reach}-${i}"><path d="${wave(24)}V-50H0Z"/></clipPath><g clip-path="url(#diamond-${reach}-${i})"><path d="${wave(24)}"/></g></svg>`).join("")).join("")}
+  const diamond = `<div class="diamond"><div class="diamond__view ${rv(0)}">${t.phases.map((_, i) => ["near", "far"].map((reach) => `<svg class="diamond__light diamond__light--${reach}${i === FIRST_STAGE ? " is-on" : ""}" data-stage-of="${i}" style="--at:${i}" viewBox="${i * 200} -50 200 230" aria-hidden="true"><clipPath id="diamond-${reach}-${i}"><path d="${wave(24)}V-50H0Z"/></clipPath><g clip-path="url(#diamond-${reach}-${i})"><path d="${wave(24)}"/></g></svg>`).join("")).join("")}
     <svg class="diamond__shape" viewBox="0 -50 800 230" role="img" aria-label="${t.diamondAria}"><defs>
       <linearGradient id="diamond-axis" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0"/><stop class="lit" offset="0.4" stop-opacity="0.22"/><stop class="lit" offset="1" stop-opacity="0"/></linearGradient></defs>
       ${[200, 400, 600].map((x) => `<rect class="diamond__axis" x="${x - 0.5}" y="-50" width="1" height="230"/>`).join("")}
-      <path class="diamond__line diamond__line--quiet" d="${wave(176)}"/><path class="diamond__line" d="${wave(24)}"/>
-      ${[400, 800].map((x) => `<circle class="diamond__tip" cx="${x}" cy="100" r="3"/>`).join("")}
-      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}
+      <path class="diamond__line diamond__line--quiet" d="${wave(176)}"/>${t.phases.map((_, i) => `<path class="diamond__line diamond__line--stage${i === FIRST_STAGE ? " is-on" : ""}" data-stage-of="${i}" d="${arc(i, 24)}"/>`).join("")}
+      ${[400, 800].map((x, i) => `<circle class="diamond__tip${i === FIRST_STAGE >> 1 ? " is-on" : ""}" data-half="${i}" cx="${x}" cy="100" r="3"/>`).join("")}
+      ${t.halves.map((h, i) => `<text class="${i === FIRST_STAGE >> 1 ? "is-on" : ""}" data-half="${i}" x="${200 + i * 400}" y="106">${h}</text>`).join("")}
       ${t.phases.map((_, i) => `<rect data-stage-of="${i}" x="${i * 200}" y="-50" width="200" height="230" fill="transparent"/>`).join("")}</svg></div>
-    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}${i === 1 ? " is-on" : ""}" data-stage-of="${i}"><h3><button type="button" class="diamond__pick" aria-pressed="${i === 1}">${h}</button></h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
+    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}${i === FIRST_STAGE ? " is-on" : ""}" data-stage-of="${i}"><h3><button type="button" class="diamond__pick" aria-pressed="${i === FIRST_STAGE}">${h}</button></h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
@@ -335,51 +336,53 @@ const chooseStage = ({ target }) => {
     el.classList.toggle("is-on", el.dataset.stageOf === stage);
     el.querySelector(".diamond__pick")?.setAttribute("aria-pressed", el.dataset.stageOf === stage);
   }
+  for (const el of app.querySelectorAll("[data-half]")) el.classList.toggle("is-on", +el.dataset.half === stage >> 1);
 };
 for (const type of ["pointerover", "focusin", "click"]) app.addEventListener(type, chooseStage);
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
 
-// Daily VOC and number of scores; day 8 is a quiet day, days 22–23 the real drop
-const DAYS = [[4.81, 140], [4.78, 150], [4.80, 130], [4.77, 160], [4.82, 120], [4.79, 145], [4.76, 150], [4.80, 135], [4.58, 12], [4.79, 140],
-  [4.81, 150], [4.78, 155], [4.77, 140], [4.80, 130], [4.79, 150], [4.82, 145], [4.78, 160], [4.80, 150], [4.77, 140], [4.79, 135], [4.78, 150], [4.74, 160], [4.63, 175], [4.62, 180]];
-const SD = 0.45, Z = 2.33, AVG_WIN = 7;
+// Daily VOC and number of scores: calm days, a quiet spell with its lowest day, a real drop at the end
+const DAYS = [[4.80, 150], [4.81, 145], [4.80, 140], [4.78, 110], [4.74, 60], [4.67, 28], [4.61, 12], [4.66, 28],
+  [4.74, 60], [4.79, 110], [4.81, 145], [4.81, 155], [4.80, 160], [4.76, 165], [4.67, 175], [4.60, 180]];
+const QUIET = 6, BUSY = 13, LAST = DAYS.length - 1;
+const SD = 0.45, Z = 2.33, AVG_WIN = 7, BEST = 5;
 const fmt = (v, lang) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
 let drawChart;
 {
   const svg = app.querySelector(".fig svg");
-  const avg = DAYS.map((_, i) => { const w = DAYS.slice(Math.max(0, i - AVG_WIN), i).filter(([, n]) => n > 30); return w.length ? w.reduce((s, [v]) => s + v, 0) / w.length : DAYS[0][0]; });
-  const hw = DAYS.map(([, n]) => Math.min(0.24, (Z * SD) / Math.sqrt(n)));
+  const avg = DAYS.map((_, i) => { const w = i ? DAYS.slice(Math.max(0, i - AVG_WIN), i) : [DAYS[0]]; return w.reduce((sum, [v, n]) => sum + v * n, 0) / w.reduce((sum, [, n]) => sum + n, 0); });
+  const swing = DAYS.map(([, n]) => (Z * SD) / Math.sqrt(n)), low = avg.map((a, i) => a - swing[i]), high = avg.map((a, i) => Math.min(BEST, a + swing[i]));
   drawChart = () => {
     const lang = document.documentElement.lang;
     const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 420, P = { l: narrow ? 8 : 44, r: 12, t: 28, b: 132 };
-    const x = (i) => P.l + (i / (DAYS.length - 1)) * (W - P.l - P.r), y = (v) => P.t + ((5.06 - v) / 0.58) * (H - P.t - P.b);
+    const x = (i) => P.l + (i / (DAYS.length - 1)) * (W - P.l - P.r), y = (v) => P.t + ((5.03 - v) / 0.57) * (H - P.t - P.b);
     // A monotone curve: smooth, but it never overshoots the days it passes through
     const smooth = (pts) => {
       const d = pts.slice(1).map(([a, b], i) => (b - pts[i][1]) / (a - pts[i][0]));
       const m = pts.map((_, i) => (i === 0 ? d[0] : i === pts.length - 1 ? d[i - 1] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
       return pts.map(([a, b], i) => { if (!i) return `${a.toFixed(1)} ${b.toFixed(1)}`; const [p, q] = pts[i - 1], h = (a - p) / 3; return `C${(p + h).toFixed(1)} ${(q + m[i - 1] * h).toFixed(1)} ${(a - h).toFixed(1)} ${(b - m[i] * h).toFixed(1)} ${a.toFixed(1)} ${b.toFixed(1)}`; }).join("");
     };
-    const band = `M${smooth(avg.map((a, i) => [x(i), y(a + hw[i])]))}L${smooth(avg.map((a, i) => [x(i), y(a - hw[i])]).reverse())}Z`;
-    const ticks = narrow ? "" : [4.6, 4.7, 4.8].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v, lang)}</text>`).join("");
-    const out = (i) => DAYS[i][0] < avg[i] - hw[i];
-    const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === 8 ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === 8 ? 5 : 8}"><title>VOC ${fmt(v, lang)} · ${DAYS[i][1]} ${T[lang].chart.n}</title></circle>`).join("");
+    const band = `M${smooth(high.map((v, i) => [x(i), y(v)]))}L${smooth(low.map((v, i) => [x(i), y(v)]).reverse())}Z`;
+    const ticks = narrow ? "" : [4.6, 4.8, 5].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v, lang)}</text>`).join("");
+    const out = (i) => DAYS[i][0] < low[i];
+    const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === QUIET ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === QUIET ? 5 : 8}"><title>VOC ${fmt(v, lang)} · ${DAYS[i][1]} ${T[lang].chart.n}</title></circle>`).join("");
     // The line turns pink where it leaves the band: the blend is centred on the crossing
-    const low = avg.map((a, i) => a - hw[i]), first = DAYS.findIndex((_, i) => out(i)), gap = (i) => DAYS[i][0] - low[i];
+    const first = DAYS.findIndex((_, i) => out(i)), gap = (i) => DAYS[i][0] - low[i];
     const cross = x(first - 1 + gap(first - 1) / (gap(first - 1) - gap(first))), blend = (x(1) - x(0)) * 0.6;
     const fade = (id, from) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cross - blend}" x2="${cross + blend}" y1="0" y2="0"><stop class="${from}"/><stop class="alarm" offset="1"/></linearGradient>`;
-    const line = smooth(DAYS.map(([v], i) => [x(i), y(v)])), base = H - 24, bar = (n) => (n / 180) * 40, half = Math.min(5, (x(1) - x(0)) * 0.3);
-    const bars = DAYS.map(([, n], i) => `<rect class="vol${i === 8 ? " vol--small" : ""}" x="${x(i) - half}" y="${base - bar(n)}" width="${half * 2}" height="${bar(n)}" rx="${Math.min(2, half)}"/>`).join("");
+    const line = smooth(DAYS.map(([v], i) => [x(i), y(v)])), base = H - 24, bar = (n) => (n / 180) * 48, half = Math.max(2, Math.min(7, (x(1) - x(0)) * 0.25)) / 2;
+    const bars = DAYS.map(([, n], i) => `<rect class="vol${i === QUIET ? " vol--small" : ""}" x="${x(i) - half}" y="${base - bar(n)}" width="${half * 2}" height="${bar(n)}" rx="${Math.min(2, half)}"/>`).join("");
     const c = T[lang].chart, lx = (i, anchor) => `x="${x(i)}" text-anchor="${anchor}"`;
     svg.setAttribute("aria-label", c.aria);
-    svg.innerHTML = `<defs>${fade("fig-line", "lit")}${fade("fig-glow", "alarm alarm--none")}</defs>${ticks}<path class="band" d="${band}"/><path class="avg" d="M${smooth(avg.map((a, i) => [x(i), y(a)]))}"/>
-      <path class="link" d="M${x(8)} ${y(low[8])}V${base - bar(DAYS[8][1]) - 22}"/>${bars}
+    svg.innerHTML = `<defs>${fade("fig-line", "lit")}${fade("fig-glow", "alarm alarm--none")}<linearGradient id="fig-vol" x2="0" y2="1"><stop class="vol-top"/><stop class="vol-top vol-top--clear" offset="1"/></linearGradient></defs>${ticks}<path class="band" d="${band}"/><path class="avg" d="M${smooth(avg.map((a, i) => [x(i), y(a)]))}"/>
+      <path class="link" d="M${x(QUIET)} ${y(low[QUIET])}V${base - bar(DAYS[QUIET][1]) - 22}"/>${bars}
       <path class="voc voc--glow" d="M${line}"/><path class="voc" d="M${line}"/>${dots}
-      <text class="lbl" x="${P.l}" y="${base - 56}">${c.count}</text><text class="lbl lbl--on" ${lx(8, "middle")} y="${base - bar(DAYS[8][1]) - 6}">${DAYS[8][1]}</text>
-      <text class="lbl lbl--on" ${lx(8, "middle")} y="${y(avg[8] + hw[8]) - 10}">${c.wide}</text>
-      ${narrow ? "" : `<text class="lbl" x="${x(8) + 14}" y="${y(DAYS[8][0]) + 5}">${c.small}</text><text class="lbl" ${lx(16, "middle")} y="${y(avg[16] + hw[16]) - 10}">${c.many}</text>
-      <text class="lbl lbl--crit" ${lx(23, "end")} y="${y(DAYS[23][0]) + 24}">${c.crit}</text>`}`;
+      <text class="lbl" x="${P.l}" y="${base - 64}">${c.count}</text><text class="lbl lbl--on" ${lx(QUIET, "middle")} y="${base - bar(DAYS[QUIET][1]) - 6}">${DAYS[QUIET][1]}</text>
+      <text class="lbl lbl--on" ${lx(QUIET, "middle")} y="${y(high[QUIET]) - 10}">${c.wide}</text>
+      ${narrow ? "" : `<text class="lbl" ${lx(QUIET, "middle")} y="${y(DAYS[QUIET][0]) - 46}">${c.small}</text><text class="lbl" ${lx(LAST, "end")} y="${y(high[BUSY]) - 14}">${c.many}</text>
+      <text class="lbl lbl--crit" ${lx(LAST, "end")} y="${y(DAYS[LAST][0]) + 24}">${c.crit}</text>`}`;
   };
   const ro = new ResizeObserver(drawChart);
   ro.observe(svg);
@@ -404,6 +407,9 @@ let showStep;
     canvas.style.transform = `translate(${shift(W, IMG_W, x, w)}px, ${shift(H, IMG_H, y, h)}px) scale(${scale})`;
     hole.style.cssText = `left:${(x / IMG_W) * 100}%;top:${(y / IMG_H) * 100}%;width:${(w / IMG_W) * 100}%;height:${(h / IMG_H) * 100}%`;
     steps.forEach((b, i) => (i === step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    const list = steps[0].closest("ol"), done = steps[step].offsetTop + steps[step].offsetHeight;
+    list.style.setProperty("--done", `${done}px`);
+    list.style.setProperty("--share", done / list.offsetHeight);
     caption.replaceChildren(...[...steps[step].children].slice(1).map((n) => n.cloneNode(true)));
   };
   const run = () => {
@@ -418,7 +424,8 @@ let showStep;
   tour.addEventListener("pointerenter", (e) => { held = e.pointerType === "mouse"; run(); });
   tour.addEventListener("pointerleave", () => { held = false; run(); });
   document.addEventListener("visibilitychange", run);
-  new ResizeObserver(() => showStep()).observe(view);
+  const resized = new ResizeObserver(() => showStep());
+  [view, steps[0].closest("ol")].forEach((el) => resized.observe(el));
 }
 
 document.documentElement.classList.add("js");
