@@ -2,6 +2,9 @@
 .voc-page {
   --alarm: light-dark(#ff2468, #ff376b);
   --dot: 10px;
+  /* light that rises from a line: a bright strip close to it and a soft one far above, shared by the diamond and the bars */
+  --light-near: 60%;
+  --light-far: 72%;
   --halo: drop-shadow(0 0 4px color-mix(in srgb, var(--fg) 72%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--fg) 72%, transparent));
   --states-fill: light-dark(#f5f5f7, #141416);
   --surface: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.04));
@@ -200,8 +203,8 @@ h3 + .cols { margin-top: 0; }
 .diamond__line--stage.is-on, .diamond__tip.is-on { opacity: 1; }
 .diamond__view { position: relative; isolation: isolate; }
 .diamond__light { position: absolute; z-index: -1; top: 0; left: calc(var(--at) * 25%); width: 25%; height: 100%; opacity: 0; will-change: opacity; }
-.diamond__light path { fill: none; stroke: var(--fg); stroke-width: 12; stroke-opacity: 0.6; filter: blur(6px); }
-.diamond__light--far path { stroke-width: 40; stroke-opacity: 0.72; filter: blur(20px); }
+.diamond__light path { fill: none; stroke: var(--fg); stroke-width: 12; stroke-opacity: var(--light-near); filter: blur(6px); }
+.diamond__light--far path { stroke-width: 40; stroke-opacity: var(--light-far); filter: blur(20px); }
 /* the new light rises from the line at once: near the line first, far a moment later. The old one sinks back meanwhile, far first */
 .diamond__light { transition: opacity var(--t-fade) var(--ease-soft); }
 .diamond__light--far { transition-duration: var(--t-base); }
@@ -229,15 +232,10 @@ h3 + .cols { margin-top: 0; }
 .diamond__phases p { margin: var(--space-1) 0 0; font-size: var(--text-16); line-height: 1.45; }
 .diamond__phases ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-16); line-height: 1.4; }
 
-/* from notes to finished tasks, bars to scale */
+/* from notes to finished tasks, bars to scale: the light stands on the line and is cut straight at its ends */
 .funnel { width: 100%; display: grid; gap: var(--space-4); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
-.funnel li { display: flex; align-items: baseline; gap: var(--space-3); position: relative; isolation: isolate; padding: var(--space-3) 0; }
-.funnel li::before, .funnel li::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--share) * 100%); }
-.funnel li::after { height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 72%, transparent)); }
-.funnel li::before { z-index: -1; height: 56px; background: radial-gradient(100% 100% at 100% 100%, color-mix(in srgb, var(--fg) var(--haze, 28%), transparent), transparent); mask-image: linear-gradient(90deg, #000 76%, transparent); }
-.funnel li:last-child { --haze: 100%; padding-bottom: var(--space-5); }
-.funnel li:last-child::before { height: var(--space-5); }
-.funnel li:last-child::after { background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 40%, transparent), var(--fg)); }
+.funnel li { display: flex; align-items: baseline; gap: var(--space-3); position: relative; isolation: isolate; padding: var(--space-3) 0 var(--space-4); }
+.funnel li::before { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; width: calc(var(--share) * 100%); height: 64px; border-bottom: 1px solid var(--fg); background: linear-gradient(0deg, color-mix(in srgb, var(--fg) calc(var(--light-near) / 2), transparent), color-mix(in srgb, var(--fg) 12%, transparent) 14%, transparent 32%), linear-gradient(0deg, color-mix(in srgb, var(--fg) calc(var(--light-far) / 3), transparent), color-mix(in srgb, var(--fg) 14%, transparent) 28%, color-mix(in srgb, var(--fg) 4%, transparent) 64%, transparent); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.4), #000); }
 .funnel b { font: var(--display-weight) var(--text-heading) / 1.1 var(--font-display); }
 .funnel span { color: var(--text-2); font-size: var(--text-16); }
 
@@ -249,17 +247,19 @@ h3 + .cols { margin-top: 0; }
 .duties b { display: block; margin-bottom: var(--space-2); font-size: var(--text-14); font-weight: 600; }
 .duties .duties__agent { border-color: var(--pill-line); color: var(--text-2); font-size: var(--text-16); }
 
-/* the roadmap: dates on one line, under each a title and a text that start at the same height; only the turn to customer roles glows */
-.road { position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
-.road li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; }
+/* the walked path: dots on one line, under each a date, a title and a text that start at the same height; only the marked dot shines in full */
+.road { --col: calc((100% - 5 * var(--space-6)) / 6); position: relative; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.road li { --size: var(--dot); position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; padding-top: var(--space-10); }
+.road::before { content: ""; position: absolute; top: 7px; left: 0; right: calc(var(--col) - var(--dot)); height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 32%, transparent), var(--fg)); transform-origin: 0 0; }
+.road li::before { content: ""; position: absolute; top: calc(7.5px - var(--size) / 2); left: 0; width: var(--size); height: var(--size); border-radius: 50%; background: color-mix(in srgb, var(--fg) 72%, var(--bg)); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--fg) 40%, transparent)); }
+.road .road__turn { --size: 14px; }
+.road .road__turn::before { background: var(--fg); filter: var(--halo); }
 .road h3 { font-size: var(--text-16); font-weight: 600; line-height: 1.25; }
 .road p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-14); line-height: 1.45; }
-.road .road__date { display: flex; align-items: center; height: 36px; margin: 0; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--bg); box-shadow: var(--button-line); color: var(--fg); font-weight: 500; white-space: nowrap; }
-.road .road__turn .road__date { position: relative; background: var(--fg); box-shadow: none; color: var(--bg); font-weight: 600; }
-.road__turn .road__date::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 0 12px color-mix(in srgb, var(--fg) 48%, transparent), 0 0 40px color-mix(in srgb, var(--fg) 36%, transparent); pointer-events: none; }
-@media (min-width: 861px) {
-  .road::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 18px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 32%, transparent) 60%, var(--fg) 67%, color-mix(in srgb, var(--fg) 24%, transparent)); }
-  .road .road__date { margin-bottom: var(--space-5); }
+.road .road__date { margin: 0 0 var(--space-1); }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .road::before { transform: scaleX(0); transition: transform calc(var(--t-slow) + 5 * var(--t-stagger)) var(--ease-out); }
+  html.js .is-in .road::before { transform: none; }
 }
 
 /* how a drop is calculated */
@@ -334,10 +334,10 @@ h3 + .cols { margin-top: 0; }
   .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
   .duties { grid-template: none; gap: var(--space-10); }
   .road { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-8); }
-  .road li { grid-row: auto; grid-template-rows: none; }
-  .road li:not(:last-child)::before { content: ""; position: absolute; top: 36px; bottom: calc(-1 * var(--space-8)); left: 18px; width: 1px; background: color-mix(in srgb, var(--fg) 32%, transparent); }
-  .road li > :not(.road__date) { padding-left: var(--space-10); }
-  .road .road__date { margin-bottom: var(--space-2); }
+  .road li { grid-row: auto; grid-template-rows: none; padding: 0 0 0 var(--space-8); }
+  .road::before { display: none; }
+  .road li::before { top: calc(10px - var(--size) / 2); left: calc((var(--dot) - var(--size)) / 2); }
+  .road li:not(:last-child)::after { content: ""; position: absolute; z-index: -1; top: 10px; bottom: calc(-1 * var(--space-8) - 10px); left: calc(var(--dot) / 2 - 0.5px); width: 1px; background: color-mix(in srgb, var(--fg) 56%, transparent); }
   .road h3 { font-size: var(--text-18); }
   .road p:not(.road__date) { font-size: var(--text-16); }
   .duties li { display: block; }
@@ -345,8 +345,6 @@ h3 + .cols { margin-top: 0; }
 @media (max-width: 560px) {
   .diamond__phases { grid-template-columns: minmax(0, 1fr); }
   .diamond__shape { font-size: var(--text-32); }
-  .funnel li { padding-bottom: var(--space-5); }
-  .funnel li::before { height: var(--space-5); }
   .diamond__phases > li { padding-right: 0; }
   .voc-peek { width: 11%; }
   .voc-bar { margin-bottom: 32px; }
