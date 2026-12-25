@@ -1,6 +1,9 @@
 """Fits the game «Дожить до пятницы» into friday/. Run: python3 tools/embed-game.py <index.html of the game> friday/play/index.html (its cats/ go to friday/play/cats/)."""
+import os
 import sys
 src, dst = sys.argv[1:]
+if os.path.exists(dst) and "english.js" in open(dst, encoding="utf-8").read():
+    sys.exit("The site copy has English and its own fixes, it is edited by hand now (see CLAUDE.md).")
 s = open(src, encoding="utf-8").read()
 def sub(a, b):
     global s
@@ -172,4 +175,7 @@ const faces=()=>{const w=cast(S.cur);if(touched&&DREW.has(w))for(const m of MOOD
 const warm=async()=>{if(touched)return;touched=true;faces();for(const w in LOOK)await bring(face(w,''))};for(const e of['pointerdown','keydown'])addEventListener(e,warm,{once:true});""" + s[j:]
 sub("lean(0);embody()}", "lean(0);embody();faces()}")
 sub("choose(S,dir);collect()", "choose(S,dir);faces();collect()")
+# Anna renamed the head of security. The lines can go when the game itself has the new name.
+for old, new in [("Борис Семёнович", "Семён Семёнович"), ("Бориса Семёновича", "Семёна Семёновича")]:
+    s = s.replace(old, new)
 open(dst, "w", encoding="utf-8").write(s)
