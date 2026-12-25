@@ -23,7 +23,7 @@ const WIN_ICONS = [
   "M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5",
 ];
 const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "44%", 8, 152, -7]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]], wins: [["04", "44%", 2, 168, 7]] };
-const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, 17: 0.98, "08": 0.97, "02": 0.96, "01": 0.94, 14: 0.9, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
+const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, 17: 0.98, "08": 0.97, "02": 0.96, "01": 0.94, "03": 0.92, 14: 0.9, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
 const touch = matchMedia("(hover: none)").matches;
 const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)") });
 
@@ -31,16 +31,6 @@ const shape = (d) => `<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="
 const drawn = (d) => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const speech = (lang, id) => { const [name, role, line] = CAST[lang][id]; return `${name}, ${role}. ${line}`; };
 const cat = (lang, [id, x, y, w, turn]) => `<button type="button" class="cat" data-id="${id}" style="--x:${x};--y:${y}px;--w:${w}px;--turn:${turn}deg;--side:${turn < 0 ? -1 : 1}" aria-label="${speech(lang, id)}"><img src="${PICTURES}${id}-front.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></button>`;
-
-let picked = 1;
-// Every answer spends one scale and feeds another, the reply of Timur comes months later.
-const fork = (lang) => {
-  const t = T[lang], [name, role] = CAST[lang]["03"];
-  const move = (i, up) => `<span class="${up ? "is-up" : "is-down"}">${shape(SCALES[i])}${t.scale[i][0]} <b role="img" aria-label="${up ? t.more : t.less}">${up ? "↑" : "↓"}</b></span>`;
-  return `<div class="fork"><div class="fork__ask">${cat(lang, ["03", 0, 0, 168, 6])}<div><small>${name}, ${role}</small><p>${nbsp(t.ask)}</p></div></div>
-    <div class="fork__answers">${t.answers.map(([answer], i) => `<div><button type="button" class="fork__pick" data-pick="${i}" aria-pressed="${i === picked}">${i ? "" : "← "}${answer}${i ? " →" : ""}</button><p class="fork__moves">${move(0, !i)}${move(2, !!i)}</p></div>`).join("")}</div>
-    <div class="fork__later" aria-live="polite"><small>${t.later}</small><p>${nbsp(t.answers[picked][1])}</p></div></div>`;
-};
 
 // Pure markup of the page in one language; the crowd is filled later, it depends on the width.
 function build(lang) {
@@ -54,7 +44,7 @@ function build(lang) {
     <p class="stage__note"><a class="text-link" href="play/index.html?lang=${lang}&amp;office=1">${nbsp(t.office)}</a></p></section>
   ${part(t.idea, "", ASIDES.idea)}
   ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`)}
-  ${part(t.rules, `${fork(lang)}<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
+  ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol><div class="twist"><h3>${nbsp(t.twist[0])}</h3><p>${nbsp(t.twist[1])}</p></div>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
   ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`, ASIDES.wins)}
@@ -160,14 +150,6 @@ addEventListener("resize", () => {
   pageWidth = innerWidth;
   hush();
   fillCrowd();
-});
-
-app.addEventListener("click", (e) => {
-  const pick = e.target.closest("[data-pick]");
-  if (!pick) return;
-  picked = Number(pick.dataset.pick);
-  app.querySelectorAll("[data-pick]").forEach((el) => el.setAttribute("aria-pressed", String(el === pick)));
-  app.querySelector(".fork__later p").textContent = nbsp(T[LANG].answers[picked][1]);
 });
 
 onLanguageLink(app, (lang) => {

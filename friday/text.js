@@ -63,12 +63,6 @@ export const T = {
   ru: {
     back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
     idea: ["Как Тиндер, только с коллегами", "За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Вместо трона у меня офис, а вместо подданных коллеги с просьбами. Рабочие ситуации знакомые, просто доведены до абсурда"],
-    ask: "Ночью релиз. Посидишь со мной на созвоне? Можно молча. Просто чтобы кто-то дышал",
-    later: "Тимур, через несколько месяцев", less: "меньше", more: "больше",
-    answers: [
-      ["Удачи с релизом", "В твоём релизе ошибка. Я бы посидел с тобой, но ты знаешь. Удачи с релизом"],
-      ["Посидеть", "Помнишь, как мы до утра сидели на релизе? Нашёл ошибку в твоём. Пока никто не видел"],
-    ],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
     scale: [["Силы", "ты выгораешь", "энергия срывает тебя с места"], ["Заметность", "о тебе забывают", "в тебе видят соперника"], ["Отношения", "команда живёт без тебя", "тебе отдают все задачи"], ["Бюджет", "отдел распускают", "приходит аудит"]],
@@ -101,12 +95,6 @@ export const T = {
   en: {
     back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
     idea: ["Like Tinder, but with coworkers", "I took the swipe from Reigns, a card game about a king, and moved it to an office. Your job is to get from junior to CEO. Your coworkers have a few quick favors to ask first"],
-    ask: "We’re shipping tonight. Stay on the call with me? No need to talk. I just want to hear someone breathing",
-    later: "Tim, a few months later", less: "down", more: "up",
-    answers: [
-      ["Good luck tonight", "Your release has a bug. I’d stay up with you but, well. Good luck tonight"],
-      ["Stay on the call", "Remember that night you stayed up with me? I found a bug in your release. Nobody else has seen it yet"],
-    ],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
     scale: [["Energy", "you burn out", "you’re too restless to stay"], ["Visibility", "people forget you exist", "the bosses see a rival"], ["Relationships", "the team moves on without you", "everyone hands you their tasks"], ["Budget", "the department is dissolved", "the auditors arrive"]],

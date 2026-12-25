@@ -148,7 +148,7 @@ export const game = {
 // ─────────────────────────────────────────────────────────────────────────
 export const en = {
   "Дожить до пятницы": "Survive till Friday",
-  "Моя карточная игра про офис, где работают котики": "My card game about cats at work. In Russian",
+  "Моя карточная игра про офис, где работают котики": "My card game about an office full of cats",
   "Открыть игру": "Open the game",
   "Точка входа": "Entry point",
   "Налог и копилка": "Tax and savings",
