@@ -62,7 +62,7 @@ export const CAST = {
 export const T = {
   ru: {
     back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
-    idea: ["Как Тиндер, только с коллегами", "За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Вместо трона у меня офис, а вместо подданных коллеги с просьбами. Рабочие ситуации знакомые, просто доведены до абсурда"],
+    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Вместо трона у меня офис, а вместо подданных коллеги с просьбами"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
     scale: [["Силы", "ты выгораешь", "энергия срывает тебя с места"], ["Заметность", "о тебе забывают", "в тебе видят соперника"], ["Отношения", "команда живёт без тебя", "тебе отдают все задачи"], ["Бюджет", "отдел распускают", "приходит аудит"]],
@@ -76,7 +76,6 @@ export const T = {
     path: ["От джуна до кресла генерального", "Начинаешь с тремя шкалами. На тимлиде появляется команда, а с ней и четвёртая шкала"],
     grades: [["Джун"], ["Мидл"], ["Сеньор"], ["Тимлид", "4 человека"], ["Руководитель", "12 человек"], ["Директор", "40 человек"], ["Генеральный"]],
     budget: "Плюс бюджет",
-    twist: ["Хотелось проверить, как быстро становишься своим начальником", "Джуном ты получаешь от него пять голосовых. Через несколько повышений на часах 23:40, и пятое голосовое записываешь уже ты. Джун ещё онлайн. Отправишь?"],
     endings: ["Закончить можно по-разному", "Шкала дошла до края, и карьера сворачивает не туда. Вот несколько финалов, остальные ждут в игре"],
     ending: [
       ["Силы на нуле", "Смотритель маяка", "Ты работаешь на маяке. Одна лампа, одна задача. Корабли ещё ни разу не попросили прислать итоги"],
@@ -94,7 +93,7 @@ export const T = {
   },
   en: {
     back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
-    idea: ["Like Tinder, but with coworkers", "I took the swipe from Reigns, a card game about a king, and moved it to an office. Your job is to get from junior to CEO. Your coworkers have a few quick favors to ask first"],
+    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. Instead of a throne you get an office, and instead of subjects, coworkers with a few quick favors to ask"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
     scale: [["Energy", "you burn out", "you’re too restless to stay"], ["Visibility", "people forget you exist", "the bosses see a rival"], ["Relationships", "the team moves on without you", "everyone hands you their tasks"], ["Budget", "the department is dissolved", "the auditors arrive"]],
@@ -108,7 +107,6 @@ export const T = {
     path: ["From junior to the CEO’s chair", "You start with three meters. Team lead brings a team, and a fourth meter with it"],
     grades: [["Junior"], ["Mid-level"], ["Senior"], ["Team lead", "4 people"], ["Manager", "12 people"], ["Director", "40 people"], ["CEO"]],
     budget: "Plus budget",
-    twist: ["I wanted to see how long it takes to turn into your boss", "As a junior, you get five voice notes from him. A few promotions later it’s 11:40 p.m. and you’ve just recorded your fifth. Your junior is still online. Do you hit send?"],
     endings: ["There are many ways to go", "A meter hits the edge and your career takes a wrong turn. Here are a few endings, the rest are in the game"],
     ending: [
       ["Energy at zero", "Lighthouse keeper", "You run a lighthouse now. One lamp, one task. Not a single ship has asked for a recap"],

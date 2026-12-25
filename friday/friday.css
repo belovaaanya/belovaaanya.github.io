@@ -25,10 +25,6 @@
 .part--side .part__head { min-height: 190px; padding-right: 344px; align-content: start; }
 .part__aside { position: absolute; top: 0; right: 0; width: 320px; height: 190px; }
 
-.twist { max-width: 56ch; padding: var(--space-6); border-radius: var(--radius-24); background: var(--friday-cream); color: var(--friday-ink); }
-.twist p { line-height: 1.5; color: var(--friday-ink-2); text-wrap: pretty; }
-
-
 .scales, .rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
 .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scales > div, .rules > div { padding-top: var(--space-5); border-top: 1px solid var(--line); }
