@@ -141,18 +141,20 @@ h3 + .cols { margin-top: 0; }
 .people__ring--near::before { background: none; border: 2px solid var(--text-2); }
 ul + .people__ring { margin-top: var(--space-6); }
 
-/* the double diamond: two shapes, under each half what it left behind */
+/* the double diamond: one thin line opens and closes twice, the light gathers where a stage comes to its answer */
 .diamond { width: 100%; margin-top: var(--space-8); }
-.diamond__shape { display: block; width: 100%; height: auto; font: var(--display-weight) var(--text-24) var(--font-display); }
-.diamond__shape { overflow: visible; }
-.diamond__shape path { fill: url(#diamond-light); stroke: url(#diamond-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.diamond__shape { display: block; width: 100%; height: auto; overflow: visible; font: 500 var(--text-18) var(--font-body); }
+.diamond__line { fill: none; stroke: url(#diamond-line); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.diamond__light { fill: none; stroke: var(--fg); stroke-width: 30; filter: url(#diamond-grain); }
+.diamond__axis { fill: url(#diamond-axis); }
 .diamond__tip { fill: var(--fg); filter: drop-shadow(0 0 4px var(--fg)) drop-shadow(0 0 16px var(--fg)); }
-.diamond__shape .diamond__axis { fill: none; stroke: var(--pill-line); stroke-dasharray: 3 5; }
-.diamond__shape text { fill: var(--fg); text-anchor: middle; }
-.diamond__phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.diamond__shape text { fill: var(--fg); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 12px; stroke-linejoin: round; }
+.diamond__phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: phase; }
+.diamond__phases > li { position: relative; isolation: isolate; padding: var(--space-18) var(--space-6) 0 0; counter-increment: phase; }
+.diamond__phases > li::before { content: counter(phase, decimal-leading-zero); content: counter(phase, decimal-leading-zero) / ""; position: absolute; z-index: -1; top: 0; left: -0.06em; font: 300 128px/1 var(--font-body); letter-spacing: -0.06em; padding-right: 0.12em; background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 20%, transparent), transparent 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .diamond__phases h3 { font-size: var(--text-24); }
 .diamond__phases p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-16); line-height: 1.45; }
-.diamond__phases ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--pill-line); list-style: none; font-size: var(--text-16); line-height: 1.4; }
+.diamond__phases ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-16); line-height: 1.4; }
 
 /* from notes to finished tasks, bars to scale */
 .funnel { width: 100%; display: grid; gap: var(--space-4); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
@@ -240,7 +242,7 @@ ul + .people__ring { margin-top: var(--space-6); }
   .rows--people li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .rings { max-width: 320px; margin-inline: auto; }
-  .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+  .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
   .duties { grid-template: none; gap: var(--space-10); }
   .road { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .road li { align-items: flex-start; padding: 0; }
@@ -254,6 +256,7 @@ ul + .people__ring { margin-top: var(--space-6); }
 @media (max-width: 560px) {
   .diamond__phases { grid-template-columns: minmax(0, 1fr); }
   .diamond__shape { font-size: var(--text-32); }
+  .diamond__phases > li { padding-right: 0; }
   .voc-peek { width: 11%; }
   .voc-bar { margin-bottom: 32px; }
   .app-frame { border-radius: 16px; }
