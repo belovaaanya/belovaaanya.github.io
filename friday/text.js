@@ -26,7 +26,7 @@ export const CAST = {
     "22": ["Коля", "снабжение", "Мне врач запретил планёрки. Справка есть"],
     "23": ["Зоя", "разработка", "Релиз в пятницу. А что делаем?"],
     "24": ["Муся 2.0", "ИИ", "Сделала письмо человечнее. Добавила „блин“"],
-    "25": ["Муся 3.0", "нейросеть на обучении", "Готово! Отпуск оформлен. Вы не уточнили, чей"],
+    "25": ["Муся 3.0", "нейросеть на обучении", "Вы просили оформить отпуск. Оформила себе. Вы не уточнили, кому"],
     "26": ["Общий чат", "247 непрочитанных", "Коллеги, кто опять греет рыбу? Мы на третьем этаже"],
   },
   en: {
@@ -54,7 +54,7 @@ export const CAST = {
     "22": ["Nick", "procurement", "My doctor banned stand-ups. I have a note"],
     "23": ["Zoe", "development", "Release on Friday. What are we building?"],
     "24": ["Mittens 2.0", "AI", "I made the email sound more human. I forgot the attachment"],
-    "25": ["Mittens 3.0", "neural network in training", "Done! The vacation is booked. You didn’t specify whose"],
+    "25": ["Mittens 3.0", "neural network in training", "You asked me to book a vacation. I booked mine. You didn’t specify whose"],
     "26": ["The Team Chat", "247 unread", "Who’s microwaving fish on the eighth floor? We can smell it on the third"],
   },
 };
