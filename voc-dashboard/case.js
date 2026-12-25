@@ -101,7 +101,7 @@ const T = {
       ["Проверить", "Принимаю работу и записываю в журнал, что изменилось", "Другой агент ищет ошибки в коде"],
     ],
     setup: [["34", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2223", "автотестов проверяют каждую правку до выпуска"]],
-    safe: "Данные клиентов агентам не передавались, они работали только на синтетике",
+    safe: "Экраны и демо собраны на синтетических данных",
 
     road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "Так выглядел дашборд на каждом шаге",
     miles: [["sep", "Сентябрь", "Прототип", "Собрала первый экран по итогам опроса и пяти интервью"], ["nov3", "3 ноября", "Приложение", "Подключила выгрузку оценок, и продакты поставили дашборд на компьютер"], ["nov17", "17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["dec10", "10 декабря", "Роли клиентов", "Дашборд открывается по ссылке внутри банка, а главная начинается с роли клиента"]],
@@ -206,7 +206,7 @@ const T = {
       ["Check", "I accept the work and log what has changed", "Another agent looks for errors in the code"],
     ],
     setup: [["34", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2223", "automated tests check every change before release"]],
-    safe: "Customer data was never passed to agents, they worked only on synthetic data",
+    safe: "The screens and the demo are built on synthetic data",
 
     road: ["In three months ", "from a prototype to a working tool"], roadLead: "This is how the dashboard looked at each step",
     miles: [["sep", "September", "Prototype", "I built the first screen from the survey and five interviews"], ["nov3", "3 November", "App", "I connected the exported scores, and product managers installed the dashboard"], ["nov17", "17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["dec10", "10 December", "Customer roles", "The dashboard opens by link inside the bank, and the home page starts from the customer’s role"]],
