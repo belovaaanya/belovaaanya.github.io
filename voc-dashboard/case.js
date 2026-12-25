@@ -9,7 +9,7 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic; dates, sources and counts of the work come from the project journal
 const T = {
   ru: {
-    back: "Портфолио", home: "Вернуться на главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    back: "Портфолио", home: "На главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
     labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам видит, почему изменилась оценка клиентов",
@@ -94,7 +94,7 @@ const T = {
     ],
 
     process: ["Агенты писали код, ", "решения и приёмка были за мной"], processLead: "Каждая правка проходила три шага, и на каждом последнее слово за мной",
-    me: "Я", agent: "Агенты",
+    agent: "Агенты",
     steps: [
       ["Понять", "Записываю, кто, когда и о чём попросил, и выбираю, что делать первым", "Предлагают оценку пользы и трудоёмкости"],
       ["Сделать", "Пишу критерии готовности и рисую экран в Figma", "Пишут код и тесты"],
@@ -113,7 +113,7 @@ const T = {
     asOf: "Документы, решения и автотесты посчитаны на 25 декабря 2026, встречи и задачи на 15 декабря",
   },
   en: {
-    back: "Portfolio", home: "Back to portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
+    back: "Portfolio", home: "Home", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
     labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", process: "Process", result: "Outcome" },
     phrase: "Product managers see for themselves why the customer score changed",
@@ -198,7 +198,7 @@ const T = {
     ],
 
     process: ["Agents wrote the code, ", "I made the decisions and accepted the work"], processLead: "Every change went through three steps, and the last word in each was mine",
-    me: "Me", agent: "Agents",
+    agent: "Agents",
     steps: [
       ["Understand", "I log who asked, when and for what, and choose what goes first", "Suggest an estimate of value and effort"],
       ["Build", "I write the acceptance criteria and draw the screen in Figma", "Write the code and the tests"],
@@ -225,7 +225,7 @@ const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
 // The joke sits by the cashback switch of the screen and nowhere else: it is hidden until the switch is on
 const STICKER = `<span class="voc-peek" aria-hidden="true"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
-const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692] };
+const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1668] };
 const coverSwitch = (t) => `<button type="button" class="cover-switch" role="switch" aria-checked="false" aria-label="${t.cashback}"><img src="../assets/alfa/cover-cashback.webp" alt=""></button>`;
 const coverLink = (t) => `<a class="cover-link" href="${DEMO}" target="_blank" rel="noopener" aria-label="${t.coverLink}"><span class="cover-link__chip" aria-hidden="true">${t.demo}</span></a>`;
 const SHOTS = "../assets/alfa/states/";
@@ -246,19 +246,37 @@ function build(lang) {
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div>
     <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
-  const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
+  const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
   const road = `<ol class="road">${t.miles.map(([date, h, text, kind], i) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
   const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
-      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.55" stop-opacity="0"/><stop class="lit" offset="1" stop-opacity="0.12"/></radialGradient><linearGradient id="ring-edge" x1="0" y1="0" x2="1" y2="1"><stop class="lit" offset="0" stop-opacity="0.8"/><stop class="lit" offset="0.5" stop-opacity="0.12"/><stop class="lit" offset="1" stop-opacity="0.4"/></linearGradient></defs>
-      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring ring--use" cx="200" cy="200" r="134"/><circle class="ring ring--core" cx="200" cy="200" r="58"/>
-      <text x="200" y="206" class="rings__core">${t.rings.core}</text><text x="200" y="110">${t.rings.use}</text><text x="200" y="42">${t.rings.near}</text>
-      ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => { const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.3 + i * 0.4), R = kind === "use" ? 98 : 166; return `<circle class="rings__dot rings__dot--${kind}" cx="${(200 + R * Math.cos(a)).toFixed(1)}" cy="${(200 + R * Math.sin(a)).toFixed(1)}" r="7"/>`; }).join("")).join("")}</svg>
+      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.4" stop-opacity="0.6"/><stop class="lit" offset="0.6" stop-opacity="0.2"/><stop class="lit" offset="1" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0.08"/><stop class="lit" offset="1" stop-opacity="0.6"/></linearGradient>
+        <filter id="ring-grain"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="SourceGraphic" operator="arithmetic" k1="0.5" k2="0.55"/></filter></defs>
+      <circle cx="200" cy="200" r="150" fill="url(#ring-light)" filter="url(#ring-grain)"/>
+      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring" cx="200" cy="200" r="134"/>
+      ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => {
+        const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.39 + i * 0.22), at = (R) => [Math.cos(a), Math.sin(a)].map((v) => (200 + R * v).toFixed(1)), [x, y] = at(kind === "use" ? 134 : 196), [x0, y0] = at(58);
+        return `<path class="ring__ray ring__ray--${kind}" d="M${x0} ${y0}L${x} ${y}"/><circle class="rings__dot rings__dot--${kind}" cx="${x}" cy="${y}" r="5"/>`;
+      }).join("")).join("")}
+      <circle class="ring--core" cx="200" cy="200" r="58"/><text x="200" y="206" class="rings__core">${t.rings.core}</text>
+      ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text>`; }).join("")}</svg>
     <div class="rows rows--people">${["use", "near"].map((kind) => `<p class="people__ring people__ring--${kind}">${t.rings[kind]}</p><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul>`).join("")}</div></div>`;
-  const diamond = `<div class="diamond"><svg class="diamond__shape ${rv(0)}" viewBox="0 0 800 200" role="img" aria-label="${t.diamondAria}"><defs><linearGradient id="diamond-light"><stop class="lit" offset="0.3" stop-opacity="0.02"/><stop class="lit" offset="1" stop-opacity="0.36"/></linearGradient><linearGradient id="diamond-edge"><stop class="lit" offset="0" stop-opacity="0.24"/><stop class="lit" offset="1" stop-opacity="1"/></linearGradient></defs>${[0, 400].map((x) => `<path d="M${x + 2} 100 ${x + 200} 4 ${x + 398} 100 ${x + 200} 196Z"/><circle class="diamond__tip" cx="${x + 398}" cy="100" r="4"/>`).join("")}<path class="diamond__axis" d="M200 4V76M200 124V196M600 4V76M600 124V196"/>
-      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}</svg>
-    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
+  // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
+  const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
+  const diamond = `<div class="diamond" data-stage="1"><svg class="diamond__shape ${rv(0)}" viewBox="0 -50 800 230" role="img" aria-label="${t.diamondAria}"><defs>
+      <linearGradient id="diamond-axis" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0"/><stop class="lit" offset="0.4" stop-opacity="0.22"/><stop class="lit" offset="1" stop-opacity="0"/></linearGradient>
+      <filter id="diamond-grain" filterUnits="userSpaceOnUse" x="0" y="-50" width="800" height="230"><feGaussianBlur stdDeviation="20" result="light"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="light" operator="arithmetic" k1="0.45" k2="0.6"/></filter>
+      <clipPath id="diamond-above"><path d="${wave(24)}V-50H0Z"/></clipPath>
+      ${t.phases.map((_, i) => `<clipPath id="diamond-stage-${i}"><rect x="${i * 200}" y="-50" width="200" height="230"/></clipPath>`).join("")}</defs>
+      ${[200, 400, 600].map((x) => `<rect class="diamond__axis" x="${x - 0.5}" y="-50" width="1" height="230"/>`).join("")}
+      ${t.phases.map((_, i) => `<g class="diamond__light" clip-path="url(#diamond-stage-${i})"><g clip-path="url(#diamond-above)"><path d="${wave(24)}"/></g></g>`).join("")}
+      <path class="diamond__line diamond__line--quiet" d="${wave(176)}"/><path class="diamond__line" d="${wave(24)}"/>
+      ${[400, 800].map((x) => `<circle class="diamond__tip" cx="${x}" cy="100" r="3"/>`).join("")}
+      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}
+      ${t.phases.map((_, i) => `<rect data-stage-of="${i}" x="${i * 200}" y="-50" width="200" height="230" fill="transparent"/>`).join("")}</svg>
+    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}" data-stage-of="${i}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
@@ -292,9 +310,10 @@ function build(lang) {
   <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}
     <h3>${t.reuse}</h3>${columns(t.reuses)}
     <h3>${t.compare}</h3>${columns(t.measures)}<p class="as-of">${t.asOf}</p></section>
-  <p class="voc-home"><a class="action action--ghost" href="../">← ${t.home}</a></p>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
+  const contacts = page.content.querySelector(".footer");
+  contacts.append(caseActions(bio, tr, lang));
+  contacts.querySelector(".actions").insertAdjacentHTML("beforeend", `<a class="action action--ghost voc-home" href="../">${t.home} →</a>`);
   return page.content;
 }
 
@@ -315,6 +334,9 @@ cashback.addEventListener("click", () => {
   if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
   else sticker.pause();
 });
+// The stage under the pointer, or the tapped one, takes the light and keeps it
+const chooseStage = ({ target }) => { const of = target.closest?.("[data-stage-of]"); if (of) of.closest(".diamond").dataset.stage = of.dataset.stageOf; };
+for (const type of ["pointerover", "click"]) app.addEventListener(type, chooseStage);
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
