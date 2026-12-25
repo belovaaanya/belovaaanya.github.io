@@ -105,7 +105,7 @@ const fridayOffice = new URLSearchParams(location.search).get('office')==='1' ? 
  ],
  [
   "sale",
-  "Брат, я всю ночь варил чили на весь отдел. Можно с камеры у лифта первые пять секунд стереть?",
+  "Выручай, я всю ночь варил чили на весь отдел. Можно с камеры у лифта первые пять секунд стереть?",
   [
    "Посмотреть запись",
    [
@@ -177,7 +177,7 @@ if(fridayOffice) Object.assign(FridayEnglish,{
  "Отложенная отправка. В прошлую пятницу Тимур решил, что себе-то он поверит.": "Scheduled last Friday. Tim figured there was one guy he’d listen to.",
  "Перенести релиз": "Push it to Monday",
  "Второе письмо. «Спасибо. И разморозь курицу». Тимур побледнел.": "Another email. “Thanks. Take the chicken out of the freezer.” Tim goes pale.",
- "Брат, я всю ночь варил чили на весь отдел. Можно с камеры у лифта первые пять секунд стереть?": "Buddy, I was up all night making chili for the whole team. Can you erase the first five seconds of the elevator footage?",
+ "Выручай, я всю ночь варил чили на весь отдел. Можно с камеры у лифта первые пять секунд стереть?": "Buddy, I was up all night making chili for the whole team. Can you erase the first five seconds of the elevator footage?",
  "Посмотреть запись": "Watch the footage",
  "Первые пять секунд Глеб гордо стоит с кастрюлей. Стирать надо шестую.": "For five seconds Blake stands there, beaming, pot in hand. It’s the sixth you need to delete.",
  "Принести швабру": "Grab a mop",

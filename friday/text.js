@@ -20,7 +20,7 @@ export const CAST = {
     "16": ["Дядя Миша", "завхоз", "Шестой директор за три года. А шкаф всё тот же"],
     "17": ["Валерий Петрович", "аудитор", "По документам я сейчас в командировке на Бали"],
     "18": ["Новый генеральный", "руководство", "Начнём экономить. Кто тут самый дорогой?"],
-    "19": ["Изольда", "гадалка, наладка начальства", "Вижу повышение. Цен"],
+    "19": ["Катя", "гадалка, помощь отчаявшимся", "Вижу повышение. Цен"],
     "20": ["Рекрутер", "подбор персонала", "Вакансия срочная. Ответим через месяц"],
     "21": ["Толик", "бывший сотрудник", "Уволился в мае. До сих пор админ"],
     "22": ["Коля", "снабжение", "Мне врач запретил планёрки. Справка есть"],
@@ -48,7 +48,7 @@ export const CAST = {
     "16": ["Gus", "facilities", "Six CEOs in three years. Same filing cabinet"],
     "17": ["Mr. Pike", "auditor", "According to these receipts, I went to Bali. Did I have fun?"],
     "18": ["The New CEO", "management", "Let’s cut costs. Who’s the most expensive here?"],
-    "19": ["Madame Iris", "corporate psychic", "I see a raise in your future. Oh, wait. That’s your rent"],
+    "19": ["Katie", "psychic, help for the desperate", "I see a raise in your future. Oh, wait. That’s your rent"],
     "20": ["The Recruiter", "hiring", "We’re hiring ASAP. Expect a reply in four to six weeks"],
     "21": ["Tony", "former employee", "I quit in May. Still an admin"],
     "22": ["Nick", "procurement", "My doctor banned stand-ups. I have a note"],
@@ -62,7 +62,7 @@ export const CAST = {
 export const T = {
   ru: {
     back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
-    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Там к нему приходят генералы и правители соседних королевств, а здесь к тебе коллеги с просьбами"],
+    idea: ["Офисный абсурд с котиками", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. Вдохновилась игрой Reigns: там тоже свайпы и шкалы, за которыми надо следить, чтобы не опустели и не переполнились"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
     scale: [["Силы", "ты выгораешь", "энергия срывает тебя с места"], ["Заметность", "о тебе забывают", "в тебе видят соперника"], ["Отношения", "команда живёт без тебя", "тебе отдают все задачи"], ["Бюджет", "отдел распускают", "приходит аудит"]],
@@ -93,7 +93,7 @@ export const T = {
   },
   en: {
     back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
-    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. He gets visits from generals and neighboring rulers. You get coworkers with a few quick favors to ask"],
+    idea: ["Office absurdity, with cats", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. The inspiration was Reigns, which also has swipes and meters you can’t let run empty or overflow"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
     scale: [["Energy", "you burn out", "you’re too restless to stay"], ["Visibility", "people forget you exist", "the bosses see a rival"], ["Relationships", "the team moves on without you", "everyone hands you their tasks"], ["Budget", "the department is dissolved", "the auditors arrive"]],
