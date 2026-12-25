@@ -113,7 +113,7 @@ h3 + .cols { margin-top: 0; }
 .rows li { padding: var(--space-5) 0; border-top: 1px solid var(--pill-line); font-size: var(--text-16); line-height: 1.45; transition: opacity var(--t-fade) var(--ease-soft); }
 .rows li p { color: var(--text-2); }
 .rows li .rows__answer { color: var(--fg); font-weight: 500; }
-@media (hover: hover) { .rows li:hover { transition: opacity var(--t-fast) var(--ease-out); } .rows ul:hover li:not(:hover) { opacity: 0.45; } }
+@media (hover: hover) { .rows li:hover { transition: opacity var(--t-fast) var(--ease-out); } .rows:not(.rows--people) ul:hover li:not(:hover) { opacity: 0.45; } }
 .count { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; gap: var(--space-2); }
 .count b { color: var(--fg); font: var(--display-weight) var(--text-24) / 1.2 var(--font-display); white-space: nowrap; }
 .rows--log .count b { font-size: var(--text-18); }
@@ -134,8 +134,8 @@ h3 + .cols { margin-top: 0; }
 @keyframes dot-lit { from { background: var(--pill-line); } 30% { background: var(--fg); } }
 
 /* the stakeholder map: the closer to the centre, the more often a person needs the dashboard */
-.people { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-10); align-items: center; margin-top: var(--space-6); }
-.rings { display: block; width: 100%; max-width: 400px; height: auto; font: 500 14px var(--font-body); }
+.people { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-14); align-items: center; margin-top: var(--space-6); }
+.rings { display: block; width: 100%; height: auto; font: 500 14px var(--font-body); }
 .rings text { fill: var(--fg); text-anchor: middle; }
 .rings .rings__core { fill: var(--bg); font-weight: 600; font-size: 18px; }
 .ring { fill: none; stroke: url(#ring-edge); }
@@ -148,13 +148,24 @@ h3 + .cols { margin-top: 0; }
 .lit { stop-color: var(--fg); }
 .rings__dot--use { fill: var(--fg); filter: var(--halo); }
 .rings__dot--near { fill: var(--bg); stroke: var(--text-2); stroke-width: 1.5; }
-.rows--people { margin-top: 0; }
-.rows--people li { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-6); padding: var(--space-4) 0; }
-.rows--people b { color: var(--fg); font-weight: 600; }
-.people__ring { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); color: var(--text-2); font-size: var(--text-14); }
-.people__ring::before { content: ""; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: var(--fg); }
-.people__ring--near::before { background: none; border: 2px solid var(--text-2); }
-ul + .people__ring { margin-top: var(--space-6); }
+/* the dots sway along their ring, each at its own pace, and the light breathes with them */
+@media (prefers-reduced-motion: no-preference) {
+  .rings__swing { transform-origin: 200px 200px; animation: ring-sway calc(var(--t-loop) * (0.9 + var(--n) * 0.07)) var(--ease-soft) calc(var(--t-loop) * var(--n) * -0.37) infinite alternate; }
+  .rings__light { animation: ring-breathe calc(var(--t-loop) / 2) var(--ease-soft) infinite alternate; }
+  .rings:not(.is-live) :is(.rings__swing, .rings__light) { animation-play-state: paused; }
+}
+@keyframes ring-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes ring-breathe { from { opacity: 0.68; } }
+/* two groups named and marked like the rings, so the table reads as their legend */
+.rows--people { margin-top: 0; display: grid; gap: var(--space-10); }
+.people__group h3 { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.people__group h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--fg); filter: var(--halo); }
+.people__group--near h3::before { background: none; border: 2px solid var(--text-2); filter: none; }
+.rows--people li { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-5); padding: var(--space-2) 0; font-size: var(--text-14); line-height: 1.4; }
+.people__group--use b { color: var(--fg); font-weight: 600; }
+.people__group--near :is(h3, b, li .rows__answer) { color: var(--text-2); }
+.people__group--near b { font-weight: 500; }
+.people__group--near li .rows__answer { font-weight: 400; }
 
 /* the double diamond: the light rises from the upper line over the chosen stage, its column is bright and the others are quiet */
 .diamond { width: 100%; margin-top: var(--space-3); }
@@ -281,7 +292,7 @@ ul + .people__ring { margin-top: var(--space-6); }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .rows--people li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .rows--people li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-3) 0; font-size: var(--text-16); }
   .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .rings { max-width: 320px; margin-inline: auto; }
   .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
