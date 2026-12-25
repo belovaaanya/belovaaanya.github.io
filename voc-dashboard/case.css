@@ -1,5 +1,6 @@
-/* VOC dashboard case page — builds on styles.css. Black and white: an accent is white light; red and green live only on the dashboard screens */
+/* VOC dashboard case page — builds on styles.css. Black and white: an accent is white light; red and green live only on the dashboard screens and on the alarm chart, where the pink is the signal itself */
 .voc-page {
+  --alarm: light-dark(#ff2468, #ff376b);
   --halo: drop-shadow(0 0 4px color-mix(in srgb, var(--fg) 72%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--fg) 72%, transparent));
   --states-fill: light-dark(#f5f5f7, #141416);
   --surface: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.04));
@@ -226,25 +227,32 @@ ul + .people__ring { margin-top: var(--space-6); }
 
 /* how a drop is calculated */
 .calc { width: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-10); align-items: stretch; margin-top: var(--space-6); }
-.fig { display: flex; flex-direction: column; min-height: 340px; }
-.fig svg { position: relative; flex: 1; min-height: 300px; display: block; width: 100%; font: 400 12px var(--font-body); }
+.fig { display: flex; flex-direction: column; min-height: 440px; }
+.fig svg { position: relative; flex: 1; min-height: 400px; display: block; width: 100%; font: 400 12px var(--font-body); }
 .fig .grid { stroke: var(--pill-line); }
 .fig .tick { fill: var(--text-2); text-anchor: end; }
 .fig .band { fill: var(--pill-bg); stroke: var(--pill-line); stroke-dasharray: 3 4; }
 .fig .avg { fill: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 5; }
-.fig .voc { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.fig .voc { fill: none; stroke: url(#fig-line); stroke-width: 1.5; stroke-linecap: round; }
+.fig .voc--glow { stroke: url(#fig-glow); stroke-width: 10; stroke-opacity: 0.7; filter: blur(8px); }
+.alarm { stop-color: var(--alarm); }
+.alarm--none { stop-opacity: 0; }
+.fig .vol { fill: color-mix(in srgb, var(--fg) 24%, transparent); }
+.fig .vol--small { fill: var(--fg); }
+.fig .link { stroke: var(--text-2); stroke-dasharray: 2 4; }
 .fig .dot { fill: transparent; }
 .fig .dot--small { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
 .fig svg { overflow: visible; }
-.fig .dot--crit { fill: var(--fg); filter: var(--halo); }
+.fig .dot--crit { fill: var(--alarm); filter: drop-shadow(0 0 4px var(--alarm)) drop-shadow(0 0 14px var(--alarm)); }
 .fig .lbl { fill: var(--text-2); font-size: 14px; }
-.fig .lbl--crit { fill: var(--fg); font-weight: 600; }
+.fig .lbl--on { fill: var(--fg); font-weight: 600; }
+.fig .lbl--crit { fill: var(--alarm); font-weight: 600; }
 .fig__legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 14px; }
 .fig__legend li { display: flex; align-items: center; gap: 8px; }
 .fig__legend i { width: 20px; height: 12px; border-radius: 4px; }
 .k-avg { height: 0 !important; border-top: 2px dashed var(--text-2); border-radius: 0 !important; }
 .k-band { background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line); }
-.k-crit { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: var(--fg); filter: var(--halo); }
+.k-crit { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: var(--alarm); filter: drop-shadow(0 0 6px var(--alarm)); }
 @media (min-width: 861px) { .fig__legend li:nth-child(n + 3) { display: none; } } /* the chart names these days itself */
 .k-small { width: 10px !important; height: 10px !important; border-radius: 50% !important; box-shadow: inset 0 0 0 2px var(--text-2); }
 .calc__steps { display: grid; align-content: center; gap: var(--space-8); margin: 0; padding: 0; list-style: none; counter-reset: st; }
@@ -302,5 +310,5 @@ ul + .people__ring { margin-top: var(--space-6); }
   .app-frame { border-radius: 16px; }
   .states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); }
   .tour__view { aspect-ratio: 1; }
-  .fig svg { min-height: 240px; }
+  .fig svg { min-height: 360px; }
 }

@@ -62,7 +62,7 @@ const T = {
       ["Обычные колебания", "Чем меньше оценок за день, тем шире коридор. Одна четвёрка в тихий день тревоги не вызовет"],
       ["Сигнал", "День вышел за коридор. Среди таких снижений случайных меньше 5 %"],
     ],
-    chart: { avg: "привычный уровень", band: "обычные колебания", small: "мало оценок, в коридоре", crit: "критическое снижение", aria: "Дневной VOC, скользящее среднее и коридор обычных колебаний", n: "оценок" },
+    chart: { avg: "привычный уровень", band: "обычные колебания", small: "тревоги нет", crit: "критическое снижение", wide: "Мало оценок: коридор шире", many: "Много оценок: коридор узкий", count: "Оценок за день", aria: "Дневной VOC, скользящее среднее, коридор обычных колебаний и число оценок за день. В день с 12 оценками коридор шире, поэтому провал остаётся внутри него. В последние два дня оценок много, и снижение вышло за коридор", n: "оценок" },
     stateList: [
       ["in", "В плане", "без цвета", "Карточка VOC ММБ, 4,92, в плане"],
       ["above", "Выше плана", "зелёный угол", "Карточка VOC СБ, 4,90, выше плана, зелёное свечение в углу"],
@@ -166,7 +166,7 @@ const T = {
       ["Normal swings", "The fewer scores in a day, the wider the band. One four on a quiet day raises no alarm"],
       ["Signal", "The day left the band. Fewer than 5% of such drops are random"],
     ],
-    chart: { avg: "usual level", band: "normal swings", small: "few scores, inside the band", crit: "critical drop", aria: "Daily VOC, the moving average and the band of normal swings", n: "scores" },
+    chart: { avg: "usual level", band: "normal swings", small: "no alarm", crit: "critical drop", wide: "Few scores: wider band", many: "Many scores: narrow band", count: "Scores per day", aria: "Daily VOC, the moving average, the band of normal swings and the number of scores per day. On the day with 12 scores the band is wider, so the dip stays inside it. On the last two days there are many scores, and the drop leaves the band", n: "scores" },
     stateList: [
       ["in", "On plan", "no colour", "Small business VOC card, 4.92, on plan"],
       ["above", "Above plan", "green corner", "Mid-sized business VOC card, 4.90, above plan, green glow in the corner"],
@@ -356,7 +356,7 @@ let drawChart;
   const hw = DAYS.map(([, n]) => Math.min(0.24, (Z * SD) / Math.sqrt(n)));
   drawChart = () => {
     const lang = document.documentElement.lang;
-    const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 520, P = { l: narrow ? 8 : 44, r: 12, t: 24, b: 30 };
+    const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 420, P = { l: narrow ? 8 : 44, r: 12, t: 28, b: 132 };
     const x = (i) => P.l + (i / (DAYS.length - 1)) * (W - P.l - P.r), y = (v) => P.t + ((5.06 - v) / 0.58) * (H - P.t - P.b);
     // A monotone curve: smooth, but it never overshoots the days it passes through
     const smooth = (pts) => {
@@ -368,11 +368,20 @@ let drawChart;
     const ticks = narrow ? "" : [4.6, 4.7, 4.8].map((v) => `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${P.l - 8}" y="${y(v) + 4}">${fmt(v, lang)}</text>`).join("");
     const out = (i) => DAYS[i][0] < avg[i] - hw[i];
     const dots = DAYS.map(([v], i) => `<circle class="dot${out(i) ? " dot--crit" : i === 8 ? " dot--small" : ""}" cx="${x(i)}" cy="${y(v)}" r="${out(i) || i === 8 ? 5 : 8}"><title>VOC ${fmt(v, lang)} · ${DAYS[i][1]} ${T[lang].chart.n}</title></circle>`).join("");
+    // The line turns pink where it leaves the band: the blend is centred on the crossing
+    const low = avg.map((a, i) => a - hw[i]), first = DAYS.findIndex((_, i) => out(i)), gap = (i) => DAYS[i][0] - low[i];
+    const cross = x(first - 1 + gap(first - 1) / (gap(first - 1) - gap(first))), blend = (x(1) - x(0)) * 0.6;
+    const fade = (id, from) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cross - blend}" x2="${cross + blend}" y1="0" y2="0"><stop class="${from}"/><stop class="alarm" offset="1"/></linearGradient>`;
+    const line = smooth(DAYS.map(([v], i) => [x(i), y(v)])), base = H - 24, bar = (n) => (n / 180) * 40, half = Math.min(5, (x(1) - x(0)) * 0.3);
+    const bars = DAYS.map(([, n], i) => `<rect class="vol${i === 8 ? " vol--small" : ""}" x="${x(i) - half}" y="${base - bar(n)}" width="${half * 2}" height="${bar(n)}" rx="${Math.min(2, half)}"/>`).join("");
     const c = T[lang].chart, lx = (i, anchor) => `x="${x(i)}" text-anchor="${anchor}"`;
     svg.setAttribute("aria-label", c.aria);
-    svg.innerHTML = `${ticks}<path class="band" d="${band}"/><path class="avg" d="M${smooth(avg.map((a, i) => [x(i), y(a)]))}"/>
-      <path class="voc" d="M${smooth(DAYS.map(([v], i) => [x(i), y(v)]))}"/>${dots}
-      ${narrow ? "" : `<text class="lbl" ${lx(8, "middle")} y="${y(DAYS[8][0]) + 22}">${c.small}</text>
+    svg.innerHTML = `<defs>${fade("fig-line", "lit")}${fade("fig-glow", "alarm alarm--none")}</defs>${ticks}<path class="band" d="${band}"/><path class="avg" d="M${smooth(avg.map((a, i) => [x(i), y(a)]))}"/>
+      <path class="link" d="M${x(8)} ${y(low[8])}V${base - bar(DAYS[8][1]) - 22}"/>${bars}
+      <path class="voc voc--glow" d="M${line}"/><path class="voc" d="M${line}"/>${dots}
+      <text class="lbl" x="${P.l}" y="${base - 56}">${c.count}</text><text class="lbl lbl--on" ${lx(8, "middle")} y="${base - bar(DAYS[8][1]) - 6}">${DAYS[8][1]}</text>
+      <text class="lbl lbl--on" ${lx(8, "middle")} y="${y(avg[8] + hw[8]) - 10}">${c.wide}</text>
+      ${narrow ? "" : `<text class="lbl" x="${x(8) + 14}" y="${y(DAYS[8][0]) + 5}">${c.small}</text><text class="lbl" ${lx(16, "middle")} y="${y(avg[16] + hw[16]) - 10}">${c.many}</text>
       <text class="lbl lbl--crit" ${lx(23, "end")} y="${y(DAYS[23][0]) + 24}">${c.crit}</text>`}`;
   };
   const ro = new ResizeObserver(drawChart);
