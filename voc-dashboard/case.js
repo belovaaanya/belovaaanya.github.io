@@ -103,9 +103,8 @@ const T = {
     setup: [["34", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2223", "автотестов проверяют каждую правку до выпуска"]],
     safe: "Экраны и демо собраны на синтетических данных",
 
-    road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "Так выглядел дашборд на каждом шаге",
-    miles: [["sep", "Сентябрь", "Прототип", "Собрала первый экран по итогам опроса и пяти интервью"], ["nov3", "3 ноября", "Приложение", "Подключила выгрузку оценок, и продакты поставили дашборд на компьютер"], ["nov17", "17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["dec10", "10 декабря", "Роли клиентов", "Дашборд открывается по ссылке внутри банка, а главная начинается с роли клиента"]],
-    mileAlt: "Экран дашборда",
+    road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "В декабре дашборд развернулся от каналов к ролям клиентов",
+    miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["26 октября", "Реальные данные", "Подключила выгрузку оценок двух каналов"], ["3 ноября", "Приложение", "Продакты поставили дашборд на компьютер"], ["17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["1 декабря", "Новая вводная", "Смотреть на оценку через роли клиентов, а не через каналы", "turn"], ["4 декабря", "Первая версия", "Страница ролей открыта всем с меткой «Бета»"], ["10 декабря", "Дашборд от ролей", "Перестроила главную, дашборд показали Customer Journey Owners"]],
 
     result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Эффект пока не измерен. Чтобы не судить по ощущениям, записала, что сравнить до запуска и через месяц после",
     measures: [["Запросы аналитикам", "Сколько их в месяц и сколько дней продакт ждёт ответа"], ["Свои дашборды", "Сколько продактов всё ещё собирают их сами"], ["Привычка", "Сколько продактов открывают дашборд каждую неделю"], ["Точность вывода", "Как часто аналитик согласен с главным выводом"]],
@@ -208,9 +207,8 @@ const T = {
     setup: [["34", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2223", "automated tests check every change before release"]],
     safe: "The screens and the demo are built on synthetic data",
 
-    road: ["In three months ", "from a prototype to a working tool"], roadLead: "This is how the dashboard looked at each step",
-    miles: [["sep", "September", "Prototype", "I built the first screen from the survey and five interviews"], ["nov3", "3 November", "App", "I connected the exported scores, and product managers installed the dashboard"], ["nov17", "17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["dec10", "10 December", "Customer roles", "The dashboard opens by link inside the bank, and the home page starts from the customer’s role"]],
-    mileAlt: "Dashboard screen",
+    road: ["In three months ", "from a prototype to a working tool"], roadLead: "In December the dashboard turned from channels to customer roles",
+    miles: [["September", "Prototype", "The first screen, based on the survey and interviews"], ["26 October", "Real data", "I connected the exported scores of two channels"], ["3 November", "App", "Product managers installed the dashboard"], ["17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["1 December", "A new brief", "Look at the score through customer roles, not channels", "turn"], ["4 December", "First version", "The roles page opened to everyone, marked “Beta”"], ["10 December", "Built around roles", "I rebuilt the home page, and the dashboard was shown to Customer Journey Owners"]],
 
     result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "The effect hasn’t been measured yet. To avoid judging by feel, I wrote down what to compare before the launch and a month after",
     measures: [["Requests to analysts", "How many a month, and how many days a product manager waits"], ["Own dashboards", "How many product managers still build them"], ["Habit", "How many product managers open the dashboard every week"], ["Accuracy", "How often an analyst agrees with the key finding"]],
@@ -249,15 +247,16 @@ function build(lang) {
     <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
   const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
-  const road = `<ol class="road">${t.miles.map(([id, date, h, text], i) => `<li class="${rv(i)}"><img src="../assets/alfa/road/${id}.webp" width="1408" height="756" alt="${t.mileAlt}, ${date}" loading="lazy" decoding="async"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
+  const road = `<ol class="road">${t.miles.map(([date, h, text, kind], i) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
   const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
+      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.55" stop-opacity="0"/><stop class="lit" offset="1" stop-opacity="0.12"/></radialGradient><linearGradient id="ring-edge" x1="0" y1="0" x2="1" y2="1"><stop class="lit" offset="0" stop-opacity="0.8"/><stop class="lit" offset="0.5" stop-opacity="0.12"/><stop class="lit" offset="1" stop-opacity="0.4"/></linearGradient></defs>
       <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring ring--use" cx="200" cy="200" r="134"/><circle class="ring ring--core" cx="200" cy="200" r="58"/>
       <text x="200" y="206" class="rings__core">${t.rings.core}</text><text x="200" y="110">${t.rings.use}</text><text x="200" y="42">${t.rings.near}</text>
       ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => { const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.3 + i * 0.4), R = kind === "use" ? 98 : 166; return `<circle class="rings__dot rings__dot--${kind}" cx="${(200 + R * Math.cos(a)).toFixed(1)}" cy="${(200 + R * Math.sin(a)).toFixed(1)}" r="7"/>`; }).join("")).join("")}</svg>
     <div class="rows rows--people">${["use", "near"].map((kind) => `<p class="people__ring people__ring--${kind}">${t.rings[kind]}</p><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul>`).join("")}</div></div>`;
-  const diamond = `<div class="diamond"><svg class="diamond__shape ${rv(0)}" viewBox="0 0 800 200" role="img" aria-label="${t.diamondAria}"><path d="M2 100 200 4 398 100 200 196Z M402 100 600 4 798 100 600 196Z"/><path class="diamond__axis" d="M200 4V76M200 124V196M600 4V76M600 124V196"/>
+  const diamond = `<div class="diamond"><svg class="diamond__shape ${rv(0)}" viewBox="0 0 800 200" role="img" aria-label="${t.diamondAria}"><defs><linearGradient id="diamond-light"><stop class="lit" offset="0.3" stop-opacity="0.02"/><stop class="lit" offset="1" stop-opacity="0.36"/></linearGradient><linearGradient id="diamond-edge"><stop class="lit" offset="0" stop-opacity="0.24"/><stop class="lit" offset="1" stop-opacity="1"/></linearGradient></defs>${[0, 400].map((x) => `<path d="M${x + 2} 100 ${x + 200} 4 ${x + 398} 100 ${x + 200} 196Z"/><circle class="diamond__tip" cx="${x + 398}" cy="100" r="4"/>`).join("")}<path class="diamond__axis" d="M200 4V76M200 124V196M600 4V76M600 124V196"/>
       ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}</svg>
     <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
