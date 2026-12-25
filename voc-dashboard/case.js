@@ -264,7 +264,7 @@ function build(lang) {
     <div class="rows rows--people">${["use", "near"].map((kind) => `<p class="people__ring people__ring--${kind}">${t.rings[kind]}</p><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul>`).join("")}</div></div>`;
   // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
   const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
-  const diamond = `<div class="diamond" data-stage="1"><div class="diamond__view ${rv(0)}">${t.phases.map((_, i) => ["near", "far"].map((reach) => `<svg class="diamond__light diamond__light--${reach}" data-light="${i}" style="--at:${i}" viewBox="${i * 200} -50 200 230" aria-hidden="true"><clipPath id="diamond-${reach}-${i}"><path d="${wave(24)}V-50H0Z"/></clipPath><g clip-path="url(#diamond-${reach}-${i})"><path d="${wave(24)}"/></g></svg>`).join("")).join("")}
+  const diamond = `<div class="diamond"><div class="diamond__view ${rv(0)}">${t.phases.map((_, i) => ["near", "far"].map((reach) => `<svg class="diamond__light diamond__light--${reach}${i === 1 ? " is-on" : ""}" data-stage-of="${i}" style="--at:${i}" viewBox="${i * 200} -50 200 230" aria-hidden="true"><clipPath id="diamond-${reach}-${i}"><path d="${wave(24)}V-50H0Z"/></clipPath><g clip-path="url(#diamond-${reach}-${i})"><path d="${wave(24)}"/></g></svg>`).join("")).join("")}
     <svg class="diamond__shape" viewBox="0 -50 800 230" role="img" aria-label="${t.diamondAria}"><defs>
       <linearGradient id="diamond-axis" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0"/><stop class="lit" offset="0.4" stop-opacity="0.22"/><stop class="lit" offset="1" stop-opacity="0"/></linearGradient></defs>
       ${[200, 400, 600].map((x) => `<rect class="diamond__axis" x="${x - 0.5}" y="-50" width="1" height="230"/>`).join("")}
@@ -272,7 +272,7 @@ function build(lang) {
       ${[400, 800].map((x) => `<circle class="diamond__tip" cx="${x}" cy="100" r="3"/>`).join("")}
       ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}
       ${t.phases.map((_, i) => `<rect data-stage-of="${i}" x="${i * 200}" y="-50" width="200" height="230" fill="transparent"/>`).join("")}</svg></div>
-    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}" data-stage-of="${i}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
+    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}${i === 1 ? " is-on" : ""}" data-stage-of="${i}"><h3><button type="button" class="diamond__pick" aria-pressed="${i === 1}">${h}</button></h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
@@ -330,9 +330,16 @@ cashback.addEventListener("click", () => {
   if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
   else sticker.pause();
 });
-// The stage under the pointer, or the tapped one, takes the light and keeps it
-const chooseStage = ({ target }) => { const of = target.closest?.("[data-stage-of]"); if (of) of.closest(".diamond").dataset.stage = of.dataset.stageOf; };
-for (const type of ["pointerover", "click"]) app.addEventListener(type, chooseStage);
+// The stage under the pointer, in focus or tapped takes the light at once and keeps it
+const chooseStage = ({ target }) => {
+  const stage = target.closest?.("[data-stage-of]")?.dataset.stageOf;
+  if (stage === undefined) return;
+  for (const el of app.querySelectorAll("[data-stage-of]")) {
+    el.classList.toggle("is-on", el.dataset.stageOf === stage);
+    el.querySelector(".diamond__pick")?.setAttribute("aria-pressed", el.dataset.stageOf === stage);
+  }
+};
+for (const type of ["pointerover", "focusin", "click"]) app.addEventListener(type, chooseStage);
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
