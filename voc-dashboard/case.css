@@ -5,6 +5,7 @@
   --card-line: inset 0 0 0 1px var(--pill-line);
   --light: color-mix(in srgb, var(--fg) 60%, transparent);
   --shine: 0 0 20px 1px var(--light);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 .voc-page h3 { margin: 0; font: var(--display-weight) 18px/1.3 var(--font-display); }
 .voc-bar { margin-bottom: 56px; }
@@ -124,15 +125,19 @@ h3 + .cols { margin-top: 0; }
 
 /* the stakeholder map: the closer to the centre, the more often a person needs the dashboard */
 .people { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-10); align-items: center; margin-top: var(--space-6); }
-.rings { display: block; width: 100%; max-width: 400px; height: auto; font: 500 16px var(--font-body); }
-.rings text { fill: var(--text-2); text-anchor: middle; }
+.rings { display: block; width: 100%; max-width: 400px; height: auto; font: 500 14px var(--font-body); }
+.rings text { fill: var(--fg); text-anchor: middle; }
 .rings .rings__core { fill: var(--bg); font-weight: 600; font-size: 18px; }
-.ring { fill: url(#ring-light); stroke: url(#ring-edge); }
-.ring--core { fill: var(--fg); stroke: none; filter: drop-shadow(0 0 20px var(--light)); }
+.ring { fill: none; stroke: url(#ring-edge); }
+.ring, .ring__ray, .rings__pill { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ring__ray { stroke: var(--fg); stroke-opacity: 0.5; }
+.ring__ray--near { stroke-opacity: 0.24; }
+.rings__pill { fill: var(--bg); stroke: color-mix(in srgb, var(--fg) 42%, transparent); }
+.ring--core { fill: var(--fg); }
 .rings { overflow: visible; }
 .lit { stop-color: var(--fg); }
 .rings__dot--use { fill: var(--fg); filter: drop-shadow(0 0 6px var(--fg)); }
-.rings__dot--near { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
+.rings__dot--near { fill: var(--bg); stroke: var(--text-2); stroke-width: 1.5; }
 .rows--people { margin-top: 0; }
 .rows--people li { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-6); padding: var(--space-4) 0; }
 .rows--people b { color: var(--fg); font-weight: 600; }
@@ -141,26 +146,39 @@ h3 + .cols { margin-top: 0; }
 .people__ring--near::before { background: none; border: 2px solid var(--text-2); }
 ul + .people__ring { margin-top: var(--space-6); }
 
-/* the double diamond: one thin line opens and closes twice, the light gathers where a stage comes to its answer */
-.diamond { width: 100%; margin-top: var(--space-8); }
+/* the double diamond: the light rises from the upper line over the chosen stage, its column is bright and the others are quiet */
+.diamond { width: 100%; margin-top: var(--space-3); }
 .diamond__shape { display: block; width: 100%; height: auto; overflow: visible; font: 500 var(--text-18) var(--font-body); }
-.diamond__line { fill: none; stroke: url(#diamond-line); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
-.diamond__light { fill: none; stroke: var(--fg); stroke-width: 30; filter: url(#diamond-grain); }
+.diamond__line { fill: none; stroke: var(--fg); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.diamond__line--quiet { stroke-opacity: 0.2; }
+.diamond__light { opacity: 0; transition: opacity var(--t-base) var(--ease-out); }
+.diamond__light path { fill: none; stroke: var(--fg); stroke-width: 44; filter: url(#diamond-grain); }
+.diamond[data-stage="0"] .diamond__light:nth-of-type(1), .diamond[data-stage="1"] .diamond__light:nth-of-type(2),
+.diamond[data-stage="2"] .diamond__light:nth-of-type(3), .diamond[data-stage="3"] .diamond__light:nth-of-type(4) { opacity: 1; }
 .diamond__axis { fill: url(#diamond-axis); }
 .diamond__tip { fill: var(--fg); filter: drop-shadow(0 0 4px var(--fg)) drop-shadow(0 0 16px var(--fg)); }
 .diamond__shape text { fill: var(--fg); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 12px; stroke-linejoin: round; }
 .diamond__phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: phase; }
 .diamond__phases > li { position: relative; isolation: isolate; padding: var(--space-18) var(--space-6) 0 0; counter-increment: phase; }
 .diamond__phases > li::before { content: counter(phase, decimal-leading-zero); content: counter(phase, decimal-leading-zero) / ""; position: absolute; z-index: -1; top: 0; left: -0.06em; font: 300 128px/1 var(--font-body); letter-spacing: -0.06em; padding-right: 0.12em; background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 20%, transparent), transparent 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.diamond__phases ul { transition: color var(--t-base) var(--ease-out); }
+@media (min-width: 861px) {
+  .diamond__phases ul { color: var(--text-2); }
+  .diamond[data-stage="0"] li:nth-child(1) > ul, .diamond[data-stage="1"] li:nth-child(2) > ul, .diamond[data-stage="2"] li:nth-child(3) > ul, .diamond[data-stage="3"] li:nth-child(4) > ul { color: var(--fg); }
+}
 .diamond__phases h3 { font-size: var(--text-24); }
 .diamond__phases p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-16); line-height: 1.45; }
 .diamond__phases ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-16); line-height: 1.4; }
 
 /* from notes to finished tasks, bars to scale */
 .funnel { width: 100%; display: grid; gap: var(--space-4); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
-.funnel li { display: flex; align-items: baseline; gap: var(--space-3); position: relative; padding-bottom: var(--space-5); }
-.funnel li::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--share) * 100%); height: 6px; border-radius: var(--radius-pill); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 44%, transparent)); }
-.funnel li:last-child::after { background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 30%, transparent), var(--fg)); box-shadow: var(--shine); }
+.funnel li { display: flex; align-items: baseline; gap: var(--space-3); position: relative; isolation: isolate; padding: var(--space-3) 0; }
+.funnel li::before, .funnel li::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--share) * 100%); }
+.funnel li::after { height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 72%, transparent)); }
+.funnel li::before { z-index: -1; height: 56px; background: radial-gradient(100% 100% at 100% 100%, color-mix(in srgb, var(--fg) var(--haze, 24%), transparent), transparent); -webkit-mask-image: var(--grain); mask-image: var(--grain); }
+.funnel li:last-child { --haze: 72%; padding-bottom: var(--space-5); }
+.funnel li:last-child::before { height: var(--space-5); }
+.funnel li:last-child::after { background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 40%, transparent), var(--fg)); box-shadow: var(--shine); }
 .funnel b { font: var(--display-weight) var(--text-heading) / 1.1 var(--font-display); }
 .funnel span { color: var(--text-2); font-size: var(--text-16); }
 
@@ -181,8 +199,10 @@ ul + .people__ring { margin-top: var(--space-6); }
 .road .road__turn, .road__turn ~ li { --stem: var(--fg); }
 .road .road__turn .road__date { background: var(--fg); box-shadow: var(--shine); color: var(--bg); font-weight: 600; }
 @media (min-width: 861px) {
-  .road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 8px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 32%, transparent) 0 2px, transparent 2px 8px); }
-  .road li::before { content: ""; order: 1; width: 9px; height: calc(32px + var(--i) * 24px); margin: var(--space-3) 0 0 var(--space-4); background: radial-gradient(circle at 50% 4.5px, transparent 2px, var(--stem) 2.5px 4px, transparent 4.5px), linear-gradient(var(--stem), transparent) 50% 9px / 1px calc(100% - 9px) no-repeat; }
+  .road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 32%, transparent) 56%, var(--fg) 60%, color-mix(in srgb, var(--fg) 24%, transparent)); }
+  .road { isolation: isolate; }
+  .road__turn::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 18px; width: 200%; height: 200px; background: radial-gradient(100% 100% at 0 100%, color-mix(in srgb, var(--fg) 40%, transparent), color-mix(in srgb, var(--fg) 12%, transparent) 40%, transparent 72%); -webkit-mask-image: var(--grain); mask-image: var(--grain); pointer-events: none; }
+  .road li::before { content: ""; order: 1; flex: none; width: 9px; height: calc(32px + var(--i) * 24px); margin: var(--space-3) 0 0 var(--space-4); background: radial-gradient(circle at 50% 4.5px, transparent 2px, var(--stem) 2.5px 4px, transparent 4.5px), linear-gradient(var(--stem), transparent) 50% 9px / 1px calc(100% - 9px) no-repeat; }
   .road__turn::before, .road__turn ~ li::before { filter: drop-shadow(0 0 6px var(--fg)); }
   .road .road__date { order: 2; align-self: flex-start; }
 }
@@ -220,7 +240,7 @@ ul + .people__ring { margin-top: var(--space-6); }
 
 .as-of { margin-top: var(--space-8); color: var(--text-2); font-size: 14px; }
 
-@media (prefers-reduced-motion: reduce) { .tour__canvas, .tour__hole { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tour__canvas, .tour__hole, .diamond__light, .diamond__phases ul { transition: none; } }
 
 @media (max-width: 860px) {
   .tour { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
@@ -256,6 +276,8 @@ ul + .people__ring { margin-top: var(--space-6); }
 @media (max-width: 560px) {
   .diamond__phases { grid-template-columns: minmax(0, 1fr); }
   .diamond__shape { font-size: var(--text-32); }
+  .funnel li { padding-bottom: var(--space-5); }
+  .funnel li::before { height: var(--space-5); }
   .diamond__phases > li { padding-right: 0; }
   .voc-peek { width: 11%; }
   .voc-bar { margin-bottom: 32px; }

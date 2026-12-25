@@ -251,23 +251,32 @@ function build(lang) {
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
   const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
-      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.55" stop-opacity="0"/><stop class="lit" offset="1" stop-opacity="0.12"/></radialGradient><linearGradient id="ring-edge" x1="0" y1="0" x2="1" y2="1"><stop class="lit" offset="0" stop-opacity="0.8"/><stop class="lit" offset="0.5" stop-opacity="0.12"/><stop class="lit" offset="1" stop-opacity="0.4"/></linearGradient></defs>
-      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring ring--use" cx="200" cy="200" r="134"/><circle class="ring ring--core" cx="200" cy="200" r="58"/>
-      <text x="200" y="206" class="rings__core">${t.rings.core}</text><text x="200" y="110">${t.rings.use}</text><text x="200" y="42">${t.rings.near}</text>
-      ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => { const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.3 + i * 0.4), R = kind === "use" ? 98 : 166; return `<circle class="rings__dot rings__dot--${kind}" cx="${(200 + R * Math.cos(a)).toFixed(1)}" cy="${(200 + R * Math.sin(a)).toFixed(1)}" r="7"/>`; }).join("")).join("")}</svg>
+      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.4" stop-opacity="0.6"/><stop class="lit" offset="0.6" stop-opacity="0.2"/><stop class="lit" offset="1" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0.08"/><stop class="lit" offset="1" stop-opacity="0.6"/></linearGradient>
+        <filter id="ring-grain"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="SourceGraphic" operator="arithmetic" k1="0.5" k2="0.55"/></filter></defs>
+      <circle cx="200" cy="200" r="150" fill="url(#ring-light)" filter="url(#ring-grain)"/>
+      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring" cx="200" cy="200" r="134"/>
+      ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => {
+        const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.39 + i * 0.22), at = (R) => [Math.cos(a), Math.sin(a)].map((v) => (200 + R * v).toFixed(1)), [x, y] = at(kind === "use" ? 134 : 196), [x0, y0] = at(58);
+        return `<path class="ring__ray ring__ray--${kind}" d="M${x0} ${y0}L${x} ${y}"/><circle class="rings__dot rings__dot--${kind}" cx="${x}" cy="${y}" r="5"/>`;
+      }).join("")).join("")}
+      <circle class="ring--core" cx="200" cy="200" r="58"/><text x="200" y="206" class="rings__core">${t.rings.core}</text>
+      ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text>`; }).join("")}</svg>
     <div class="rows rows--people">${["use", "near"].map((kind) => `<p class="people__ring people__ring--${kind}">${t.rings[kind]}</p><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul>`).join("")}</div></div>`;
-  // A thread opens into a question and closes into an answer: a sharp line, and grainy light on its inner side where the stage converges
-  const lens = (x) => `M${x} 100C${x + 84} 100 ${x + 116} 6 ${x + 200} 6S${x + 316} 100 ${x + 400} 100C${x + 316} 100 ${x + 284} 194 ${x + 200} 194S${x + 84} 100 ${x} 100Z`;
-  const diamond = `<div class="diamond"><svg class="diamond__shape ${rv(0)}" viewBox="0 0 800 200" role="img" aria-label="${t.diamondAria}"><defs>
-      <linearGradient id="diamond-line"><stop class="lit" offset="0" stop-opacity="0.2"/><stop class="lit" offset="0.5" stop-opacity="0.6"/><stop class="lit" offset="1"/></linearGradient>
-      <linearGradient id="diamond-focus"><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff"/></linearGradient>
-      <linearGradient id="diamond-axis" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0"/><stop class="lit" offset="0.5" stop-opacity="0.2"/><stop class="lit" offset="1" stop-opacity="0"/></linearGradient>
-      <filter id="diamond-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="800" height="200"><feGaussianBlur stdDeviation="17" result="light"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="light" operator="arithmetic" k1="0.4" k2="0.56"/></filter>
-      ${[0, 400].map((x) => `<clipPath id="diamond-clip-${x}"><path d="${lens(x)}"/></clipPath><mask id="diamond-mask-${x}" maskUnits="userSpaceOnUse" x="${x}" y="0" width="400" height="200"><rect x="${x}" width="400" height="200" fill="url(#diamond-focus)"/></mask>`).join("")}</defs>
-      ${[200, 400, 600].map((x) => `<rect class="diamond__axis" x="${x}" width="1" height="200"/>`).join("")}
-      ${[0, 400].map((x) => `<g clip-path="url(#diamond-clip-${x})"><g mask="url(#diamond-mask-${x})"><path class="diamond__light" d="${lens(x)}"/></g></g><path class="diamond__line" d="${lens(x)}"/><circle class="diamond__tip" cx="${x + 400}" cy="100" r="3"/>`).join("")}
-      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}</svg>
-    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
+  // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
+  const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
+  const diamond = `<div class="diamond" data-stage="1"><svg class="diamond__shape ${rv(0)}" viewBox="0 -50 800 230" role="img" aria-label="${t.diamondAria}"><defs>
+      <linearGradient id="diamond-axis" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0"/><stop class="lit" offset="0.4" stop-opacity="0.22"/><stop class="lit" offset="1" stop-opacity="0"/></linearGradient>
+      <filter id="diamond-grain" filterUnits="userSpaceOnUse" x="0" y="-50" width="800" height="230"><feGaussianBlur stdDeviation="20" result="light"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="light" operator="arithmetic" k1="0.45" k2="0.6"/></filter>
+      <clipPath id="diamond-above"><path d="${wave(24)}V-50H0Z"/></clipPath>
+      ${t.phases.map((_, i) => `<clipPath id="diamond-stage-${i}"><rect x="${i * 200}" y="-50" width="200" height="230"/></clipPath>`).join("")}</defs>
+      ${[200, 400, 600].map((x) => `<rect class="diamond__axis" x="${x - 0.5}" y="-50" width="1" height="230"/>`).join("")}
+      ${t.phases.map((_, i) => `<g class="diamond__light" clip-path="url(#diamond-stage-${i})"><g clip-path="url(#diamond-above)"><path d="${wave(24)}"/></g></g>`).join("")}
+      <path class="diamond__line diamond__line--quiet" d="${wave(176)}"/><path class="diamond__line" d="${wave(24)}"/>
+      ${[400, 800].map((x) => `<circle class="diamond__tip" cx="${x}" cy="100" r="3"/>`).join("")}
+      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}
+      ${t.phases.map((_, i) => `<rect data-stage-of="${i}" x="${i * 200}" y="-50" width="200" height="230" fill="transparent"/>`).join("")}</svg>
+    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}" data-stage-of="${i}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
@@ -325,6 +334,9 @@ cashback.addEventListener("click", () => {
   if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
   else sticker.pause();
 });
+// The stage under the pointer, or the tapped one, takes the light and keeps it
+const chooseStage = ({ target }) => { const of = target.closest?.("[data-stage-of]"); if (of) of.closest(".diamond").dataset.stage = of.dataset.stageOf; };
+for (const type of ["pointerover", "click"]) app.addEventListener(type, chooseStage);
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
