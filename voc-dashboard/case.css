@@ -208,21 +208,17 @@ ul + .people__ring { margin-top: var(--space-6); }
 .duties b { display: block; margin-bottom: var(--space-2); font-size: var(--text-14); font-weight: 600; }
 .duties .duties__agent { border-color: var(--pill-line); color: var(--text-2); font-size: var(--text-16); }
 
-/* the roadmap: dates on a rail, each stem taller than the one before; the turn to customer roles lights up and the light stays on */
-.road { --stem: color-mix(in srgb, var(--fg) 44%, transparent); position: relative; width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; margin: var(--space-6) 0 0; padding: 0; list-style: none; }
-.road li { position: relative; display: flex; flex-direction: column; padding-right: var(--space-4); }
+/* the roadmap: dates on one line, under each a title and a text that start at the same height; only the turn to customer roles glows */
+.road { position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); column-gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.road li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; }
 .road h3 { font-size: var(--text-16); font-weight: 600; line-height: 1.25; }
 .road p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-14); line-height: 1.45; }
 .road .road__date { display: flex; align-items: center; height: 36px; margin: 0; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--bg); box-shadow: var(--button-line); color: var(--fg); font-weight: 500; white-space: nowrap; }
-.road .road__turn, .road__turn ~ li { --stem: var(--fg); }
 .road .road__turn .road__date { position: relative; background: var(--fg); box-shadow: none; color: var(--bg); font-weight: 600; }
-.road { isolation: isolate; }
 .road__turn .road__date::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 0 12px color-mix(in srgb, var(--fg) 48%, transparent), 0 0 40px color-mix(in srgb, var(--fg) 36%, transparent); pointer-events: none; }
 @media (min-width: 861px) {
-  .road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 32%, transparent) 56%, var(--fg) 60%, color-mix(in srgb, var(--fg) 24%, transparent)); }
-  .road__turn::after { content: ""; position: absolute; z-index: -1; left: -120px; bottom: 18px; width: 336px; height: 200px; background: radial-gradient(50% 100% at 50% 100%, color-mix(in srgb, var(--fg) 40%, transparent), color-mix(in srgb, var(--fg) 14%, transparent) 40%, color-mix(in srgb, var(--fg) 4%, transparent) 72%, transparent); pointer-events: none; }
-  .road li::before { content: ""; order: 1; flex: none; width: 9px; height: calc(32px + var(--i) * 24px); margin: var(--space-3) 0 0 var(--space-4); background: radial-gradient(circle at 50% 4.5px, transparent 2px, var(--stem) 2.5px 4px, transparent 4.5px), linear-gradient(var(--stem), transparent) 50% 9px / 1px calc(100% - 9px) no-repeat; }
-  .road .road__date { order: 2; align-self: flex-start; }
+  .road::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 18px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 32%, transparent) 60%, var(--fg) 67%, color-mix(in srgb, var(--fg) 24%, transparent)); }
+  .road .road__date { margin-bottom: var(--space-5); }
 }
 
 /* how a drop is calculated */
@@ -290,9 +286,9 @@ ul + .people__ring { margin-top: var(--space-6); }
   .rings { max-width: 320px; margin-inline: auto; }
   .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
   .duties { grid-template: none; gap: var(--space-10); }
-  .road { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-  .road li { align-items: flex-start; padding: 0; }
-  .road li:not(:last-child)::before { content: ""; position: absolute; top: 36px; bottom: calc(-1 * var(--space-8)); left: 18px; width: 1px; background: var(--stem); }
+  .road { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-8); }
+  .road li { grid-row: auto; grid-template-rows: none; }
+  .road li:not(:last-child)::before { content: ""; position: absolute; top: 36px; bottom: calc(-1 * var(--space-8)); left: 18px; width: 1px; background: color-mix(in srgb, var(--fg) 32%, transparent); }
   .road li > :not(.road__date) { padding-left: var(--space-10); }
   .road .road__date { margin-bottom: var(--space-2); }
   .road h3 { font-size: var(--text-18); }
