@@ -5,6 +5,7 @@ import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 // The stakeholder group open at first: "use", "near" or "" for both folded
 const OPEN_GROUP = "use";
+const ASKED = 19;
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
 const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
@@ -34,15 +35,12 @@ const T = {
       ["near", "Руководители", "Что происходит с оценкой в целом?", "Роли и каналы к плану на одном экране"],
     ],
 
-    research: ["Спросила продактов, ", "что мешает найти причину"], researchLead: "Во втором квартале 2026 года провела опрос и пять интервью. Каждая частая жалоба стала блоком дашборда",
-    heads: ["Сколько сказали", "Что мешает", "Что теперь есть в дашборде"], survey: "опрос", interview: "интервью", of: "из",
+    research: ["Спросила продактов, ", "что мешает найти причину"], researchLead: "Во втором квартале 2026 года опросила 19 продактов и провела пять подробных интервью. Частые жалобы стали блоками дашборда",
+    heads: ["Сколько сказали", "Что мешает", "Что теперь есть в дашборде"], survey: "в опросе", heard: (n) => `и ${n} из 5 на интервью`, of: "из",
     pains: [
-      [18, 19, "Общие темы ничего не объясняют, конкретику ищут вручную среди отзывов", "Топ конкретных проблем со словами клиентов"],
-      [13, 19, "Любой нестандартный срез превращается в запрос аналитику", "Фильтры по сегменту, теме и периоду, готовый срез открывается по ссылке"],
-      [10, 19, "Отчёты грузятся долго, и продакты фильтруют выгрузки в Excel", "Лёгкая страница на готовых расчётах"],
-      [4, 5, "Оценку двигает не только продукт, но и сбои и релизы", "Календарь событий рядом с графиком"],
-      [4, 5, "Чужие отзывы тянут оценку вниз", "Отзывы размечены по справочнику проблем"],
-      [3, 5, "Выводы делают по горстке оценок", "Карточка не горит, пока оценок мало"],
+      [18, 3, "Ищут в отзывах идеи и гипотезы. На интервью добавили, что общие темы ничего не объясняют", "Топ конкретных проблем со словами клиентов"],
+      [13, 3, "Хотят сами собирать срезы, а не ждать аналитика", "Фильтры и готовый срез по ссылке"],
+      [10, 2, "Главный барьер: сбои и долгая загрузка, поэтому уходят в Excel", "Лёгкая страница на готовых расчётах"],
     ],
 
     solution: ["Разложила экран ", "по порядку вопросов продакта"], solutionLead: "Вот неделя, в которую оценка просела. Продакт идёт сверху вниз, и каждый блок отвечает на следующий вопрос",
@@ -138,15 +136,12 @@ const T = {
       ["near", "Executives", "How is the score doing overall?", "Roles and channels against the plan on one screen"],
     ],
 
-    research: ["I asked product managers ", "what gets in the way"], researchLead: "In the second quarter of 2026 I ran a survey and five interviews. Every frequent complaint became a block of the dashboard",
-    heads: ["How many said it", "What gets in the way", "What the dashboard has now"], survey: "survey", interview: "interviews", of: "of",
+    research: ["I asked product managers ", "what gets in the way"], researchLead: "In the second quarter of 2026 I surveyed 19 product managers and held five in-depth interviews. Frequent complaints became blocks of the dashboard",
+    heads: ["How many said it", "What gets in the way", "What the dashboard has now"], survey: "in the survey", heard: (n) => `and ${n} of 5 in interviews`, of: "of",
     pains: [
-      [18, 19, "Broad topics explain nothing, so specifics are dug out of reviews by hand", "Top concrete problems in customers’ words"],
-      [13, 19, "Any unusual slice turns into a request to an analyst", "Filters by segment, topic and period, and a slice opens by link"],
-      [10, 19, "Reports load slowly, so people filter exports in Excel", "A light page on precomputed data"],
-      [4, 5, "Outages and releases move the score too, not only the product", "An events calendar next to the chart"],
-      [4, 5, "Reviews about other products drag the score down", "Reviews are tagged with a problem catalogue"],
-      [3, 5, "Conclusions are drawn from a handful of scores", "The card doesn’t glow while scores are few"],
+      [18, 3, "They look for ideas and hypotheses in reviews. In interviews they added that broad topics explain nothing", "Top concrete problems in customers’ words"],
+      [13, 3, "They want to build slices themselves, not wait for an analyst", "Filters and a ready slice by link"],
+      [10, 2, "The main barrier is outages and slow loading, so they leave for Excel", "A light page on precomputed data"],
     ],
 
     solution: ["I laid out the screen ", "in the order of the questions"], solutionLead: "Here is a week when the score dropped. A product manager reads from top to bottom, and each block answers the next question",
@@ -239,8 +234,8 @@ function build(lang) {
   const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
   const proofs = `<ul class="proofs">${t.proofs.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul>
     <figure class="voice ${rv(3)}"><blockquote>${lang === "en" ? `“${t.quote[0]}”` : `«${nbsp(t.quote[0])}»`}</blockquote><figcaption>${t.quote[1]}</figcaption></figure>`;
-  const pains = `<div class="rows rows--pains ${rv(0)}"><p class="rows__head" aria-hidden="true">${t.heads.map((h) => `<span>${h}</span>`).join("")}</p><ul>${t.pains.map(([n, of, pain, answer]) => `<li>
-    <p class="count"><b><span class="count__big">${n}</span> ${t.of} ${of}</b><span class="count__kind">${of === 19 ? t.survey : t.interview}</span><span class="count__dots" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ` class="is-on" style="--i:${i};--near:${(i + 1) / n}"` : ""}></i>`).join("")}</span></p>
+  const pains = `<div class="rows rows--pains ${rv(0)}"><p class="rows__head" aria-hidden="true">${t.heads.map((h) => `<span>${h}</span>`).join("")}</p><ul>${t.pains.map(([n, heard, pain, answer]) => `<li>
+    <p class="count"><b><span class="count__big">${n}</span> ${t.of} ${ASKED}</b><span class="count__kind">${t.survey}</span><span class="count__dots" aria-hidden="true">${Array.from({ length: ASKED }, (_, i) => `<i${i < n ? ` class="is-on" style="--i:${i};--near:${(i + 1) / n}"` : ""}></i>`).join("")}</span><span class="count__kind">${nbsp(t.heard(heard))}</span></p>
     <p>${nbsp(pain)}</p><p class="rows__answer">${nbsp(answer)}</p></li>`).join("")}</ul></div>`;
   const log = `<div class="rows rows--log ${rv(0)}"><ul>${t.log.map(([date, who, ask, done]) => `<li><p class="count"><b>${date}</b><span class="count__kind">${who}</span></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(done)}</p></li>`).join("")}</ul></div>`;
   const tour = `<div class="tour ${rv(1)}" role="group" aria-label="${t.tourAria}">
