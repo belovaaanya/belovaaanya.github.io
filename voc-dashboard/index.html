@@ -20,7 +20,6 @@
 </head>
 <body class="voc-page">
   <button id="theme-toggle" hidden data-live type="button" aria-label="Переключить тему"></button>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain-glow" x="-8" y="-8" width="17" height="17"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feComponentTransfer result="light"><feFuncA type="linear" slope="7"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.7"/><feComposite in="light" operator="arithmetic" k1="0.5" k2="0.3" result="grain"/><feMerge><feMergeNode in="grain"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
   <main id="app"></main>
   <script type="module" src="case.js"></script>
 </body>
