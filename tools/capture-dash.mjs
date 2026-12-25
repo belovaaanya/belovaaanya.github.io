@@ -13,6 +13,8 @@ const SCREEN = process.argv.includes("--screen");
 const PERIOD = SCREEN ? "preset=custom&from=2026-05-18&to=2026-05-24" : "preset=month&from=2026-05-01&to=2026-05-31";
 const url = process.argv.slice(2).find((a) => a.startsWith("http")) || `${DEMO}?page=role-owner&channel=%D0%90%D0%91%D0%9C&${PERIOD}`;
 const KEEP_ROWS = 6, COVER_WIDTH = 1680;
+// The funnel is a backdrop of its numbers: on the case and on the home card it is quieter than in the demo.
+const FUNNEL_SHARE = 0.6; // of the opacity it has in the demo
 // The demo has no survey audience yet, so its funnel waits for data; the card shows it built by the demo's own code on synthetic counts.
 const FUNNEL = SCREEN ? { mau: 1184000, sent: 9600, rated: 935, negative: 81, feedback: 68 } : { mau: 1184000, sent: 41300, rated: 4025, negative: 112, feedback: 70 };
 // The demo deals its synthetic reviews at random; under the first problem the case needs reviews about that problem: [text, stars].
@@ -59,7 +61,7 @@ try {
   await evaluate("document.fonts.ready");
   await wait(1500);
   if (!(await evaluate("!!document.querySelector('.card--conversion .funnel')"))) throw new Error("the demo did not render the role page in time, run again");
-  await evaluate(`(${fillFunnel})(${JSON.stringify(FUNNEL)})`);
+  await evaluate(`(${fillFunnel})(${JSON.stringify(FUNNEL)}, ${FUNNEL_SHARE})`);
   await wait(300);
   if (SCREEN) await shoot(); else {
   const out = await evaluate(`(${capture})(${KEEP_ROWS})`);
@@ -180,7 +182,7 @@ async function capture(keepRows) {
 }
 
 // Runs in the demo page: replaces the waiting funnel with the one the demo draws for real counts (share of MAU, as in its conversion block).
-async function fillFunnel(counts) {
+async function fillFunnel(counts, share) {
   const loaded = performance.getEntriesByType("resource").map((e) => e.name); // the same versioned URLs, so the page modules are not run twice
   const [{ funnelLayout, funnelStep, funnelShare }, { beamNode }, { SURVEY_STEPS }, { formatCount }, { element }] = await Promise.all(
     ["components/funnel-flow.js", "blocks/conversion.js", "core/conversion.js", "core/format.js", "ui/dom.js"].map((f) => import(loaded.find((u) => u.includes(`/js/${f}`)) ?? new URL(`js/${f}`, location.href).href)));
@@ -194,4 +196,6 @@ async function fillFunnel(counts) {
     className: "conversion",
   });
   card.querySelector(".funnel").replaceWith(layout);
+  const flow = layout.querySelector(".funnel-flow");
+  flow.style.opacity = getComputedStyle(flow).opacity * share;
 }
