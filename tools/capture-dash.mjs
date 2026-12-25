@@ -96,9 +96,16 @@ async function shoot() {
   // The cover takes a wider window: more of the page in the same height, down to the end of the chart
   await page("Emulation.setDeviceMetricsOverride", { width: COVER_WIDTH, height: 1600, deviceScaleFactor: 1.5, mobile: false });
   await wait(1500);
-  const [height, toggle] = await evaluate(`(() => { const box = (sel) => document.querySelector(sel).getBoundingClientRect(), t = document.querySelector('[data-action="cashback"]').closest("label").getBoundingClientRect(); return [2 * Math.ceil(box(".card--dynamics").bottom / 2) + 8, [t.right, t.top + t.height / 2]]; })()`);
+  // The switch of the cover is live: the cover is shot with it off, and a cut of the same place with it on lies over it in the case.
+  // Setting `checked` alone repaints the switch and does not recount the page.
+  const [height, spot] = await evaluate(`(() => { const box = (n) => n.getBoundingClientRect(), t = box(document.querySelector('[data-action="cashback"]').closest("label")); return [2 * Math.ceil(box(document.querySelector(".card--dynamics")).bottom / 2) + 8, { x: Math.floor(t.left) - 4, y: Math.floor(t.top) - 4, width: Math.ceil(t.width) + 8, height: Math.ceil(t.height) + 8 }]; })()`);
+  const cashback = async (on) => { await evaluate(`document.querySelector('[data-action="cashback"]').checked = ${on}`); await wait(600); };
+  await cashback(true);
+  await save("cover-cashback", spot);
+  await cashback(false);
   await save("cover", { x: 0, y: 0, width: COVER_WIDTH, height });
-  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5}, the cashback switch ends at ${(toggle[0] / COVER_WIDTH * 100).toFixed(1)}% ${(toggle[1] / height * 100).toFixed(1)}%`);
+  const share = (v, of) => `${(v / of * 100).toFixed(2)}%`;
+  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5} and cover-cashback.webp, its place: left ${share(spot.x, COVER_WIDTH)}, top ${share(spot.y, height)}, width ${share(spot.width, COVER_WIDTH)}, height ${share(spot.height, height)}`);
   console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
 }
 

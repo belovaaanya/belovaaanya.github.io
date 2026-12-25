@@ -54,7 +54,7 @@ const T = {
       ["Что говорят клиенты?", "Чаще всего жалуются на выписку без НДС"],
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
-    demo: "Открыть живое демо", synth: "Все данные на экране синтетические",
+    demo: "Открыть живое демо", coverLink: "Открыть живое демо дашборда в новой вкладке", cashback: "С кэшбеком", synth: "Все данные на экране синтетические",
 
     alarm: ["Красный цвет ", "означает проблему, а не случайность"], alarmLead: "На интервью трое из пяти рассказали про выводы по горстке оценок. Поэтому у тревоги есть правило, и цвет карточки ему подчиняется",
     calcSteps: [
@@ -159,7 +159,7 @@ const T = {
       ["What do customers say?", "Most complaints are about statements without VAT"],
     ],
     pause: "Pause", play: "Play the path", next: "Next", tourAria: "A product manager’s path across the dashboard",
-    demo: "Open the live demo", synth: "All data on the screen is synthetic",
+    demo: "Open the live demo", coverLink: "Open the live demo of the dashboard in a new tab", cashback: "With cashback", synth: "All data on the screen is synthetic",
 
     alarm: ["Red means a problem, ", "not a coincidence"], alarmLead: "Three of five interviewees spoke of conclusions drawn from a handful of scores. So the alarm has a rule, and the colour of the card follows it",
     calcSteps: [
@@ -225,9 +225,11 @@ const rv = (i) => `reveal" style="--i:${i}`;
 const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items.map(([h, text], i) => `<li class="${rv(i)}"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>`;
 
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
-// The joke sits by the cashback switch of the screen and nowhere else
-const STICKER = `<span class="voc-peek"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
-const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692], over: STICKER };
+// The joke sits by the cashback switch of the screen and nowhere else: it is hidden until the switch is on
+const STICKER = `<span class="voc-peek" aria-hidden="true"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
+const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692] };
+const coverSwitch = (t) => `<button type="button" class="cover-switch" role="switch" aria-checked="false" aria-label="${t.cashback}"><img src="../assets/alfa/cover-cashback.webp" alt=""></button>`;
+const coverLink = (t) => `<a class="cover-link" href="${DEMO}" target="_blank" rel="noopener" aria-label="${t.coverLink}"><span class="cover-link__chip" aria-hidden="true">${t.demo}</span></a>`;
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -264,7 +266,7 @@ function build(lang) {
   <header class="block case-top" style="${caseTone("voc")}">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("voc", [{ as: "window", ...COVER }])}
+    ${caseCover("voc", [{ as: "window", ...COVER, over: STICKER + coverSwitch(t) }], coverLink(t))}
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
@@ -305,8 +307,13 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
-const sticker = app.querySelector(".voc-sticker");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
+const sticker = app.querySelector(".voc-sticker"), cashback = app.querySelector(".cover-switch");
+cashback.addEventListener("click", () => {
+  const on = cashback.getAttribute("aria-checked") !== "true";
+  cashback.setAttribute("aria-checked", on);
+  if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
+  else sticker.pause();
+});
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();

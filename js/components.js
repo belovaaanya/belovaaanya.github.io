@@ -207,8 +207,9 @@ function screenPiece(s) {
 // The wide cover over the title of a case, on the colour of its home card.
 // The colour of a case for its heading: the card fill, or `tone` when the fill is too dark for text.
 export const caseTone = (id) => { const c = cases.find((x) => x.id === id); return `--tone:${c.tone ?? c.fill}`; };
-export function caseCover(id, screens) {
-  return `<div class="case-cover case-cover--${screens[0].as}" style="--fill:${cases.find((c) => c.id === id).fill}">${screens.map(screenPiece).join("")}</div>`;
+// link = a ready <a> over the whole cover; controls of a screen go into its `over` and stay outside of the link.
+export function caseCover(id, screens, link = "") {
+  return `<div class="case-cover case-cover--${screens[0].as}" style="--fill:${cases.find((c) => c.id === id).fill}">${link}${screens.map(screenPiece).join("")}</div>`;
 }
 
 // The essence of the case in one phrase, then the facts. A fact without a text is left out.

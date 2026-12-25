@@ -37,12 +37,32 @@
 .app-frame__bar i { width: 9px; height: 9px; border-radius: 50%; background: light-dark(#c4c4cc, #45454c); }
 .app-frame__bar span { margin-left: 6px; }
 
-/* the joke peeks out from behind the top edge of the panel, over the cashback switch, and rises under the pointer */
-.voc-peek { position: absolute; left: 55.6%; bottom: calc(100% - 3.6%); width: 7.6%; aspect-ratio: 384 / 260; overflow: hidden; }
-.voc-sticker { display: block; width: 100%; height: 100%; border-radius: var(--radius-8) var(--radius-8) 0 0; transform: translateY(24%); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .voc-sticker { transition: transform var(--t-base) var(--ease-out); }
-  .voc-peek:hover .voc-sticker { transform: none; }
+/* the whole cover opens the demo; the link lies over the picture and under the cashback switch, which is its neighbour and not its child */
+.voc-page .case-cover--window { position: relative; isolation: isolate; }
+.cover-link { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-32); }
+.cover-link:focus-visible { outline: 3px solid var(--on-night); outline-offset: -6px; }
+.cover-link__chip { position: absolute; right: var(--space-4); bottom: var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--on-night); color: var(--night); font-size: var(--text-14); font-weight: 600; line-height: 1.4; }
+@media (hover: hover) {
+  .cover-link__chip { opacity: 0; translate: 0 4px; }
+  .cover-link:is(:hover, :focus-visible) .cover-link__chip { opacity: 1; translate: none; }
+}
+
+/* the switch of the picture: its "off" is in the cover, its "on" is a cut of the same screen laid over it */
+.cover-switch { position: absolute; left: 52.92%; top: 11.97%; width: 8.21%; height: 2.48%; z-index: 2; padding: 0; border: 0; border-radius: var(--radius-8); background: none; cursor: pointer; }
+.cover-switch::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100% + 16px, 44px); height: 44px; translate: -50% -50%; }
+.case-cover .cover-switch img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; opacity: 0; }
+.case-cover .cover-switch[aria-checked="true"] img { opacity: 1; }
+.cover-switch:focus-visible { outline: 2px solid var(--on-night); outline-offset: 4px; }
+
+/* the joke: hidden behind the top edge of the panel, the switch lets it out */
+.voc-peek { position: absolute; left: 55.6%; bottom: calc(100% - 3.6%); width: 7.6%; aspect-ratio: 384 / 260; overflow: hidden; pointer-events: none; }
+.voc-sticker { display: block; width: 100%; height: 100%; border-radius: var(--radius-8) var(--radius-8) 0 0; transform: translateY(100%); visibility: hidden; }
+.voc-peek:has(+ .cover-switch[aria-checked="true"]) .voc-sticker { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .cover-link__chip { transition: opacity var(--t-fast) var(--ease-out), translate var(--t-fast) var(--ease-out); }
+  .cover-switch img { transition: opacity var(--t-fast) var(--ease-out); }
+  .voc-sticker { transition: transform var(--t-base) var(--ease-out), visibility 0s var(--t-base); }
+  .voc-peek:has(+ .cover-switch[aria-checked="true"]) .voc-sticker { transition-delay: 0s; }
 }
 
 /* the tour: the path plays over the real screenshot */
