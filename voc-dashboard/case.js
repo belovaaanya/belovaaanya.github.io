@@ -3,6 +3,8 @@ import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { caseCover, caseAbout, caseTone, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
+// The stakeholder group open at first: "use", "near" or "" for both folded
+const OPEN_GROUP = "use";
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
 const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
@@ -250,18 +252,18 @@ function build(lang) {
   const road = `<ol class="road">${t.miles.map(([date, h, text, kind], i) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
-  const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
+  const people = `<div class="people" data-open="${OPEN_GROUP}"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="group" aria-label="${t.rings.aria}">
       <defs><radialGradient id="ring-light">${[[0.3, 0.7], [0.4, 0.42], [0.5, 0.24], [0.6, 0.13], [0.7, 0.065], [0.8, 0.028], [0.9, 0.008], [1, 0]].map(([at, light]) => `<stop class="lit" offset="${at}" stop-opacity="${light}"/>`).join("")}</radialGradient>
         <linearGradient id="ring-edge" x1="0" y1="0" x2="0" y2="1"><stop class="lit" offset="0" stop-opacity="0.08"/><stop class="lit" offset="1" stop-opacity="0.6"/></linearGradient></defs>
       <circle class="rings__light" cx="200" cy="200" r="196" fill="url(#ring-light)"/>
-      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring" cx="200" cy="200" r="134"/>
+      <circle class="ring ring--near" cx="200" cy="200" r="196"/><circle class="ring ring--use" cx="200" cy="200" r="134"/>
       ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => {
         const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.39 + i * 0.22), at = (R) => [Math.cos(a), Math.sin(a)].map((v) => (200 + R * v).toFixed(1)), [x, y] = at(kind === "use" ? 134 : 196), [x0, y0] = at(58);
-        return `<g class="rings__swing" style="--n:${kind === "use" ? i : i + 5}"><path class="ring__ray ring__ray--${kind}" d="M${x0} ${y0}L${x} ${y}"/><circle class="rings__dot rings__dot--${kind}" cx="${x}" cy="${y}" r="5"/></g>`;
+        return `<g class="rings__swing rings__swing--${kind}" style="--n:${kind === "use" ? i : i + 5}"><path class="ring__ray ring__ray--${kind}" d="M${x0} ${y0}L${x} ${y}"/><circle class="rings__dot rings__dot--${kind}" cx="${x}" cy="${y}" r="5"/></g>`;
       }).join("")).join("")}
       <circle class="ring--core" cx="200" cy="200" r="58"/><text x="200" y="206" class="rings__core">${t.rings.core}</text>
-      ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text>`; }).join("")}</svg>
-    <div class="rows rows--people">${["use", "near"].map((kind) => `<section class="people__group people__group--${kind}"><h3>${t.rings[kind]}</h3><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul></section>`).join("")}</div></div>`;
+      ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<g class="rings__label rings__label--${kind}" role="button" tabindex="0" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><rect class="rings__hit" x="${200 - w / 2}" y="${y - 28}" width="${w}" height="56"/><rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text></g>`; }).join("")}</svg>
+    <div class="rows rows--people">${["use", "near"].map((kind) => `<section class="people__group people__group--${kind}"><h3><button class="people__toggle" type="button" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><span>${t.rings[kind]}</span></button></h3><div class="people__body" id="people-${kind}"><div><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul></div></div></section>`).join("")}</div></div>`;
   // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
   const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
   const diamond = `<div class="diamond"><div class="diamond__view ${rv(0)}">${t.phases.map((_, i) => ["near", "far"].map((reach) => `<svg class="diamond__light diamond__light--${reach}${i === 1 ? " is-on" : ""}" data-stage-of="${i}" style="--at:${i}" viewBox="${i * 200} -50 200 230" aria-hidden="true"><clipPath id="diamond-${reach}-${i}"><path d="${wave(24)}V-50H0Z"/></clipPath><g clip-path="url(#diamond-${reach}-${i})"><path d="${wave(24)}"/></g></svg>`).join("")).join("")}
@@ -432,6 +434,42 @@ watchDots();
 // The rings move only while they are on screen
 const rings = app.querySelector(".rings");
 new IntersectionObserver(([e]) => rings.classList.toggle("is-live", e.isIntersecting)).observe(rings);
+
+const people = app.querySelector(".people"), oneColumn = matchMedia("(max-width: 860px)");
+// The group above folds while the chosen one opens: on a phone the pressed control stays under the finger
+function holdInPlace(el) {
+  const top = () => el.getBoundingClientRect().top, was = top(), end = performance.now() + 400, page = document.documentElement;
+  const free = new AbortController();
+  ["wheel", "touchstart"].forEach((type) => addEventListener(type, () => free.abort(), { passive: true, signal: free.signal }));
+  page.style.overflowAnchor = "none";
+  const step = (now) => {
+    if (!free.signal.aborted) scrollBy({ top: top() - was, behavior: "instant" });
+    if (now < end && !free.signal.aborted) return requestAnimationFrame(step);
+    free.abort(); page.style.overflowAnchor = "";
+  };
+  requestAnimationFrame(step);
+}
+function openGroup(kind, pressed) {
+  if (oneColumn.matches) holdInPlace(pressed);
+  people.dataset.open = kind;
+  people.querySelectorAll("[aria-expanded]").forEach((b) => b.setAttribute("aria-expanded", b.dataset.group === kind));
+}
+people.addEventListener("click", ({ target }) => {
+  const toggle = target.closest(".people__toggle"), label = target.closest(".rings__label");
+  if (toggle) openGroup(people.dataset.open === toggle.dataset.group ? "" : toggle.dataset.group, toggle);
+  else if (label) openGroup(label.dataset.group, label);
+});
+people.addEventListener("keydown", (e) => {
+  const label = e.target.closest(".rings__label");
+  if (label && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openGroup(label.dataset.group, label); }
+});
+// The table keeps the height of its longer group, so nothing around it moves
+const groups = [...people.querySelectorAll(".people__body ul")];
+const spare = new ResizeObserver(() => {
+  const heights = groups.map((ul) => ul.offsetHeight);
+  people.style.setProperty("--spare", `${Math.max(...heights)}px`);
+});
+groups.forEach((ul) => spare.observe(ul));
 
 onLanguageLink(app, (lang) => {
   setLanguage(lang);
