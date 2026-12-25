@@ -13,6 +13,8 @@ const SCREEN = process.argv.includes("--screen");
 const PERIOD = SCREEN ? "preset=custom&from=2026-05-18&to=2026-05-24" : "preset=month&from=2026-05-01&to=2026-05-31";
 const url = process.argv.slice(2).find((a) => a.startsWith("http")) || `${DEMO}?page=role-owner&channel=%D0%90%D0%91%D0%9C&${PERIOD}`;
 const KEEP_ROWS = 6, COVER_WIDTH = 1680;
+// The funnel is a backdrop of its numbers: on the case and on the home card it is quieter than in the demo.
+const FUNNEL_SHARE = 0.6; // of the opacity it has in the demo
 // The demo has no survey audience yet, so its funnel waits for data; the card shows it built by the demo's own code on synthetic counts.
 const FUNNEL = SCREEN ? { mau: 1184000, sent: 9600, rated: 935, negative: 81, feedback: 68 } : { mau: 1184000, sent: 41300, rated: 4025, negative: 112, feedback: 70 };
 // The demo deals its synthetic reviews at random; under the first problem the case needs reviews about that problem: [text, stars].
@@ -59,7 +61,7 @@ try {
   await evaluate("document.fonts.ready");
   await wait(1500);
   if (!(await evaluate("!!document.querySelector('.card--conversion .funnel')"))) throw new Error("the demo did not render the role page in time, run again");
-  await evaluate(`(${fillFunnel})(${JSON.stringify(FUNNEL)})`);
+  await evaluate(`(${fillFunnel})(${JSON.stringify(FUNNEL)}, ${FUNNEL_SHARE})`);
   await wait(300);
   if (SCREEN) await shoot(); else {
   const out = await evaluate(`(${capture})(${KEEP_ROWS})`);
@@ -94,9 +96,16 @@ async function shoot() {
   // The cover takes a wider window: more of the page in the same height, down to the end of the chart
   await page("Emulation.setDeviceMetricsOverride", { width: COVER_WIDTH, height: 1600, deviceScaleFactor: 1.5, mobile: false });
   await wait(1500);
-  const [height, toggle] = await evaluate(`(() => { const box = (sel) => document.querySelector(sel).getBoundingClientRect(), t = document.querySelector('[data-action="cashback"]').closest("label").getBoundingClientRect(); return [2 * Math.ceil(box(".card--dynamics").bottom / 2) + 8, [t.right, t.top + t.height / 2]]; })()`);
+  // The switch of the cover is live: the cover is shot with it off, and a cut of the same place with it on lies over it in the case.
+  // Setting `checked` alone repaints the switch and does not recount the page.
+  const [height, spot] = await evaluate(`(() => { const box = (n) => n.getBoundingClientRect(), t = box(document.querySelector('[data-action="cashback"]').closest("label")); return [2 * Math.ceil(box(document.querySelector(".card--dynamics")).bottom / 2) + 8, { x: Math.floor(t.left) - 4, y: Math.floor(t.top) - 4, width: Math.ceil(t.width) + 8, height: Math.ceil(t.height) + 8 }]; })()`);
+  const cashback = async (on) => { await evaluate(`document.querySelector('[data-action="cashback"]').checked = ${on}`); await wait(600); };
+  await cashback(true);
+  await save("cover-cashback", spot);
+  await cashback(false);
   await save("cover", { x: 0, y: 0, width: COVER_WIDTH, height });
-  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5}, the cashback switch ends at ${(toggle[0] / COVER_WIDTH * 100).toFixed(1)}% ${(toggle[1] / height * 100).toFixed(1)}%`);
+  const share = (v, of) => `${(v / of * 100).toFixed(2)}%`;
+  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5} and cover-cashback.webp, its place: left ${share(spot.x, COVER_WIDTH)}, top ${share(spot.y, height)}, width ${share(spot.width, COVER_WIDTH)}, height ${share(spot.height, height)}`);
   console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
 }
 
@@ -180,7 +189,7 @@ async function capture(keepRows) {
 }
 
 // Runs in the demo page: replaces the waiting funnel with the one the demo draws for real counts (share of MAU, as in its conversion block).
-async function fillFunnel(counts) {
+async function fillFunnel(counts, share) {
   const loaded = performance.getEntriesByType("resource").map((e) => e.name); // the same versioned URLs, so the page modules are not run twice
   const [{ funnelLayout, funnelStep, funnelShare }, { beamNode }, { SURVEY_STEPS }, { formatCount }, { element }] = await Promise.all(
     ["components/funnel-flow.js", "blocks/conversion.js", "core/conversion.js", "core/format.js", "ui/dom.js"].map((f) => import(loaded.find((u) => u.includes(`/js/${f}`)) ?? new URL(`js/${f}`, location.href).href)));
@@ -194,4 +203,6 @@ async function fillFunnel(counts) {
     className: "conversion",
   });
   card.querySelector(".funnel").replaceWith(layout);
+  const flow = layout.querySelector(".funnel-flow");
+  flow.style.opacity = getComputedStyle(flow).opacity * share;
 }

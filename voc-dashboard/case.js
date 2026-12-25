@@ -1,6 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { caseCover, caseAbout, caseTone, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -9,9 +9,9 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic; dates, sources and counts of the work come from the project journal
 const T = {
   ru: {
-    back: "Портфолио", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    back: "Портфолио", home: "Вернуться на главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
-    labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", priority: "Приоритеты", process: "Процесс", result: "Результат" },
+    labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам видит, почему изменилась оценка клиентов",
     facts: [["Задача", "Дать командам один инструмент для работы с VOC. Оценку смотрели больше чем в восьми отчётах, и цифры в них расходились"], ["Что сделала", "Опросила продактов, придумала логику и расчёты, спроектировала интерфейс и довела дашборд до релиза"], ["Результат", "Дашборд открывается по ссылке внутри банка и отвечает на частые вопросы без запроса аналитику"]],
     proofs: [["8+ → 1", "отчёты собраны на одном экране"], ["19 + 5", "продактов в опросе и подробных интервью"], ["27", "встреч и разборов с продактами, аналитиками и руководителями"]],
@@ -19,6 +19,18 @@ const T = {
 
     problem: ["Оценка упала, ", "а причину узнавали через неделю"], problemLead: "Данные лежали в разных отчётах. У продакта было три пути, и ни один не давал ответа сразу",
     ways: [["Ждать апдейт", "Он выходил раз в неделю, поэтому падение замечали с опозданием"], ["Собрать свой дашборд", "Цифры в нём расходились с отчётами коллег"], ["Написать аналитику", "Запрос вставал в очередь"]],
+
+    people: ["Дашборд нужен ", "не только продактам"], peopleLead: "Оценка одна, а вопросы к ней у всех разные. Чем ближе к центру, тем чаще человеку нужен дашборд",
+    rings: { core: "Дашборд", use: "Пользователи", near: "Помогают и решают", aria: "Карта стейкхолдеров: в центре дашборд, вокруг него пользователи, дальше аналитики, команда данных и руководители" },
+    who: [
+      ["use", "Продакты", "Что не так в моей функциональной области?", "Топ проблем и отзывы по своей области"],
+      ["use", "Владельцы ролей", "Почему просела оценка у моей роли?", "Страница роли: продукты, которые тянут оценку вверх и вниз"],
+      ["use", "Владельцы каналов", "Держит ли канал план?", "Оценка канала к плану, график и календарь событий"],
+      ["use", "Бизнес-партнёры", "С какой причиной идти к команде продукта?", "Главный вывод и ссылка на готовый срез"],
+      ["use", "Дизайнеры", "Что мешает клиентам в сценарии?", "Проблемы со словами клиентов"],
+      ["near", "Аналитики и команда данных", "Верны ли расчёты и данные?", "Методика открыта в интерфейсе, на типовые вопросы отвечает дашборд"],
+      ["near", "Руководители", "Что происходит с оценкой в целом?", "Роли и каналы к плану на одном экране"],
+    ],
 
     research: ["Спросила продактов, ", "что мешает найти причину"], researchLead: "Во втором квартале 2026 года провела опрос и пять интервью. Каждая частая жалоба стала блоком дашборда",
     heads: ["Сколько сказали", "Что мешает", "Что теперь есть в дашборде"], survey: "опрос", interview: "интервью", of: "из",
@@ -42,7 +54,7 @@ const T = {
       ["Что говорят клиенты?", "Чаще всего жалуются на выписку без НДС"],
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
-    demo: "Открыть живое демо", synth: "Все данные на экране синтетические",
+    demo: "Открыть живое демо", coverLink: "Открыть живое демо дашборда в новой вкладке", cashback: "С кэшбеком",
 
     alarm: ["Красный цвет ", "означает проблему, а не случайность"], alarmLead: "На интервью трое из пяти рассказали про выводы по горстке оценок. Поэтому у тревоги есть правило, и цвет карточки ему подчиняется",
     calcSteps: [
@@ -63,12 +75,23 @@ const T = {
       ["5 ноября", "Разбор", "Незаконченный месяц сравнивается неверно", "Прогноз к концу месяца и сравнение с полным прошлым периодом"],
       ["11 ноября", "Продакты", "Не видно, растёт ли проблема", "Частота по месяцам, а клик по теме открывает отзывы"],
       ["16 ноября", "Руководители", "Конверсию опроса нужно считать от всех пользователей", "Считается так. Пока данных нет, блок прямо об этом пишет"],
+      ["16 ноября", "Аналитик", "В топе проблем рябит, период не читается", "Даты одной ширины и спокойный цвет у динамики"],
       ["17 ноября", "Команда", "Лучше пустой блок, чем непроверенные цифры", "Всё непроверенное скрыто от продактов"],
+      ["10 декабря", "Дизайнер", "Таблица проблем и отзывы сливаются", "Их разделила линия, а сортировка включается кликом по столбцу"],
     ],
     funnel: [["747", "записей со встреч"], ["335", "задач в бэклоге"], ["90", "уже сделаны"]],
-    order: "Что шло в работу первым",
+    order: "Всё сразу не сделать, поэтому порядок такой",
     rules: [["Доверие к цифрам", "Ошибки в расчётах чинились вне очереди"], ["Быстрые победы", "Большой вклад и мало работы. Вклад выше, если просили несколько ролей или это подтвердило исследование"], ["Одна крупная задача", "Большой вклад и много работы, поэтому только по одной за раз"]],
     journal: "Журнал проекта",
+
+    diamond: ["Сначала нашла проблему, ", "потом рисовала решение"], diamondLead: "Шла по двойному алмазу. На каждом этапе оставался артефакт, на который опирался следующий",
+    halves: ["Проблема", "Решение"], diamondAria: "Двойной алмаз: первый про проблему, второй про решение",
+    phases: [
+      ["Исследовать", "Собрала, что болит", ["Опрос 19 продактов", "5 подробных интервью", "Разбор отчётов, где живёт оценка"]],
+      ["Определить", "Выбрала, что решать", ["Список проблем с частотой", "Приоритеты блоков дашборда", "Требования и открытые вопросы"]],
+      ["Придумать", "Искала решение", ["Прототип на синтетике", "Сценарий «Оценка упала»", "Разборы с дизайнером каждую неделю", "Методика, сверенная с отчётами банка"]],
+      ["Выпустить", "Довела до команд", ["12 блоков, сверенных с макетом", "Общие компоненты и две темы", "Показы продактам и правки", "План замера эффекта"]],
+    ],
 
     process: ["Агенты писали код, ", "решения и приёмка были за мной"], processLead: "Каждая правка проходила три шага, и на каждом последнее слово за мной",
     me: "Я", agent: "Агенты",
@@ -77,23 +100,22 @@ const T = {
       ["Сделать", "Пишу критерии готовности и рисую экран в Figma", "Пишут код и тесты"],
       ["Проверить", "Принимаю работу и записываю в журнал, что изменилось", "Другой агент ищет ошибки в коде"],
     ],
-    setup: [["33", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2165", "автотестов проверяют каждую правку до выпуска"]],
-    safe: "Данные клиентов агентам не передавались, они работали только на синтетике",
+    setup: [["34", "документа в базе знаний, по ним работают агенты и команда"], ["65", "решений записаны с причинами, новая просьба не отменит старую молча"], ["2223", "автотестов проверяют каждую правку до выпуска"]],
+    safe: "Экраны и демо собраны на синтетических данных",
 
-    road: ["За три месяца ", "от прототипа до рабочего инструмента"], roadLead: "Так выглядел дашборд на каждом шаге",
-    miles: [["sep", "Сентябрь", "Прототип", "Собрала первый экран по итогам опроса и пяти интервью"], ["nov3", "3 ноября", "Приложение", "Подключила выгрузку оценок, и продакты поставили дашборд на компьютер"], ["nov17", "17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["dec10", "10 декабря", "Роли клиентов", "Дашборд открывается по ссылке внутри банка, а главная начинается с роли клиента"]],
-    mileAlt: "Экран дашборда",
+    road: ["Вводная изменилась, ", "и за девять дней дашборд перестроился"], roadLead: "За три месяца прототип стал рабочим инструментом, а в декабре развернулся от каналов к ролям клиентов",
+    miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["26 октября", "Реальные данные", "Подключила выгрузку оценок двух каналов"], ["3 ноября", "Приложение", "Продакты поставили дашборд на компьютер"], ["17 ноября", "Проверенные цифры", "Спрятала от продактов всё, что ещё не проверено"], ["1 декабря", "Новая вводная", "Смотреть на оценку через роли клиентов, а не через каналы", "turn"], ["4 декабря", "Первая версия", "Страница ролей открыта всем с меткой «Бета»"], ["10 декабря", "Дашборд от ролей", "Перестроила главную, дашборд показали Customer Journey Owners"]],
 
-    result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Эффект пока не измерен. Чтобы не судить по ощущениям, записала, что сравнить до запуска и через месяц после",
+    result: ["Дашборд уже у команд, ", "дальше замер эффекта"], resultLead: "Расчёты уже пригодились коллегам. Эффект пока не измерен, поэтому заранее записала, по чему его проверить",
     measures: [["Запросы аналитикам", "Сколько их в месяц и сколько дней продакт ждёт ответа"], ["Свои дашборды", "Сколько продактов всё ещё собирают их сами"], ["Привычка", "Сколько продактов открывают дашборд каждую неделю"], ["Точность вывода", "Как часто аналитик согласен с главным выводом"]],
-    reuse: "Где расчёты уже пригодились",
+    compare: "Что сравнить до запуска и через месяц после", reuse: "Где расчёты уже пригодились",
     reuses: [["Инцидент-менеджмент", "Коллеги взяли расчёты и графики в свои виджеты и алерты"], ["Прототип подсказок", "Советует продакту, что поправить, ещё до просадки"]],
-    asOf: "Цифры о работе на 15 декабря 2026",
+    asOf: "Документы, решения и автотесты посчитаны на 25 декабря 2026, встречи и задачи на 15 декабря",
   },
   en: {
-    back: "Portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
+    back: "Portfolio", home: "Back to portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
-    labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", priority: "Priorities", process: "Process", result: "Outcome" },
+    labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", process: "Process", result: "Outcome" },
     phrase: "Product managers see for themselves why the customer score changed",
     facts: [["Task", "Give teams one tool for working with VOC. The score lived in more than eight reports, and their numbers disagreed"], ["What I did", "I surveyed product managers, worked out the logic and calculations, designed the interface and took the dashboard to release"], ["Outcome", "The dashboard opens by link inside the bank and answers common questions without a request to an analyst"]],
     proofs: [["8+ → 1", "reports brought onto one screen"], ["19 + 5", "product managers surveyed and in-depth interviews"], ["27", "meetings and reviews with product managers, analysts and executives"]],
@@ -101,6 +123,18 @@ const T = {
 
     problem: ["The score dropped, ", "and the cause took a week to find"], problemLead: "The data sat in separate reports. A product manager had three ways to go, and none gave an answer right away",
     ways: [["Wait for the update", "It came once a week, so drops were noticed late"], ["Build your own dashboard", "Its numbers disagreed with colleagues’ reports"], ["Ask an analyst", "The request joined a queue"]],
+
+    people: ["Product managers are not ", "the only ones who need it"], peopleLead: "There is one score, but everyone has their own question about it. The closer to the centre, the more often a person needs the dashboard",
+    rings: { core: "Dashboard", use: "Users", near: "Help and decide", aria: "Stakeholder map: the dashboard in the centre, users around it, then analysts, the data team and executives" },
+    who: [
+      ["use", "Product managers", "What is wrong in my functional area?", "Top problems and reviews of their own area"],
+      ["use", "Role owners", "Why did the score of my role drop?", "The role page: products that pull the score up and down"],
+      ["use", "Channel owners", "Is the channel on plan?", "The channel score against the plan, the chart and the events calendar"],
+      ["use", "Business partners", "Which cause do I bring to the product team?", "The key finding and a link to the slice"],
+      ["use", "Designers", "What gets in customers’ way?", "Problems in customers’ words"],
+      ["near", "Analysts and the data team", "Are the calculations and the data right?", "The method is open in the interface, and the dashboard answers routine questions"],
+      ["near", "Executives", "How is the score doing overall?", "Roles and channels against the plan on one screen"],
+    ],
 
     research: ["I asked product managers ", "what gets in the way"], researchLead: "In the second quarter of 2026 I ran a survey and five interviews. Every frequent complaint became a block of the dashboard",
     heads: ["How many said it", "What gets in the way", "What the dashboard has now"], survey: "survey", interview: "interviews", of: "of",
@@ -124,7 +158,7 @@ const T = {
       ["What do customers say?", "Most complaints are about statements without VAT"],
     ],
     pause: "Pause", play: "Play the path", next: "Next", tourAria: "A product manager’s path across the dashboard",
-    demo: "Open the live demo", synth: "All data on the screen is synthetic",
+    demo: "Open the live demo", coverLink: "Open the live demo of the dashboard in a new tab", cashback: "With cashback",
 
     alarm: ["Red means a problem, ", "not a coincidence"], alarmLead: "Three of five interviewees spoke of conclusions drawn from a handful of scores. So the alarm has a rule, and the colour of the card follows it",
     calcSteps: [
@@ -145,12 +179,23 @@ const T = {
       ["5 November", "Review", "An unfinished month is compared unfairly", "A forecast to the month’s end and a comparison with the full previous period"],
       ["11 November", "Product managers", "You can’t see whether a problem is growing", "Frequency by month, and a click on a topic opens its reviews"],
       ["16 November", "Executives", "Survey conversion should count from all users", "It does. While the data is missing, the block says so"],
+      ["16 November", "Analyst", "The top problems flicker, the period is hard to read", "Dates of one width and calm colours for the trend"],
       ["17 November", "The team", "An empty block beats unverified numbers", "Everything unverified is hidden from product managers"],
+      ["10 December", "Designer", "The table of problems and the reviews blend together", "A line parts them, and a click on a column sorts the table"],
     ],
     funnel: [["747", "notes from meetings"], ["335", "tasks in the backlog"], ["90", "already done"]],
-    order: "What went first",
+    order: "Not everything fits at once, so this is the order",
     rules: [["Trust in the numbers", "Calculation errors were fixed out of turn"], ["Quick wins", "High value, little work. Value is higher when several roles asked or the research confirmed it"], ["One big task", "High value and a lot of work, so only one at a time"]],
     journal: "Project log",
+
+    diamond: ["First I found the problem, ", "then I drew the solution"], diamondLead: "I followed the double diamond. Every stage left an artefact that the next one stood on",
+    halves: ["Problem", "Solution"], diamondAria: "Double diamond: the first is about the problem, the second about the solution",
+    phases: [
+      ["Discover", "Gathered what hurts", ["A survey of 19 product managers", "5 in-depth interviews", "A review of the reports with the score"]],
+      ["Define", "Chose what to solve", ["A list of problems with their frequency", "Priorities of the dashboard blocks", "Requirements and open questions"]],
+      ["Develop", "Looked for a solution", ["A prototype on synthetic data", "The “score dropped” scenario", "Weekly reviews with a designer", "A method checked against the bank’s reports"]],
+      ["Deliver", "Brought it to the teams", ["12 blocks checked against the design", "Shared components and two themes", "Demos to product managers and fixes", "A plan for measuring the effect"]],
+    ],
 
     process: ["Agents wrote the code, ", "I made the decisions and accepted the work"], processLead: "Every change went through three steps, and the last word in each was mine",
     me: "Me", agent: "Agents",
@@ -159,18 +204,17 @@ const T = {
       ["Build", "I write the acceptance criteria and draw the screen in Figma", "Write the code and the tests"],
       ["Check", "I accept the work and log what has changed", "Another agent looks for errors in the code"],
     ],
-    setup: [["33", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2165", "automated tests check every change before release"]],
-    safe: "Customer data was never passed to agents, they worked only on synthetic data",
+    setup: [["34", "documents in the knowledge base that agents and the team work from"], ["65", "decisions recorded with reasons, so a new request can’t silently undo an old one"], ["2223", "automated tests check every change before release"]],
+    safe: "The screens and the demo are built on synthetic data",
 
-    road: ["In three months ", "from a prototype to a working tool"], roadLead: "This is how the dashboard looked at each step",
-    miles: [["sep", "September", "Prototype", "I built the first screen from the survey and five interviews"], ["nov3", "3 November", "App", "I connected the exported scores, and product managers installed the dashboard"], ["nov17", "17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["dec10", "10 December", "Customer roles", "The dashboard opens by link inside the bank, and the home page starts from the customer’s role"]],
-    mileAlt: "Dashboard screen",
+    road: ["The brief changed, ", "and in nine days the dashboard was rebuilt"], roadLead: "In three months a prototype became a working tool, and in December it turned from channels to customer roles",
+    miles: [["September", "Prototype", "The first screen, based on the survey and interviews"], ["26 October", "Real data", "I connected the exported scores of two channels"], ["3 November", "App", "Product managers installed the dashboard"], ["17 November", "Verified numbers", "I hid everything not yet verified from product managers"], ["1 December", "A new brief", "Look at the score through customer roles, not channels", "turn"], ["4 December", "First version", "The roles page opened to everyone, marked “Beta”"], ["10 December", "Built around roles", "I rebuilt the home page, and the dashboard was shown to Customer Journey Owners"]],
 
-    result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "The effect hasn’t been measured yet. To avoid judging by feel, I wrote down what to compare before the launch and a month after",
+    result: ["Teams already have the dashboard, ", "the next step is measuring its effect"], resultLead: "Colleagues already use the calculations. The effect hasn’t been measured yet, so I wrote down in advance how to check it",
     measures: [["Requests to analysts", "How many a month, and how many days a product manager waits"], ["Own dashboards", "How many product managers still build them"], ["Habit", "How many product managers open the dashboard every week"], ["Accuracy", "How often an analyst agrees with the key finding"]],
-    reuse: "Where the calculations are already used",
+    compare: "What to compare before the launch and a month after", reuse: "Where the calculations are already used",
     reuses: [["Incident management", "Colleagues took the calculations and charts into their widgets and alerts"], ["Tips prototype", "Tells a product manager what to fix before the score drops"]],
-    asOf: "Figures about the work as of 15 December 2026",
+    asOf: "Documents, decisions and tests are counted as of 25 December 2026, meetings and tasks as of 15 December",
   },
 };
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
@@ -179,9 +223,11 @@ const rv = (i) => `reveal" style="--i:${i}`;
 const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items.map(([h, text], i) => `<li class="${rv(i)}"><b>${nbsp(h)}</b><span>${nbsp(text)}</span></li>`).join("")}</ul>`;
 
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
-// The joke sits by the cashback switch of the screen and nowhere else
-const STICKER = `<span class="voc-peek"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp" aria-hidden="true"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
-const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692], over: STICKER };
+// The joke sits by the cashback switch of the screen and nowhere else: it is hidden until the switch is on
+const STICKER = `<span class="voc-peek" aria-hidden="true"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
+const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692] };
+const coverSwitch = (t) => `<button type="button" class="cover-switch" role="switch" aria-checked="false" aria-label="${t.cashback}"><img src="../assets/alfa/cover-cashback.webp" alt=""></button>`;
+const coverLink = (t) => `<a class="cover-link" href="${DEMO}" target="_blank" rel="noopener" aria-label="${t.coverLink}"><span class="cover-link__chip" aria-hidden="true">${t.demo}</span></a>`;
 const SHOTS = "../assets/alfa/states/";
 const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--${theme}" src="${SHOTS}${kind}-${theme}.webp" width="1186" height="784" alt="${alt}" loading="lazy" decoding="async">`).join("");
 // The page in one language, as inert markup: images load only once it is on the page.
@@ -201,38 +247,53 @@ function build(lang) {
     <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
   const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
-  const road = `<ol class="road">${t.miles.map(([id, date, h, text], i) => `<li class="${rv(i)}"><img src="../assets/alfa/road/${id}.webp" width="1408" height="756" alt="${t.mileAlt}, ${date}" loading="lazy" decoding="async"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
+  const road = `<ol class="road">${t.miles.map(([date, h, text, kind], i) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
+
+  const ring = (kind) => t.who.filter(([k]) => k === kind).length;
+  const people = `<div class="people"><svg class="rings ${rv(0)}" viewBox="0 0 400 400" role="img" aria-label="${t.rings.aria}">
+      <defs><radialGradient id="ring-light"><stop class="lit" offset="0.55" stop-opacity="0"/><stop class="lit" offset="1" stop-opacity="0.12"/></radialGradient><linearGradient id="ring-edge" x1="0" y1="0" x2="1" y2="1"><stop class="lit" offset="0" stop-opacity="0.8"/><stop class="lit" offset="0.5" stop-opacity="0.12"/><stop class="lit" offset="1" stop-opacity="0.4"/></linearGradient></defs>
+      <circle class="ring" cx="200" cy="200" r="196"/><circle class="ring ring--use" cx="200" cy="200" r="134"/><circle class="ring ring--core" cx="200" cy="200" r="58"/>
+      <text x="200" y="206" class="rings__core">${t.rings.core}</text><text x="200" y="110">${t.rings.use}</text><text x="200" y="42">${t.rings.near}</text>
+      ${["use", "near"].map((kind) => Array.from({ length: ring(kind) }, (_, i) => { const a = Math.PI * (kind === "use" ? 0.06 + (i / (ring(kind) - 1)) * 0.88 : 0.3 + i * 0.4), R = kind === "use" ? 98 : 166; return `<circle class="rings__dot rings__dot--${kind}" cx="${(200 + R * Math.cos(a)).toFixed(1)}" cy="${(200 + R * Math.sin(a)).toFixed(1)}" r="7"/>`; }).join("")).join("")}</svg>
+    <div class="rows rows--people">${["use", "near"].map((kind) => `<p class="people__ring people__ring--${kind}">${t.rings[kind]}</p><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul>`).join("")}</div></div>`;
+  const diamond = `<div class="diamond"><svg class="diamond__shape ${rv(0)}" viewBox="0 0 800 200" role="img" aria-label="${t.diamondAria}"><defs><linearGradient id="diamond-light"><stop class="lit" offset="0.3" stop-opacity="0.02"/><stop class="lit" offset="1" stop-opacity="0.36"/></linearGradient><linearGradient id="diamond-edge"><stop class="lit" offset="0" stop-opacity="0.24"/><stop class="lit" offset="1" stop-opacity="1"/></linearGradient></defs>${[0, 400].map((x) => `<path d="M${x + 2} 100 ${x + 200} 4 ${x + 398} 100 ${x + 200} 196Z"/><circle class="diamond__tip" cx="${x + 398}" cy="100" r="4"/>`).join("")}<path class="diamond__axis" d="M200 4V76M200 124V196M600 4V76M600 124V196"/>
+      ${t.halves.map((h, i) => `<text x="${200 + i * 400}" y="106">${h}</text>`).join("")}</svg>
+    <ol class="diamond__phases">${t.phases.map(([h, text, made], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(text)}</p><ul>${made.map((m) => `<li>${nbsp(m)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
 
   const page = document.createElement("template");
   page.innerHTML = `
   <header class="block case-top" style="${caseTone("voc")}">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("voc", [{ as: "window", ...COVER }])}
+    ${caseCover("voc", [{ as: "window", ...COVER, over: STICKER + coverSwitch(t) }], coverLink(t))}
+    <p class="voc-synth">${tr("Данные на экранах синтетические")}</p>
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
   </header>
   ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: proofs })}
   <section class="block case">${sectionLabel(t.labels.problem)}${head(t.problem, t.problemLead)}${columns(t.ways)}</section>
+  <section class="block case">${head(t.people, t.peopleLead)}${people}</section>
   <section class="block case">${sectionLabel(t.labels.research)}${head(t.research, t.researchLead)}${pains}</section>
   <section class="block case voc-demo">${sectionLabel(t.labels.solution)}${head(t.solution, t.solutionLead)}${tour}
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><span>${t.synth}</span></p></section>
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a></p></section>
   <section class="block case">${head(t.alarm, t.alarmLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>
     <div class="states">${states}</div></section>
-  <section class="block case">${sectionLabel(t.labels.priority)}${head(t.priority, t.priorityLead)}${log}
+  <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
+  <section class="block case">${head(t.priority, t.priorityLead)}${log}
     <ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol>
     <h3>${t.order}</h3>${columns(t.rules)}
     <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a></p></section>
-  <section class="block case">${sectionLabel(t.labels.process)}${head(t.process, t.processLead)}${duties}<ul class="proofs">${t.setup.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul><p class="as-of">${t.safe}</p></section>
+  <section class="block case">${head(t.process, t.processLead)}${duties}<ul class="proofs">${t.setup.map(([v, cap], i) => `<li class="${rv(i)}"><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul><p class="as-of">${t.safe}</p></section>
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
-  <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}${columns(t.measures)}
-    <h3>${t.reuse}</h3>${columns(t.reuses)}<p class="as-of">${t.asOf}</p></section>
+  <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}
+    <h3>${t.reuse}</h3>${columns(t.reuses)}
+    <h3>${t.compare}</h3>${columns(t.measures)}<p class="as-of">${t.asOf}</p></section>
+  <p class="voc-home"><a class="action action--ghost" href="../">← ${t.home}</a></p>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").before(moreCases("voc", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
@@ -247,8 +308,13 @@ const app = document.getElementById("app");
 const start = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
 setLanguage(start);
 app.append(build(start));
-const sticker = app.querySelector(".voc-sticker");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
+const sticker = app.querySelector(".voc-sticker"), cashback = app.querySelector(".cover-switch");
+cashback.addEventListener("click", () => {
+  const on = cashback.getAttribute("aria-checked") !== "true";
+  cashback.setAttribute("aria-checked", on);
+  if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) sticker.play().catch(() => {});
+  else sticker.pause();
+});
 const toggle = document.getElementById("theme-toggle");
 app.querySelector(".voc-bar").append(toggle);
 initTheme();
