@@ -22,8 +22,14 @@ const WIN_ICONS = [
   "M6 21h28v13H6zM6 27c4 3 6-2 9 0s6 2 10 0s6 2 9 0M13 21v-7M20 21v-7M27 21v-7M13 9v.1M20 9v.1M27 9v.1",
   "M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5",
 ];
-const ASIDES = { idea: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]], rules: [["19", "44%", 8, 152, -7]], path: [["05", "4%", 20, 134, 6], ["07", "54%", 2, 140, -8]], wins: [["04", "44%", 2, 168, 7]] };
-const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, 12: 1.2, 25: 1.12, 13: 1.08, 11: 1.04, 15: 1, 17: 0.98, "08": 0.97, "02": 0.96, "01": 0.94, "03": 0.92, 14: 0.9, 18: 0.84, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
+const ASIDES = {
+  idea: [["04", "44%", 2, 172, 7]],
+  scales: [["08", "4%", 24, 146, -8], ["25", "52%", 0, 144, 8]],
+  rules: [["19", "44%", 8, 152, -7]],
+  path: [["07", "-2%", 44, 112, -8], ["05", "31%", 2, 120, 5], ["18", "66%", 42, 114, 8]],
+  wins: [["21", "6%", 30, 138, -9], ["06", "54%", 0, 132, 8]],
+};
+const CROWD = { "09": 1.5, 26: 1.42, 23: 1.36, 10: 1.3, 12: 1.2, 14: 1.14, 13: 1.08, 11: 1.04, 15: 1, 17: 0.98, "02": 0.96, "01": 0.94, "03": 0.92, 16: 0.82, 24: 0.8, 22: 0.72, 20: 0.7 }; // the funniest are the biggest
 const touch = matchMedia("(hover: none)").matches;
 const cats = createCats3D({ still: matchMedia("(prefers-reduced-motion: reduce)") });
 
@@ -43,7 +49,7 @@ function build(lang) {
     </header><iframe class="game" src="play/index.html?lang=${lang}" title="${t.frame}"></iframe>
     <p class="stage__note"><a class="text-link" href="play/index.html?lang=${lang}&amp;office=1">${nbsp(t.office)}</a></p></section>
   ${part(t.idea, "", ASIDES.idea)}
-  ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`)}
+  ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`, ASIDES.scales)}
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
   ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
