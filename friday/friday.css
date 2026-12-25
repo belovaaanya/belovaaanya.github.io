@@ -50,7 +50,8 @@
 .endings img { width: 148px; height: 140px; object-fit: contain; }
 .endings p { line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
 .endings .endings__why { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-size: var(--text-14); font-weight: 500; color: var(--friday); }
-.endings svg { flex: none; width: 18px; height: 18px; }
+.endings svg { flex: none; width: 24px; height: 24px; overflow: visible; }
+.endings .is-empty path { fill-opacity: 0; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
 
 .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-10) var(--space-6); margin: 0; padding: 0; list-style: none; }
 .kinds img { display: block; width: 112px; height: 112px; margin-bottom: var(--space-4); object-fit: contain; object-position: 0 100%; }
@@ -76,6 +77,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #bubble { animation: say var(--t-fast) var(--ease-out); }
+  .endings .is-full svg { animation: brim 1.6s ease-in-out infinite; }
+  .endings .is-empty svg { animation: drained 2.4s ease-in-out infinite; }
+  @keyframes brim { 50% { scale: 1.16; filter: drop-shadow(0 0 7px var(--friday)); } }
+  @keyframes drained { 50% { opacity: 0.4; } }
   @keyframes say { from { opacity: 0; } }
 }
 
