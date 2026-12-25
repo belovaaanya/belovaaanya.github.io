@@ -44,7 +44,7 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 .art .paperPlane{pointer-events:none;position:absolute;inset:-30px;background:inherit;background-image:url(cats/paper.webp);background-size:cover;background-blend-mode:hard-light;opacity:.60;transform:translateZ(-344px) scale(1.40471)}
 .badge .art img{transform:translate(var(--slide,0px),var(--sink,0px))}
 .art .cat3d{position:absolute;left:50%;bottom:0;width:min(74cqw,88cqh);translate:calc(-50% + var(--x)) 7%;rotate:var(--a);transform:translate(var(--slide,0px),var(--sink,0px));transform-origin:50% 100%;transition:scale .28s var(--out),translate .28s var(--out);pointer-events:none;visibility:hidden}
-.cat3d canvas{position:absolute;aspect-ratio:1}
+.cat3d canvas{position:absolute;aspect-ratio:1;transform-origin:50% 90%}
 .art.is-3d .cat3d{visibility:visible}
 .art.is-3d img{visibility:hidden}
 .board{position:absolute;inset:28px 0 0;border-radius:28px;pointer-events:none;background:var(--card);backface-visibility:hidden;mask:linear-gradient(#000 0 0) 50% 9px/104px 25px no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
@@ -1353,7 +1353,7 @@ const MODEL={bird:'26',hr:'02',it:'03',sale:'04',boss:'05',mark:'06',kos:'07',ro
 let cats3d=null,solid=null
 import('../cats3d.js').then(m=>{cats3d=m.createCats3D({still});embody()}).catch(()=>{})
 async function embody(){
- solid=null
+ solid=null;aim=yaw=rate=0
  const art=card.querySelector('.art'),img=art?.querySelector('img'),who=S&&cast(S.cur),id=MODEL[who],src='cats/'+who+'.webp'
  if(!cats3d||!id||art.querySelector('.cat3d')||img.getAttribute('src')!=src)return
  const body=document.createElement('div'),c=document.createElement('canvas');body.className='cat3d';body.dataset.src=src;body.append(c);art.append(body)
@@ -1380,15 +1380,33 @@ function sharpen(){
  const c=solid?.canvas,side=c&&Math.min(1200,Math.round(c.offsetWidth*Math.min(devicePixelRatio,2)))
  if(!side)return false
  if(c.width!=side)c.width=c.height=side
- turnCat(Number(card.dataset.view||0))
+ turnCat()
  return true
 }
 addEventListener('resize',sharpen)
-const turnCat=phase=>solid?.turn(.36*phase,.05*Math.abs(phase))
+// The cat follows the finger like the cats of the page: a small turn on a soft spring, it sways and calms down.
+const SWAY={turn:.18,nod:.04,lean:2.2,speed:2*Math.PI/1.3,calm:.35}
+let aim=0,yaw=0,rate=0,swayFrame=0,swayed=0
+function turnCat(){
+ if(!solid)return
+ solid.turn(SWAY.turn*yaw,SWAY.nod*Math.abs(yaw))
+ solid.canvas.style.rotate=SWAY.lean*(yaw-.5*rate/SWAY.speed)+'deg'
+}
+function swing(now){
+ const seconds=Math.min(swayed?(now-swayed)/1000:1/60,1/20),steps=4,{speed,calm}=SWAY
+ swayed=now
+ for(let i=0;i<steps;i++){rate+=(speed*speed*(aim-yaw)-2*calm*speed*rate)*seconds/steps;yaw+=rate*seconds/steps}
+ const over=Math.abs(aim-yaw)<.002&&Math.abs(rate)<.01
+ if(over){yaw=aim;rate=0}
+ turnCat()
+ swayFrame=over?0:requestAnimationFrame(swing)
+ if(over)swayed=0
+}
 let turnFrame=0
 function shiftCat(x){
  cancelAnimationFrame(turnFrame)
  const amount=sweep(x)
+ aim=amount;swayFrame||=requestAnimationFrame(swing)
  const from=Number(card.dataset.view||0),target=amount,start=performance.now()
  const duration=drag||still.matches?0:x?280:420
  function frame(now){
@@ -1398,7 +1416,6 @@ function shiftCat(x){
   // A front-facing figurine slides within the badge. Only the paper recedes.
   const travel=Math.abs(phase)
   hang(phase,travel*pullAngle())
-  turnCat(phase)
   card.style.setProperty('--viewX',-27*phase+'px')
   card.style.setProperty('--slide',17*phase+'px')
   card.style.setProperty('--sink',travel*(13+5*grip)+'px')
@@ -1413,14 +1430,16 @@ const ribbonBend=Array.from({length:10},(_,i)=>{
  return '<span style="top:'+y+'px;height:2.27px;--offset:-'+(180+i*1.88)+'px;transform:translateZ('+z+'px) rotateX('+(-9-18*i)+'deg);filter:brightness('+(1.06-.64*i/9)+')"></span>'
 }).join('')
 // Под текстом котик не съёживается, а выглядывает из-за нижнего края. В чате лица и внизу, его прячем меньше
-const fit=(cat,room,w)=>{const h=cat.offsetHeight,s=Math.min(1,room/(h*(w=='bird'?.88:.72)));return[s,Math.max(0,h*s-room)]};
+const fit=(cat,room,w)=>{const h=cat.offsetHeight,s=Math.min(1,room/(h*(w=='bird'?.88:.72)));return[s,Math.max(w=='bird'?h*.06:0,h*s-room)]};
+// The three cats of the chat part near the bottom, so they sit lower and the gap stays under the edge.
+const dip=w=>w=='bird'?11:7;
 // Сдвиг карточки: ответ, стрелки направления и опыт, который поможет
 function lean(x){shiftCat(x);const dir=x<-14?'l':x>14?'r':'',a=dir?Math.min(1,(Math.abs(x)-14)/36):0;
  if(dir!=side0){side0=dir;const d=dir&&delta(S,S.cur[dir]);
   for(const k in BAR){const v=d?d[k]:0,e=$('a'+k),on=Math.abs(v)>=.5;const n=S[k]+v,edge=on&&(n<=0||n>=100);e.className='ar'+(v<0?' dn':'')+(Math.abs(v)>=20||edge?' big':'')+'';$('b'+k).classList.toggle('edge',edge);e.innerHTML=on?tri:''}
   for(const b of $('perks').querySelectorAll('button'))b.classList.toggle('use',!!d&&d.use.includes(b.dataset.p));
   if(dir)card.querySelector('.pick').innerHTML=tx(S.cur[dir].t)+(risk(S,S.cur[dir])>=.2?'<small>'+({delegate:tx('Риск увольнения 50%'),jbet:tx("добром не кончится"),sbet:tx("всё или ничего")}[S.cur[dir].fx]||odds(risk(S,S.cur[dir])))+'</small>':vow(S.cur[dir])?`<small>${vow(S.cur[dir])}</small>`:'')}
- const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${7*(1-a)}% + ${y*a}px)`;follow(cat)}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
+ const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${dip(cast(S.cur))*(1-a)}% + ${y*a}px)`;follow(cat)}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
 function peek(dir){if(dir)grip=.5;card.className=dir?'anim':'back';const x=dir=='l'?-64:dir=='r'?64:0;card.style.transform=pose(x);lean(x)}
 const NOTE={crown:tx("Последний шаг"),demo:tx("Проект сдан"),whisper:tx("Это правда?"),mirror:tx("Знакомая ситуация"),memory:tx("Здесь помнят"),save:tx("Последний шанс"),rumor:tx("Слух подтвердился")};
 const odds=q=>q<.4?tx("скорее выйдет"):q<.6?tx("пятьдесят на пятьдесят"):q<.75?tx("скорее провал"):tx("почти без шансов");
