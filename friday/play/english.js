@@ -2561,7 +2561,7 @@ const FridayEnglish = {
  "Команда завела новый чат без тебя. Там обсуждают, как хорошо стало в старом.": "Your team started a new chat without you. They use it to discuss how nice the old chat is now.",
  "Бунт в отделе": "Mutiny",
  "Все твои люди уволились в один день. Заявления лежали на столе стопкой, по алфавиту. Оказывается, они и так умеют.": "Your entire team quit on the same day. Resignations on your desk, in alphabetical order. Turns out they can organize.",
- "Безотказный человек": "The one who never says no",
+ "Безотказный котик": "The cat who never says no",
  "Тебя любят все. К твоему столу стоит очередь с папками, места в ней перепродают. Тебя за папками не видно с марта.": "Everyone loves you. People are selling spots in the line to leave a folder on your desk. You were last seen in March.",
  "Лучший друг, худший начальник": "Best friend, worst boss",
  "Тебя обожали. Поэтому никто не сказал, что отдел полгода ничего не делал. На прощание подарили календарь на прошлый год.": "They adored you. Nobody had the heart to tell you the team hadn’t worked in six months. Your parting gift was last year’s calendar.",

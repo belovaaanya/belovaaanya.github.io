@@ -11,7 +11,8 @@ const SCALES = [
   "M20 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM4 37a16 14 0 0 1 32 0z",
   "M20 4a16 16 0 1 0 0 32a16 16 0 1 0 0-32zM17 12h6v16h-6z",
 ];
-const ENDINGS = [["lighthouse", 0], ["bali", 0], ["ai", 1], ["threat", 1], ["nanny", 2], ["audit", 3]]; // the picture of the game and the scale that led there
+const ENDINGS = [["lighthouse", 0], ["bali", 0], ["ai", 1], ["threat", 1], ["alone", 2], ["nanny", 2], ["broke", 3], ["audit", 3]]; // the picture of the game and the scale that led there; each scale goes empty, then full
+const KINDS = ["06", "23", "02", "04", "15", "05", "08", "07"]; // the coworker each type of employee takes after
 const WIN_ICONS = [
   "M4 20c6-10 18-10 24 0c-6 10-18 10-24 0zM28 20l8-7v14zM12 18.5v.1",
   "M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM20 15a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM9 13c6-5 16-5 22 0",
@@ -52,7 +53,8 @@ function build(lang) {
   ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`, ASIDES.scales)}
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
   ${part(t.path, `<ol class="path">${t.grades.map(([grade, team], i) => `<li${i > 2 ? ' class="has-team"' : ""}><i></i><div><b>${grade}</b>${team ? `<span>${team}</span>` : ""}${i === 0 ? `<p class="path__scales">${SCALES.slice(0, 3).map(shape).join("")}</p>` : ""}${i === 3 ? `<p class="path__new">${shape(SCALES[3])}${t.budget}</p>` : ""}</div></li>`).join("")}</ol>`, ASIDES.path)}
-  ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
+  ${part(t.endings, `<ul class="endings">${t.ending.map(([why, title, text], i) => `<li><img src="play/cats/end-${ENDINGS[i][0]}.webp" alt="" loading="lazy" decoding="async"><div><p class="endings__why ${i % 2 ? "is-full" : "is-empty"}">${shape(SCALES[ENDINGS[i][1]])}${why}</p><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div></li>`).join("")}</ul>`)}
+  ${part(t.kinds, `<ul class="kinds">${t.kind.map(([title, text], i) => `<li><img src="${PICTURES}${KINDS[i]}-front.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></li>`).join("")}</ul>`)}
   ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`, ASIDES.wins)}
   ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
   <footer class="footer footer--light"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
