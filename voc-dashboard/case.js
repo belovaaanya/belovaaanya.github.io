@@ -1,6 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { caseCover, caseAbout, caseTone, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
@@ -9,7 +9,7 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic; dates, sources and counts of the work come from the project journal
 const T = {
   ru: {
-    back: "Портфолио", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    back: "Портфолио", home: "Вернуться на главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
     labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", priority: "Приоритеты", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам видит, почему изменилась оценка клиентов",
@@ -54,7 +54,7 @@ const T = {
       ["Что говорят клиенты?", "Чаще всего жалуются на выписку без НДС"],
     ],
     pause: "Пауза", play: "Показать путь", next: "Дальше", tourAria: "Путь продакта по экрану дашборда",
-    demo: "Открыть живое демо", coverLink: "Открыть живое демо дашборда в новой вкладке", cashback: "С кэшбеком", synth: "Все данные на экране синтетические",
+    demo: "Открыть живое демо", coverLink: "Открыть живое демо дашборда в новой вкладке", cashback: "С кэшбеком",
 
     alarm: ["Красный цвет ", "означает проблему, а не случайность"], alarmLead: "На интервью трое из пяти рассказали про выводы по горстке оценок. Поэтому у тревоги есть правило, и цвет карточки ему подчиняется",
     calcSteps: [
@@ -114,7 +114,7 @@ const T = {
     asOf: "Документы, решения и автотесты посчитаны на 25 декабря 2026, встречи и задачи на 15 декабря",
   },
   en: {
-    back: "Portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
+    back: "Portfolio", home: "Back to portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
     labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", priority: "Priorities", process: "Process", result: "Outcome" },
     phrase: "Product managers see for themselves why the customer score changed",
@@ -159,7 +159,7 @@ const T = {
       ["What do customers say?", "Most complaints are about statements without VAT"],
     ],
     pause: "Pause", play: "Play the path", next: "Next", tourAria: "A product manager’s path across the dashboard",
-    demo: "Open the live demo", coverLink: "Open the live demo of the dashboard in a new tab", cashback: "With cashback", synth: "All data on the screen is synthetic",
+    demo: "Open the live demo", coverLink: "Open the live demo of the dashboard in a new tab", cashback: "With cashback",
 
     alarm: ["Red means a problem, ", "not a coincidence"], alarmLead: "Three of five interviewees spoke of conclusions drawn from a handful of scores. So the alarm has a rule, and the colour of the card follows it",
     calcSteps: [
@@ -267,6 +267,7 @@ function build(lang) {
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
     ${caseCover("voc", [{ as: "window", ...COVER, over: STICKER + coverSwitch(t) }], coverLink(t))}
+    <p class="voc-synth">${tr("Данные на экранах синтетические")}</p>
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
@@ -276,7 +277,7 @@ function build(lang) {
   <section class="block case">${head(t.people, t.peopleLead)}${people}</section>
   <section class="block case">${sectionLabel(t.labels.research)}${head(t.research, t.researchLead)}${pains}</section>
   <section class="block case voc-demo">${sectionLabel(t.labels.solution)}${head(t.solution, t.solutionLead)}${tour}
-    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a><span>${t.synth}</span></p></section>
+    <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a></p></section>
   <section class="block case">${head(t.alarm, t.alarmLead)}
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
@@ -291,8 +292,8 @@ function build(lang) {
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
   <section class="block case">${sectionLabel(t.labels.result)}${head(t.result, t.resultLead)}${columns(t.measures)}
     <h3>${t.reuse}</h3>${columns(t.reuses)}<p class="as-of">${t.asOf}</p></section>
+  <p class="voc-home"><a class="action action--ghost" href="../">← ${t.home}</a></p>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").before(moreCases("voc", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
