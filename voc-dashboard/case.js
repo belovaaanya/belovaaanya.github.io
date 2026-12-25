@@ -103,8 +103,8 @@ const T = {
     flow: ["Цифры в блоках сходятся, ", "потому что расчёт один"], flowLead: "Раньше у каждого отчёта был свой расчёт",
     nodes: [["Выгрузка", "Оценки, план и события из систем банка"], ["Проверка", "Файл с ошибкой дальше не пройдёт"], ["Расчёт", "Один для всех блоков", "core"], ["Главный вывод", "Языковая модель банка пишет его по готовым цифрам"], ["Страница", "Все блоки показывают один и тот же срез"]],
     flowMore: "Полная схема в журнале",
-    road: ["Вводная изменилась, ", "и за девять дней дашборд перестроился"], roadLead: "До этого за три месяца прототип стал рабочим инструментом",
-    miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["26 октября", "Реальные данные", "Оценки двух каналов"], ["3 ноября", "Приложение", "Продакты поставили дашборд себе"], ["17 ноября", "Проверка цифр", "Всё непроверенное скрыто"], ["1 декабря", "Новая вводная", "Смотреть через роли, а не каналы", "turn"], ["10 декабря", "Дашборд от ролей", "Новая главная, показ Customer Journey Owners"]],
+    road: ["Вводная изменилась, ", "и дашборд быстро перестроился"], roadLead: "До этого за три месяца прототип стал рабочим инструментом",
+    miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["Октябрь", "Реальные данные", "Оценки двух каналов"], ["Ноябрь", "Приложение", "Продакты поставили дашборд себе"], ["Ноябрь", "Проверка цифр", "Всё непроверенное скрыто"], ["Декабрь", "Новая вводная", "Смотреть через роли, а не каналы", "turn"], ["Декабрь", "Дашборд от ролей", "Новая главная, показ Customer Journey Owners"]],
 
     result: ["Дашборд уже у команд, ", "дальше замер эффекта"],
     measures: [["Запросы аналитикам", "Сколько их в месяц и сколько дней продакт ждёт ответа"], ["Свои дашборды", "Сколько продактов всё ещё собирают их сами"], ["Привычка", "Сколько продактов открывают дашборд каждую неделю"], ["Точность вывода", "Как часто аналитик согласен с главным выводом"]],
@@ -204,8 +204,8 @@ const T = {
     flow: ["The numbers agree across blocks ", "because they are calculated once"], flowLead: "Every report used to have its own calculation",
     nodes: [["Export", "Scores, plan and events from the bank’s systems"], ["Check", "A file with an error goes no further"], ["Calculation", "One for all blocks", "core"], ["Key finding", "The bank’s language model writes it from the finished numbers"], ["Page", "Every block shows the same slice"]],
     flowMore: "The full scheme in the project log",
-    road: ["The brief changed, ", "and in nine days the dashboard was rebuilt"], roadLead: "Before that, a prototype had become a working tool in three months",
-    miles: [["September", "Prototype", "The first screen after the survey and interviews"], ["26 October", "Real data", "Scores from two channels"], ["3 November", "App", "Product managers installed the dashboard"], ["17 November", "Verified numbers", "Everything unverified is hidden"], ["1 December", "A new brief", "Look through roles, not channels", "turn"], ["10 December", "Built around roles", "A new home page, shown to Customer Journey Owners"]],
+    road: ["The brief changed, ", "and the dashboard was quickly rebuilt"], roadLead: "Before that, a prototype had become a working tool in three months",
+    miles: [["September", "Prototype", "The first screen after the survey and interviews"], ["October", "Real data", "Scores from two channels"], ["November", "App", "Product managers installed the dashboard"], ["November", "Verified numbers", "Everything unverified is hidden"], ["December", "A new brief", "Look through roles, not channels", "turn"], ["December", "Built around roles", "A new home page, shown to Customer Journey Owners"]],
 
     result: ["Teams already have the dashboard, ", "the next step is measuring its effect"],
     measures: [["Requests to analysts", "How many a month, and how many days a product manager waits"], ["Own dashboards", "How many product managers still build them"], ["Habit", "How many product managers open the dashboard every week"], ["Accuracy", "How often an analyst agrees with the key finding"]],
