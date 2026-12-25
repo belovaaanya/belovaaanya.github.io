@@ -32,6 +32,8 @@ root as a static artifact and deploys it, **retrying the deploy step up to 3× w
 Pages' deploy backend intermittently returns a transient "Deployment failed, try again later".
 You can also re-run it manually from the **Actions** tab (`workflow_dispatch`).
 
+**New Year snow:** `js/snow.js` and `css/snow.css` put snowflakes over every page until `SEASON_END`, then they stop by themselves. To remove them for good, delete both files and the `js/snow.js` script tag in the pages.
+
 ## Edit the content
 
 All copy, links and images live in **`js/data.js`** — the only file to touch to change
