@@ -98,14 +98,15 @@ async function shoot() {
   await wait(1500);
   // The switch of the cover is live: the cover is shot with it off, and a cut of the same place with it on lies over it in the case.
   // Setting `checked` alone repaints the switch and does not recount the page.
-  const [height, spot] = await evaluate(`(() => { const box = (n) => n.getBoundingClientRect(), t = box(document.querySelector('[data-action="cashback"]').closest("label")); return [2 * Math.ceil(box(document.querySelector(".card--dynamics")).bottom / 2) + 8, { x: Math.floor(t.left) - 4, y: Math.floor(t.top) - 4, width: Math.ceil(t.width) + 8, height: Math.ceil(t.height) + 8 }]; })()`);
+  const [height, spot, top] = await evaluate(`(() => { const box = (n) => n.getBoundingClientRect(), t = box(document.querySelector('[data-action="cashback"]').closest("label")), panel = box(document.querySelector(".dashboard-surface")); return [2 * Math.ceil(box(document.querySelector(".card--dynamics")).bottom / 2) + 8, { x: Math.floor(t.left) - 4, y: Math.floor(t.top) - 4, width: Math.ceil(t.width) + 8, height: Math.ceil(t.height) + 8 }, Math.round(panel.top - (innerWidth - panel.right))]; })()`);
   const cashback = async (on) => { await evaluate(`document.querySelector('[data-action="cashback"]').checked = ${on}`); await wait(600); };
   await cashback(true);
   await save("cover-cashback", spot);
   await cashback(false);
-  await save("cover", { x: 0, y: 0, width: COVER_WIDTH, height });
+  // The panel stands as far from the top of the picture as from its right side: the corners of the cover are nested by that gap.
+  await save("cover", { x: 0, y: top, width: COVER_WIDTH, height: height - top });
   const share = (v, of) => `${(v / of * 100).toFixed(2)}%`;
-  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${height * 1.5} and cover-cashback.webp, its place: left ${share(spot.x, COVER_WIDTH)}, top ${share(spot.y, height)}, width ${share(spot.width, COVER_WIDTH)}, height ${share(spot.height, height)}`);
+  console.log(`wrote assets/alfa/cover.webp ${COVER_WIDTH * 1.5} × ${(height - top) * 1.5} and cover-cashback.webp, its place: left ${share(spot.x, COVER_WIDTH)}, top ${share(spot.y - top, height - top)}, width ${share(spot.width, COVER_WIDTH)}, height ${share(spot.height, height - top)}`);
   console.log("wrote assets/alfa/path.webp, blocks in its pixels [x, y, w, h]:", places);
 }
 

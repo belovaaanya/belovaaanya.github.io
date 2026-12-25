@@ -225,7 +225,7 @@ const columns = (items) => `<ul class="cols" style="--n:${items.length}">${items
 const PATH = { src: "assets/alfa/path.webp", size: [2160, 4140] };
 // The joke sits by the cashback switch of the screen and nowhere else: it is hidden until the switch is on
 const STICKER = `<span class="voc-peek" aria-hidden="true"><video class="voc-sticker" muted loop playsinline preload="metadata" poster="../assets/alfa/sticker.webp"><source src="../assets/alfa/sticker.webm" type="video/webm"><source src="../assets/alfa/sticker.mp4" type="video/mp4"></video></span>`;
-const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1692] };
+const COVER = { src: "assets/alfa/cover.webp", size: [2520, 1668] };
 const coverSwitch = (t) => `<button type="button" class="cover-switch" role="switch" aria-checked="false" aria-label="${t.cashback}"><img src="../assets/alfa/cover-cashback.webp" alt=""></button>`;
 const coverLink = (t) => `<a class="cover-link" href="${DEMO}" target="_blank" rel="noopener" aria-label="${t.coverLink}"><span class="cover-link__chip" aria-hidden="true">${t.demo}</span></a>`;
 const SHOTS = "../assets/alfa/states/";

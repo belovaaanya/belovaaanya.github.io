@@ -106,6 +106,10 @@ The game stands in an iframe from `friday/play/`. It was fitted into the page by
 new cards of the standalone game are brought over by hand, each with its English line in `play/english.js`.
 The game saves its progress in `localStorage` under `dp-*` keys, apart from the site's `lang` and `theme`.
 
+### Style
+
+[`docs/style.md`](docs/style.md) holds the rules for buttons, nested corners and the VOC cover. Read it before adding a button or a page.
+
 ### VOC dashboard case (`voc-dashboard/`)
 
 `voc-dashboard/index.html` is the dashboard case page (RU / EN via `?lang=en`). Unlike the main page it

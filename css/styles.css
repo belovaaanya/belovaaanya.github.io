@@ -47,6 +47,8 @@
   --text-heading: clamp(24px, 2.8vw, 40px);  /* the title of a big card */
   --text-hero: clamp(32px, 6.4vw, 72px);     /* the h1 of a case or the CV */
   --text-figure: clamp(48px, 5.6vw, 72px);   /* a big number: a stat card, a metric card */
+  /* every button: a thin light outline, no fill of its own; the main one is solid (.action--primary) */
+  --button-line: inset 0 0 0 1px color-mix(in srgb, currentColor 42%, transparent);
   /* colour by meaning; a product screen inside a case keeps the colours of that product */
   --paper: #fff;            /* the light footer, a chip on a picture */
   --night: #0b0b0d;         /* a black card on the dark page */
@@ -150,8 +152,8 @@ html.js .reveal {
 /* ── action buttons + theme toggle ───────────────────────────────────── */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .action, #theme-toggle {
-  background: var(--pill-bg); color: var(--fg); border: 0;
-  box-shadow: inset 0 0 0 1px var(--pill-line);
+  background: transparent; color: var(--fg); border: 0;
+  box-shadow: var(--button-line);
   transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
@@ -175,7 +177,7 @@ html.js .reveal {
 /* RU | EN — one control on both pages; the filled thumb slides to the current language */
 .lang-switch {
   position: relative; display: inline-flex; flex: none; height: 44px; padding: 4px; border-radius: var(--radius-pill);
-  background: var(--pill-bg); box-shadow: inset 0 0 0 1px var(--pill-line);
+  color: var(--fg); box-shadow: var(--button-line);
 }
 .lang-switch::before {
   content: ""; position: absolute; inset: 4px auto 4px 4px; width: 40px; border-radius: var(--radius-pill);
@@ -412,9 +414,6 @@ html.js .reveal {
 .footer--light { --fg: var(--night); --bg: var(--paper); box-shadow: 0 24px 100px -24px rgb(255 255 255 / 0.35); }
 .footer--light .footer__title { text-shadow: none; }
 .footer__title { font-size: var(--text-display); line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 0 28px rgb(255 255 255 / 0.42); }
-.footer .action { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 42%, transparent); }
-.footer .action--primary { background: var(--fg); color: var(--bg); box-shadow: none; }
-@media (hover: hover) and (pointer: fine) { .footer .action--ghost:hover { background: color-mix(in srgb, var(--fg) 12%, transparent); } }
 
 @media (max-width: 1180px) {
   .covers { grid-template-rows: clamp(820px, 88vw, 1050px); }
@@ -573,10 +572,14 @@ html.js .reveal {
 .case-cover > .screens__item { width: clamp(168px, 22cqi, 264px); }
 .case-cover > .screens__item--atm { width: clamp(300px, 36cqi, 432px); }
 .case-cover--phone > :nth-child(odd) { margin-top: var(--space-10); }
-.case-cover--window { height: auto; padding-top: var(--space-10); }
-.case-cover--window > .screens__item { overflow: visible; }
-.case-cover--window .screens__item img { border-radius: var(--radius-16) var(--radius-16) 0 0; }
-.case-cover--window > .screens__item { width: 88cqi; }
+/* Nested corners: the radius of a frame = its gap + the radius of what lies inside, so the corners run parallel at any width.
+   The case gives the gap and the radius of the panel on its screenshot as shares of the picture's width. */
+.case-cover--window {
+  --gap: var(--space-10); --screen: calc(var(--wide) - 2 * var(--gap)); --screen-radius: calc(var(--screen) * (var(--panel-gap) + var(--panel-radius)));
+  height: auto; padding: var(--gap) var(--gap) 0; border-radius: calc(var(--gap) + var(--screen-radius));
+}
+.case-cover--window > .screens__item { width: 100%; overflow: visible; }
+.case-cover--window .screens__item img { border-radius: var(--screen-radius) var(--screen-radius) 0 0; }
 
 .case__label { color: var(--text-3); font-size: var(--text-14); line-height: 1.4; }
 .case > .case__label + .case__title { margin-top: calc(-1 * var(--space-1)); }
@@ -605,11 +608,10 @@ html.js .reveal {
   .case-top .actions { margin-bottom: var(--space-5); }
   .case-top h1 { margin-top: var(--space-8); }
   .case-top .bio__text { font-size: var(--text-16); }
-  .case-cover { padding-top: var(--space-8); }
+  .case-cover:not(.case-cover--window) { padding-top: var(--space-8); }
   .more__cards { grid-template-columns: minmax(0, 1fr); }
   .takeaway__phrase { padding-bottom: var(--space-8); }
 }
 @media (max-width: 560px) {
-  .case-cover--window { justify-content: flex-start; padding: var(--space-6) 0 0 var(--space-5); }
-  .case-cover--window > .screens__item { width: 120cqi; }
+  .case-cover--window { --gap: var(--space-5); }
 }
