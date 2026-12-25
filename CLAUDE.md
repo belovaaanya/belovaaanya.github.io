@@ -99,7 +99,7 @@ never invent one, ask Anna. No perspective mockups, no caps.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
-It is one story and the model for the other cases: «О проекте» for a hiring manager, then problem, research (who said it, what it became), solution, priorities, process with agents and the roadmap,
+It is one story and the model for the other cases: «О проекте» for a hiring manager, then problem, the stakeholder map (`who`, `rings`), research (who said it, what it became), solution, priorities, process (the double diamond in `phases`, then the agents) and the roadmap,
 result. Every section follows from the one before and its title says the conclusion; one idea appears once, so the page has no `caseTakeaway`. Plain columns (`columns()`), rows and lines carry the structure, outlined
 cards are only for product screens. `tour` asks the product manager's questions over `assets/alfa/path.webp`; `REGIONS` are pixels of it. Counts, dates and sources of the work come from the public project journal: never invent one, and say plainly that the effect is not measured.
 All its product data is synthetic, and red / green mean only bad / good. The one exception is the second line of a case title: `caseTone()` paints it in the colour of the home card. Every home card with screens says under its text that their data is synthetic (`mock: true`). On the case page the metric-card states are

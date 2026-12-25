@@ -113,7 +113,7 @@ keeps its copy, script and styles next to it: `voc-dashboard/case.js` (all copy 
 synthetic drop chart drawn as SVG) and `voc-dashboard/case.css` (on top of `css/styles.css`). The
 screen of the case is `assets/alfa/path.webp`, one tall shot of the synthetic demo for the week of the outage: `node tools/capture-dash.mjs --screen` takes it, writes
 the synthetic reviews that fit the story and prints where the blocks are (`REGIONS` in `case.js`). The same run
-makes `assets/alfa/cover.webp`, the same screen in a wider window down to the end of the chart, and prints where the cashback switch is: the sticker in `case.css` stands by it.
+makes the conversion funnel quieter than in the demo (`FUNNEL_SHARE`), makes `assets/alfa/cover.webp`, the same screen in a wider window down to the end of the chart, and prints where the cashback switch is: the sticker in `case.css` stands by it.
 `assets/alfa/road/` holds real past versions of the dashboard on synthetic data for the roadmap, shot from the public repositories by date. The shared `assets/alfa/dashboard.webp` stays for the cards; the metric-card states are real cards shot from the
 synthetic demo, one WebP per theme in `assets/alfa/states/`. All product data on the page is synthetic, the figures about the work come from the project journal. `dashboard.webp` comes from
 repo `voc-dashboard-releases`, commit `89df7b1`: week 17–23.05.26, chart by weeks for May, shot at 1440×1170, 1.5x.

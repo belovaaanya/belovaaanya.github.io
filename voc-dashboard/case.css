@@ -100,6 +100,35 @@ h3 + .cols { margin-top: 0; }
 .count__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--pill-line); }
 .count__dots i.is-on { background: var(--fg); }
 
+/* the stakeholder map: the closer to the centre, the more often a person needs the dashboard */
+.people { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-10); align-items: center; margin-top: var(--space-6); }
+.rings { display: block; width: 100%; max-width: 400px; height: auto; font: 500 16px var(--font-body); }
+.rings text { fill: var(--text-2); text-anchor: middle; }
+.rings .rings__core { fill: var(--bg); font-weight: 600; font-size: 18px; }
+.ring { fill: none; stroke: var(--pill-line); }
+.ring--use { fill: var(--pill-bg); }
+.ring--core { fill: var(--fg); stroke: none; }
+.rings__dot--use { fill: var(--fg); }
+.rings__dot--near { fill: var(--bg); stroke: var(--text-2); stroke-width: 2; }
+.rows--people { margin-top: 0; }
+.rows--people li { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-6); padding: var(--space-4) 0; }
+.rows--people b { color: var(--fg); font-weight: 600; }
+.people__ring { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); color: var(--text-2); font-size: var(--text-14); }
+.people__ring::before { content: ""; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: var(--fg); }
+.people__ring--near::before { background: none; border: 2px solid var(--text-2); }
+ul + .people__ring { margin-top: var(--space-6); }
+
+/* the double diamond: two shapes, under each half what it left behind */
+.diamond { width: 100%; margin-top: var(--space-8); }
+.diamond__shape { display: block; width: 100%; height: auto; font: var(--display-weight) var(--text-24) var(--font-display); }
+.diamond__shape path { fill: var(--pill-bg); stroke: var(--text-2); stroke-width: 1.5; stroke-linejoin: round; }
+.diamond__shape .diamond__axis { stroke: var(--pill-line); stroke-dasharray: 3 5; }
+.diamond__shape text { fill: var(--fg); text-anchor: middle; }
+.diamond__phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.diamond__phases h3 { font-size: var(--text-24); }
+.diamond__phases p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-16); line-height: 1.45; }
+.diamond__phases ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--pill-line); list-style: none; font-size: var(--text-16); line-height: 1.4; }
+
 /* from notes to finished tasks, bars to scale */
 .funnel { width: 100%; display: grid; gap: var(--space-4); margin: var(--space-10) 0 0; padding: 0; list-style: none; }
 .funnel li { display: flex; align-items: baseline; gap: var(--space-3); padding-bottom: var(--space-3); background: linear-gradient(var(--fg), var(--fg)) 0 100% / calc(var(--share) * 100%) 4px no-repeat; }
@@ -170,10 +199,16 @@ h3 + .cols { margin-top: 0; }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .rows--people li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .rings { max-width: 320px; margin-inline: auto; }
+  .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
   .duties, .road { grid-template: none; gap: var(--space-10); }
   .duties li { display: block; }
 }
 @media (max-width: 560px) {
+  .diamond__phases { grid-template-columns: minmax(0, 1fr); }
+  .diamond__shape { font-size: var(--text-32); }
   .voc-peek { width: 12%; }
   .voc-bar { margin-bottom: 32px; }
   .app-frame { border-radius: 16px; }
