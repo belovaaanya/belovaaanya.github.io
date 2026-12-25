@@ -58,9 +58,14 @@ const T = {
 
     alarm: ["Красный цвет ", "означает проблему, а не случайность"], alarmLead: "На интервью трое из пяти рассказали про выводы по горстке оценок. Поэтому у тревоги есть правило, и цвет карточки ему подчиняется",
     calcSteps: [
-      ["Привычный уровень", "Средняя всех оценок за последние дни, окно сдвигается каждый день"],
-      ["Обычные колебания", "Чем меньше оценок за день, тем шире коридор. Одна четвёрка в тихий день тревоги не вызовет"],
-      ["Сигнал", "День вышел за коридор. Среди таких снижений случайных меньше 5 %"],
+      ["Привычный уровень", "Средняя всех оценок за 10 рабочих дней"],
+      ["Обычные колебания", "Раньше тревогу включала одна четвёрка среди пятёрок. Теперь чем меньше оценок за день, тем шире коридор"],
+      ["Сигнал", "День ниже коридора, и оценка упала хотя бы на 0,1. Случайных среди таких снижений меньше 5 %"],
+    ],
+    eventsLead: "События под графиком подсказывают, почему оценка изменилась",
+    events: [
+      ["Дашборд находит сам по оценкам", [["drop", "Крит. снижение VOC", "День вышел за коридор"], ["incident", "Инцидент", "Частый триггер несколько рабочих дней подряд ниже плана. Виден в разделе для аналитиков"]]],
+      ["Приходит из других систем", [["outage", "Авария", "Сбой в канале. Источник данных: дашборд аварий"], ["release", "Релизы АБМ", "Новая версия мобильного банка и день, когда по ней пришли оценки"]]],
     ],
     chart: { avg: "привычный уровень", band: "обычные колебания", small: "тревоги нет", crit: "критическое снижение", wide: "Мало оценок: коридор шире", many: "Много оценок: коридор узкий", count: "Оценок за день", aria: "Дневной VOC, скользящее среднее, коридор обычных колебаний и число оценок за день. В день с 12 оценками коридор шире, поэтому провал остаётся внутри него. В последние два дня оценок много, и снижение вышло за коридор", n: "оценок" },
     stateList: [
@@ -159,9 +164,14 @@ const T = {
 
     alarm: ["Red means a problem, ", "not a coincidence"], alarmLead: "Three of five interviewees spoke of conclusions drawn from a handful of scores. So the alarm has a rule, and the colour of the card follows it",
     calcSteps: [
-      ["Usual level", "The average of all scores over the last days, the window moves every day"],
-      ["Normal swings", "The fewer scores in a day, the wider the band. One four on a quiet day raises no alarm"],
-      ["Signal", "The day left the band. Fewer than 5% of such drops are random"],
+      ["Usual level", "The average of all scores over 10 working days"],
+      ["Normal swings", "One four among fives used to raise the alarm. Now the fewer scores in a day, the wider the band"],
+      ["Signal", "The day is below the band and the score fell by at least 0.1. Fewer than 5% of such drops are random"],
+    ],
+    eventsLead: "Events under the chart hint at why the score changed",
+    events: [
+      ["The dashboard finds them in the scores", [["drop", "Critical VOC drop", "The day left the band"], ["incident", "Incident", "A frequent trigger stays below plan for several working days. Shown in the analysts’ section"]]],
+      ["They come from other systems", [["outage", "Outage", "A failure in the channel. Data source: the outage dashboard"], ["release", "App releases", "A new version of the mobile bank and the day its first scores arrived"]]],
     ],
     chart: { avg: "usual level", band: "normal swings", small: "no alarm", crit: "critical drop", wide: "Few scores: wider band", many: "Many scores: narrow band", count: "Scores per day", aria: "Daily VOC, the moving average, the band of normal swings and the number of scores per day. On the day with 12 scores the band is wider, so the dip stays inside it. On the last two days there are many scores, and the drop leaves the band", n: "scores" },
     stateList: [
@@ -293,6 +303,7 @@ function build(lang) {
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>
+    <h3>${t.eventsLead}</h3><div class="events ${rv(0)}">${t.events.map(([from, list]) => `<section><h4>${from}</h4><ul>${list.map(([kind, name, text]) => `<li class="event--${kind}"><b>${name}</b><span>${nbsp(text)}</span></li>`).join("")}</ul></section>`).join("")}</div>
     <div class="states">${states}</div></section>
   <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
   <section class="block case">${head(t.priority, t.priorityLead)}${log}
@@ -347,7 +358,7 @@ initTheme();
 const DAYS = [[4.80, 150], [4.81, 145], [4.80, 140], [4.78, 110], [4.74, 60], [4.67, 28], [4.61, 12], [4.66, 28],
   [4.74, 60], [4.79, 110], [4.81, 145], [4.81, 155], [4.80, 160], [4.76, 165], [4.67, 175], [4.60, 180]];
 const QUIET = 6, BUSY = 13, LAST = DAYS.length - 1;
-const SD = 0.45, Z = 2.33, AVG_WIN = 7, BEST = 5;
+const SD = 0.45, Z = 2.33, AVG_WIN = 10, BEST = 5;
 const fmt = (v, lang) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
 let drawChart;
 {
