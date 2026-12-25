@@ -94,7 +94,7 @@ const T = {
     ],
 
     process: ["Агенты писали код, ", "решения и приёмка были за мной"], processLead: "Каждая правка проходила три шага, и на каждом последнее слово за мной",
-    me: "Я", agent: "Агенты",
+    agent: "Агенты",
     steps: [
       ["Понять", "Записываю, кто, когда и о чём попросил, и выбираю, что делать первым", "Предлагают оценку пользы и трудоёмкости"],
       ["Сделать", "Пишу критерии готовности и рисую экран в Figma", "Пишут код и тесты"],
@@ -198,7 +198,7 @@ const T = {
     ],
 
     process: ["Agents wrote the code, ", "I made the decisions and accepted the work"], processLead: "Every change went through three steps, and the last word in each was mine",
-    me: "Me", agent: "Agents",
+    agent: "Agents",
     steps: [
       ["Understand", "I log who asked, when and for what, and choose what goes first", "Suggest an estimate of value and effort"],
       ["Build", "I write the acceptance criteria and draw the screen in Figma", "Write the code and the tests"],
@@ -246,7 +246,7 @@ function build(lang) {
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div>
     <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
-  const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p><b>${t.me}</b>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
+  const duties = `<ol class="duties">${t.steps.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
   const road = `<ol class="road">${t.miles.map(([date, h, text, kind], i) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}"><p class="road__date">${nbsp(date)}</p><h3>${h}</h3><p>${nbsp(text)}</p></li>`).join("")}</ol>`;
 
   const ring = (kind) => t.who.filter(([k]) => k === kind).length;
