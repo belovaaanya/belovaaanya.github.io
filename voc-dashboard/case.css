@@ -99,6 +99,8 @@
 .proofs li { display: flex; flex-direction: column; gap: var(--space-2); }
 .proofs b { font: var(--display-weight) var(--text-display) / 1.1 var(--font-display); white-space: nowrap; }
 .proofs span { max-width: 28ch; color: var(--text-2); font-size: var(--text-16); line-height: 1.4; }
+.proofs--done { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.proofs--done b { font-size: var(--text-heading); }
 .voice { margin: var(--space-10) 0 0; padding-left: var(--space-6); border-left: 2px solid var(--fg); }
 .voice blockquote { margin: 0; font: 500 var(--text-24) / 1.3 var(--font-display); text-wrap: balance; }
 .voice figcaption { margin-top: var(--space-2); color: var(--text-2); font-size: var(--text-16); }
@@ -125,7 +127,7 @@ h3 + .cols { margin-top: 0; }
 .count__kind { font-size: var(--text-14); }
 .count__big { font: 300 56px/0.8 var(--font-body); letter-spacing: -0.06em; padding-right: 0.08em; background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 72%, transparent) 16%, color-mix(in srgb, var(--fg) 16%, transparent)); background-clip: text; color: transparent; }
 .rows--pains .count { row-gap: var(--space-3); }
-:is(.rows--pains, .rows--log) .count b { font-size: var(--text-18); }
+.rows--pains .count b { font-size: var(--text-18); }
 .count__dots { flex-basis: 100%; display: flex; gap: var(--space-1); }
 .count__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--pill-line); }
 .count__dots i.is-on { position: relative; background: color-mix(in srgb, var(--fg) calc(36% + 28% * var(--near)), var(--bg)); }
@@ -257,6 +259,23 @@ h3 + .cols { margin-top: 0; }
 .road h3 { font-size: var(--text-16); font-weight: 600; line-height: 1.25; }
 .road p { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-14); line-height: 1.45; }
 .road .road__date { margin: 0 0 var(--space-1); }
+@media (min-width: 861px) { .road--steps { grid-template-rows: repeat(2, auto); } .road--steps li { grid-row: span 2; } }
+
+/* the end of the path: what the request became, next to how many requests there were */
+.trace { width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-10); margin-top: var(--space-8); }
+.trace figure { margin: 0; }
+.trace img { display: block; width: 100%; height: auto; }
+.trace figcaption, .trace div > p { margin: var(--space-3) 0 0; color: var(--text-2); font-size: var(--text-14); line-height: 1.45; }
+.trace .funnel { margin: 0; }
+.trace .funnel + p { margin-top: var(--space-5); font-size: var(--text-16); }
+
+/* how the numbers travel: outlined names on one line, the single calculation is lit like the core of the rings */
+.flow { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.flow li { position: relative; display: grid; align-content: start; justify-items: start; gap: var(--space-4); }
+.flow li:not(:last-child)::before { content: ""; position: absolute; top: 20px; left: 0; right: calc(-1 * var(--space-6)); height: 1px; background: color-mix(in srgb, var(--fg) 40%, transparent); }
+.flow b { position: relative; padding: 0 var(--space-4); border: 1px solid color-mix(in srgb, var(--fg) 42%, transparent); border-radius: var(--radius-pill); background: var(--bg); font-size: var(--text-16); font-weight: 600; line-height: 38px; white-space: nowrap; }
+.flow .flow__core b { border-color: var(--fg); background: var(--fg); color: var(--bg); box-shadow: 0 0 12px color-mix(in srgb, var(--fg) 48%, transparent), 0 0 40px color-mix(in srgb, var(--fg) 36%, transparent); }
+.flow span { color: var(--text-2); font-size: var(--text-16); line-height: 1.45; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .road::before { transform: scaleX(0); transition: transform calc(var(--t-slow) + 5 * var(--t-stagger)) var(--ease-out); }
   html.js .is-in .road::before { transform: none; }
@@ -301,9 +320,8 @@ h3 + .cols { margin-top: 0; }
 .calc__steps b::before { content: counter(st) "  "; color: var(--text-2); font-family: var(--font-display); font-size: 14px; }
 
 /* the events next to the score: a dot in the dashboard's own colour, a name and a line of text */
-.voc-page h3:has(+ .events) { margin-top: var(--space-10); color: var(--text-2); font: 400 var(--text-16) / 1.4 var(--font-body); }
-.events { --event: var(--alarm); width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-5); }
-.events h4 { margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--pill-line); color: var(--text-2); font: 400 var(--text-14) / 1.4 var(--font-body); }
+.events { --event: var(--alarm); width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-8); }
+.voc-page .events h3 { margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--pill-line); color: var(--text-2); font: 400 var(--text-14) / 1.4 var(--font-body); }
 .events ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-8); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 .events li { position: relative; display: grid; align-content: start; gap: var(--space-1); padding-left: var(--space-5); }
 .events li::before { content: ""; position: absolute; left: 0; top: 7px; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--event); filter: drop-shadow(0 0 6px var(--event)); }
@@ -336,8 +354,9 @@ h3 + .cols { margin-top: 0; }
   .tour__step > :is(b, span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tour__caption { min-height: 64px; display: grid; align-content: start; gap: var(--space-1); color: var(--text-2); font-size: var(--text-16); line-height: 1.4; }
   .tour__caption b { color: var(--fg); font-size: var(--text-18); font-weight: 600; }
-  .calc, .proofs, .cols, .events { grid-template-columns: minmax(0, 1fr); }
-  .proofs, .cols { gap: var(--space-6); }
+  .calc, .cols, .events, .trace { grid-template-columns: minmax(0, 1fr); }
+  .proofs, .proofs--done { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+  .cols { gap: var(--space-6); }
   .cols { margin-top: var(--space-4); }
   .rows__head { display: none; }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
@@ -345,12 +364,18 @@ h3 + .cols { margin-top: 0; }
   .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
   .rings { max-width: 320px; margin-inline: auto; }
   .diamond__phases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
-  .duties { grid-template: none; gap: var(--space-10); }
-  .road { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-8); }
+  .duties { grid-template: none; gap: var(--space-8); }
+  .duties h3 { margin-bottom: var(--space-3); font-size: var(--text-24); }
+  .duties p { padding: var(--space-3) 0; font-size: var(--text-16); }
+  .road { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-5); }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .flow li { gap: var(--space-2); }
+  .flow li:not(:last-child)::before { top: 40px; bottom: calc(-1 * var(--space-4)); left: var(--space-6); right: auto; width: 1px; height: auto; }
+  .flow span { padding-left: var(--space-10); }
   .road li { grid-row: auto; grid-template-rows: none; padding: 0 0 0 var(--space-8); }
   .road::before { display: none; }
   .road li::before { top: calc(10px - var(--size) / 2); left: calc((var(--dot) - var(--size)) / 2); }
-  .road li:not(:last-child)::after { content: ""; position: absolute; z-index: -1; top: 10px; bottom: calc(-1 * var(--space-8) - 10px); left: calc(var(--dot) / 2 - 0.5px); width: 1px; background: color-mix(in srgb, var(--fg) 56%, transparent); }
+  .road li:not(:last-child)::after { content: ""; position: absolute; z-index: -1; top: 10px; bottom: calc(-1 * var(--space-5) - 10px); left: calc(var(--dot) / 2 - 0.5px); width: 1px; background: color-mix(in srgb, var(--fg) 56%, transparent); }
   .road h3 { font-size: var(--text-18); }
   .road p:not(.road__date) { font-size: var(--text-16); }
   .duties li { display: block; }
