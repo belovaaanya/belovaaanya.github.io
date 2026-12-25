@@ -23,14 +23,16 @@
   --display-weight: 700;
   --gutter: 16px;
 
-  /* motion: every animation on the site takes one of three durations and one of four curves */
+  /* motion: every animation on the site takes one of four durations and one of four curves */
   --t-fast: 160ms;   /* a reaction to the pointer: hover, press, a chip, a tooltip */
   --t-base: 300ms;   /* a state changes: a screen, a number, a highlight */
+  --t-fade: 500ms;   /* a highlight that was left behind goes out on its own, the next one never waits for it */
   --t-slow: 700ms;   /* a card tells its story or enters the page: a lift, the deck */
   --t-stagger: 90ms; /* the delay between neighbours that enter one after another */
   --t-loop: 6s;      /* one breath of an ambient glow that loops on its own */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);          /* enter and react */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);      /* move across the card */
+  --ease-soft: cubic-bezier(0.4, 0, 0.4, 1);           /* light that fades away */
   --spring: cubic-bezier(0.3, 1.36, 0.5, 1);
   /* hover: a card under the pointer brightens by the same glow and never moves */
   --glow-lift: 14%;
@@ -154,7 +156,7 @@ html.js .reveal {
 .action, #theme-toggle {
   background: transparent; color: var(--fg); border: 0;
   box-shadow: var(--button-line);
-  transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+  transition: transform var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .action {
