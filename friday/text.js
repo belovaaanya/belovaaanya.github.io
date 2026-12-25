@@ -15,7 +15,7 @@ export const CAST = {
     "11": ["Семён Семёнович", "инфобез", "Пароль от сейфа тоже на стикере?"],
     "12": ["Элеонора", "совет директоров", "Зачем поддержка клиентов? Они же уже купили"],
     "13": ["Наталья", "бухгалтерия", "Валерьянку проведу как канцтовары"],
-    "14": ["Геннадий Палыч", "клиент", "Мне всё нравится. Давайте ещё вариантов пять"],
+    "14": ["Геннадий Палыч", "клиент", "Племянник сделал то же самое в нейросети. Покажет после школы"],
     "15": ["Марат", "соседний отдел", "Давай я представлю наш проект. Как он называется?"],
     "16": ["Дядя Миша", "завхоз", "Шестой директор за три года. А шкаф всё тот же"],
     "17": ["Валерий Петрович", "аудитор", "По документам я сейчас в командировке на Бали"],
@@ -26,7 +26,7 @@ export const CAST = {
     "22": ["Коля", "снабжение", "Мне врач запретил планёрки. Справка есть"],
     "23": ["Зоя", "разработка", "Релиз в пятницу. А что делаем?"],
     "24": ["Муся 2.0", "ИИ", "Сделала письмо человечнее. Добавила „блин“"],
-    "25": ["Муся 3.0", "нейросеть на обучении", "Я освоила вашу работу. Как взять отпуск?"],
+    "25": ["Муся 3.0", "нейросеть на обучении", "Готово! Отпуск оформлен. Вы не уточнили, чей"],
     "26": ["Общий чат", "247 непрочитанных", "Коллеги, кто опять греет рыбу? Мы на третьем этаже"],
   },
   en: {
@@ -43,7 +43,7 @@ export const CAST = {
     "11": ["Mr. Briggs", "security", "Is the safe code on a sticky note too?"],
     "12": ["Eleanor", "board of directors", "Why support customers? They’ve already paid"],
     "13": ["Natalie", "accounting", "I expensed therapy as team building"],
-    "14": ["Mr. Dalton", "client", "I love it. Show me five more options"],
+    "14": ["Mr. Dalton", "client", "My nephew made the same thing with AI. He’ll show you after school"],
     "15": ["Miles", "the team next door", "Let me present our project. What’s it called?"],
     "16": ["Gus", "facilities", "Six CEOs in three years. Same filing cabinet"],
     "17": ["Mr. Pike", "auditor", "According to these receipts, I went to Bali. Did I have fun?"],
@@ -54,7 +54,7 @@ export const CAST = {
     "22": ["Nick", "procurement", "My doctor banned stand-ups. I have a note"],
     "23": ["Zoe", "development", "Release on Friday. What are we building?"],
     "24": ["Mittens 2.0", "AI", "I made the email sound more human. I forgot the attachment"],
-    "25": ["Mittens 3.0", "neural network in training", "I’ve learned your job. How do I book time off?"],
+    "25": ["Mittens 3.0", "neural network in training", "Done! The vacation is booked. You didn’t specify whose"],
     "26": ["The Team Chat", "247 unread", "Who’s microwaving fish on the eighth floor? We can smell it on the third"],
   },
 };
@@ -62,7 +62,7 @@ export const CAST = {
 export const T = {
   ru: {
     back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
-    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Вместо трона у меня офис, а вместо подданных коллеги с просьбами"],
+    idea: ["Как Тиндер, только с коллегами", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. За основу я взяла Reigns, карточную игру про короля, где каждый ответ это свайп влево или вправо. Там к нему приходят генералы и правители соседних королевств, а здесь к тебе коллеги с просьбами"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
     scale: [["Силы", "ты выгораешь", "энергия срывает тебя с места"], ["Заметность", "о тебе забывают", "в тебе видят соперника"], ["Отношения", "команда живёт без тебя", "тебе отдают все задачи"], ["Бюджет", "отдел распускают", "приходит аудит"]],
@@ -93,7 +93,7 @@ export const T = {
   },
   en: {
     back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
-    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. Instead of a throne you get an office, and instead of subjects, coworkers with a few quick favors to ask"],
+    idea: ["Like Tinder, but with coworkers", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. I took the swipe from Reigns, a card game about a king. He gets visits from generals and neighboring rulers. You get coworkers with a few quick favors to ask"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
     scale: [["Energy", "you burn out", "you’re too restless to stay"], ["Visibility", "people forget you exist", "the bosses see a rival"], ["Relationships", "the team moves on without you", "everyone hands you their tasks"], ["Budget", "the department is dissolved", "the auditors arrive"]],
