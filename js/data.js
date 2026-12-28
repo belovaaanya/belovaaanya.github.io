@@ -65,12 +65,12 @@ export const cases = [
   {
     id: "desktop", mock: true, fill: "#c9bcff", spot: "#ffc2ea", href: "bank-home/", live: true,
     title: "Редизайн главной страницы",
-    text: "Знакомство с банком прямо в делах",
+    text: "Концепт для Альфа-Бизнеса: знакомство с банком прямо в делах",
     number: "7", fact: "шагов знакомства с банком",
     media: [
-      { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1264], shots: [
-        { frame: 0, lift: [337, 753, 381, 476], note: "Налог и копилка", tap: [508, 1036] },
-        { frame: 0, lift: [734, 753, 576, 476], note: "Дела с заданиями", tap: [946, 931] },
+      { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1194], shots: [
+        { frame: 0, lift: [337, 667, 449, 494], note: "Налог и копилка", tap: [500, 945] },
+        { frame: 0, lift: [814, 990, 501, 171], note: "Знакомство с банком", tap: [1215, 1090] },
         { frame: 0 },
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
     ],
@@ -152,7 +152,7 @@ export const en = {
   "Открыть игру": "Open the game",
   "Точка входа": "Entry point",
   "Налог и копилка": "Tax and savings",
-  "Дела с заданиями": "Tasks with steps",
+  "Знакомство с банком": "Getting to know the bank",
   "Готовые рядом": "Ready ones first",
   "Форматы сразу": "Several formats",
   "Срок кода": "Code lifetime",
@@ -178,7 +178,7 @@ export const en = {
   "Спроектировала дашборд для принятия решений": "Designed a dashboard for making decisions",
   "отчёты собраны в одном окне": "reports brought into one view",
   "Редизайн главной страницы": "Home page redesign",
-  "Знакомство с банком прямо в делах": "Getting to know the bank right inside the tasks",
+  "Концепт для Альфа-Бизнеса: знакомство с банком прямо в делах": "A concept for Alfa-Business: getting to know the bank right inside the tasks",
   "шагов знакомства с банком": "steps to get to know the bank",
   "Собрала экспорт выписки в один короткий путь": "Brought statement export into one short flow",
   "Несколько форматов сразу, готовые выписки рядом": "Several formats at once, ready statements at hand",

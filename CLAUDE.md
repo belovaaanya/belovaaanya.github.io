@@ -79,8 +79,8 @@ copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
-**Bank home page case.** `bank-home/index.html` is a light page in Russian and English with its own script and the live mockup as data inside.
-The buttons, language switch, section labels, other cases and contacts are the shared ones. Its English texts live in the page, in `<script id="en">`. Bank, company, names and amounts are invented. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
+**Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; both are generated from one source kept outside the repo, so a change of one needs the same change in the other. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
+The header buttons, language switch, other cases and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
 so measure `shots[].lift` of the home card again when it changes.
 
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
