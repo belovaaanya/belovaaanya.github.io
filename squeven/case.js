@@ -1,7 +1,7 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
 import { SIZE, AREA_SIZE, SCREENS, DEMO } from "./screens.js";
-import { caseCover, caseAbout, caseTone, caseTakeaway, moreCases, sectionLabel } from "../js/components.js";
+import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { livePin, liveNotes, playPortions } from "../js/portions.js";
 import { runModels } from "../js/model.js";
@@ -209,7 +209,6 @@ function build(lang) {
   ${caseTakeaway(t.takeaway, phones("add", "pair-offer", "balances", "transfers", "settled"))}
   <section class="case">${sectionLabel(t.labels.result)}${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").before(moreCases("squeven", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }

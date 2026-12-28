@@ -74,13 +74,16 @@ the PDF in the same change, or the download goes stale.
 and has diverged since: edit it here, never refresh it by plain copying (README says why). The case page's screens in `assets/cash-qr/` are shot from that
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
+**Statement case is light**, built like the bank home case: the task and three goals, a claim with a hypothesis and its metric for each goal, special cases behind tabs, the palette by meaning, the result. It has no `caseCover`, `caseAbout` or `caseTakeaway`.
+Its four colours mean the same on the page and in the prototype: blue for ready statements, lime for the one just created, violet for a draft, pink for a warning. Do not use them as decoration.
+
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
 `case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
 Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
 
 **Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; both are generated from one source kept outside the repo, so a change of one needs the same change in the other. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
-The header buttons, language switch, other cases and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
+The header buttons, language switch and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
 so measure `shots[].lift` of the home card again when it changes.
 
 **Game «Дожить до пятницы».** `friday/` is Anna's card game with its story and characters, not a case: it lives in `game` of `data.js`, outside `cases[]`, and its low
@@ -93,14 +96,13 @@ The page tells a few endings and no more, the winning one stays a secret.
 
 **Every case page has the same frame**, built by `js/components.js`, styled at the end of `css/styles.css`, shown on `design/`: `caseCover`
 (a wide cover on the colour of the home card, over a centred title), `caseAbout` («[ О проекте ]», the essence in one phrase, the facts «Задача / Моя роль / Срок / Результат»),
-`sectionLabel` on the first section of each part, `caseTakeaway` (a phrase from the case over 3–5 screens, right before the result) and `moreCases` before the contacts
-(built from `cases[]`, so a new case with `href` joins by itself). The words sit in the page's `T` (`labels`, `phrase`, `facts`, `takeaway`). A fact with an empty text is not shown:
+`sectionLabel` on the first section of each part, `caseTakeaway` (a phrase from the case over 3–5 screens, right before the result). The contact buttons and the one link back to the home page come from `caseActions` (`js/shared.js`); there is no row of other cases, that was Anna's decision. The words sit in the page's `T` (`labels`, `phrase`, `facts`, `takeaway`). A fact with an empty text is not shown:
 never invent one, ask Anna. No perspective mockups, no caps.
 
 **VOC dashboard case.** `voc-dashboard/` is self-contained: copy lives in the `T` object of
 `voc-dashboard/case.js`, styles in `voc-dashboard/case.css`; edit content there, not in `data.js`.
 It is one story and the model for the other cases: «О проекте» for a hiring manager, then problem, the stakeholder map (`who`, `rings`), research (who said it, what it became), solution, process (the double diamond in `phases`, the log of edits with priorities, the agents, the roadmap `miles`, where `turn` marks the change of direction) and the outcome. Every block defends one thesis: its title states what the work proves (a careful process, a needed product, a grounded decision), not what the block contains, and everything under the title is evidence for it.
-Every section follows from the one before; one idea appears once, so the page has no `caseTakeaway`. It also has no `moreCases`: one link back to the portfolio (`home`) stands before the contacts. Plain columns (`columns()`), rows and lines carry the structure, outlined
+Every section follows from the one before; one idea appears once, so the page has no `caseTakeaway`. Plain columns (`columns()`), rows and lines carry the structure, outlined
 cards are only for product screens. `tour` asks the product manager's questions over `assets/alfa/path.webp`; `REGIONS` are pixels of it. Counts, dates and sources of the work come from the public project journal: never invent one, and say plainly that the effect is not measured.
 All its product data is synthetic. The page is black and white: gradients, glass (`--glass`, `--glass-edge`) and white light (`--light`, `--shine`). An accent in a scheme is the brightest, glowing part, never a colour; red and green stay on the dashboard screens and mean only bad / good. On the other cases `caseTone()` paints the second line of the title in the colour of the home card. Every home card with screens says under its text that their data is synthetic (`mock: true`); this page says it in the same words under the cover. On the case page the metric-card states are
 screenshots of the real card from the synthetic demo (`assets/alfa/states/`, a dark and a light file each).

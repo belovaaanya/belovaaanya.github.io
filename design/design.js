@@ -1,7 +1,7 @@
 // The design system, live: every token is read from :root of css/styles.css and every component is built by the site's own code.
 import { bio, cases, game } from "../js/data.js";
 import { buildActions } from "../js/shared.js";
-import { box, textEl, caseButton, caseCover, caseAbout, caseTakeaway, moreCases, sectionLabel, paint, renderExtra, renderCovers, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
+import { box, textEl, caseButton, caseCover, caseAbout, caseTakeaway, sectionLabel, paint, renderExtra, renderCovers, renderFooter, buildLangSwitch, markLang, followGlow } from "../js/components.js";
 import { runLive } from "../js/live.js";
 import { runModels } from "../js/model.js";
 import { runCast } from "../js/cast.js";
@@ -150,8 +150,7 @@ function casePage() {
     label("Обложка"), live(caseCover("statement", phones("home", "hub", "preview"))),
     label("О проекте, факт без текста не показывается"), live(caseAbout({ label: "О проекте", phrase: "Фраза, в которой вся суть кейса", facts: [["Задача", "Что было не так"], ["Моя роль", "Что сделала сама"], ["Срок", "Сколько заняло"], ["Результат", "Чем закончилось"]] })),
     label("Подпись раздела"), live(sectionLabel("Процесс")),
-    label("Вывод поверх экранов"), live(caseTakeaway("Готовая выписка ждёт там, откуда клиент начал", phones("hub", "setup", "ready", "preview", "send"))),
-    label("Другие кейсы"), moreCases("statement", "ru"));
+    label("Вывод поверх экранов"), live(caseTakeaway("Готовая выписка ждёт там, откуда клиент начал", phones("hub", "setup", "ready", "preview", "send"))));
 }
 
 function home() {

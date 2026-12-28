@@ -1048,16 +1048,14 @@ document.querySelectorAll('.stage').forEach(st=>{const b=document.createElement(
 b.onclick=()=>{const mk=st.querySelector('.mk'),w=st.clientWidth,h=st.clientHeight,g=document.createElement('div'),m=mk.cloneNode(false),R=m.attachShadow({mode:'open'});R.adoptedStyleSheets=mk.shadowRoot.adoptedStyleSheets;R.append(...[...mk.shadowRoot.childNodes].map(n=>n.cloneNode(true)));R.querySelectorAll('.arc canvas').forEach(c=>c.remove());R.querySelectorAll('.arc img').forEach(c=>c.style.opacity='');g.className='zi';g.inert=true;const k=Math.max((innerWidth-32)/w,Math.min(1304/w,(innerHeight-92)/h));g.style.cssText=`width:${w}px;height:${h}px;zoom:${k};border-radius:${getComputedStyle(st).borderRadius}`;g.append(m);B.replaceChildren(g);Z.showModal();B.scrollTo(0,0)};st.append(b)})})();
 </script><script type="module">
 import { bio } from "../js/data.js";
-import { moreCases, tr, markLang } from "../js/components.js";
+import { setLang, tr, markLang } from "../js/components.js";
 import { caseActions } from "../js/shared.js";
 const lang = document.documentElement.lang, root = document.getElementById("more");
 const footer = document.createElement("footer"), title = document.createElement("h2");
-const cards = moreCases("desktop", lang); // also sets the language of tr()
+setLang(lang);
 footer.className = "footer"; title.className = "footer__title"; title.textContent = tr(bio.contactTitle);
 footer.append(title, caseActions(bio, tr, lang));
-const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.05 });
-cards.querySelectorAll(".block").forEach((b) => io.observe(b));
-root.replaceChildren(cards, footer);
+root.replaceChildren(footer);
 const group = document.querySelector("header .lang-switch");
 markLang(group, lang);
 group.addEventListener("click", (e) => {
