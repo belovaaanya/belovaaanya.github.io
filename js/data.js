@@ -231,7 +231,6 @@ export const en = {
   "Данные на экранах синтетические": "The data on the screens is synthetic",
   "Открыть": "Open",
   "Смотреть кейс": "View the case",
-  "Другие кейсы": "Other cases",
   "Кейс в процессе": "Case in progress",
   "400 000": "400,000",
   "Иллюстрации": "Illustrations",

@@ -331,10 +331,6 @@ h3 + .cols { margin-top: 0; }
 .event--outage { --event: light-dark(#a64808, #ff8a3d); }
 .event--release { --event: light-dark(#00cc88, #2dda93); }
 
-/* the way home shares the row of the contact buttons, at the right edge of the card */
-.voc-page .footer .actions { align-self: stretch; }
-.voc-home { margin-left: auto; }
-
 .as-of { margin-top: var(--space-8); color: var(--text-2); font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) { .people__body, .people__toggle::after, .people .rings *, .tour__steps::before, .tour__steps::after, .tour__canvas, .tour__hole, .rows li, .rows li:hover, .diamond [data-stage-of], .diamond [data-half], .diamond__phases > li > *, .diamond__phases > li::before { transition: none; } }

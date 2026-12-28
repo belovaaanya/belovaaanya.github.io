@@ -12,7 +12,7 @@ const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 // All product data on the page is synthetic; dates, sources and counts of the work come from the project journal
 const T = {
   ru: {
-    back: "Портфолио", home: "На главную", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
+    back: "Портфолио", title: "Дашборд VOC", kicker: "Альфа-Банк · дашборд VOC", h1: ["Сократила путь ", "от обратной связи до продуктового решения"],
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
     labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам отвечает, почему изменилась оценка, в день вопроса",
@@ -113,7 +113,7 @@ const T = {
     asOf: "Документы, решения и автотесты посчитаны на 25 декабря 2026, встречи и задачи на середину декабря",
   },
   en: {
-    back: "Portfolio", home: "Home", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
+    back: "Portfolio", title: "VOC dashboard", kicker: "Alfa-Bank · VOC dashboard", h1: ["I cut the path ", "from feedback to a product decision"],
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
     labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", process: "Process", result: "Outcome" },
     phrase: "Product managers answer why the score changed themselves, the day the question comes up",
@@ -310,9 +310,7 @@ function build(lang) {
     <h3>${t.reuse}</h3>${columns(t.reuses)}
     <h3>${t.compare}</h3>${columns(t.measures)}<p class="as-of">${t.asOf}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  const contacts = page.content.querySelector(".footer");
-  contacts.append(caseActions(bio, tr, lang));
-  contacts.querySelector(".actions").insertAdjacentHTML("beforeend", `<a class="action action--ghost voc-home" href="../">${t.home} →</a>`);
+  page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
 

@@ -224,18 +224,6 @@ export function caseTakeaway(phrase, screens) {
   return `<section class="takeaway" style="--total:${total.toFixed(4)};--count:${screens.length}"><div class="takeaway__screens" aria-hidden="true">${screens.map(screenPiece).join("").replaceAll("<img", '<img loading="lazy"')}</div><h2 class="takeaway__phrase">${nbsp(phrase)}</h2></section>`;
 }
 
-// The other cases before the contacts: the home cards at rest, one picture each.
-const DASHBOARD = { as: "window", src: "assets/alfa/dashboard.webp" };
-export function moreCases(current, lang) {
-  setLang(lang);
-  const cards = cases.filter((c) => c.href && c.id !== current).map((c) => {
-    const { media: [{ as, frames }], ...card } = tr(c);
-    const still = as === "dash" ? DASHBOARD : { as, src: frames[0] };
-    return renderCase({ ...card, id: "more", live: false, still: 0, href: `${ROOT}${c.href}${lang === "en" ? "?lang=en" : ""}`, media: [{ ...still, src: ROOT + still.src, alt: "" }] }, "h3");
-  });
-  return box("section", "case more", textEl("h2", "case__title more__title", tr("Другие кейсы")), box("div", "more__cards", ...cards));
-}
-
 // The contact footer: white on the home page and in the game, dark on the case pages.
 export function renderFooter(b, variant) {
   const f = box("footer", `block footer${variant === "light" ? " footer--light" : ""}`);

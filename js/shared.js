@@ -37,9 +37,11 @@ export function buildActions(actions, contextClass) {
   return wrap;
 }
 
-// The contact buttons of a case page footer, one level below the root: texts through the page's `tr`, the CV in the page's language.
+// The contact buttons of a case page footer and the way home, one level below the root: texts through the page's `tr`, the CV in the page's language.
 export function caseActions(bio, tr, lang) {
-  return buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), done: a.done && tr(a.done), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href })));
+  const row = buildActions(bio.actions.map((a) => ({ ...a, label: tr(a.label), done: a.done && tr(a.done), href: a.href === "cv.html" ? `../cv.html${lang === "en" ? "?lang=en" : ""}` : a.href })));
+  row.append(makeLink({ label: lang === "en" ? "Home →" : "На главную →", href: "../" }, "action action--ghost action--home"));
+  return row;
 }
 
 // An email button copies the address and shows `done` for two seconds; it never opens a mail app.

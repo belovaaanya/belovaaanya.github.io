@@ -10,7 +10,7 @@ export const MARKS = {
  "ready-ru": [62.6],
  "closed-empty-ru": [19.5,57.6],
  "closed-preview-ru": [44.1],
- "offline-ru": [86.2],
+ "offline-ru": [84.7],
  "back-ru": [62.1,85],
  "empty-ru": [41.5],
  "calendar-ru": [59.9],
@@ -26,10 +26,10 @@ export const MARKS = {
  "ready-en": [62.6],
  "closed-empty-en": [19.5,60.1],
  "closed-preview-en": [44.1],
- "offline-en": [86.2],
+ "offline-en": [84.7],
  "back-en": [62.1,85],
  "empty-en": [41.5],
  "calendar-en": [59.9],
- "busy-en": [20.7],
+ "busy-en": [22.2],
  "ready-toast-en": [85.5]
 };

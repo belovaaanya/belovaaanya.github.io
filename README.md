@@ -173,7 +173,7 @@ js/model.js         the 3D character on a home card: peeks out from behind the p
 js/cast.js          makes the characters on the game card 3D with friday/cats3d.js; loads when the card is near
 js/main.js          renders the home page from data.js, reveal-on-scroll (IntersectionObserver)
 js/components.js    building blocks of the home page (cards, pictures, footer, RU | EN switch, pointer glow) and of the case pages
-                    (cover, about with the facts, section label, takeaway, other cases)
+                    (cover, about with the facts, section label, takeaway)
 js/dash.js          loads the captured demo dashboard into its card (shadow root) and translates it
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page

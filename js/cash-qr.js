@@ -2,7 +2,7 @@ import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
 import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
-import { caseCover, caseAbout, caseTone, caseTakeaway, moreCases, sectionLabel } from "./components.js";
+import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "./components.js";
 import { livePin, liveNotes, playPortions } from "./portions.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
 
@@ -212,7 +212,6 @@ function build(lang) {
     <p class="qr-note">${nbsp(t.note)}</p>
     <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a></div></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
-  page.content.querySelector(".footer").before(moreCases("qr", lang));
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
 }
