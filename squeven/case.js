@@ -1,6 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { SIZE, AREA_SIZE, SCREENS, DEMO } from "./screens.js";
+import { SIZE, AREA_SIZE, SCREENS, DEMO, PLAYS } from "./screens.js";
 import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { livePin, liveNotes, playPortions } from "../js/portions.js";
@@ -30,7 +30,7 @@ const T = {
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, это 65,10 €, платит Дима", ["Под суммой сразу евро, поэтому ошибку в валюте видно до сохранения", "Все категории в одной строке, выбирают одним нажатием", "Плательщик, участники и дата уже подставлены. Их меняют, только если нужно"]],
       ] },
       { title: "Сказать расход вслух", lead: "Когда руки заняты, расход можно продиктовать одной фразой", shots: [
-        ["voice", "Запись", "Экран записи голоса с подсказкой, что сказать", ["Подсказка перечисляет, что стоит назвать, поэтому заучивать команды не нужно", "Видно, что приложение слушает и сколько секунд осталось"]],
+        ["voice", "Запись голоса", "Экран записи голоса, волна движется вместе с речью, над ней подсказка, что сказать", ["Подсказка перечисляет, что стоит назвать, поэтому заучивать команды не нужно", "Волна движется вместе с голосом, поэтому видно, что запись идёт. Ниже отсчёт секунд"]],
         ["voice-heard", "Форма из фразы", "Форма заполнена из фразы, вино за 45 лари, платил Борис, делим на троих", ["Фраза остаётся на экране, её можно сверить с формой или вернуть всё как было", "Под строками стоят слова, из которых они получились. Сохраняет расход всё равно человек"]],
       ] },
       { title: "Скидываться только за своё", lead: "Вино пьют не все, и ужин у каждого свой. Это решают на одном экране", shots: [
@@ -87,7 +87,7 @@ const T = {
         ["add", "New expense", "New expense form, khinkali for 186 lari, which is €65.10, paid by Dima", ["Euros stand right under the amount, so a wrong currency shows before saving", "All categories fit in one line, and one tap picks one", "Payer, people and date are filled in. You change them only when needed"]],
       ] },
       { title: "Say an expense out loud", lead: "When your hands are full, one phrase is enough", shots: [
-        ["voice", "Recording", "The voice screen with a hint about what to say", ["The hint lists what to mention, so there are no commands to learn", "You see that the app is listening and how many seconds are left"]],
+        ["voice", "Voice recording", "The voice screen, a wave moves with the speech, a hint above it lists what to say", ["The hint lists what to mention, so there are no commands to learn", "The wave moves with your voice, so you can tell it is recording. The seconds left are below"]],
         ["voice-heard", "Form from a phrase", "The form filled from a phrase, wine for 45 lari, Boris paid, split between three", ["The phrase stays on the screen, so you can compare it with the form or undo it", "Under the lines are the words they came from. A person still saves the expense"]],
       ] },
       { title: "Pay only for your part", lead: "Not everyone drinks wine, and everyone orders their own dinner. One screen handles both", shots: [
@@ -137,11 +137,23 @@ const at = ([x, y]) => `left:${x}%;top:${y}%`;
 const screen = (name, alt, eager) => img(name, ...SIZE, alt, eager);
 const figure = (title, label, inside) => `<figure class="shot shot--phone"><figcaption>${label ? `<span>${label}</span>` : ""}<b>${nbsp(title)}</b></figcaption>${inside}</figure>`;
 
+// The app's own wave over the still one of the shot. Levels are the loudness of an invented phrase.
+const SPEECH = [0.3, 0.55, 0.85, 0.6, 0.35, 0.7, 1, 0.75, 0.4, 0.15, 0, 0.05, 0.4, 0.8, 0.55, 0.9, 0.65, 0.3, 0.1, 0, 0.35, 0.65, 0.45, 0.75, 0.5, 0.2, 0, 0.25, 0.7, 0.95, 0.6, 0.8, 0.45, 0.1];
+const BARS = 25, SECONDS = 6;
+const recording = `<span class="sq-wave" aria-hidden="true">${SPEECH.slice(0, BARS).map((level) => `<i style="--level:${level}"></i>`).join("")}</span><i class="sq-time" aria-hidden="true"></i>`;
+
+// A short play goes over the shot: the screens before and after it, and a finger that presses.
+const steps = (name) => {
+  const play = PLAYS[name];
+  if (!play) return "";
+  return play.map(({ screen: next }) => (next === name ? "" : `<span class="sq-step" data-screen="${next}" aria-hidden="true">${screen(next, "")}</span>`)).join("") + `<i class="sq-finger" aria-hidden="true"></i>`;
+};
+
 const portion = ({ title, lead, shots }) => {
   let n = 0;
   const figures = shots.map(([name, label, alt]) => {
-    const inside = screen(name, alt) + SCREENS[name].pins.map((p, i) => livePin(p, SCREENS[name].areas[i], ++n, AREA_SIZE)).join("");
-    return figure(label, "", `<div class="phone">${inside}</div>`);
+    const inside = screen(name, alt) + (name === "voice" ? recording : "") + SCREENS[name].pins.map((p, i) => livePin(p, SCREENS[name].areas[i], ++n, AREA_SIZE)).join("");
+    return figure(label, "", `<div class="phone"${PLAYS[name] ? ` data-play="${name}"` : ""}>${inside}${steps(name)}</div>`);
   }).join("");
   return `<div class="portion portion--live"><div class="portion__claim"><h3>${nbsp(title)}</h3><p>${nbsp(lead)}</p></div>
       <div class="portion__screens scroll-x" tabindex="0" role="group" aria-label="${title}"><div class="shots">${figures}</div></div>
@@ -223,6 +235,56 @@ function runDemo(box) {
   plan();
 }
 
+const COMING = 700, PRESS = 260, BAR_MS = 80;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+// Plays while the phone is on screen and no comment is lit; the comments need the shot itself.
+async function runPlay(phone) {
+  const own = phone.dataset.play, play = PLAYS[own], finger = phone.querySelector(".sq-finger"), portion = phone.closest(".portion");
+  let seen = false, now = play.findIndex((s) => s.screen === own);
+  const busy = () => !seen || document.hidden || portion.classList.contains("is-lit");
+  const show = (i) => {
+    now = i;
+    const { screen: name } = play[i];
+    phone.classList.toggle("is-away", name !== own);
+    phone.querySelectorAll(".sq-step").forEach((s) => s.classList.toggle("is-on", s.dataset.screen === name));
+    phone.dispatchEvent(new CustomEvent("step", { detail: name === own }));
+  };
+  // False when the play was cut short.
+  const hold = async (ms) => { for (let left = ms; left > 0; left -= 100) { if (busy()) return false; await wait(100); } return true; };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.6 }).observe(phone);
+  if (own === "voice") runRecording(phone, () => seen);
+  for (;;) {
+    const { hold: ms, tap } = play[now];
+    let whole = await hold(ms);
+    if (whole && tap) {
+      finger.style.cssText = at(tap);
+      finger.classList.add("is-near");
+      whole = await hold(COMING);
+      if (whole) { finger.classList.add("is-down"); await wait(PRESS); }
+    }
+    finger.classList.remove("is-near", "is-down");
+    if (whole) show((now + 1) % play.length);
+    else {
+      show(play.findIndex((s) => s.screen === own));
+      while (busy()) await wait(200);
+    }
+  }
+}
+
+// As in the app: a new bar comes at the end and the others move to the left.
+function runRecording(phone, seen) {
+  const bars = [...phone.querySelectorAll(".sq-wave i")], time = phone.querySelector(".sq-time");
+  let levels = SPEECH.slice(0, BARS), beat = BARS, from = performance.now();
+  phone.addEventListener("step", (e) => { if (e.detail) { levels = levels.map(() => 0); beat = 0; from = performance.now(); } });
+  setInterval(() => {
+    if (!seen() || document.hidden) return;
+    levels = [...levels.slice(1), SPEECH[beat++ % SPEECH.length]];
+    bars.forEach((bar, i) => bar.style.setProperty("--level", levels[i]));
+    time.style.setProperty("--second", Math.min(SECONDS - 1, Math.floor((performance.now() - from) / 1000)));
+  }, BAR_MS);
+}
+
 function setLanguage(lang) {
   try { localStorage.setItem("lang", lang); } catch (e) {}
   document.documentElement.lang = lang;
@@ -241,6 +303,7 @@ document.documentElement.classList.add("js");
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
 
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) app.querySelectorAll("[data-play]").forEach(runPlay);
 runDemo(app.querySelector(".sq-demo"));
 playPortions(app);
 

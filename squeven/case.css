@@ -1,6 +1,6 @@
 /* Squeven case page, builds on styles.css and case-flow.css. Lime and the screen grey are the product's own colours */
 /* this page's palette: Squeven's own lime, paper and ink */
-:root { --sq-lime: #C8FA2E; --sq-paper: #EFEFEC; --sq-ink: #1C1C1C; }
+:root { --sq-lime: #C8FA2E; --sq-paper: #EEEFEB; --sq-ink: #1C1C1C; }
 .sq-page { --edge: 0 0 0 1px var(--pill-line); }
 .sq-bar { margin-bottom: 56px; }
 .sq-space { flex: 1; }
@@ -36,6 +36,32 @@
   .sq-tap { transform: scale(1.5); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-base) var(--ease-out); }
   .is-tapped .sq-tap { opacity: 1; transform: scale(0.9); }
 }
+
+/* @product-screen — a finger and the recording drawn over Squeven's own screens */
+/* short play on a phone: a finger presses, the next screen comes over the shot */
+.sq-step { position: absolute; z-index: 2; inset: 0; border-radius: inherit; overflow: hidden; opacity: 0; visibility: hidden; }
+.sq-step.is-on { opacity: 1; visibility: visible; }
+.sq-page .phone.is-away .pin, .sq-page .is-lit :is(.sq-step, .sq-finger) { opacity: 0; }
+.sq-finger { position: absolute; z-index: 3; left: 0; top: 0; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(28, 28, 28, 0.35); box-shadow: 0 0 0 2px #fff; opacity: 0; pointer-events: none; }
+.sq-finger::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px #fff; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sq-step { transition: opacity var(--t-base) var(--ease-out), visibility 0s var(--t-base); }
+  .sq-step.is-on { transition-delay: 0s; }
+  .sq-finger { transform: translate(20px, 56px); transition: opacity var(--t-base) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+  .sq-finger.is-near { opacity: 1; transform: none; }
+  .sq-finger.is-down { animation: sq-press var(--t-base) var(--ease-out); }
+  .sq-finger.is-down::after { animation: sq-ring var(--t-slow) var(--ease-out); }
+}
+@keyframes sq-press { 40% { transform: scale(0.7); } }
+@keyframes sq-ring { from { opacity: 1; } to { opacity: 0; transform: scale(2.2); } }
+
+/* the voice wave and the seconds over the still ones of the shot, in the app's own px: 1 px = 1/390 of the screen */
+.phone:has(.sq-wave) { container-type: inline-size; }
+.sq-wave, .sq-time { --px: calc(100cqw / 390); position: absolute; left: calc(16 * var(--px)); }
+.sq-wave { top: calc(424 * var(--px)); display: flex; align-items: center; gap: calc(7 * var(--px)); width: calc(312 * var(--px)); height: calc(84 * var(--px)); padding-left: calc(8 * var(--px)); background: var(--sq-paper); }
+.sq-wave i { flex: none; width: calc(5 * var(--px)); height: calc((8 + var(--level) * 76) * var(--px)); border-radius: calc(3 * var(--px)); background: var(--sq-ink); }
+.sq-time { --second: 0; top: calc(516 * var(--px)); width: calc(200 * var(--px)); height: calc(36 * var(--px)); background: url("../assets/squeven/voice-time.webp") 0 calc(var(--second) * -36 * var(--px)) / 100% auto no-repeat; }
+/* @end */
 
 /* process artifacts, same look as in the QR case */
 .artifact { width: 100%; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
