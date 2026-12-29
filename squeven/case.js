@@ -25,7 +25,7 @@ const T = {
     partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Что приложение делает без сети и без курса валюты"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
-        ["trips", "Группы", "Список групп, Грузия крупно с суммой 34,93 €, ниже квартира и день рождения", ["Группа, в которой сейчас тратят, стоит первой и крупно. Сумму видно, не открывая её", "Остальные группы занимают по строке. У каждой свой цвет, и внутри группы он тот же"]],
+        ["trips", "Группы", "Список групп, Грузия крупно с суммой 34,93 €, ниже квартира и день рождения", ["Группа, в которой сейчас тратят, стоит первой и крупно. Сумму видно, не открывая её", "Остальные группы занимают по строке. Цвет группы сохраняется и внутри неё"]],
         ["group", "Группа", "Экран группы «Грузия», мне должны 34,93 €, ниже перевод от Бориса и расходы по дням", ["Главная цифра стоит первой, со словами «Тебе должны». Угадывать по знаку не нужно", "Кто вернёт деньги, видно сразу. Нажатие открывает готовый перевод", "Расходы идут по дням. На строке видно, кто платил и за что", "Новый расход добавляют внизу, там, где лежит большой палец"]],
         ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, это 65,10 €, платит Дима", ["Под суммой сразу евро, поэтому ошибку в валюте видно до сохранения", "Все категории в одной строке, выбирают одним нажатием", "Плательщик, участники и дата уже подставлены. Их меняют, только если нужно"]],
       ] },
@@ -40,11 +40,11 @@ const T = {
       { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
         ["pair-offer", "Предложение", "Аня предлагает считать пару вместе, кнопки «Согласиться» и «Отказаться»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки рядом и одного размера"]],
         ["balances", "Балансы", "Балансы, хватит трёх переводов, у Ани и Димы общая строка +112,21 €", ["Сначала сказано, сколько переводов нужно, и сразу весь список", "Аня и Дима это такая же строка, как у всех, только на ней двое. Долга между ними нет"]],
-        ["balance-trace", "Из чего сложилось", "Баланс Ани и Димы, +112,21 €, вклад каждого и расходы, из которых он сложился", ["Внутри пары видно вклад каждого, хотя рассчитываются они вместе", "Любую сумму можно проверить по расходам, у каждого указан курс его дня"]],
+        ["balance-trace", "Из чего сложилось", "Баланс Ани и Димы, +112,21 €, вклад каждого и расходы, из которых он сложился", ["Внутри пары видно вклад каждого, хотя рассчитываются они вместе", "Любую сумму можно проверить по расходам. Если платили в другой валюте, рядом указан курс"]],
       ] },
       { title: "Рассчитаться и увидеть, что всё ровно", lead: "Деньги переводят в банке, а здесь отмечают, что долг закрыт", shots: [
         ["transfer", "Перевод", "Перевод от Бориса на 34,93 €, под суммой написано «весь долг»", ["Сумма уже подставлена, и сказано, что это весь долг", "Кто переводит и кто получает, написано словами. Остаётся нажать «Записать»"]],
-        ["settled", "Всё ровно", "Экран в цвете группы, «Ты в расчёте»", ["Итог написан словами на весь экран в цвете группы. Он появляется один раз, когда мой баланс стал нулевым"]],
+        ["settled", "Всё ровно", "Экран в цвете группы, «Ты в расчёте»", ["Итог написан словами на весь экран в цвете группы. Он появляется один раз, после перевода, который закрыл мой баланс"]],
       ] },
     ],
     edges: [
@@ -82,7 +82,7 @@ const T = {
     partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "What the app does without a connection or an exchange rate"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
-        ["trips", "Groups", "A list of groups, Georgia is large with €34.93, a flat and a birthday are below", ["The group in use comes first and large. The amount shows without opening it", "The other groups take one line each. Every group has its own colour and keeps it inside"]],
+        ["trips", "Groups", "A list of groups, Georgia is large with €34.93, a flat and a birthday are below", ["The group in use comes first and large. The amount shows without opening it", "The other groups take one line each. A group keeps its colour inside"]],
         ["group", "Group", "The Georgia group, I am owed €34.93, below are a transfer from Boris and expenses by day", ["The main number comes first, with the words “You’re owed”. There is no sign to decode", "You see right away who pays you back. A tap opens the transfer, already filled in", "Expenses go by day. Each line says who paid and what for", "You add an expense at the bottom, where your thumb already is"]],
         ["add", "New expense", "New expense form, khinkali for 186 lari, which is €65.10, paid by Dima", ["Euros stand right under the amount, so a wrong currency shows before saving", "All categories fit in one line, and one tap picks one", "Payer, people and date are filled in. You change them only when needed"]],
       ] },
@@ -97,17 +97,17 @@ const T = {
       { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
         ["pair-offer", "Suggestion", "Anya suggests counting the couple as one, with Agree and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit together and are the same size"]],
         ["balances", "Balances", "Balances, three transfers are enough, Anya and Dima share one line of +€112.21", ["First it says how many transfers are needed, with the whole list right below", "Anya and Dima are a line like any other, just with two people on it. There is no debt between them"]],
-        ["balance-trace", "What it’s made of", "The balance of Anya and Dima, +€112.21, each person’s part and the expenses behind it", ["You still see each person’s part, although the couple settles up as one", "Any amount can be checked against the expenses, each with the rate of its day"]],
+        ["balance-trace", "What it’s made of", "The balance of Anya and Dima, +€112.21, each person’s part and the expenses behind it", ["You still see each person’s part, although the couple settles up as one", "Any amount can be checked against the expenses. If one was paid in another currency, its rate is shown"]],
       ] },
       { title: "Settle up and see that it’s even", lead: "The money moves in a bank app. Here you mark the debt as cleared", shots: [
         ["transfer", "Transfer", "A transfer of €34.93 from Boris, marked as the whole debt", ["The amount is filled in, and the screen says it is the whole debt", "Who sends and who receives is written in words. All that’s left is to press Record"]],
-        ["settled", "All even", "A screen in the group’s colour saying “You are settled”", ["The outcome fills the screen in the group’s colour. It shows once, when my balance reaches zero"]],
+        ["settled", "All even", "A screen in the group’s colour saying “You are settled”", ["The outcome fills the screen in the group’s colour. It shows once, after the transfer that brings my balance to zero"]],
       ] },
     ],
     edges: [
       { title: "The connection drops", lead: "This is normal on a trip, so the expense is saved on the phone", shots: [
         ["edge-offline", "Expense offline", "The group offline, a taxi expense waits to be sent and already counts in the total", ["The top line says the change will be sent later. The form is not blocked", "The expense is already in the list and in the total, labelled as waiting"]],
-        ["edge-rate", "Unknown rate", "An expense of 240 lira, a line says the rate will appear once it is sent", ["We don’t make up a rate and say when it will arrive. Until then the expense stays out of the balances"]],
+        ["edge-rate", "Unknown rate", "An expense of 240 lira, a line says the rate will appear once it is sent", ["We don’t make up a rate. The screen says when it will arrive, and until then the expense stays out of the balances"]],
       ] },
     ],
     end: ["Where it ", "landed"], endNotes: [["Done", "The app for shared expenses is out on Google Play. A couple with a shared budget settles up in it as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance. Then add shares, percentages and several payers"]],
