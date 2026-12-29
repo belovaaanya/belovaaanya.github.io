@@ -70,7 +70,7 @@ export const T = {
     rule: [
       ["Обещания возвращаются", "Пообещать легко. Через несколько месяцев придётся сдержать слово или нарушить его"],
       ["Риск видно заранее", "Под смелым ответом написаны шансы. Чем меньше сил, тем они хуже"],
-      ["Коллеги всё помнят", "Поможешь, и тебя прикроют. А шёпотом могут и соврать"],
+      ["Коллеги всё помнят", "Поможешь, и тебя прикроют"],
       ["Раз в год итоги", "Начальство вспоминает твои дела и решает, будет ли премия"],
     ],
     path: ["От джуна до кресла генерального", "Начинаешь с тремя шкалами. На тимлиде появляется команда, а с ней и четвёртая шкала"],
@@ -114,7 +114,7 @@ export const T = {
     rule: [
       ["Promises return", "Promising is easy. A few months later you keep your word or break it"],
       ["You see the risk upfront", "A bold answer shows its odds. The less energy you have, the worse they get"],
-      ["Coworkers remember", "Help them and they’ll cover for you. Their whispered tips may still be lies"],
+      ["Coworkers remember", "Help them and they’ll cover for you"],
       ["Once a year, a review", "The bosses go over what you did and decide on your bonus"],
     ],
     path: ["From junior to the CEO’s chair", "You start with three meters. Team lead brings a team, and a fourth meter with it"],
