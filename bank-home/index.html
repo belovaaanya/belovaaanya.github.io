@@ -709,9 +709,10 @@ select{display:block;font:inherit;font-size:16px;min-height:44px;width:100%;padd
 .dash:not(.own) .rc3 .clh button{display:none!important}
 .dash .bn>div{padding-left:20px!important}.dash .bn.nw p{max-width:140px}
 .blue.blue .big1.big1>u.rc.rc{background:var(--k)!important;color:#fff!important}
-.way .wy .arc.q4.q4{left:auto;right:-188px;bottom:-42px;width:302px;transform:none!important}
+.way .wy .arc.q4.q4{left:auto;right:-155.5px;bottom:-31px;width:311px;transform:none!important}
 .way:not(:has(.stl:not(.was))) .wy.wy .pr{margin-top:auto}
 .rc3.way.way:has(.was) .stl:not([data-s='0']){--pw:154px auto}
+.way .wy.wy .pr p{color:#55565e}
 .way .wy .arc.q4 svg{-webkit-mask:none;mask:none;overflow:visible;display:block;width:100%}
 </style></template>
 <script>{
@@ -882,7 +883,7 @@ let arcN=0;
 const arcG=(a,h,R,W,fade)=>{const n='sg'+arcN++,[x,y]=XY(a,R),[X,Y]=XY(h,R),st=PAL.map((c,i)=>`<stop offset="${i/2}" stop-color="rgb(${c})"${fade&&!i?' stop-opacity="0"':''}/>`).join(''),on=h>a,RD=`M0-${R}A${R} ${R} 0 1 1 0 ${R}A${R} ${R} 0 1 1 0-${R}`;
  return`<defs><linearGradient id="${n}" gradientUnits="userSpaceOnUse" x1="${x}" y1="${y}" x2="${X}" y2="${Y}">${st}</linearGradient><radialGradient id="${n}t" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R+W/2}"><stop offset="${((R-W/2)/(R+W/2)).toFixed(3)}" stop-color="#e2e4ea"/><stop offset="1" stop-color="#f3f4f7"/></radialGradient><filter id="${n}f" filterUnits="userSpaceOnUse" x="-120" y="-120" width="240" height="240"><feGaussianBlur stdDeviation="4.5"/></filter></defs><path d="${RD}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="${W+2}"/><path d="${RD}" fill="none" stroke="url(#${n}t)" stroke-width="${W}"/><g fill="none" stroke="url(#${n})" stroke-width="${W}" stroke-linecap="round"${on?'':' display="none"'}><path class="ga" d="${AD(a-6,h,R)}" filter="url(#${n}f)" opacity=".5"/><path class="ga" d="${AD(a-6,h,R)}"/></g>`};
 const heatU=(()=>{const m=new Map,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=640;return h=>{const k=h<-89.5?-90:Math.round(h);if(!m.has(k)){coma(x,640,k);m.set(k,c.toDataURL())}return m.get(k)}})();
-const Q4=h=>h<-73?-90+(h+90)*28/17:h>52?-27+(h-52)*.7:-62+(h+73)*.28,arcQ=d=>arc(d).replace('arc ht','arc ht q4').replace(/href="[^"]*/,'href="'+heatU(Q4(HD(d))));
+const Q4=h=>h<-73?-90+(h+90)*1.5:h>52?-12+(h-52)*.5:-64.5+(h+73)*.42,arcQ=d=>arc(d).replace('arc ht','arc ht q4').replace('<image','<path d="M-66 0A66 66 0 0 1 66 0" fill="none" stroke="#8b7ff5" stroke-opacity=".12" stroke-width="17"/><image opacity=".5"').replace(/href="[^"]*/,'href="'+heatU(Q4(HD(d))));
 const arc=d=>`<div class="arc ht" data-p="${d}"><svg viewBox="-95 -95 190 95" aria-hidden="true"><image href="${heatU(HD(d))}" x="-95" y="-95" width="190" height="190"/></svg></div>`;
 const arcAt=(b,h)=>{if(b._heat){b._heat(h);return}const im=b.querySelector('image');if(im){im.setAttribute('href',heatU(b.classList.contains('q4')?Q4(h):h));return}const g=b.querySelector('g'),l=b.querySelector('linearGradient'),[X,Y]=XY(h,70);g.style.display=h>-89.5?'inline':'none';l.setAttribute('x2',X);l.setAttribute('y2',Y);b.querySelectorAll('.ga').forEach(p=>p.setAttribute('d',AD(-96,h,70)))};
 const arcP=(b,d)=>{const was=b._h??HD(+b.dataset.p);if(+b.dataset.p==d)return;b.dataset.p=d;const f1=HD(d),k=b._k=(b._k||0)+1;if(calm){b._h=f1;arcAt(b,f1);return}
