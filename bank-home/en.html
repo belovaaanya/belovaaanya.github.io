@@ -668,6 +668,17 @@ select{display:block;font:inherit;font-size:16px;min-height:44px;width:100%;padd
 .dash :is(.mv,.nxd,.stl small,.dl small,.kop .rh em){font-size:14px!important}
 .dash :is(.sum small,.tot small,.dl em,.ur .di b){font-size:12px!important}
 .dash :is(.card2,.cal,.one,.pg){padding:20px!important}
+.dash .cal .wk2{margin:0 -8px}
+.dash .cal .wk2 button{padding:8px 0;border-radius:14px}
+.dash .cal .wk2 .ev{background:radial-gradient(closest-side,#dfe3ec 30%,transparent)}
+.dash .cal .wk2 .bg{background:radial-gradient(closest-side,#ffb9d3 30%,transparent);color:#9c1458}
+.dash .cal .wk2 .bg small{color:#9c1458}
+.dash .cal .mo [title]{background:radial-gradient(closest-side,#dfe3ec 30%,transparent)}
+.dash .cal .mo [title]:nth-last-child(4){background:radial-gradient(closest-side,#ffb9d3 30%,transparent);color:#9c1458}
+.dash .cal .rows{display:grid;gap:12px;margin-top:16px}
+.dash .cal .rows .mv{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0;padding:0;line-height:20px;align-items:baseline}
+.dash .cal .rows .mv small{font-size:12px;color:var(--m)}
+.dash .cal .rows .bg small{color:#9c1458;font-weight:500}
 .dash .bal>div{padding:20px}.dash .bal>p{padding:18px 20px}
 .blue.blue.blue.blue .big1.big1{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:8px;padding:20px!important}
 .blue.blue.blue.blue .big1.big1 h3{grid-area:1/1;align-self:center;margin:0;font-size:14px!important;line-height:20px!important;font-weight:500;letter-spacing:0;color:var(--k)}
@@ -798,11 +809,11 @@ const comet=(px,[I,D,A,X,Y],a,b,steps)=>{const L=Math.min(360,b-a),on=Math.min(1
   const m=L>0?Math.max(0,1-s/Math.max(L,110)):0,q0=Math.min(1,Math.max(0,(L-s)/Math.min(45,L*.8||1))),fd=q0*q0*(3-2*q0),e=m**1.7,w=(1-g)*(1-e**6),past=s>L?s-L:s-L+360,q=past<46?1-past/46:0;
   K[j]=s<=L?on*(.36+.64*m**.95*fd)*(1-.15*w):0;H[j]=8+3.5*e+1.8*g*(1-e)-.8*w;W[j]=9.4-2.2*e;
   K2[j]=L>0?on*q*q*(3-2*q)*.36*(1-.15*(1-g)):0;H2[j]=8+1.8*g-.8*(1-g)}
- for(let n=0;n<I.length;n++){const d=D[n],j=A[n],i=I[n];let f=1-.17*dens(d,10,6.5);if(K[j])f*=1-K[j]*dens(d,H[j],W[j]);if(K2[j])f*=1-K2[j]*dens(d,H2[j],8.6);
+ for(let n=0;n<I.length;n++){const d=D[n],j=A[n],i=I[n];let f=1;if(K[j])f*=1-K[j]*dens(d,H[j],W[j]);if(K2[j])f*=1-K2[j]*dens(d,H2[j],8.6);
   if(L>0){const u=Math.hypot(X[n]-hx,Y[n]-hy);if(u<34&&(head-(j+.5)/2+360)%360>180)f*=1-on*dens(u,11.5,6.8)}
   const c=Math.min(255,(1-f)*255|0)*4;px[i]=LUT[c];px[i+1]=LUT[c+1];px[i+2]=LUT[c+2];px[i+3]=LUT[c+3]}};
 
-const N=320,G=grid(N),c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=N;const im=x.createImageData(N,N);return(cx,w,h,al=1,z)=>{const on=h>-89.5;if(z)comet(im.data,G,0,h,[]);else comet(im.data,G,on?-190:-90,on?h:-90,[]);x.putImageData(im,0,0);cx.clearRect(0,0,w,w);cx.imageSmoothingQuality='high';cx.globalAlpha=al;cx.drawImage(c,0,0,w,w);cx.globalAlpha=1}})();window.coma=coma;
+const N=320,G=grid(N),c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=N;const im=x.createImageData(N,N);return(cx,w,h,al=1,z)=>{const on=h>-89.5;if(z)comet(im.data,G,0,h,[]);else comet(im.data,G,on?-190:-90,on?h:-90,[]);x.putImageData(im,0,0);cx.clearRect(0,0,w,w);cx.imageSmoothingQuality='high';cx.strokeStyle='#ede4fb';cx.lineWidth=w*17/190;cx.lineCap='round';cx.beginPath();cx.arc(w/2,w/2,w*66/190,z?0:-Math.PI,z?7:0);cx.stroke();cx.globalAlpha=al*(z?.8:.6);cx.drawImage(c,0,0,w,w);cx.globalAlpha=1}})();window.coma=coma;
 
 const TB=[[1,.98,.95,.72,.66,.86,1],[.9,.84,.68,.62,.78,.93,.97],[.97,.96,.92,.97,1,1,.9],[0,.62,.95,1,1,1,1]];
 const LUT=new Uint8ClampedArray(1024);for(let i=0;i<256;i++){const x=Math.min(5.999,i/255*6),k=Math.floor(x);TB.forEach((t,c)=>LUT[i*4+c]=Math.round((t[k]+(t[k+1]-t[k])*(x-k))*255))}
@@ -851,11 +862,11 @@ const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"12 12 176 40\" w
 const PLAN={23:[['Tax',86400]],25:[['Invoice',64000]],28:[['Payroll',1240000]],29:[['Rent',120000]]},DAYS=[23,24,25,26,27,28,29],WD=['We','Th','Fr','Sa','Su','Mo','Tu'],START=12570880.95,
 rub=x=>'₽'+x.toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}),paid=(a,b)=>DAYS.filter(d=>d>=a&&d<=b).flatMap(d=>PAY[d]||[]).reduce((t,p)=>t+p[1],0),plur=n=>n+(n==1?' payment':' payments'),mv=(a,b,c='')=>`<div class="mv ${c}"><span>${a}</span><b>${b}</b></div>`,tot=(a,b)=>`<div class="tot"><small>${a}</small><strong>${rub(b).replace(/\s*₽/,'')} <span>RUB</span></strong></div>`;
 const sum=(a,b,c='')=>`<div class="sum"><small>${a}</small><strong>${b}</strong><small>${c}</small></div>`,
-calBody=(who,d)=>{const own=who=='own',strip=`<div class="wk2">${DAYS.map((n,i)=>`<button type="button" data-a="day" data-d="${n}" aria-pressed="${n==d}" aria-label="Dec ${n}${n==23?', today':''}${PAY[n]?', '+plur(PAY[n].length):''}" class="${n==23?'now ':''}${PAY[n]?'ev':''}"><i class="br" style="--h:${paid(n,n)/Math.max(1,...DAYS.map(x=>paid(x,x)))}"></i><small>${n==23?'today':WD[i]}</small>${n}</button>`).join('')}</div>`;
+BIG=()=>DAYS.find(n=>paid(n,n)*2>paid(23,29)),calBody=(who,d)=>{const own=who=='own',strip=`<div class="wk2">${DAYS.map((n,i)=>`<button type="button" data-a="day" data-d="${n}" aria-pressed="${n==d}" aria-label="Dec ${n}${n==23?', today':''}${PAY[n]?', '+plur(PAY[n].length):''}" class="${n==23?'now ':''}${PAY[n]?'ev':''}${n==BIG()?' bg':''}"><small>${n==23?'today':WD[i]}</small>${n}</button>`).join('')}</div>`;
  if(d){const l=PAY[d]||[];return strip+sum(l.length?`${l[0][0]}, Dec ${d}`:`No payments on Dec ${d}`,rub(paid(d,d)))+tot('Left by the evening',PAY==PLAN?START-paid(23,d):0)}
  if(!paid(23,29))return strip+sum('No payments yet',rub(0))+tot('Left on Dec 29',0);
  if(own)return strip+sum('Going out in 4 payments',rub(paid(23,29)),'The biggest is payroll on Dec 28')+tot('Left on Dec 29',START-paid(23,29));
- return strip+'<div class="rows">'+DAYS.filter(n=>PAY[n]).map(n=>PAY[n].map(p=>mv(`${p[0]}, ${n==23?'today':'Dec '+n}`,rub(p[1]),'nm')).join('')).join('')+'</div>'+tot('Left on Dec 29',START-paid(23,29))};
+ return strip+'<div class="rows">'+DAYS.filter(n=>PAY[n]).map(n=>PAY[n].map(p=>`<div class="mv nm${n==BIG()?' bg':''}"><small>${n==23?'today':'Dec '+n}</small><span>${p[0]}</span><b>${rub(p[1])}</b></div>`).join('')).join('')+'</div>'+tot('Left on Dec 29',START-paid(23,29))};
 let PAY=PLAN;const calFix=(c,key)=>{if(!c)return;const h=c.querySelector('.clh');if(key.endsWith('-m')){c.querySelectorAll('.mo em').forEach(e=>e.remove());if(PAY!=PLAN)c.querySelectorAll('[title]').forEach(e=>e.removeAttribute('title'));c.querySelector('.clg').outerHTML=tot('Left on Dec 31',PAY==PLAN?START-paid(23,29):0);return}c.innerHTML='';c.append(h);h.insertAdjacentHTML('afterend',calBody(key.slice(0,3),0));h.firstElementChild.textContent='Payments for 7 days'};
 const NAMES={'Sign':{2:'Payroll and a contract',3:'Tax, payroll and a contract'},'Pay':{2:'Mayak LLC and phone bill'},'Send':{2:'Rent and ads'},'With the accountant':{4:'Rent, ads and 2 more'},'At the bank':{3:'Supplies and 2 more',4:'Tax, supplies and 2 more'}};
 const named=r=>r.querySelectorAll('.ur').forEach(u=>{const b=u.querySelector('.dlb'),x=u.querySelector('.nxd'),t=b&&NAMES[b.textContent.trim()]?.[+u.querySelector('.di').textContent];if(!t||!x)return;const m=x.querySelector('small'),w=m.textContent.replace(/, \d+ more.*/,'');x.firstChild.data=t;m.textContent=t.startsWith('Tax, pay')?'first today':w.startsWith('by')?'first '+w:'Sent today'});
@@ -892,7 +903,7 @@ let arcN=0;
 const arcG=(a,h,R,W,fade)=>{const n='sg'+arcN++,[x,y]=XY(a,R),[X,Y]=XY(h,R),st=PAL.map((c,i)=>`<stop offset="${i/2}" stop-color="rgb(${c})"${fade&&!i?' stop-opacity="0"':''}/>`).join(''),on=h>a,RD=`M0-${R}A${R} ${R} 0 1 1 0 ${R}A${R} ${R} 0 1 1 0-${R}`;
  return`<defs><linearGradient id="${n}" gradientUnits="userSpaceOnUse" x1="${x}" y1="${y}" x2="${X}" y2="${Y}">${st}</linearGradient><radialGradient id="${n}t" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R+W/2}"><stop offset="${((R-W/2)/(R+W/2)).toFixed(3)}" stop-color="#e2e4ea"/><stop offset="1" stop-color="#f3f4f7"/></radialGradient><filter id="${n}f" filterUnits="userSpaceOnUse" x="-120" y="-120" width="240" height="240"><feGaussianBlur stdDeviation="4.5"/></filter></defs><path d="${RD}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="${W+2}"/><path d="${RD}" fill="none" stroke="url(#${n}t)" stroke-width="${W}"/><g fill="none" stroke="url(#${n})" stroke-width="${W}" stroke-linecap="round"${on?'':' display="none"'}><path class="ga" d="${AD(a-6,h,R)}" filter="url(#${n}f)" opacity=".5"/><path class="ga" d="${AD(a-6,h,R)}"/></g>`};
 const heatU=(()=>{const m=new Map,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=640;return h=>{const k=h<-89.5?-90:Math.round(h);if(!m.has(k)){coma(x,640,k);m.set(k,c.toDataURL())}return m.get(k)}})();
-const Q4=h=>h<-73?-90+(h+90)*1.5:h>52?-12+(h-52)*.5:-64.5+(h+73)*.42,arcQ=d=>arc(d).replace('arc ht','arc ht q4').replace('<image','<path d="M-66 0A66 66 0 0 1 66 0" fill="none" stroke="#8b7ff5" stroke-opacity=".12" stroke-width="17"/><image opacity=".5"').replace(/href="[^"]*/,'href="'+heatU(Q4(HD(d))));
+const Q4=h=>h<-73?-90+(h+90)*1.5:h>52?-12+(h-52)*.5:-64.5+(h+73)*.42,arcQ=d=>arc(d).replace('arc ht','arc ht q4').replace(/href="[^"]*/,'href="'+heatU(Q4(HD(d))));
 const arc=d=>`<div class="arc ht" data-p="${d}"><svg viewBox="-95 -95 190 95" aria-hidden="true"><image href="${heatU(HD(d))}" x="-95" y="-95" width="190" height="190"/></svg></div>`;
 const arcAt=(b,h)=>{if(b._heat){b._heat(h);return}const im=b.querySelector('image');if(im){im.setAttribute('href',heatU(b.classList.contains('q4')?Q4(h):h));return}const g=b.querySelector('g'),l=b.querySelector('linearGradient'),[X,Y]=XY(h,70);g.style.display=h>-89.5?'inline':'none';l.setAttribute('x2',X);l.setAttribute('y2',Y);b.querySelectorAll('.ga').forEach(p=>p.setAttribute('d',AD(-96,h,70)))};
 const arcP=(b,d)=>{const was=b._h??HD(+b.dataset.p);if(+b.dataset.p==d)return;b.dataset.p=d;const f1=HD(d),k=b._k=(b._k||0)+1;if(calm){b._h=f1;arcAt(b,f1);return}
