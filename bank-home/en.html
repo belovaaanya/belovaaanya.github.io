@@ -392,6 +392,8 @@ h3.big{font-size:clamp(24px,2.6vw,34px);line-height:1.2}.gl{margin-bottom:16px;f
 #zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#e7e8eb}#zoom .zs{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;padding:68px 16px 24px}#zoom .zi{flex:none;margin:auto;overflow:hidden;background:#f1f2f4;box-shadow:0 12px 40px rgba(30,32,51,.14)}#zoom .zx{position:absolute;z-index:1;top:12px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1f1f22;display:grid;place-items:center;cursor:pointer}
 @media(max-width:860px){.ow{display:none}.op1{display:inline}.webp.op1{display:block;margin:16px 0 0;font-size:15px;line-height:21px;color:var(--sec)}.zb{display:block;position:absolute;inset:0;z-index:5;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.zb i{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#0b0b0f;color:#fff;display:grid;place-items:center}}
 .pr.pr.pr .big .k7{margin-left:-.13em}.pr.pr.pr .big small{color:#d9dbe2}.goals.goals.go li b,.goals.goals.go li:not(.now) b{font-size:120px;letter-spacing:-.012em;color:#b7b9c4;-webkit-mask:linear-gradient(#000 30%,transparent 88%);mask:linear-gradient(#000 30%,transparent 88%)}.goals.goals.go li.now b{color:#777985}.goals.goals.go h3{margin-top:4px}@media(hover:hover){.goals.goals.go li a:hover b{color:#777985}.goals.goals.go li a:hover h3{color:var(--ink,#0b0b0f)}}@media(max-width:940px){.goals.goals.go li b,.goals.goals.go li:not(.now) b{font-size:88px}}
+.gam.gam li span i{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 38%,var(--e)));box-shadow:none;filter:blur(5px)}
+@media(min-width:861px){.gam.gam li span{gap:14px}.gam.gam li span i{width:60px;height:60px}}
 .sts .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sts .tabs button{flex:none}@media(min-width:941px) and (max-width:1400px){.sts .tabs.tabs button{font-size:15px;padding:0 14px}}
 </style><script>document.documentElement.classList.add('js')</script><style>
 :root{--t1:clamp(30px,3.6vw,48px);--t2:clamp(24px,2.3vw,32px);--t3:clamp(20px,1.6vw,22px)}
@@ -667,9 +669,16 @@ select{display:block;font:inherit;font-size:16px;min-height:44px;width:100%;padd
 .dash :is(.sum small,.tot small,.dl em,.ur .di b){font-size:12px!important}
 .dash :is(.card2,.cal,.one,.pg){padding:20px!important}
 .dash .bal>div{padding:20px}.dash .bal>p{padding:18px 20px}
-.blue.blue.blue.blue .big1.big1{display:flex;padding:20px!important}
-.blue.blue.blue.blue .big1.big1 em{font-size:14px;line-height:20px;font-weight:600;color:var(--k)}
+.blue.blue.blue.blue .big1.big1{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:8px;padding:20px!important}
+.blue.blue.blue.blue .big1.big1 h3{grid-area:1/1;align-self:center;margin:0;font-size:14px!important;line-height:20px!important;font-weight:500;letter-spacing:0;color:var(--k)}
+.blue.blue.blue.blue .big1.big1 .sum{grid-area:2/1/3/3;margin-top:4px}
+.blue.blue.blue.blue .big1.big1>u{grid-area:3/1/4/3;align-self:end;justify-self:start;margin-top:0}
+.blue.blue.blue.blue .big1.risk em{grid-area:1/1/2/3;justify-self:start;background:none;padding:0;font-size:14px;line-height:20px}
+.blue.blue.blue.blue .big1.risk h3{grid-area:2/1/3/3;font-size:22px!important;line-height:28px!important;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.blue.blue.blue.blue .big1.risk .sum{grid-area:3/1/4/3;align-self:start;margin-top:4px}
+.blue.blue.blue.blue .big1:not(.risk) em{grid-area:1/2;align-self:center;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.72);font-size:12px;line-height:16px;font-weight:500;color:var(--k);white-space:nowrap}
 .blue.blue.blue.blue .big1.hot em{color:#9c1458}
+.blue.blue.blue.blue .big1:not(.hot,.done,.vio,.risk,.rent) em{background:#f0f1f4}
 .blue.blue.blue.blue .big1.big1 .sum b{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .blue.blue.blue.blue .big1.big1 .sum small{line-height:16px;margin-top:2px}
 .blue.blue.blue.blue .big1.big1>u,.blue.blue .bigw .kop .rf .rc{height:38px;box-sizing:border-box;padding:9px 16px!important;font-size:14px;line-height:20px;font-weight:500}
@@ -787,10 +796,10 @@ const K=new Float32Array(720),H=new Float32Array(720),W=new Float32Array(720),K2
 const comet=(px,[I,D,A,X,Y],a,b,steps)=>{const L=Math.min(360,b-a),on=Math.min(1,L/24),head=((b%360)+360)%360,hr=head*Math.PI/180,hx=66*Math.sin(hr),hy=-66*Math.cos(hr);px.fill(0);
  for(let j=0;j<720;j++){const th=(j+.5)/2,s=(head-th+360)%360;let g=0;for(const q of steps){const z=Math.abs((th-q+540)%360-180);if(z<30)g=Math.max(g,(1+Math.cos(z*Math.PI/30))/2)}
   const m=L>0?Math.max(0,1-s/Math.max(L,110)):0,q0=Math.min(1,Math.max(0,(L-s)/Math.min(45,L*.8||1))),fd=q0*q0*(3-2*q0),e=m**1.7,w=(1-g)*(1-e**6),past=s>L?s-L:s-L+360,q=past<46?1-past/46:0;
-  K[j]=s<=L?on*(.36+.64*m**.95*fd)*(1-.15*w):0;H[j]=8+3.5*e+1.8*g*(1-e)-.8*w;W[j]=8.6-4.6*e;
+  K[j]=s<=L?on*(.36+.64*m**.95*fd)*(1-.15*w):0;H[j]=8+3.5*e+1.8*g*(1-e)-.8*w;W[j]=9.4-2.2*e;
   K2[j]=L>0?on*q*q*(3-2*q)*.36*(1-.15*(1-g)):0;H2[j]=8+1.8*g-.8*(1-g)}
  for(let n=0;n<I.length;n++){const d=D[n],j=A[n],i=I[n];let f=1-.17*dens(d,10,6.5);if(K[j])f*=1-K[j]*dens(d,H[j],W[j]);if(K2[j])f*=1-K2[j]*dens(d,H2[j],8.6);
-  if(L>0){const u=Math.hypot(X[n]-hx,Y[n]-hy);if(u<30&&(head-(j+.5)/2+360)%360>180)f*=1-on*dens(u,11.5,4)}
+  if(L>0){const u=Math.hypot(X[n]-hx,Y[n]-hy);if(u<34&&(head-(j+.5)/2+360)%360>180)f*=1-on*dens(u,11.5,6.8)}
   const c=Math.min(255,(1-f)*255|0)*4;px[i]=LUT[c];px[i+1]=LUT[c+1];px[i+2]=LUT[c+2];px[i+3]=LUT[c+3]}};
 
 const N=320,G=grid(N),c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=N;const im=x.createImageData(N,N);return(cx,w,h,al=1,z)=>{const on=h>-89.5;if(z)comet(im.data,G,0,h,[]);else comet(im.data,G,on?-190:-90,on?h:-90,[]);x.putImageData(im,0,0);cx.clearRect(0,0,w,w);cx.imageSmoothingQuality='high';cx.globalAlpha=al;cx.drawImage(c,0,0,w,w);cx.globalAlpha=1}})();window.coma=coma;
@@ -873,7 +882,7 @@ const ICO=[['<circle cx="43" cy="19" r="15"/>','<rect x="6" y="25" width="47" he
  ['<circle cx="42" cy="22" r="18"/>','<circle cx="26" cy="38" r="20"/>','<path d="m19 45 14-14M22 31h11v11"/>']].map((a,n)=>GZ(n));
 const own=(h,p)=>h.replace(/id="i/g,'id="'+p+'i').replace(/url\(#i/g,'url(#'+p+'i');document.querySelectorAll('#wp .ws li').forEach((e,i)=>e.insertAdjacentHTML('beforeend',own(ICO[i],'w'+i)));document.querySelector('#wp .wo').insertAdjacentHTML('beforeend',own(ICO[6],'wo'));
 const STL=(n,t)=>`<b>${WAY[n][0]}</b><small>${t}</small>${ICO[n]}`;
-const TOGO=d=>d>6?'3,000 cashed out':d>5?'Cash out from Dec 25':`${(3000-d*500).toLocaleString('en-US')} more to cash out`;
+const TOGO=d=>d>6?'3,000 cashed out':d>5?'Cash out from Dec 25':`${(3000-d*500).toLocaleString('en-US')} more to cash out`;
 
 
 const AT=i=>-75+25*i,HD=d=>d?(d>6?100:AT(d-1)+2):-90,PAL=[[230,207,246],[179,169,244],[137,127,238]];
