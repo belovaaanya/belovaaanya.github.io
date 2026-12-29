@@ -732,6 +732,7 @@ select{display:block;font:inherit;font-size:16px;min-height:44px;width:100%;padd
 .way .wy .arc.q4.q4{left:auto;right:-155.5px;bottom:-31px;width:311px;transform:none!important}
 .way:not(:has(.stl:not(.was))) .wy.wy .pr{margin-top:auto}
 .rc3.way.way:has(.was) .stl:not([data-s='0']){--pw:154px auto}
+.rc3.way.way:not(:has(.was)) .stl.stl[data-s='2'][data-s]:not(.ok){background-position:100% 24px!important}
 .way .wy.wy .pr p{color:#55565e}
 .way .wy .arc.q4 svg{-webkit-mask:none;mask:none;overflow:visible;display:block;width:100%}
 </style></template>
@@ -803,15 +804,15 @@ const LUT=new Uint8ClampedArray(1024);for(let i=0;i<256;i++){const x=Math.min(5.
 const ERF=new Float32Array(1025);for(let i=0;i<=1024;i++){const x=i/256,t=1/(1+.47047*x);ERF[i]=1-(.3480242*t-.0958798*t*t+.7478556*t**3)*Math.exp(-x*x)}
 const erf=x=>x<0?-ERF[Math.min(1024,-x*256|0)]:ERF[Math.min(1024,x*256|0)],dens=(d,h,s)=>(erf((h-d)/(s*1.414))+erf((h+d)/(s*1.414)))/2;
 const grid=N=>{const I=[],D=[],A=[],X=[],Y=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(x+.5)/N*190-95,v=(y+.5)/N*190-95,r=Math.hypot(u,v);if(r>34&&r<95){I.push((y*N+x)*4);D.push(Math.abs(r-66));A.push(Math.floor((Math.atan2(u,-v)*180/Math.PI+360)%360*2)%720);X.push(u);Y.push(v)}}return[I,D,A,X,Y].map(q=>Float32Array.from(q))};
-const K=new Float32Array(720),H=new Float32Array(720),W=new Float32Array(720),K2=new Float32Array(720),H2=new Float32Array(720);
-const comet=(px,[I,D,A,X,Y],a,b,steps)=>{const L=Math.min(360,b-a),on=Math.min(1,L/24),head=((b%360)+360)%360,hr=head*Math.PI/180,hx=66*Math.sin(hr),hy=-66*Math.cos(hr);px.fill(0);
- for(let j=0;j<720;j++){const th=(j+.5)/2,s=(head-th+360)%360;let g=0;for(const q of steps){const z=Math.abs((th-q+540)%360-180);if(z<30)g=Math.max(g,(1+Math.cos(z*Math.PI/30))/2)}
-  const m=L>0?Math.max(0,1-s/Math.max(L,110)):0,q0=Math.min(1,Math.max(0,(L-s)/Math.min(45,L*.8||1))),fd=q0*q0*(3-2*q0),e=m**1.7,w=(1-g)*(1-e**6),past=s>L?s-L:s-L+360,q=past<46?1-past/46:0;
-  K[j]=s<=L?on*(.36+.64*m**.95*fd)*(1-.15*w):0;H[j]=8+3.5*e+1.8*g*(1-e)-.8*w;W[j]=9.4-2.2*e;
-  K2[j]=L>0?on*q*q*(3-2*q)*.36*(1-.15*(1-g)):0;H2[j]=8+1.8*g-.8*(1-g)}
- for(let n=0;n<I.length;n++){const d=D[n],j=A[n],i=I[n];let f=1;if(K[j])f*=1-K[j]*dens(d,H[j],W[j]);if(K2[j])f*=1-K2[j]*dens(d,H2[j],8.6);
-  if(L>0){const u=Math.hypot(X[n]-hx,Y[n]-hy);if(u<34&&(head-(j+.5)/2+360)%360>180)f*=1-on*dens(u,11.5,6.8)}
-  const c=Math.min(255,(1-f)*255|0)*4;px[i]=LUT[c];px[i+1]=LUT[c+1];px[i+2]=LUT[c+2];px[i+3]=LUT[c+3]}};
+const K=new Float32Array(720),H=new Float32Array(720),W=new Float32Array(720),F=new Float32Array(720);
+
+const NOSE=25,HW=11.5,smooth=q=>{q=Math.min(1,Math.max(0,q));return q*q*(3-2*q)};
+const comet=(px,[I,D,A],a,b,steps)=>{const L=Math.min(360,b-a),on=Math.min(1,L/24),head=((b%360)+360)%360,T=Math.max(L,110);px.fill(0);
+ for(let j=0;j<720;j++){const s=(head-(j+.5)/2+360)%360,n=360-s;
+  if(L>0&&n<NOSE){const q=n/NOSE;H[j]=HW*(1-q**2.1);W[j]=9-5.4*q;K[j]=on*(.97-.17*q);F[j]=1-smooth((q-.8)/.2);continue}
+  const m=L>0?Math.max(0,1-s/T):0;H[j]=2.5+(HW-2.5)*m**.75;W[j]=4+5*m**.8;K[j]=on*(.68+.29*m**2.6);F[j]=s<=L?smooth(m/.75)*smooth((L-s)/Math.min(45,L*.8||1)):0}
+ for(let n=0;n<I.length;n++){const j=A[n],i=I[n];if(!F[j])continue;
+  const v=K[j]*dens(D[n],H[j],W[j]),c=Math.min(255,v*255|0)*4;px[i]=LUT[c];px[i+1]=LUT[c+1];px[i+2]=LUT[c+2];px[i+3]=LUT[c+3]*F[j]}};
 
 const N=320,G=grid(N),c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=N;const im=x.createImageData(N,N);return(cx,w,h,al=1,z)=>{const on=h>-89.5;if(z)comet(im.data,G,0,h,[]);else comet(im.data,G,on?-190:-90,on?h:-90,[]);x.putImageData(im,0,0);cx.clearRect(0,0,w,w);cx.imageSmoothingQuality='high';cx.strokeStyle='rgba(38,55,88,.08)';cx.lineWidth=w*17/190;cx.lineCap='round';cx.beginPath();cx.arc(w/2,w/2,w*66/190,z?0:-Math.PI,z?7:0);cx.stroke();cx.globalAlpha=al*(z?.8:.6);cx.drawImage(c,0,0,w,w);cx.globalAlpha=1}})();window.coma=coma;
 
