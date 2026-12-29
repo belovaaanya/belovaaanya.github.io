@@ -61,7 +61,7 @@ export const CAST = {
 
 export const T = {
   ru: {
-    back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
+    back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»",
     idea: ["Офисный абсурд с котиками", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. Вдохновилась игрой Reigns: там тоже свайпы и шкалы, за которыми надо следить, чтобы не опустели и не переполнились"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
@@ -105,7 +105,7 @@ export const T = {
     fine: "Любые совпадения с реальными коллегами случайны",
   },
   en: {
-    back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
+    back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”",
     idea: ["Office absurdity, with cats", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. The inspiration was Reigns, which also has swipes and meters you can’t let run empty or overflow"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",

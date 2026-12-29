@@ -1039,15 +1039,9 @@ function make(who,text,a,b,k,x){const[r,l]=agree(a.t,b.t)[0]==a.t?[a,b]:[b,a];re
 const tally=()=>({help:0,kept:0,broke:0,proj:0,err:0,quiet:0,bold:0,me:0,jest:0,same:0,other:0});
 // Характеры постоянные, от партии к партии не меняются
 const SOUL={boss:['star',C],hr:['temp',H],acc:['loyal',Q],it:['loyal',H],sale:['star',C],mark:['temp',Q]};
-// Optional six-card cold open. It has its own save slot and rejoins the normal deck.
-function coldOpen(i){
- const [who,text,l,r]=fridayOffice[i],reply=([t,delta,after])=>({...raw(t,delta,'office'),after});
- return {who,text,l:reply(l),r:reply(r),k:'office',x:i};
-}
-let officePlayed=false;
 function newGame(){
  return{v:10,used:[],old:[],last:[],st:tally(),qs:tally(),seen:[],mir:[],nextMir:0,saved:false,air:false,E:70,V:45,P:50,X:0,B:0,q:0,qr:null,nextQ:12,nextDrama:16,rom:null,romN:0,nextRom:9,nextWh:6,whI:-1,nextJest:8+(Math.random()*6|0),jest:-1,perks:[],g:0,wk:0,gw:0,mot:[Q,C,H,Q,C,Q,Q,C,H,Q],ppl:Object.fromEntries(FOLK.map(f=>[f,{t:SOUL[f][0],like:SOUL[f][1],tr:.4,kn:0,h:0,own:false,burned:false}])),due:[],proj:[],done:[],nextProj:5,nextMile:7,echo:'',ms:null,over:null,
- cur:typeof fridayOffice!=='undefined'&&fridayOffice&&!officePlayed?coldOpen(0):make('bird','Первый день. Доступы дадут через неделю, созвон через минуту. Потяни бейдж в любую сторону, чтобы увидеть ответ.',side('Включить камеру','none'),side('Найти кофе','none'),'intro')}}
+ cur:make('bird','Первый день. Доступы дадут через неделю, созвон через минуту. Потяни бейдж в любую сторону, чтобы увидеть ответ.',side('Включить камеру','none'),side('Найти кофе','none'),'intro')}}
 // Новое место: собеседование на прежний грейд. Рынок не всегда согласен
 const RANK=[['джун','джуна','джуном'],['мидл','мидла','мидлом'],['сеньор','сеньора','сеньором'],['тимлид','тимлида','тимлидом'],['руководитель','руководителя','руководителем'],['директор','директора','директором']];
 const MARKET=['Вакансий {1} на рынке нет. Вообще. Зато есть стажёр. Пойдёте стажёром?','Нужен стажёр с опытом {1}. Зарплата тоже стажёра. Вы идеально подходите.','Мы искали {1}, но бюджет согласовали на стажёра. Зато кофе бесплатный. По вторникам.'];
@@ -1092,7 +1086,7 @@ const ripe=(S,k)=>S.due.findIndex(d=>d.k==k&&d.at<=S.wk);
 function owed(S){const i=ripe(S,'p');if(i<0)return null;if(S.rom?.heat>=60)return caught(S);
  const d=S.due.splice(i,1)[0],x=CARDS[d.c][7];S.echo='Уговор был такой: «'+CARDS[d.c][1]+'»';return make(d.who,x[0],side(x[1],'keep',H),side(x[2],'break',Q),'due')}
 const face1=k=>k.as?.[0]||k.who;
-function deal(S){if(S.cur.k==='office'&&S.cur.x+1<fridayOffice.length){S.wk++;S.gw++;return coldOpen(S.cur.x+1)}if(S.cur.k==='office')officePlayed=true;if(S.qr||S.jest>=0)return dealt(S);const who=S.cur.who,was=face1(S.cur),draft=JSON.stringify(S);
+function deal(S){if(S.qr||S.jest>=0)return dealt(S);const who=S.cur.who,was=face1(S.cur),draft=JSON.stringify(S);
  for(let i=0;i<9;i++){const s=JSON.parse(draft),calm=i>4;if(calm)s.last=[who,...s.last].slice(0,3);const k=dealt(s,calm);if(face1(k)!=was||i>7)return Object.assign(S,s),k}}
 function mirror(S){if(S.g<LEAD||S.wk<S.nextMir||S.rom?.heat>=60||ripe(S,'t')>=0)return null;const i=MIRROR.findIndex((m,i)=>!S.mir.includes(i)&&S.seen.some(c=>CARDS[c][1].includes(m.src)));if(i>=0){const m=MIRROR[i];S.mir.push(i);S.nextMir=S.wk+4;return make(m.who,m.t,raw(m.a[0],m.a[1],'same'),raw(m.b[0],m.b[1],'other'),'mirror')}return null}
 function dealt(S,calm){S.arc??={};S.pals??=[];if(!S.qr&&S.jest<0){S.wk++;S.gw++;for(const p of S.proj)p.left--;if(S.rom)S.rom.heat+=S.V>60?4:2;if((S.rom||S.pair)&&S.E<T.cosy)S.E=Math.min(T.cosy,S.E+T.love)}const lead=S.g>=LEAD,L=lead?1:0;
@@ -1167,7 +1161,6 @@ function choose(S,dir){const k=S.cur,c=k[dir],d=delta(S,c),p=S.ppl[k.who],name=P
  if(fail&&c.act=='bold'){const a=ally(S);if(a&&Math.random()<(S.rom?.8:.6)){fail=false;S.out={k:'ally',big:1,x:PEOPLE[a][0]+(a==k.who?' берёт ошибку на себя. К тебе вопросов нет.':' на твоей стороне: ошибку никто не заметил.')}}}
  if(fail){const h=(S.perks.includes('fire')?.5:1)*(1+.12*S.g);for(const q of['E','V','P','B'])d[q]*=d[q]>0?-.7*h:1+.15*h;d.X=1;S.out.x=told?.[1]||'Осадок остался у всех.'}
  else if(told&&!S.out?.x)S.out={k:S.out?.k||'',big:S.out?.big,x:told[0]};
- if(k.k==='office')S.echo=c.after;
  if(k.k==='merger'){if(c.fx==='delegate')S.out.x=fail?'Совет оставил Марата.':'Марат полчаса объяснял, как он без тебя не справится. Совет принял это к сведению.';else S.echo='Марат просит пропустить слайд «Кто что сделал».'}
  S.E+=d.E;S.V+=d.V;S.P+=d.P;if(lead)S.B=S.B+d.B;S.X=Math.max(0,S.X+d.X);if(c.m)S.mot=[...S.mot.slice(1),c.m];
  S.q+=fail?-2:{bold:1,help:.5,keep:1,us:2,me:2,break:-2}[c.act]||0;
@@ -1318,7 +1311,6 @@ const kind=S=>KIND.find(k=>k[0](S.st))[1];
 const ending=S=>{if(S.fate)return S.fate;if(S.over=='jest')return JEST[S.jest].end;if(S.over=='top'&&S.st.same!=S.st.other&&S.st.same+S.st.other>1)return TOP[S.st.same>S.st.other?'same':'other'];const a=ENDS[S.over],n=S.g<2?0:S.g<4?1:2;return a[n]||a[n-1]||a[0]};
 </script>
 <script src="english.js?v=2"></script>
-<script src="office.js?v=1"></script>
 <script src="display.js?v=1"></script>
 <script>{
 const english=FridayLocale.lang==='en' && typeof FridayEnglish!=='undefined';
@@ -1366,7 +1358,7 @@ function resumeTurn(){
 const $=i=>document.getElementById(i);
 let S,busy=false,drag=null,side0='';
 const card=$('card'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const store=(k,v)=>{if(fridayOffice)k="office-"+k;try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const LOOK={bird:['#2467ee','#f8951f',0,0],boss:['#f4511e','#2467ee',-7,-5],hr:['#f08a9c','#f4511e',8,6],acc:['#a9bfb9','#f4511e',-8,6],it:['#a9bfb9','#f4511e',7,-7],sale:['#7d7a1c','#f08a9c',-9,-6],mark:['#2467ee','#f8951f',8,7],kos:['#a9bfb9','#2467ee',7,5],rob:['#f8951f','#7d7a1c',-7,-6],zoya:['#7d7a1c','#2467ee',6,6],vip:['#2467ee','#f8951f',-7,-5],mar:['#f08a9c','#2467ee',8,6],ele:['#2467ee','#f8951f',-6,0],bot:['#f8951f','#f4511e',6,0],gad:['#f8951f','#7d7a1c',-6,4],gen:['#a9bfb9','#f4511e',7,-5],mish:['#7d7a1c','#f8951f',-7,5],aud:['#f08a9c','#2467ee',6,-5],net:['#f4511e','#a9bfb9',-6,5],rec:['#2467ee','#f8951f',7,5],tol:['#f08a9c','#7d7a1c',-7,-5],kol:['#7d7a1c','#f4511e',6,5],kla:['#f8951f','#f4511e',-6,5],asya:['#f08a9c','#2467ee',6,5],bor:['#a9bfb9','#7d7a1c',-6,5]};
 // Гости из историй: свой котик по имени на пропуске
 const GUEST={'Гадалка Катя':'gad','Новый генеральный':'gen','Дядя Миша':'mish','Валерий Петрович':'aud','Муся 3.0':'net','Рекрутер':'rec','Толик':'tol','Коля':'kol','Клавдий':'kla'},cast=k=>GUEST[k.as?.[0]]||k.who;
@@ -1525,7 +1517,6 @@ const unread=m=>{const n=Math.floor(3*1.12**m);if(english)return n>9999?tx("9999
 function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';store('dp-kn',JSON.stringify(Object.fromEntries(FOLK.map(f=>[f,S.ppl[f].kn]))));store('dp-save',S.over?'':JSON.stringify(S));store('dp-old',JSON.stringify([...S.old.filter(x=>!S.used.includes(x)),...S.used].slice(-130)));const k=S.cur,question=tx(k.text),[n,job]=k.as||(k.who=='bird'?[PEOPLE.bird[0],unread(S.wk)]:PEOPLE[k.who]),role=k.who!='boss'||k.k=='up'?job:S.g>4?tx("подчинённый"):S.g>3?tx("директор"):job,[g]=GRADES[S.g],[bg,tape,a,x]=LOOK[cast(k)];
  for(const q in BAR){const v=clamp(S[q],0,100),b=$('b'+q),low=v<18,high=v>82;$('f'+q).style.transform=`translateY(${BAR[q][2]*(1-v/100)}px)`;b.hidden=q=='B'&&S.g<LEAD;b.classList.toggle('warn',low||high);b.setAttribute('aria-label',BAR[q][3]+(low?tx(": почти пусто"):high?tx(": почти полно"):v<40?tx(": мало"):v>60?tx(": много"):tx(": средне")))}
  {const w=S.rom?.who||S.pair,h=$('heart');h.hidden=!w;h.classList.toggle('hot',S.rom?.heat>=42);if(w)$('bE').setAttribute('aria-label',$('bE').getAttribute('aria-label')+'. '+(english?(S.rom?'Dating ':'Together with '):(S.rom?'Роман':'Вы вместе')+' с ')+tx(INS[w]))}
- if(fridayOffice&&S.wk===0&&!S.echo)S.echo=english?'The Office · Swipe left or right. Six bonus cards, then the regular game.':'«Офис» · Свайпай влево или вправо. После шести бонусных карточек начнётся обычная игра.';
  const hush=k.k=='whisper',o=S.out;document.body.classList.toggle('hush',hush);const own=['whisper','rumor','memory','due','save'].includes(k.k),e=hush?'':tx(S.echo);
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?tx(o.x)+' ':''):'')+e;if($('text').textContent!=question){$('text').textContent=question;$('text').classList.toggle('long',question.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?(english?tx('-й месяц')+' '+S.wk:S.wk+'-й месяц'):S.from?tx("Собеседование"):tx("1-й день");{const n=promises(S);$('grade').textContent=tx(g)+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`${tx("<span class=\"vow\" role=\"img\" aria-label=\"Обещаний: ")}${n}">${mark('prom')}${n}</span>`)}
  $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].map(tx).join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
