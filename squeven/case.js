@@ -4,66 +4,56 @@ import { SIZE, AREA_SIZE, SCREENS, DEMO } from "./screens.js";
 import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { livePin, liveNotes, playPortions } from "../js/portions.js";
-import { runModels } from "../js/model.js";
 
 const APP = "https://squeven.app/";
+const PLAY = "https://play.google.com/store/apps/details?id=app.squeven";
 const IMG = "../assets/squeven/";
 
-// Screens are drawn for the case and are not in the app yet; names and amounts on them are made up
+// Screens are shots of the real app with a made-up trip
 const T = {
   ru: {
     back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
-    open: "Открыть squeven.app", note: "Это новый вид экранов, в самом приложении его пока нет. Имена и суммы вымышленные",
-    kitten: "Котик, один из персонажей для аватарки",
-    demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", play: "Смотреть",
-    demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Переводы", "Хватит трёх, чтобы всё закрыть"], ["Готово", "Долг Кати закрыт"]],
+    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные",
+    demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", resume: "Смотреть",
+    demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Перевод", "Сумма уже подставлена"], ["Готово", "Я в расчёте со всеми"]],
     labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
     phrase: "Расход делится по людям, а рассчитывается пара как один участник. Ни один из семи сервисов в сравнении так не умеет",
-    facts: [["Задача", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"], ["Моя роль", "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж"], ["Срок", ""], ["Результат", "Первая версия работает на squeven.app. Цифр использования и проверки на людях в кейсе пока нет"]],
+    facts: [["Задача", "В поездке платят по очереди. Сервисы считают каждого отдельно и показывают долги даже между людьми с общим бюджетом"], ["Моя роль", "Моя часть это идея считать пару вместе, описание функций, референсы и правки интерфейса. Каркас кода и вход через Google сделал муж"], ["Срок", ""], ["Результат", "Приложение работает в браузере, а с 29 декабря 2026 года есть в Google Play. Цифр использования и проверки на людях в кейсе пока нет"]],
     takeaway: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно",
     parts: [["Как пришли ", "к решению"], ["Сценарий ", "по шагам"], ["Когда всё идёт ", "не по плану"]],
-    partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Поведение взято из спецификаций проекта. Экраны нарисованы для кейса, это не снимки приложения"],
+    partLeads: ["Сравнение, правило расчёта и пример с числами", "Номера на экранах ведут к комментариям рядом", "Что приложение делает без сети и без курса валюты"],
     scenes: [
       { title: "Записать расход за несколько секунд", lead: "Нужны только сумма и пара слов. Остальное уже заполнено", shots: [
-        ["trips", "Поездки", "Список поездок, Грузия 2027, Узбекистан и Вьетнам, у каждой свои люди и итог", ["У каждой поездки свои люди, валюта и категории, поэтому они не мешают друг другу", "Итог виден прямо в списке, открывать поездку ради него не нужно"]],
-        ["group", "Группа", "Экран группы «Грузия 2027», мне должны 41,20 €, рядом выбор валюты расчёта", ["Валюту, в которой считаются долги, меняют прямо здесь, стрелкой рядом с суммой. Каждый расход хранит свой курс", "Главная цифра стоит первой, и открывать список ради неё не нужно", "Ниже только последние расходы, видно, за что и кто платил", "Новый расход добавляют внизу, там, где лежит большой палец"]],
-        ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, около 64,10 €", ["Сумма сверху и сразу в евро, ошибку в валюте видно до сохранения", "Кто платил, на кого делим и дата уже подставлены. Их меняют, только если нужно", "Одна большая кнопка сразу под клавиатурой"]],
+        ["trips", "Группы", "Список групп, Грузия крупно с суммой 34,93 €, ниже квартира и день рождения", ["Группа, в которой сейчас тратят, стоит первой и крупно. Сумму видно, не открывая её", "Остальные группы занимают по строке. У каждой свой цвет, и внутри группы он тот же"]],
+        ["group", "Группа", "Экран группы «Грузия», мне должны 34,93 €, ниже перевод от Бориса и расходы по дням", ["Главная цифра стоит первой, со словами «Тебе должны». Угадывать по знаку не нужно", "Кто вернёт деньги, видно сразу. Нажатие открывает готовый перевод", "Расходы идут по дням. На строке видно, кто платил и за что", "Новый расход добавляют внизу, там, где лежит большой палец"]],
+        ["add", "Новый расход", "Форма нового расхода, хинкали за 186 лари, это 65,10 €, платит Дима", ["Под суммой сразу евро, поэтому ошибку в валюте видно до сохранения", "Все категории в одной строке, выбирают одним нажатием", "Плательщик, участники и дата уже подставлены. Их меняют, только если нужно"]],
       ] },
-      { title: "Узнавать своих с первого взгляда", lead: "В списке проще искать по картинке. Но загружать фото хочется не всем", shots: [
-        ["avatar", "Фото или персонаж", "Выбор аватарки, кнопка «Загрузить фото» и девять 3D-персонажей, выбран хинкали", ["Можно просто загрузить своё фото, вырезать и подгонять ничего не нужно", "Кому не хочется, берёт персонажа. Одно нажатие, и аватарка готова"]],
-        ["people", "Участники", "Пять участников, у Ани, Димы и Бориса фото, у Кати кот, у меня хинкали", ["Фото и персонажи стоят рядом на равных, размер и форма у всех одни", "Персонажа видно и в мелком списке, поэтому люди без фото не превращаются в одинаковые буквы"]],
+      { title: "Сказать расход вслух", lead: "Когда руки заняты, расход можно продиктовать одной фразой", shots: [
+        ["voice", "Запись", "Экран записи голоса с подсказкой, что сказать", ["Подсказка перечисляет, что стоит назвать, поэтому заучивать команды не нужно", "Видно, что приложение слушает и сколько секунд осталось"]],
+        ["voice-heard", "Форма из фразы", "Форма заполнена из фразы, вино за 45 лари, платил Борис, делим на троих", ["Фраза остаётся на экране, её можно сверить с формой или вернуть всё как было", "Под строками стоят слова, из которых они получились. Сохраняет расход всё равно человек"]],
       ] },
-      { title: "Скидываться только за своё", lead: "Выбрать людей для одного расхода приложение уже умеет. Новая идея в том, что у каждой поездки свои категории и каждая помнит, кто в неё скидывается", shots: [
-        ["category-new", "Новая категория", "Новая категория «Машина» в поездке Грузия 2027, отмечены все, кроме Бориса", ["Категория принадлежит поездке. В другой поездке на машину могут скидываться другие люди", "Людей отмечают один раз. Дальше при выборе категории они подставляются сами, и их можно поправить в самом расходе"]],
-        ["categories", "Категории", "Категории поездки «Грузия 2027», на еду скидываются все, на машину все, кроме Бориса, на алкоголь трое", ["Категории лежат стопкой, как карточки. По лицам видно, кто в какой участвует", "Верхняя карточка раскрыта, и расход добавляют прямо из неё"]],
-        ["add-part", "Расход на троих", "Вино за 45 €, скидываются Аня, я и Борис, по 15 €", ["Категория уже выбрана и подставила своих людей", "Сразу видно, сколько выйдет на каждого. Дима и Катя не пьют, поэтому их имена приглушены"]],
-      ] },
-      { title: "Делить не только поровну", lead: "Поровну и точными суммами приложение уже считает. Доли, проценты и несколько плательщиков запланированы", shots: [
-        ["split-shares", "Долями", "Дом за 240 €, двенадцать ночей по 20 €, у Ани и Димы по три ночи, у остальных по две", ["Цену одной ночи видно сразу, так проще понять, откуда взялась сумма", "Дом делят по ночам. Кто приехал позже, платит меньше, и считать в уме ничего не нужно"]],
-        ["split-exact", "Суммами", "Ужин за 90 €, у каждого своя сумма, осталось раскидать 12 €", ["Остаток стоит прямо под суммой, поэтому не нужно искать, где не сошлось", "Способ меняют одним нажатием, выходить из расхода не нужно. Пока остаток есть, кнопка «Готово» не работает"]],
-        ["payers", "Платили двое", "Расход на 180 €, Аня заплатила 100 €, я 80 €", ["Под суммой написано, что всё сходится, пересчитывать за приложением не нужно", "Бывает, что на кассе платят двумя картами. Записываем один расход, а не два. Кто не платил, приглушён"]],
+      { title: "Скидываться только за своё", lead: "Вино пьют не все, и ужин у каждого свой. Это решают на одном экране", shots: [
+        ["split", "На троих", "Вино за 45 лари делят трое из пяти, по 15 лари, Дима и Катя приглушены", ["Сколько выйдет на каждого, видно сразу, пока выбираешь людей", "Участников выбирают по лицам. Дима и Катя не пьют, поэтому они приглушены"]],
+        ["split-exact", "Точными суммами", "Ужин за 90 лари, у каждого своя сумма, осталось 12 лари", ["У каждого своя сумма, все поля на одном экране", "Остаток посчитан, и его можно разделить поровну одной кнопкой"]],
       ] },
       { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
         ["pair-offer", "Предложение", "Аня предлагает считать пару вместе, кнопки «Согласиться» и «Отказаться»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки рядом и одного размера"]],
-        ["balances", "Балансы", "Балансы, у Ани и Димы общая строка +184,60 €, ниже остальные участники", ["Аня и Дима это такая же строка, как у всех, только на ней двое. Долга между ними нет", "Плюс значит получит, минус значит отдаст. Цветом никого не выделяем", "Сначала сказано, сколько переводов нужно. Сам список открывается кнопкой"]],
+        ["balances", "Балансы", "Балансы, хватит трёх переводов, у Ани и Димы общая строка +112,21 €", ["Сначала сказано, сколько переводов нужно, и сразу весь список", "Аня и Дима это такая же строка, как у всех, только на ней двое. Долга между ними нет"]],
+        ["balance-trace", "Из чего сложилось", "Баланс Ани и Димы, +112,21 €, вклад каждого и расходы, из которых он сложился", ["Внутри пары видно вклад каждого, хотя рассчитываются они вместе", "Любую сумму можно проверить по расходам, у каждого указан курс его дня"]],
       ] },
       { title: "Рассчитаться и увидеть, что всё ровно", lead: "Деньги переводят в банке, а здесь отмечают, что долг закрыт", shots: [
-        ["transfers", "Переводы", "Три перевода, которые закрывают все долги", ["Число переводов вынесено в заголовок, понятно, сколько осталось сделать", "Кнопка стоит напротив каждого перевода, искать нужного человека не придётся"]],
-        ["settled", "Долг закрыт", "Лаймовый экран «Катя в расчёте» с Катиным персонажем, котом, 163,50 € получила Аня", ["Итог написан словами, у Кати больше нет долга. Весь экран лаймовый только в этот момент", "Пара считается вместе, но деньги приходят одному, и здесь видно, кому"]],
-        ["transfers-done", "Осталось два", "Список переводов, первый зачёркнут, осталось два", ["Число в заголовке само уменьшилось, сверять список не нужно", "Закрытый перевод зачёркнут от руки, как дело в блокноте. Он остаётся на месте, чтобы никто не перевёл второй раз"]],
+        ["transfer", "Перевод", "Перевод от Бориса на 34,93 €, под суммой написано «весь долг»", ["Сумма уже подставлена, и сказано, что это весь долг", "Кто переводит и кто получает, написано словами. Остаётся нажать «Записать»"]],
+        ["settled", "Всё ровно", "Экран в цвете группы, «Ты в расчёте»", ["Итог написан словами на весь экран в цвете группы. Он появляется один раз, когда мой баланс стал нулевым"]],
       ] },
     ],
     edges: [
       { title: "Пропал интернет", lead: "В поездке это обычное дело, поэтому расход сохраняется на телефоне", shots: [
-        ["edge-offline", "Расход без сети", "Группа без сети, расход на такси ждёт отправки", ["Сверху сказано, что записывать можно. Форму не блокируем", "Расход уже в списке, но с пометкой. После отправки у остальных он появится один раз"]],
-        ["edge-rate", "Курс неизвестен", "Расход 240 лир без курса, в балансах пока не учтён", ["Курс не придумываем, его подставит синхронизация", "Прямо сказано, что в балансы расход пока не вошёл"]],
-      ] },
-      { title: "Долг закрыт не до конца", lead: "Радоваться рано, пока запись не дошла до остальных", shots: [
-        ["edge-pending", "Перевод ждёт отправки", "Перевод 163,50 € записан без сети, ждёт отправки", ["Про связь сказано до суммы", "Перевод записан, но «в расчёте» не пишем и лаймовый экран не показываем, пока его не увидят остальные"]], 
+        ["edge-offline", "Расход без сети", "Группа без сети, расход на такси ждёт отправки и уже учтён в сумме", ["Сверху сказано, что изменение отправится позже. Форму не блокируем", "Расход уже в списке и в сумме, но с пометкой «Ждёт отправки»"]],
+        ["edge-rate", "Курс неизвестен", "Расход 240 лир, под суммой написано, что курс появится после отправки", ["Курс не придумываем и говорим, когда он появится. До этого расход в балансы не входит"]],
       ] },
     ],
-    end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат, в котором пара с общим бюджетом рассчитывается как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс"]],
+    end: ["Что ", "получилось"], endNotes: [["Готово", "Приложение для общих трат вышло в Google Play. Пара с общим бюджетом рассчитывается в нём как один участник"], ["Что дальше", "Проверить на настоящей поездке, понятно ли людям, почему у пары один баланс. Потом добавить доли, проценты и несколько плательщиков"]],
     notes: ["Что узнали", "Что это изменило"],
     market: ["Семь сервисов ", "и одна пустая колонка"], marketLead: "Сравнение приложений для общих трат по открытым обзорам и страницам магазинов, декабрь 2026",
     marketCols: ["Сервис", "Без лимита расходов", "Главная валюта группы", "Пара как один участник"],
@@ -81,56 +71,46 @@ const T = {
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
-    open: "Open squeven.app", note: "This is a new look, not in the app itself yet. Screens are in Russian, names and amounts are made up",
-    kitten: "A kitten, one of the avatar characters",
-    demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", play: "Play",
-    demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfers", "Three are enough to clear it all"], ["Done", "Katya’s debt is cleared"]],
+    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up",
+    demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", resume: "Play",
+    demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfer", "The amount is filled in"], ["Done", "I am even with everyone"]],
     labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
     phrase: "An expense is split by person, while a couple settles up as one member. None of the seven services we compared can do this",
-    facts: [["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"], ["My role", "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in"], ["Timeline", ""], ["Outcome", "The first version is live at squeven.app. This case has no usage numbers or user testing yet"]],
+    facts: [["Problem", "On a trip people take turns paying. Apps count everyone separately and show debts even between people who share a budget"], ["My role", "My part was the idea of counting a couple as one, the feature descriptions, the references and the interface edits. My husband built the code base and Google sign-in"], ["Timeline", ""], ["Outcome", "The app works in the browser and has been on Google Play since 29 December 2026. This case has no usage numbers or user testing yet"]],
     takeaway: "A shared budget is turned on once, with no need to ask about it on every expense",
     parts: [["How we got ", "to the solution"], ["The flow ", "step by step"], ["When things ", "go wrong"]],
-    partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "The behaviour comes from the project specs. The screens were drawn for this case and are not app screenshots"],
+    partLeads: ["A comparison, a rule for the maths and an example in numbers", "Numbers on the screens lead to the comments beside them", "What the app does without a connection or an exchange rate"],
     scenes: [
       { title: "Add an expense in seconds", lead: "It only needs an amount and a couple of words. The rest is filled in", shots: [
-        ["trips", "Trips", "A list of trips, Georgia 2027, Uzbekistan and Vietnam, each with its own people and total", ["Every trip has its own people, currency and categories, so they don’t get in each other’s way", "The total shows right in the list, with no need to open the trip"]],
-        ["group", "Group", "The “Georgia 2027” group screen, I am owed €41.20, with a picker for the settlement currency", ["The currency debts are counted in changes right here, with the arrow next to the total. Every expense keeps its own rate", "The main number comes first, so there is no need to open a list for it", "Below are only the latest expenses, with what they were for and who paid", "You add an expense at the bottom, where your thumb already is"]],
-        ["add", "New expense", "New expense form, khinkali for 186 lari, about €64.10", ["The amount is on top and already in euros, so a wrong currency shows before saving", "Payer, split and date are filled in. You change them only when needed", "One large button right under the keypad"]],
+        ["trips", "Groups", "A list of groups, Georgia is large with €34.93, a flat and a birthday are below", ["The group in use comes first and large. The amount shows without opening it", "The other groups take one line each. Every group has its own colour and keeps it inside"]],
+        ["group", "Group", "The Georgia group, I am owed €34.93, below are a transfer from Boris and expenses by day", ["The main number comes first, with the words “You’re owed”. There is no sign to decode", "You see right away who pays you back. A tap opens the transfer, already filled in", "Expenses go by day. Each line says who paid and what for", "You add an expense at the bottom, where your thumb already is"]],
+        ["add", "New expense", "New expense form, khinkali for 186 lari, which is €65.10, paid by Dima", ["Euros stand right under the amount, so a wrong currency shows before saving", "All categories fit in one line, and one tap picks one", "Payer, people and date are filled in. You change them only when needed"]],
       ] },
-      { title: "Spot your people at a glance", lead: "A picture is easier to find in a list. But not everyone wants to upload a photo", shots: [
-        ["avatar", "Photo or character", "Choosing an avatar, an “Upload a photo” button and nine 3D characters, khinkali is selected", ["You can simply upload a photo, with nothing to cut out or adjust", "Anyone who would rather not can take a character. One tap and the avatar is ready"]],
-        ["people", "Members", "Five members, Anya, Dima and Boris have photos, Katya has a cat, I have a khinkali", ["Photos and characters stand side by side as equals, with one size and shape for all", "A character is clear even in a small list, so people without a photo don’t turn into identical letters"]],
+      { title: "Say an expense out loud", lead: "When your hands are full, one phrase is enough", shots: [
+        ["voice", "Recording", "The voice screen with a hint about what to say", ["The hint lists what to mention, so there are no commands to learn", "You see that the app is listening and how many seconds are left"]],
+        ["voice-heard", "Form from a phrase", "The form filled from a phrase, wine for 45 lari, Boris paid, split between three", ["The phrase stays on the screen, so you can compare it with the form or undo it", "Under the lines are the words they came from. A person still saves the expense"]],
       ] },
-      { title: "Pay only for your part", lead: "The app can already split one expense between chosen people. The new idea is that every trip has its own categories and each remembers who chips in", shots: [
-        ["category-new", "New category", "A new “Car” category in the Georgia 2027 trip, everyone but Boris is ticked", ["A category belongs to a trip. On another trip different people may chip in for a car", "People are ticked once. After that, picking the category fills them in, and they can still be changed in the expense"]],
-        ["categories", "Categories", "The categories of the “Georgia 2027” trip, everyone chips in for food, all but Boris for the car, three people for alcohol", ["Categories lie in a pile, like cards. The faces show who takes part in each", "The top card is open, and you add an expense right from it"]],
-        ["add-part", "An expense for three", "Wine for €45, shared by Anya, me and Boris, €15 each", ["The category is already chosen and has filled in its people", "You see each person’s part right away. Dima and Katya don’t drink, so their names are dimmed"]],
-      ] },
-      { title: "Split in more ways than equally", lead: "The app already splits equally and by exact amounts. Shares, percentages and several payers are planned", shots: [
-        ["split-shares", "By shares", "A house for €240, twelve nights at €20, Anya and Dima stayed three nights, the others two", ["The price of one night is in plain view, so you can tell where each amount comes from", "The house is split by nights. Whoever came later pays less, with no maths to do in your head"]],
-        ["split-exact", "By amounts", "A dinner for €90, everyone has their own amount, €12 is left to assign", ["What is left stands right under the total, so there is no hunting for the mismatch", "One tap changes the method, without leaving the expense. The Done button stays off while something is left"]],
-        ["payers", "Two people paid", "An expense of €180, Anya paid €100 and I paid €80", ["The line under the total says it all adds up, so there is nothing to recount", "Sometimes a bill is paid with two cards. It is one expense, not two. Those who didn’t pay are dimmed"]],
+      { title: "Pay only for your part", lead: "Not everyone drinks wine, and everyone orders their own dinner. One screen handles both", shots: [
+        ["split", "Between three", "Wine for 45 lari is split between three of five people, 15 lari each, Dima and Katya are dimmed", ["You see each person’s part while you are still choosing people", "You pick people by their faces. Dima and Katya don’t drink, so they are dimmed"]],
+        ["split-exact", "By exact amounts", "A dinner for 90 lari, everyone has their own amount, 12 lari are left", ["Everyone has their own amount, and all the fields fit on one screen", "The app counts what is left, and one button splits it equally"]],
       ] },
       { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
         ["pair-offer", "Suggestion", "Anya suggests counting the couple as one, with Agree and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit together and are the same size"]],
-        ["balances", "Balances", "Balances, Anya and Dima share one line of +€184.60, other members below", ["Anya and Dima are a line like any other, just with two people on it. There is no debt between them", "Plus means they receive, minus means they pay. Nobody is singled out by colour", "First it says how many transfers are needed. A button opens the list itself"]],
+        ["balances", "Balances", "Balances, three transfers are enough, Anya and Dima share one line of +€112.21", ["First it says how many transfers are needed, with the whole list right below", "Anya and Dima are a line like any other, just with two people on it. There is no debt between them"]],
+        ["balance-trace", "What it’s made of", "The balance of Anya and Dima, +€112.21, each person’s part and the expenses behind it", ["You still see each person’s part, although the couple settles up as one", "Any amount can be checked against the expenses, each with the rate of its day"]],
       ] },
       { title: "Settle up and see that it’s even", lead: "The money moves in a bank app. Here you mark the debt as cleared", shots: [
-        ["transfers", "Transfers", "Three transfers that clear every debt", ["The number of transfers is in the heading, so you know how much is left to do", "Each transfer has its own button, so there is no one to search for"]],
-        ["settled", "Debt cleared", "A lime screen saying Katya is settled up, with her cat character, Anya received €163.50", ["The outcome is written in words, Katya owes nothing. The whole screen turns lime only at this moment", "A couple counts as one, but the money reaches one person, and you see who"]],
-        ["transfers-done", "Two left", "The list of transfers, the first one is crossed out, two are left", ["The number in the heading goes down by itself, so there is no list to check", "A cleared transfer is scribbled out by hand, like a task in a notebook. It stays in place so that nobody pays twice"]],
+        ["transfer", "Transfer", "A transfer of €34.93 from Boris, marked as the whole debt", ["The amount is filled in, and the screen says it is the whole debt", "Who sends and who receives is written in words. All that’s left is to press Record"]],
+        ["settled", "All even", "A screen in the group’s colour saying “You are settled”", ["The outcome fills the screen in the group’s colour. It shows once, when my balance reaches zero"]],
       ] },
     ],
     edges: [
       { title: "The connection drops", lead: "This is normal on a trip, so the expense is saved on the phone", shots: [
-        ["edge-offline", "Expense offline", "The group offline, a taxi expense is waiting to be sent", ["The top line says you can keep adding. The form is not blocked", "The expense is already listed, with a label. Once sent, others will see it exactly once"]],
-        ["edge-rate", "Unknown rate", "An expense of 240 lira with no rate, not in the balances yet", ["We don’t make up a rate, it arrives with the sync", "It says plainly that the expense is not in the balances yet"]],
-      ] },
-      { title: "The debt isn’t quite cleared", lead: "It’s too early to celebrate until the others can see the record", shots: [
-        ["edge-pending", "Transfer waiting", "A €163.50 transfer recorded offline, waiting to be sent", ["The connection is mentioned before the amount", "The transfer is recorded, but the lime “settled up” screen waits until others can see it"]], 
+        ["edge-offline", "Expense offline", "The group offline, a taxi expense waits to be sent and already counts in the total", ["The top line says the change will be sent later. The form is not blocked", "The expense is already in the list and in the total, labelled as waiting"]],
+        ["edge-rate", "Unknown rate", "An expense of 240 lira, a line says the rate will appear once it is sent", ["We don’t make up a rate and say when it will arrive. Until then the expense stays out of the balances"]],
       ] },
     ],
-    end: ["Where it ", "landed"], endNotes: [["Done", "An app for shared expenses where a couple with a shared budget settles up as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance"]],
+    end: ["Where it ", "landed"], endNotes: [["Done", "The app for shared expenses is out on Google Play. A couple with a shared budget settles up in it as one member"], ["What’s next", "Check on a real trip whether people understand why a couple has one balance. Then add shares, percentages and several payers"]],
     notes: ["What we learned", "What it changed"],
     market: ["Seven services ", "and one empty column"], marketLead: "A comparison of expense-splitting apps, based on public reviews and store pages, December 2026",
     marketCols: ["Service", "No cap on expenses", "Main group currency", "Couple as one member"],
@@ -181,8 +161,10 @@ const picnic = (t, money) => {
 const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria-label="${t.demoLabel}">
       <div class="phone">${DEMO.map((name, i) => `<span class="sq-frame${i ? "" : " is-on"}">${screen(name, t.demo[i].join(". "), true)}${SCREENS[name].tap ? `<i class="sq-tap" style="${at(SCREENS[name].tap)}"></i>` : ""}</span>`).join("")}</div>
       <div class="sq-side"><div class="sq-tabs">${t.demo.map(([name, text], i) => `<button class="sq-tab" type="button" aria-pressed="${!i}"><b>${name}</b><span>${nbsp(text)}</span></button>`).join("")}</div>
-      <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.play}</span></button></div>
-      <div class="sq-kitten" data-model="${IMG}kitten.glb">${img("kitten", 480, 480, t.kitten, true)}</div></div>`;
+      <button class="sq-play" type="button"><span>${t.pause}</span><span>${t.resume}</span></button></div></div>`;
+
+const PLAY_ICON = '<svg class="sq-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a0ff" d="M3.6 1.9c-.3.3-.4.7-.4 1.200v17.800c0 .5.1.9.4 1.200L13.400 12z"/><path fill="#ffbc00" d="m16.700 8.700-3.300 3.300 3.300 3.300 3.900-2.200c1.100-.6 1.100-1.600 0-2.200z"/><path fill="#ff3a44" d="M13.400 12 3.600 22.100c.4.4 1 .4 1.700 0l11.400-6.800z"/><path fill="#00c853" d="M13.400 12 16.700 8.700 5.300 1.900c-.7-.4-1.300-.4-1.700 0z"/></svg>';
+const tryIt = (t) => `<div class="sq-try"><a class="action action--primary" href="${PLAY}" target="_blank" rel="noopener">${PLAY_ICON}<span>${t.play}</span></a><a class="action action--ghost" href="${APP}" target="_blank" rel="noopener">${t.open}</a></div>`;
 
 const phones = (...names) => names.map((name) => ({ as: "phone", src: `assets/squeven/${name}.webp`, size: SIZE }));
 
@@ -195,19 +177,20 @@ function build(lang) {
   <header class="block case-top" style="${caseTone("squeven")}">
     <div class="actions sq-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="sq-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("squeven", phones("balances", "group", "categories"))}
+    ${caseCover("squeven", phones("balances", "group", "split"))}
     <h1><span class="bio__name">${nbsp(t.title)}</span> <span class="bio__role">${nbsp(t.accent)}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
+    ${tryIt(t)}
   </header>
   ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts })}
   <section class="block">${demo(t)}
-    <p class="sq-links"><a class="text-link text-link--out" href="${APP}" target="_blank" rel="noopener">${t.open}</a><span>${nbsp(t.note)}</span></p></section>
+    <p class="sq-note">${nbsp(t.note)}</p></section>
   <section class="case">${sectionLabel(t.labels.process)}${head(t.parts[0], t.partLeads[0])}
     ${artifact(t.market, t.marketLead, t.notes, t.marketNotes, market(t))}${artifact(t.split, t.splitLead, t.splitLabels, t.splitNotes, split(t.splitCases))}${artifact(t.picnic, t.picnicLead, t.splitLabels, t.picnicNotes, picnic(t, (n) => (lang === "en" ? `€${n}` : `${n} €`)))}</section>
   <section class="case">${sectionLabel(t.labels.solution)}${head(t.parts[1], t.partLeads[1])}${t.scenes.map(portion).join("")}</section>
   <section class="case">${head(t.parts[2], t.partLeads[2])}${t.edges.map(portion).join("")}</section>
-  ${caseTakeaway(t.takeaway, phones("add", "pair-offer", "balances", "transfers", "settled"))}
-  <section class="case">${sectionLabel(t.labels.result)}${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}</section>
+  ${caseTakeaway(t.takeaway, phones("add", "pair-offer", "balances", "transfer", "settled"))}
+  <section class="case">${sectionLabel(t.labels.result)}${head(t.end)}${why(t.endNotes.map(([l]) => l), t.endNotes.map(([, x]) => x))}${tryIt(t)}</section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;
@@ -259,7 +242,6 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.
 app.querySelectorAll(".block").forEach((b) => io.observe(b));
 
 runDemo(app.querySelector(".sq-demo"));
-runModels(app);
 playPortions(app);
 
 onLanguageLink(app, (lang) => {

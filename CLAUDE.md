@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
-with the low card of a game among them, then the white contact footer (`friday/` has it too, the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
+with the low card of a game among them, then the white contact footer (the same on every page). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -80,7 +80,8 @@ Its four colours mean the same on the page and in the prototype: blue for ready 
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
 `case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
-Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
+Squeven's screens are shots of the real app (390 × 797 at 2x under a drawn status bar) filled with an invented trip; retake them when the app changes, do not redraw them. Their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
+The 3D kitten of Squeven is off the site for now: `assets/squeven/kitten.*`, `js/model.js` and `as: "model"` stay for its return.
 
 **Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; both are generated from one source kept outside the repo, so a change of one needs the same change in the other. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
 The header buttons, language switch and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,

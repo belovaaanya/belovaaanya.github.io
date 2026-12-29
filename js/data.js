@@ -109,12 +109,11 @@ export const cases = [
     title: "Спроектировала приложение для общих трат",
     text: "Squeven делит траты в поездке и считает пару одним участником",
     number: "7", fact: "похожих сервисов мы сравнили",
-    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/categories.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
-        { tap: [390, 1583] },
-        { lift: [52, 800, 676, 306], note: "Трата не на всех", tap: [390, 1543] },
-        { lift: [32, 492, 716, 170], note: "Пара как один участник", tap: [390, 1583] },
-      ], alt: "Поездка в приложении, сумма к возврату, категории и балансы" },
-      { as: "model", src: "assets/squeven/kitten.webp", model: "assets/squeven/kitten.glb", alt: "Котик, один из персонажей для аватарки" }],
+    media: [{ as: "phone", frames: ["assets/squeven/group.webp", "assets/squeven/split.webp", "assets/squeven/balances.webp"], size: [780, 1688], shots: [
+        { tap: [390, 1588] },
+        { lift: [32, 1076, 716, 212], note: "Трата не на всех", tap: [390, 1596] },
+        { lift: [32, 1000, 716, 116], note: "Пара как один участник", tap: [390, 1588] },
+      ], alt: "Поездка в приложении, сумма к возврату, выбор участников и балансы" }],
   },
   {
     id: "drawings", title: "Иллюстрации",
@@ -164,8 +163,7 @@ export const en = {
   "Это улучшение процесса работы с VOC для всех команд": "This improves how every team works with VOC",
   "Ссылка сразу открылась, без кучи авторизаций. Буду пользоваться": "The link opened right away, without a pile of logins. I’ll be using it",
   "Продакт B2B": "B2B product manager",
-  "Котик, один из персонажей для аватарки": "A kitten, one of the avatar characters",
-  "Поездка в приложении, сумма к возврату, категории и балансы": "A trip in the app, the amount owed, categories and balances",
+  "Поездка в приложении, сумма к возврату, выбор участников и балансы": "A trip in the app, the amount owed, choosing people and balances",
   "Девушка со светлыми волосами в профиль на розовом фоне": "A fair-haired girl in profile on pink",
   "Портрет в синих тонах и сейлор-воительницы": "A portrait in blue and the Sailor Senshi",
   "Портрет в жёлтых тонах и профиль на красном фоне": "A portrait in yellow and a profile on red",
