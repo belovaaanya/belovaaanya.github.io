@@ -14,7 +14,6 @@
 .top > .action { justify-self: start; }
 .top > .lang-switch { justify-self: end; }
 .top h1 { font-size: var(--text-40); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
-.stage__note { margin-top: var(--space-2); font-size: var(--text-14); text-align: center; color: var(--text-2); text-wrap: balance; }
 .game { display: block; width: 100vw; height: max(700px, 100svh - 104px); margin: var(--space-3) calc(50% - 50vw) 0; border: 0; background: transparent; color-scheme: dark; }
 
 .part { position: relative; display: grid; gap: var(--space-8); }
