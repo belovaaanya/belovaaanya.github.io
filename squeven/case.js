@@ -14,7 +14,7 @@ const T = {
   ru: {
     back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
-    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а 3D-персонажи сделаны для кейса",
+    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а рукописные суммы, иконки и персонажи — моё предложение, в приложении их пока нет",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", resume: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Перевод", "Сумма уже подставлена"], ["Готово", "Я в расчёте со всеми"]],
     labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
@@ -40,7 +40,7 @@ const T = {
       { title: "Считать пару вместе", lead: "Общий бюджет включают один раз, и спрашивать о нём в каждом расходе не нужно", shots: [
         ["pair-offer", "Предложение", "Аня предлагает считать пару вместе, кнопки «Согласиться» и «Отказаться»", ["Сначала написано, что изменится, и только потом просят согласиться", "Отказаться так же просто, как согласиться. Кнопки рядом и одного размера"]],
         ["balances", "Балансы", "Балансы, хватит трёх переводов, у Ани и Димы общая строка +112,21 €", ["Сначала сказано, сколько переводов нужно, и сразу весь список", "Аня и Дима это такая же строка, как у всех, только на ней двое. Долга между ними нет"]],
-        ["balance-trace", "Из чего сложилось", "Баланс Ани и Димы, +112,21 €, вклад каждого и расходы, из которых он сложился", ["Внутри пары видно вклад каждого, хотя рассчитываются они вместе", "Любую сумму можно проверить по расходам. Если платили в другой валюте, рядом указан курс"]],
+        ["balance-trace", "Из чего сложилось", "Баланс Ани и Димы, +112,21 €, вклад каждого и расходы, из которых он сложился", ["Внутри пары видно вклад каждого, хотя рассчитываются они вместе", "Любую сумму можно проверить по расходам: видно, кто платил, когда и сколько"]],
       ] },
       { title: "Рассчитаться и увидеть, что всё ровно", lead: "Деньги переводят в банке, а здесь отмечают, что долг закрыт", shots: [
         ["transfer", "Перевод", "Перевод от Бориса на 34,93 €, под суммой написано «весь долг»", ["Сумма уже подставлена, и сказано, что это весь долг", "Кто переводит и кто получает, написано словами. Остаётся нажать «Записать»"]],
@@ -71,7 +71,7 @@ const T = {
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
-    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the 3D characters were made for this case",
+    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the handwritten sums, icons and characters are my proposal, not in the app yet",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", resume: "Play",
     demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfer", "The amount is filled in"], ["Done", "I am even with everyone"]],
     labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
@@ -97,7 +97,7 @@ const T = {
       { title: "Count a couple together", lead: "A shared budget is turned on once, with no need to ask about it on every expense", shots: [
         ["pair-offer", "Suggestion", "Anya suggests counting the couple as one, with Agree and Decline buttons", ["It says what will change first and asks for consent after that", "Declining is as easy as accepting. The buttons sit together and are the same size"]],
         ["balances", "Balances", "Balances, three transfers are enough, Anya and Dima share one line of +€112.21", ["First it says how many transfers are needed, with the whole list right below", "Anya and Dima are a line like any other, just with two people on it. There is no debt between them"]],
-        ["balance-trace", "What it’s made of", "The balance of Anya and Dima, +€112.21, each person’s part and the expenses behind it", ["You still see each person’s part, although the couple settles up as one", "Any amount can be checked against the expenses. If one was paid in another currency, its rate is shown"]],
+        ["balance-trace", "What it’s made of", "The balance of Anya and Dima, +€112.21, each person’s part and the expenses behind it", ["You still see each person’s part, although the couple settles up as one", "Any amount can be checked against the expenses: who paid, when and how much"]],
       ] },
       { title: "Settle up and see that it’s even", lead: "The money moves in a bank app. Here you mark the debt as cleared", shots: [
         ["transfer", "Transfer", "A transfer of €34.93 from Boris, marked as the whole debt", ["The amount is filled in, and the screen says it is the whole debt", "Who sends and who receives is written in words. All that’s left is to press Record"]],
@@ -134,7 +134,7 @@ const SIGN = { y: "✓", n: "✕", p: "≈" };
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
 const at = ([x, y]) => `left:${x}%;top:${y}%`;
-const screen = (name, alt, eager) => img(name, ...SIZE, alt, eager);
+const screen = (name, alt, eager) => img(name, ...SIZE, alt, eager) + (name === "settled" ? `<i class="sq-debt" aria-hidden="true"></i>` : "");
 const figure = (title, label, inside) => `<figure class="shot shot--phone"><figcaption>${label ? `<span>${label}</span>` : ""}<b>${nbsp(title)}</b></figcaption>${inside}</figure>`;
 
 // The app's own wave over the still one of the shot. Levels are the loudness of an invented phrase.
@@ -305,6 +305,8 @@ app.querySelectorAll(".block").forEach((b) => io.observe(b));
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) app.querySelectorAll("[data-play]").forEach(runPlay);
 runDemo(app.querySelector(".sq-demo"));
+const debts = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-seen", e.isIntersecting)), { threshold: 0.8 });
+app.querySelectorAll(".phone:has(> .sq-debt)").forEach((phone) => debts.observe(phone));
 playPortions(app);
 
 onLanguageLink(app, (lang) => {

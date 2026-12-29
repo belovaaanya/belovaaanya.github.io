@@ -5,7 +5,7 @@
 // Targets only genuine function words — a plain space elsewhere still wraps normally.
 const SHORT_WORDS = new Set([
   "в", "во", "и", "а", "к", "ко", "с", "со", "о", "об", "у", "я", "на", "за", "из",
-  "от", "до", "по", "но", "не", "для", "при", "над", "под", "без", "про", "что", "как", "или",
+  "от", "до", "по", "но", "не", "для", "при", "над", "под", "без", "про", "что", "как", "или", "ни", "где",
 ]);
 export function nbsp(text) {
   // For each word + trailing whitespace: if the word (ignoring surrounding

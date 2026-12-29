@@ -11,12 +11,14 @@
 .portion__screens { grid-area: screens; }
 .portion__notes { grid-area: notes; display: grid; align-content: start; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: note; }
 .portion__notes li { position: relative; counter-increment: note; padding-left: 40px; color: var(--text-2); font-size: 16px; line-height: 1.4; }
+/* the numbers of comments: night glass with a thin line and a faint glow */
 .portion__notes li::before, .pin {
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--night); color: var(--paper); box-shadow: 0 0 0 2px var(--paper); font: 600 12px/1 var(--font-body);
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(60% 120% at 0 100%, rgb(255 255 255 / 0.06), transparent 70%), var(--night); color: var(--paper);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42), 0 0 8px rgb(255 255 255 / 0.1); font: 600 12px/1 var(--font-body);
 }
-.portion__notes li::before { content: counter(note); position: absolute; left: 2px; top: 0; }
-.pin { position: absolute; z-index: 1; translate: -50% -50%; box-shadow: 0 0 0 2px var(--paper), 0 2px 8px rgb(0 0 0 / 0.5); }
+.portion__notes li::before { content: counter(note); position: absolute; left: 0; top: -2px; }
+.pin { position: absolute; z-index: 1; translate: -50% -50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42), 0 4px 14px -2px rgb(0 0 0 / 0.45); }
 
 /* ── a live portion: the area of the chosen comment stays sharp, the rest goes to blur and shade ── */
 .veil { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; visibility: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; transition: opacity var(--t-base) var(--ease-out), visibility var(--t-base); }
