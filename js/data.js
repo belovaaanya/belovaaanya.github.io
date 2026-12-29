@@ -33,7 +33,7 @@ export const bio = {
   contactTitle: "Связаться со мной",
   actions: [
     { label: "Смотреть CV", href: "cv.html", variant: "ghost", inHeader: true },
-    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
+    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belovaaanya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
   text: "7 лет в UX и аналитике, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
@@ -258,7 +258,7 @@ const cvRu = {
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
   pdfName: "Anna_Belova_Product_Designer_CV_RU.pdf",
   contacts: [
-    { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
+    { label: "belovaaanya@gmail.com", href: "mailto:belovaaanya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "Портфолио: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
@@ -384,7 +384,7 @@ const cvEn = {
   pdf: "assets/cv/anna-belova-cv-en.pdf",
   pdfName: "Anna_Belova_Product_Designer_CV_EN.pdf",
   contacts: [
-    { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
+    { label: "belovaaanya@gmail.com", href: "mailto:belovaaanya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "Portfolio: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
