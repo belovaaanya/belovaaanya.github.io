@@ -91,9 +91,6 @@ header{position:relative;z-index:4;display:flex;align-items:center;color:var(--c
 footer{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0 var(--s4);color:var(--dim);font-size:16px;line-height:22px}
 #week{display:block;color:var(--cream);font-weight:700;font-size:19px;line-height:24px}
 .vow{margin-inline-start:4px;color:#a9c4ff;font-weight:700;white-space:nowrap}.vow svg{width:14px;height:14px;margin-inline-end:3px;vertical-align:-1px;fill:currentColor}
-#perks{display:flex;align-items:center;gap:var(--s2);flex:none}
-#perks>*{position:relative;width:40px;height:40px;border-radius:50%;background:#4b4637;display:flex;align-items:center;justify-content:center}
-#perks>span{width:10px;height:10px}#perks button{background:#4b4637;color:var(--cream);transition:transform .16s var(--out),background-color .16s ease}#perks button.use{background:var(--exp);color:var(--ink);transform:scale(1.08)}#perks button::after{content:"";position:absolute;inset:-2px}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 dialog{border:0;transition:opacity .22s ease;background:rgb(7 7 8/.88);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);color:var(--cream);padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
@@ -133,14 +130,13 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 .won{list-style:none;margin:0 0 var(--s4);padding:0}.won li{display:grid;grid-template-columns:24px 1fr;gap:2px 14px;padding:10px 0;color:var(--dim)}.won .ic{grid-row:span 2;margin-top:1px}.won b{font-weight:600}.won .on b{color:var(--cream)}.won .on .ic{color:var(--exp);fill:currentColor}
 #trclose{position:sticky;bottom:var(--s4);box-shadow:0 0 0 var(--s4) #070708,0 var(--s6) 0 var(--s4) #070708}
 #roles span{color:var(--dim);text-align:right}
-.go,#help,.m{transition:transform .16s var(--out)}.go:active,#help:active,.m:active,#perks button:active{transform:scale(.97)}
+.go,#help,.m{transition:transform .16s var(--out)}.go:active,#help:active,.m:active{transform:scale(.97)}
 .go{width:100%;min-height:56px;border-radius:18px;background:var(--cream);color:var(--ink);font-weight:700;font-size:17px}
 .go+.go{margin-top:12px}.go.alt{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.28)}
 [hidden]{display:none!important}
-@media(max-width:399px){#perks{gap:var(--s1)}#perks>button{width:36px;height:36px}#perks button::after{inset:-4px -2px}}
 @media(max-height:700px){main{padding-top:var(--s2)}#text{min-height:104px;font-size:19px;line-height:24px;padding-block:var(--s1)}#text.long{font-size:16px;line-height:19px}#say{height:74px;padding-top:var(--s2)}#echo{font-size:15px;line-height:20px}footer{padding-block:var(--s1) var(--s2)}}
 @media(prefers-reduced-motion:reduce){*,::backdrop{transition-property:opacity,background-color!important}#sheet{transform:none!important}}
-@media(forced-colors:active){header,.badge,dialog,.tag,#perks>*{border:1px solid}}
+@media(forced-colors:active){header,.badge,dialog,.tag{border:1px solid}}
 html.solo{background:var(--night)}
 #switchLanguage{width:44px;height:44px;flex:none;font-size:14px;font-weight:700}
 .solo #bars{padding-inline-start:0}
@@ -149,7 +145,7 @@ html:lang(en) .who strong{font-size:clamp(18px,5.25vw,24px);line-height:1.15;ove
 html:lang(en) .who span{font-size:15px}
 html:lang(en) .tag{max-width:min(36vw,142px);font-size:13px;line-height:16px}
 html:lang(en) .fate strong{font-size:clamp(23px,6.8vw,32px);line-height:1.15}
-@media(max-width:380px){html:lang(en) .who{padding-inline:12px}html:lang(en) .tag{padding:4px 6px}html:lang(en) #perks{gap:2px}html:lang(en) #perks>button{width:32px;height:34px}.solo #bars:has(#bB:not([hidden])) .m{padding-inline-start:1px}}
+@media(max-width:380px){html:lang(en) .who{padding-inline:12px}html:lang(en) .tag{padding:4px 6px}.solo #bars:has(#bB:not([hidden])) .m{padding-inline-start:1px}}
 @media(max-height:700px){html:lang(en) #say{min-height:74px}}
 </style></head><body>
 <main>
@@ -157,7 +153,7 @@ html:lang(en) .fate strong{font-size:clamp(23px,6.8vw,32px);line-height:1.15}
 <div id="veil"><p id="text" aria-live="polite"></p></div>
 <section id="stage"><div id="card"></div><button class="vh" id="L"></button><button class="vh" id="R"></button></section>
 <section id="say" aria-live="polite"><p id="echo"></p></section>
-<footer><div><span id="week"></span><span id="grade"></span></div><div id="perks" aria-label="Опыт"></div></footer>
+<footer><div><span id="week"></span><span id="grade"></span></div></footer>
 </main>
 <div id="hint" role="status"><div id="sheet"></div></div>
 <dialog id="rules"><div class="pane"><h2 tabindex="-1" autofocus>Дожить до пятницы</h2>
@@ -166,7 +162,6 @@ html:lang(en) .fate strong{font-size:clamp(23px,6.8vw,32px);line-height:1.15}
 <p>Решение двигает одну или две шкалы, часто в разные стороны. Дойдёт шкала до опасного края, и игра закончится.</p>
 <dl id="legend"></dl>
 <p>Нажми на значок шкалы, чтобы узнать, что на её краях. Зелёная стрелка: шкала вырастет. Красная: упадёт. Большая стрелка значит сильный сдвиг, а восклицательный знак — что рядом край.</p>
-<p>Внизу справа копится опыт. Он даётся за большие победы и смягчает удары. Нажми на значок, чтобы вспомнить, чем он помогает.</p>
 <p>Раз в год руководство подводит итоги: вопрос о твоих делах и решение. От него зависят премия, а потом и бюджет отдела.</p>
 <p>Под рискованным ответом написаны шансы. Их снижают усталость и задачи не по грейду. За такую задачу можно взяться и раньше: сил уйдёт очень много, а выйдет редко. Зато и опыта дадут больше.</p>
 <p>Обещание вернётся через несколько месяцев. Обычные ответы тоже иногда аукаются. Тогда надо сдержать слово или нарушить его.</p>
@@ -211,16 +206,16 @@ const CARDS=[
 ['acc','Проведу твои расходы, я ничего не видела. А ты потом автоматизируешь мне отчёт.',0,'Пообещать',C,'Не обещать','promise',['Пора автоматизировать отчёт. Там 14 вкладок и макрос из 2009-го.','Разобрать макрос','Съехать с темы']],
 ['sale','Крупный клиент собрал вещи. Говорит, дело не в нём, а в нас. Поедешь мириться?',2,'Поехать',H,'Написать письмо'],
 ['hr','Кандидат знает больше, чем все мы вместе. Я эмоционально не готова. Берём?',2,'Взять в команду',H,'Мы перезвоним'],
-['boss','Завтра страт-сессия. Нужен тот, кто защитит план перед топами.',2,'Защитить план',C,'Сидеть с краю','mile',['Страт-сессия защищена','Топы кивали. Один даже без телефона в руках.','flag']],
-['it','Прод лёг в Чёрную пятницу. Возглавишь штаб?',1,'Возглавить штаб',H,'Следить за чатом','mile',['Чёрная пятница пережита','Прод встал с колен. Ты тоже, но позже.','fire']],
-['acc','Пора защищать бюджет на год. У меня вопросы к каждой строке.',3,'Защитить бюджет',C,'Списать у соседей','mile',['Бюджет защищён','Срезали всего треть. Это считается победой.','coin']],
-['mark','Запускаем новый продукт. Он сырой, но очень заряженный. Выйдешь с ним на сцену?',3,'Выйти на сцену',C,'Смотреть стрим','mile',['Продукт запущен','Демо сработало с первого раза. Никто не понял почему.','mic']],
+['boss','Завтра страт-сессия. Нужен тот, кто защитит план перед топами.',2,'Защитить план',C,'Сидеть с краю','mile'],
+['it','Прод лёг в Чёрную пятницу. Возглавишь штаб?',1,'Возглавить штаб',H,'Следить за чатом','mile'],
+['acc','Пора защищать бюджет на год. У меня вопросы к каждой строке.',3,'Защитить бюджет',C,'Списать у соседей','mile'],
+['mark','Запускаем новый продукт. Он сырой, но очень заряженный. Выйдешь с ним на сцену?',3,'Выйти на сцену',C,'Смотреть стрим','mile'],
 ['it','Переезжаем на новую платформу. Старую никто не помнит, документация умерла.',3,'Возглавить переезд',C,'Не трогать'],
 ['hr','Двое из твоей команды не разговаривают. Общаются через тикеты.',3,'Помирить',H,'Ждать ретро'],
 ['bird','Твоя команда просит отменить дейлики. Просит на дейлике.',3,'Отменить дейлики',H,'Назначить встречу'],
 ['sale','Совет директоров хочет рост вдвое. Людей и денег не даёт, зато даёт ИИ.',4,'Взяться',C,'Уйти в аналитику'],
 ['acc','Пришёл аудит. Спрашивает, почему кофе стоит как целый отдел.',4,'Объяснить аудиту',C,'Взять больничный'],
-['boss','Приехали акционеры. Покажи им компанию так, будто она работает.',4,'Провести тур',C,'Уйти в отпуск','mile',['Акционеры довольны','Они увидели лучший этаж и лучших людей. Это был один и тот же этаж.','cup']],
+['boss','Приехали акционеры. Покажи им компанию так, будто она работает.',4,'Провести тур',C,'Уйти в отпуск','mile'],
 ['boss','Поставил тебе встречу «Быстренько». На два часа. В повестке один смайлик.',1,'Пойти на смайлик',C,'Уточнить смайлик'],
 ['boss','График идёт вниз. Повесь его вверх ногами, топы смотрят недолго.',1,'Перевернуть график',C,'Пусть идёт вниз'],
 ['boss','Научишь нейросеть делать твою работу? Это просто эксперимент.',1,'Показать ей всё',C,'Научить плохо'],
@@ -1017,8 +1012,6 @@ const GRADES=[['Джун',0],['Мидл',0],['Сеньор',0],['Тимлид',4
 const UP=['','Аттестация пройдена. Ты теперь мидл. Задачи сложнее, вопросов больше, а стул тот же.','Тебя повышают до сеньора. Теперь на твои вопросы отвечают: «А ты как думаешь?»','Переводим тебя в тимлиды. Четыре человека теперь ждут твоих решений.','Отдел твой. Двенадцать человек и один общий календарь без пустых мест.','Ты теперь директор. Сорок человек смеются над твоими шутками. Я сорок первый: меня перевели к тебе.'];
 const LEAD=3; // с этого грейда появляются команда и бюджет
 const T={quarter:12,tale:2.1,size:1.5,raw:1.75,exp:[6,10,15,20,26],leap:[1,1,1,1.4,2.2],hard:[.75,.85,1,1.25,1.5],need:[20,27,36,45,54,63],ramp:.022,full:115,love:5,cosy:75,err:.3};
-// Опыт: за что получен и что смягчает
-const PERK={flag:['План защищён','Карьерные рывки забирают меньше сил.'],fire:['Прод пережит','Ошибки бьют вдвое слабее.'],coin:['Бюджет выбит','Проекты и обещания забирают вдвое меньше сил, деньги уходят медленнее.'],mic:['Сцена покорена','Заметность растёт медленнее.'],cup:['Акционеры довольны','Отношения портятся медленнее.']};
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const domOf=m=>{const n={};let b=Q;for(const x of m){n[x]=(n[x]||0)+1;if(n[x]>(n[b]||0))b=x}return[n[b]/m.length,b]};
 // Одна и та же ситуация за игру не повторяется, а виденное в прошлых играх приходит последним
@@ -1034,7 +1027,7 @@ const tally=()=>({help:0,kept:0,broke:0,proj:0,err:0,quiet:0,bold:0,me:0,jest:0,
 // Характеры постоянные, от партии к партии не меняются
 const SOUL={boss:['star',C],hr:['temp',H],acc:['loyal',Q],it:['loyal',H],sale:['star',C],mark:['temp',Q]};
 function newGame(){
- return{v:11,used:[],old:[],last:[],st:tally(),qs:tally(),seen:[],mir:[],nextMir:0,saved:false,air:false,E:70,V:45,P:50,X:0,B:0,q:0,qr:null,nextQ:12,nextDrama:16,rom:null,romN:0,nextRom:9,nextJest:8+(Math.random()*6|0),jest:-1,perks:[],g:0,wk:0,gw:0,mot:[Q,C,H,Q,C,Q,Q,C,H,Q],ppl:Object.fromEntries(FOLK.map(f=>[f,{t:SOUL[f][0],like:SOUL[f][1],tr:.4,kn:0,h:0,own:false,burned:false}])),due:[],proj:[],done:[],nextProj:5,nextMile:7,echo:'',ms:null,over:null,
+ return{v:11,used:[],old:[],last:[],st:tally(),qs:tally(),seen:[],mir:[],nextMir:0,saved:false,air:false,E:70,V:45,P:50,X:0,B:0,q:0,qr:null,nextQ:12,nextDrama:16,rom:null,romN:0,nextRom:9,nextJest:8+(Math.random()*6|0),jest:-1,g:0,wk:0,gw:0,mot:[Q,C,H,Q,C,Q,Q,C,H,Q],ppl:Object.fromEntries(FOLK.map(f=>[f,{t:SOUL[f][0],like:SOUL[f][1],tr:.4,kn:0,h:0,own:false,burned:false}])),due:[],proj:[],nextProj:5,nextMile:7,echo:'',ms:null,over:null,
  cur:make('bird','Первый день. Доступы дадут через неделю, созвон через минуту. Потяни бейдж в любую сторону, чтобы увидеть ответ.',side('Включить камеру','none'),side('Найти кофе','none'),'intro')}}
 // Новое место: собеседование на прежний грейд. Рынок не всегда согласен
 const RANK=[['джун','джуна','джуном'],['мидл','мидла','мидлом'],['сеньор','сеньора','сеньором'],['тимлид','тимлида','тимлидом'],['руководитель','руководителя','руководителем'],['директор','директора','директором']];
@@ -1050,24 +1043,21 @@ const read=s=>{const d=[0,0,0,0,0];for(const[,k,m,n]of s.matchAll(/([EVPB])(-?)(
 const trim=(d,lead)=>{const by=[0,1,2,...(lead?[4]:[])].filter(i=>d[i]).sort((a,b)=>Math.abs(d[b])-Math.abs(d[a])),a=by[0],b=by.find(i=>d[i]*d[a]<0)??by[1];return d.map((v,i)=>i==3?v:i==a||i==b?clamp(v*T.raw,-32,36):0)};
 // Сколько сил на самом деле дают и забирают ответы в историях: 30 отпуск, 11 минус одна задача, 7 приятная мелочь, −6 слово, −12 разговор, −32 ночь
 const REST=Object.fromEntries(Object.entries({'34':'Сначала отпуск|Беру целиком','30':'Отгулы|Попросить отгул|Возьми мои задачи|Закрыть ноутбук','24':'Работать из дома|Подмени меня в пятницу|Отдать дежурство','20':'Вернуть ему пароль|Найти и нанять|Попросить тишины|Уже страшно спрашивать|Закрыть за давностью|Остаться у нотариуса|Ставить одни даты','14':'Дать ей отгул|Сдать одну в четверг|Заказать третий|Отправить к нему Глеба|Выйти из чата|Это свидание|Пусть не торопится|Танцевать|Беречь доступ|Прийти посмотреть|Утвердить строчку|Принести седьмой|Согласовать вечер|Говорить о погоде|Раскатываем|Досмотреть до конца|Сходи за меня на созвон','11':'Попросить справку|Дать четвёртую|Не мешать|Отправить одну на всех|Спасибо, чини|Он теперь легенда|Обучить не всему|Попросить ещё походить|Прийти на обед|Писать на стикерах|Отказать себе|Исправь по-тихому|Списать на рынок|Не спрашивать|Разрезать торт|Пить вместе|Обнять|Это дизайнерское','7':'Доесть торт|Спроси ещё раз|Взять печеньками|Попросить кофе|Отдать фикус Лёне|Поблагодарить|Купить костюм|Попросить сыграть|Купить пластиковый|Взять йцукен12345|Я только на минуту|Молча вздохнуть|Отобрать клубки|Поставить на хека|Подрезать до стажёра|Уважительно промолчать|Скромно кивнуть|Оставить, привыкли|Улыбаться дальше|Купить удобрения|Подвинуть к Глебу|Спрятать клубок|Запомнить на будущее|Выбрать ту, что в шесть|Поверить в себя|Поработать без доступа|Принять к сведению|Подождать в очереди|Выдать себе доступ','-6':'Попросить такую же|«Удачи»?|Написать Коле|Извиниться перед ним|Сообщить соседям|Устроить им яркий год|Спросить, что не так|Вернуть ему доступ|Забрать фикус себе|Оплатить из своих|Проводить с тортом|Назвать причину','-12':'Показать как есть|Извиниться лично|Посадить всех|Сменить номер|Вернуть задачу|Найти тикет|Показать на себя|Вернуть в магазин|Во всём признаться|Сказать правду|Отговорить|Отменить третий|Раздать отгулы|Дать им новое дело|Извиниться|Оспорить|Спорить|Требовать назад|Идти ногами в ИТ|Отдай. Я объясню|Спорить с цифрами','-18':'Вернуть стулья|Развернуть машину|Читать инструкцию|Искать договор|Вернуть вариант','-32':'Чинить ночью|Дежурить'}).flatMap(([v,t])=>t.split('|').map(x=>[x,+v])));
-// Силы, заметность, отношения, опыт и бюджет без ошибок. use: какой опыт смягчил удар
-function delta(S,c){const g=S.g,lead=g>=LEAD,w=1+T.ramp*S.gw,k=clamp(c.tier-g,-2,2)+2,has=p=>S.perks.includes(p),use=[];
+// Силы, заметность, отношения, опыт и бюджет без ошибок
+function delta(S,c){const g=S.g,lead=g>=LEAD,w=1+T.ramp*S.gw,k=clamp(c.tier-g,-2,2)+2;
  const z=T.size,d=c.act=='raw'?c.d.length<5||c.fx=='sbet'||S.cur.k=='save'?[...c.d]:trim(c.fx=='tale'?c.d.map((v,i)=>i==3?v:v*T.tale):c.d,lead):c.pr?read(c.pr):[...{none:[0,0,0,0,0],top:[0,0,0,0,0],help:[-15*w*z,0,15*z,4+g,0],decline:[8*z,0,-15*z,0,0],take:[0,15*z,8*z,5+2*g,0],nope:[8*z,0,-8*z,0,0],keep:[-24*z,0,18*z,6+3*g,0],break:[0,8*z,-28*z,-10-4*g,0],
   proj:[0,12*z,0,0,lead?-8*z:0],noproj:[8*z,-10*z,0,0,0],us:[0,0,20*z,12+4*g,0],me:[0,22*z,-18*z,18+5*g,0],up:[clamp(70-S.E,0,25),clamp(50-S.V,-25,15),0,0,0],stay:[clamp(70-S.E,0,25),-15*z,0,-T.need[g]*.5,0],rest:[32,0,-8*z,0,0],praise:[0,15*z,-8*z,10+3*g,0],object:[-15*z,12*z,0,0,0],swallow:[0,-15*z,8*z,0,0],
   careerY:[-24*z,20*z,0,0,0],careerN:[8*z,-14*z,0,0,0],peopleY:[-28*z,0,16*z,0,0],peopleN:[0,8*z,-15*z,0,0],peaceY:[-20*z,14*z,0,0,0],peaceN:[0,-20*z,8*z,0,0]}[c.act]];
  if(['raw','rest'].includes(c.act)&&S.cur.k!='save'&&d[0]*REST[c.t]>0)d[0]=REST[c.t];
  if(c.pr){const bold=c.act=='bold';for(const i of[0,1,2,4])d[i]*=bold?d[i]<0?T.hard[k]*w:Math.max(1,T.hard[k]):d[i]<0?w:1;if(bold)d[3]=T.exp[c.tier]*T.leap[k]}
  if(!lead)d[4]=0;else{if(S.B>=60){if(d[0]<0)d[0]*=.8;d[3]*=d[3]>0?1.3:1}else if(S.B<25&&d[0]<0)d[0]*=1.2}
- const cut=(p,i,v)=>{if(has(p)){d[i]*=v;use.push(p)}};
- if(c.act=='bold'&&c.m==C&&d[0]<0)cut('flag',0,.65);if(c.act=='keep')cut('coin',0,.5);if(d[1]>0)cut('mic',1,.7);if(d[2]<0)cut('cup',2,.6);if(d[4]<0)cut('coin',4,.7);
- let load=S.proj.length*.3;if(load&&d[0]&&has('coin')){load*=.5;if(!use.includes('coin'))use.push('coin')}
+ const load=S.proj.length*.3;
  // Первые недели бьют мягче
  if(c.act!='up'&&S.wk<9)for(const i of[0,1,2])d[i]*=.7+S.wk*.035;
  if(d[0]&&c.act!='up')d[0]*=d[0]<0?1+load:1-load;if(S.rom&&d[0]>0)d[0]*=1.2;
  // Отдых впрок действует слабее
  if(d[0]>0&&c.act!='up'&&S.cur.k!='save')d[0]*=clamp((T.full-S.E)/45,.25,1);
- if(risk(S,c)>=.2&&has('fire'))use.push('fire');
- return{E:d[0],V:d[1],P:d[2],X:d[3],B:d[4],use}}
+ return{E:d[0],V:d[1],P:d[2],X:d[3],B:d[4]}}
 // Вероятность ошибки: сложность выше грейда и усталость
 function risk(S,c){if(c.act=='raw')return c.fx=='deny'?clamp((S.rom.heat-35)/100,.2,.75):c.r||0;if(c.act!='bold')return 0;const d=c.tier-S.g;return Math.min(.9,(d>1?.8:d==1?.55:d==0?T.err:.05)+(S.E<25?.35:S.E<50?.15:0))}
 const ally=S=>{const a=[S.rom?.who,...FOLK.filter(f=>S.ppl[f].own),...S.proj.filter(p=>S.ppl[p.who].t=='temp').map(p=>p.who),...S.pals||[]].filter(Boolean);return a.find(w=>w!=S.cur.who)||a[0]};
@@ -1117,7 +1107,7 @@ function event(S,lead,L){
 function plain(S){
  const e=S.proj.findIndex(p=>p.left<=0);
  if(e>=0){const p=S.proj.splice(e,1)[0];return make(p.who,DEMO[p.who],side(MINE[p.who][1],'us',H),side(MINE[p.who][0],'me',C),'demo')}
- // Контрольная точка: единственный за игру шанс получить этот опыт
+ // Большая победа: редкая карточка с достижением, приходит раз за игру
  if(S.wk>=S.nextMile){const ms=all(CARDS).filter(i=>CARDS[i][6]=='mile'&&apt(S,i)&&CARDS[i][2]<=S.g+1&&!lately(S,i)),c=ms.length>1||Math.random()<.5?fresh(S,'c',ms):null;S.nextMile=S.wk+7;if(c!=null)return deck(S,c)}
  if((S.g>1||S.arc.kos?.n)){const x=story(S);if(x)return x}
  const[dom,m]=domOf(S.mot);
@@ -1148,7 +1138,7 @@ function deck(S,i){const d=CARDS[i],k=d[6]||'',a={help:['help','decline'],promis
 const count=(S,k)=>{S.st[k]++;S.qs[k]++};
 function choose(S,dir){const k=S.cur,c=k[dir],d=delta(S,c),p=S.ppl[k.who],name=PEOPLE[k.who][0];const lead=S.g>=LEAD;const rk=risk(S,c);let fail=Math.random()<rk;S.echo='';S.ms=null;S.out=fail?{k:'bad',big:1}:rk>=.2?{k:'ok',big:1}:null;const told=c.act=='bold'||['quarter','drama'].includes(k.k)?TOLD[c.t]:c.act=='quiet'&&CALM[c.t]?[CALM[c.t]]:null;
  if(fail&&c.act=='bold'){const a=ally(S);if(a&&Math.random()<(S.rom?.8:.6)){fail=false;S.out={k:'ally',big:1,x:PEOPLE[a][0]+(a==k.who?' берёт ошибку на себя. К тебе вопросов нет.':' на твоей стороне: ошибку никто не заметил.')}}}
- if(fail){const h=(S.perks.includes('fire')?.5:1)*(1+.12*S.g);for(const q of['E','V','P','B'])d[q]*=d[q]>0?-.7*h:1+.15*h;d.X=1;S.out.x=told?.[1]||'Осадок остался у всех.'}
+ if(fail){const h=1+.12*S.g;for(const q of['E','V','P','B'])d[q]*=d[q]>0?-.7*h:1+.15*h;d.X=1;S.out.x=told?.[1]||'Осадок остался у всех.'}
  else if(told&&!S.out?.x)S.out={k:S.out?.k||'',big:S.out?.big,x:told[0]};
  if(k.k==='merger'){if(c.fx==='delegate')S.out.x=fail?'Совет оставил Марата.':'Марат полчаса объяснял, как он без тебя не справится. Совет принял это к сведению.';else S.echo='Марат просит пропустить слайд «Кто что сделал».'}
  S.E+=d.E;S.V+=d.V;S.P+=d.P;if(lead)S.B=S.B+d.B;S.X=Math.max(0,S.X+d.X);if(c.m)S.mot=[...S.mot.slice(1),c.m];
@@ -1179,7 +1169,6 @@ function choose(S,dir){const k=S.cur,c=k[dir],d=delta(S,c),p=S.ppl[k.who],name=P
  if(c.fx=='deny'&&!fail){S.rom.heat=-20;S.out={k:'ok',big:1,x:'Жанна поверила. Но записала.'}}
  if(c.fx=='confess'&&!fail){const q=S.ppl[S.rom.who];q.tr=1;q.burned=false;q.own=true;q.kn=4;S.out={k:'ok',big:1,x:'Жанна растрогалась и выдала анкету для пар. Силы прибавляются и дальше, а прятаться больше не надо.'};S.pair=S.rom.who;S.rom=null;S.nextRom=9999}
  const trust=v=>p.tr=clamp(p.tr+v,0,1),burn=q=>{q.tr=0;q.burned=true;q.own=false};
- if(c.act=='bold'&&!fail&&k.k=='mile'){S.done.push(k.x);const x=CARDS[k.x][7];S.perks.push(x[2]);S.ms={title:x[0],text:x[1],perk:x[2]}}
  if(c.act=='up'){S.nextArc=0;S.g++;if(S.g>4)S.due=S.due.filter(d=>(d.k=='t'?TALE[d.id].who:d.who)!='boss');for(const d of S.due)if(d.up&&d.at==9999&&S.g>=d.up)d.at=S.wk+2;S.gw=0;S.X=0;if(S.g==LEAD)S.B=50;const[n,t]=GRADES[S.g];S.ms={title:'Новый грейд: '+n.toLowerCase(),text:(t?'В подчинении: '+t+'. ':'')+(S.g==LEAD?'Появился бюджет. Выше половины решения забирают меньше сил. Кончится, и отдел распустят.':'Прежние задачи теперь даются легче. Зато будут новые.')}}
  if(c.act=='proj'){S.proj.push({who:k.who,left:6});S.echo='Проект начался, сил будет меньше.'}
  if(c.act=='help'){trust(.25);S.due.push({k:'f',who:k.who,at:S.wk+3+(Math.random()*4|0)});S.echo=name+': '+pick(HINT[p.t])}
@@ -1233,6 +1222,11 @@ const ACH=[
 ['allies','Свой человек','Теперь ты узнаёшь о сокращениях до рассылки.',(c,fail,k,S)=>FOLK.filter(f=>S.ppl[f].own).length+(S.pals||[]).length>=3,'Один союзник хорошо, а три — уже фракция.','Котики'],
 ['split','Рабочие отношения','Завтра в десять у вас синк.',c=>c.fx=='split','Всё кончено. Кроме общих проектов.','Котики'],
 ['pair','Анкета для пар','Роман официально согласован. Печать, подпись, пончик.',(c,fail)=>c.fx=='confess'&&!fail,'Жанна запрещает романы. Но бланк у неё есть.','Котики'],
+['plan','Страт-сессия защищена','Топы кивали. Один даже без телефона в руках.',won('Защитить план'),'Топам нужен план. И тот, кто за него ответит.','Большие победы'],
+['black','Чёрная пятница пережита','Прод встал с колен. Ты тоже, но позже.',won('Возглавить штаб'),'Прод выбрал для отдыха самую выгодную пятницу.','Большие победы'],
+['budget','Бюджет защищён','Срезали всего треть. Это считается победой.',won('Защитить бюджет'),'У Натальи вопросы к каждой строке. Ответь на все.','Большие победы'],
+['launch','Продукт запущен','Демо сработало с первого раза. Никто не понял почему.',won('Выйти на сцену'),'Он сырой, но очень заряженный.','Большие победы'],
+['tour','Акционеры довольны','Они увидели лучший этаж и лучших людей. Это был один и тот же этаж.',won('Провести тур'),'Покажи компанию так, будто она работает.','Большие победы'],
 ['quit','Тихое увольнение','Технически ты всё ещё здесь.',(c,fail,k,S)=>S.run.idle>=12&&S.run.no>1,'Целый год это не твоя задача.','Стиль работы'],
 ['me','Всё своими лапами','Особенно тяжело было расставлять местоимения в презентации.',(c,fail,k,S)=>S.st.me>=2,'В слове «команда» спрятано «я». Если поискать.','Стиль работы'],
 ['stay','Не мой грейд','У тебя подозрительно развит инстинкт самосохранения.',(c,fail,k,S)=>S.run.stay>=3,'Повышение подождёт. И ещё подождёт.','Стиль работы'],
@@ -1277,7 +1271,7 @@ bali:[['Стартап на Бали','Сил стало столько, что 
 ['Марафон','Ты бежишь марафон. Он закончился вчера, но силы ещё остались. Заявление по собственному отдаёшь курьеру на ходу.','marathon'],
 ['Коуч энергии','Ты встаёшь в четыре утра и продаёшь курс о том, как вставать в четыре утра. Аркадий купил два.','coach'],
 ['Мировое турне','После корпоратива тебя не смогли остановить. Теперь у тебя группа, автобус и двадцать городов. На басу бухгалтерия.','tour']]};
-const ENDS={burn:[['Просто грустно','Сил нет даже на заявление. Ты берёшь больничный и три дня смотришь в стену. Стена не ставит задач, и это уже хорошо.'],['Выгорание','Силы кончились на созвоне о том, как беречь силы. В статусе так и висит: «скоро вернусь».'],['Последний созвон','Силы кончились прямо на созвоне. Двадцать минут все думали, что у тебя завис интернет. Врач выписал бессрочный больничный.']],
+const ENDS={burn:[['Просто грустно','Сил нет даже на заявление. Ты берёшь больничный и три дня смотришь в стену. Стена не ставит задач, и это уже хорошо.'],['Выгорание','Силы кончились на созвоне о том, как беречь силы. В статусе так и висит: «скоро вернусь».']],
 ai:[['Тебя заменил ИИ','Начальство так и не поняло, чем ты занимаешься. Объявили, что теперь это делает ИИ. Чем занимается ИИ, тоже никто не понял.'],0,['Отдел заменил ИИ','Весь твой отдел уместился в один промпт. Промпт написал стажёр. Стажёра тоже сократили.']],
 gone:[['Оптимизация','Тебя сократили. Через неделю в чате спросили, кто теперь ведёт твои задачи. Все поставили глазки.'],0,['Реорганизация','Твою должность убрали из схемы. Схема стала красивее. Твоих людей нашли в ней только через год.']],
 liar:[['Тебе больше не верят','Это обещание было последним. Доступы отключили быстрее, чем когда-то выдали.'],0,['Вотум недоверия','Отдел написал коллективное письмо. Впервые за всю историю компании уложились в срок.']],
@@ -1287,7 +1281,7 @@ threat:[['Слишком на виду','О тебе заговорили гро
 alone:[['Тебя нет в чате','Команда завела новый чат без тебя. Там обсуждают, как хорошо стало в старом.'],0,['Бунт в отделе','Все твои люди уволились в один день. Заявления лежали на столе стопкой, по алфавиту. Оказывается, они и так умеют.']],
 nanny:[['Безотказный котик','Тебя любят все. К твоему столу стоит очередь с папками, места в ней перепродают. Тебя за папками не видно с марта.'],0,['Лучший друг, худший начальник','Тебя обожали. Поэтому никто не сказал, что отдел полгода ничего не делал. На прощание подарили календарь на прошлый год.']],
 love:[['Служебный роман','Жанна узнала, что вы вместе. Уволили обоих, одним приказом. Зато теперь можно не прятаться.'],0,['Скандал на всю компанию','Начальник отдела и секретный роман. Уволили обоих, а в правила добавили страницу. Она названа в вашу честь.']],
-broke:[['Бюджет кончился','Денег нет, отдела тоже. Команду распустили одним письмом. На второе не хватило бюджета.'],0,['Банкротство','Весь отдел остался без зарплаты. Весь отдел знает, где ты паркуешься.']],
+broke:[['Бюджет кончился','Денег нет, отдела тоже. Команду распустили одним письмом. На второе не хватило бюджета.']],
 audit:[['Пришёл аудит','Денег было так много, что кто-то решил посмотреть, откуда. Ты тоже не знаешь. Это записали.'],0,['Уголовное дело','Лишние деньги нашли раньше, чем их успели потратить. Офис опечатали. Твой стул теперь вещдок.']],
 top:[['Вершина','Пятница, 18:01. У тебя появилась мысль. В списке контактов первым стоит джун. Рядом с микрофоном ты замечаешь кнопку «Отправить позже».']]};
 const TOP={same:['Ну вот','Кабинет твой. Аркадий зашёл за своими тапками и увидел, как ты в 23:40 записываешь пятое голосовое. «Ну вот. А были вопросы, почему я такой».'],
@@ -1297,7 +1291,7 @@ const KIND=[[s=>s.same>1&&s.same>s.other,'Копия Аркадия'],[s=>s.jest
 const kind=S=>KIND.find(k=>k[0](S.st))[1];
 const ending=S=>{if(S.fate)return S.fate;if(S.over=='jest')return JEST[S.jest].end;if(S.over=='top'&&S.st.same!=S.st.other&&S.st.same+S.st.other>1)return TOP[S.st.same>S.st.other?'same':'other'];const a=ENDS[S.over],n=S.g<2?0:S.g<4?1:2;return a[n]||a[n-1]||a[0]};
 </script>
-<script src="english.js?v=4"></script>
+<script src="english.js?v=5"></script>
 <script src="display.js?v=2"></script>
 <script>{
 const english=FridayLocale.lang==='en' && typeof FridayEnglish!=='undefined';
@@ -1368,9 +1362,8 @@ const bye=()=>{const o=S.over;return o=='top'?S.st.same>1&&S.st.same>S.st.other?
 // Шкалы: силуэт, верх и высота заливки, имя, что на краях
 const BAR={E:['M23 3L7 23h10l-3 14 19-21H22z',3,34,tx("Силы"),[[tx("На нуле"),tx("Ты выгораешь, и игра кончается"),0],[tx("До края"),tx("Энергия сорвёт тебя с места прямо из офиса"),1],[tx("Чуть выше половины"),tx("Провалов меньше, и крыша на месте"),.65,1]]],V:['M2 20C10 6 30 6 38 20C30 34 10 34 2 20zM20 13a7 7 0 1 0 0 14a7 7 0 1 0 0-14z',9,22,tx("Заметность"),[[tx("На нуле"),tx("О тебе забудут и сократят"),0],[tx("До края"),tx("Начальство увидит в тебе соперника"),1],[tx("Около середины"),tx("Тебя знают, но не боятся"),.5,1]]],P:['M20 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM4 37a16 14 0 0 1 32 0z',3,34,tx("Отношения"),[[tx("На нуле"),tx("Команда решит жить без тебя"),0],[tx("До края"),tx("Все отдадут тебе свои задачи"),1],[tx("Около середины"),tx("Тебя ценят, но на шею не садятся"),.5,1]]],B:['M20 4a16 16 0 1 0 0 32a16 16 0 1 0 0-32zM17 12h6v16h-6z',4,32,tx("Бюджет"),[[tx("На нуле"),tx("Отдел распустят"),0],[tx("До края"),tx("Придёт аудит"),1],[tx("Чуть выше половины"),tx("Решения забирают меньше сил"),.65,1]]]};
 const glyph=(k,id,v)=>{const[a,t,h]=BAR[k];return`<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><clipPath id="c${id}${k}"><path d="${a}" clip-rule="evenodd"/></clipPath><path d="${a}" fill-rule="evenodd" opacity=".28"/><g clip-path="url(#c${id}${k})"><rect id="${id}${k}" y="${t}" width="40" height="${h}" style="transform:translateY(${h*(1-v)}px)"/></g></svg>`};
-const ICON={flag:'M10 36V5h21l-6 7 6 7H10',fire:'M20 4c3 8 12 11 12 20a12 12 0 0 1-24 0c0-5 3-8 5-12c2 3 3 4 5 4c2-4 2-8 2-12z',coin:'M20 5a15 15 0 1 0 0 30a15 15 0 1 0 0-30zM20 11v18M25 15c-8-4-13 4-5 5s4 9-5 5',mic:'M20 4a6 6 0 0 0-6 6v9a6 6 0 0 0 12 0v-9a6 6 0 0 0-6-6zM8 18c0 16 24 16 24 0M20 30v6M13 36h14',cup:'M11 5h18v11a9 9 0 0 1-18 0zM11 8H5c0 7 2 10 7 10M29 8h6c0 7-2 10-7 10M20 25v7M12 35h16v-3H12z'};
-ICON.star='M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z';
-const icon=p=>`<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="${ICON[p]}"/></svg>`;
+const STAR='M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z';
+const star=`<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="${STAR}"/></svg>`;
 const tri='<svg viewBox="0 0 14 14"><path d="M7 2l6 10H1z" fill="currentColor"/></svg>';
 $('bars').innerHTML=Object.keys(BAR).map(k=>`<button class="m" id="b${k}">${glyph(k,'f',.5)}<b aria-hidden="true">!</b><span class="ar" id="a${k}"></span></button>`).join('');
 const rows=q=>'<ul>'+BAR[q][4].map(([k,v,n,ok],i)=>`<li${ok?' class="good"':''}>${glyph(q,'h'+i,n)}<b>${k}</b><span>${v}</span></li>`).join('')+'</ul>';
@@ -1483,11 +1476,10 @@ const ribbonBend=Array.from({length:10},(_,i)=>{
 const fit=(cat,room,w)=>{const h=cat.offsetHeight,s=Math.min(1,room/(h*(w=='bird'?.88:.72)));return[s,Math.max(w=='bird'?h*.06:0,h*s-room)]};
 // The three cats of the chat part near the bottom, so they sit lower and the gap stays under the edge.
 const dip=w=>w=='bird'?11:7;
-// Сдвиг карточки: ответ, стрелки направления и опыт, который поможет
+// Сдвиг карточки: ответ, стрелки направления
 function lean(x){shiftCat(x);const dir=x<-14?'l':x>14?'r':'',a=dir?Math.min(1,(Math.abs(x)-14)/36):0;
  if(dir!=side0){side0=dir;const d=dir&&delta(S,S.cur[dir]);
   for(const k in BAR){const v=d?d[k]:0,e=$('a'+k),on=Math.abs(v)>=.5;const n=S[k]+v,edge=on&&(n<=0||n>=100);e.className='ar'+(v<0?' dn':'')+(Math.abs(v)>=20||edge?' big':'')+'';$('b'+k).classList.toggle('edge',edge);e.innerHTML=on?tri:''}
-  for(const b of $('perks').querySelectorAll('button'))b.classList.toggle('use',!!d&&d.use.includes(b.dataset.p));
   if(dir)card.querySelector('.pick').innerHTML=tx(S.cur[dir].t)+(risk(S,S.cur[dir])>=.2?'<small>'+({delegate:tx('Риск увольнения 50%'),jbet:tx("добром не кончится"),sbet:tx("всё или ничего")}[S.cur[dir].fx]||odds(risk(S,S.cur[dir])))+'</small>':vow(S.cur[dir])?`<small>${vow(S.cur[dir])}</small>`:'')}
  const p=card.querySelector('.pick'),art=p.parentNode,cat=art.querySelector('img');if(cat){const[z,y]=fit(cat,art.clientHeight-p.offsetTop-p.offsetHeight-8,cast(S.cur));cat.style.scale=1-a*(1-z);cat.style.translate=`calc(-50% + var(--x)) calc(${dip(cast(S.cur))*(1-a)}% + ${y*a}px)`;follow(cat)}p.style.opacity=a;p.style.transform=`scale(${.95+.05*a})`;for(const k in BAR)$('a'+k).style.opacity=a}
 function peek(dir){if(dir)grip=.5;card.className=dir?'anim':'back';const x=dir=='l'?-64:dir=='r'?64:0;card.style.transform=pose(x);lean(x)}
@@ -1511,10 +1503,8 @@ function draw(){cancelAnimationFrame(turnFrame);grip=.5;card.dataset.view='0';st
  {const w=S.rom?.who||S.pair,h=$('heart');h.hidden=!w;h.classList.toggle('hot',S.rom?.heat>=42);if(w)$('bE').setAttribute('aria-label',$('bE').getAttribute('aria-label')+'. '+(english?(S.rom?'Dating ':'Together with '):(S.rom?'Роман':'Вы вместе')+' с ')+tx(INS[w]))}
  const o=S.out;const own=['memory','due','save'].includes(k.k),e=tx(S.echo);
  $('echo').innerHTML=(o&&!own?(OUT[o.k]?`<span class="res ${o.k}">${mark(o.k)}${OUT[o.k][0]}</span> `:'')+(o.x?tx(o.x)+' ':''):'')+e;if($('text').textContent!=question){$('text').innerHTML='<span>'+chips(question,k.who)+'</span>';$('text').classList.toggle('long',question.length>97);$('text').animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}$('week').textContent=S.wk?(english?tx('-й месяц')+' '+S.wk:S.wk+'-й месяц'):S.from?tx("Собеседование"):tx("1-й день");{const n=promises(S);$('grade').textContent=tx(g)+' ';if(n)$('grade').insertAdjacentHTML('beforeend',`${tx("<span class=\"vow\" role=\"img\" aria-label=\"Обещаний: ")}${n}">${mark('prom')}${n}</span>`)}
- $('perks').innerHTML=Object.keys(PERK).map((_,i)=>{const p=S.perks[i];return p?`<button data-p="${p}" aria-label="${PERK[p].map(tx).join('. ')}">${icon(p)}</button>`:'<span aria-hidden="true"></span>'}).join('');
  card.innerHTML=`<div class="tape" style="--ribbon:${tape}" aria-hidden="true"><span class="lining"></span><span class="seam"></span><span class="seam end"></span><span class="strap"></span>${ribbonBend}</div><i class="board"></i><i class="board"></i><i class="board"></i><div class="badge"><div class="art" style="background-color:${bg};--on:${/2467ee|7d7a1c/.test(bg)?'#fff':'var(--ink)'};--a:${a}deg;--x:${x}%"><div class="paperPlane"></div><img src="${face(cast(k),k.x?.fin?k.x.hi?'ok':{kos:'mad',zoya:'bad',asya:'bad',bor:'mad'}[k.who]:'')}" alt="" draggable="false"><div class="pick"></div></div><div class="who"><div><strong>${tx(n)}</strong><span>${tx(role)}</span></div>${tag(k.who)}</div></div>`;
  $('L').textContent=tx("Влево: ")+tx(k.l.t)+(k.l.fx==='delegate'?' · '+tx('Риск увольнения 50%'):'');$('R').textContent=tx("Вправо: ")+tx(k.r.t)+(k.r.fx==='delegate'?' · '+tx('Риск увольнения 50%'):'');side0='';lean(0);embody();faces()}
-$('perks').onclick=e=>{const b=e.target.closest('button');if(b)hint(b,tx(PERK[b.dataset.p][0]),`<p>${tx(PERK[b.dataset.p][1]).replace(/\.$/,'')}</p>`)};
 const weeks=n=>english?n+' '+tx(n===1?'месяц':'месяцев'):n+' '+(n%10==1&&n%100!=11?tx("месяц"):n%10>1&&n%10<5&&(n%100<12||n%100>14)?tx("месяца"):tx("месяцев"));
 function finish(){const b=Math.max(+store('dp-best')||0,S.wk),e=ending(S);store('dp-best',b);
  $('wk').innerHTML=weeks(S.wk).replace(/^(\d+) /,'<b>$1</b>');$('bye').src=bye();$('bye').className=WIDE.includes(S.over)?'wide':'';$('et').textContent=tx(e[0]);$('ed').textContent=tx(e[1]);$('best').textContent=tx("Лучший результат: ")+weeks(b);
@@ -1530,9 +1520,9 @@ const career=f=>{let L;try{L=JSON.parse(store('dp-log'))}catch{}L={over:{},fate:
 const known=()=>{const had=trophies();return ALL.filter(x=>had.includes(x[0])).length};
 function shelf(){const mine=ALL.filter(x=>(S.ach||[]).includes(x[0]));$('ach').hidden=!mine.length;$('achn').textContent=tx("Достижения в этой игре: ")+mine.length;$('achl').innerHTML=mine.map(x=>`<li><b>${tx(x[1])}</b><span>${tx(x[2])}</span></li>`).join('')}
 const LOCK='<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 18h22v17H9zM13 18v-5a7 7 0 0 1 14 0v5"/></svg>';
-function gallery(){const had=trophies(),row=([id,t,x,,h])=>{const on=had.includes(id);return`<li${on?' class="on"':''}>${on?icon('star'):LOCK}<b>${tx(t)}</b><span>${tx(on?x:h)}</span></li>`};
+function gallery(){const had=trophies(),row=([id,t,x,,h])=>{const on=had.includes(id);return`<li${on?' class="on"':''}>${on?star:LOCK}<b>${tx(t)}</b><span>${tx(on?x:h)}</span></li>`};
  $('trn').textContent=`${tx("Открыто ")}${known()}${tx(" из ")}${ALL.length}`;$('trl').innerHTML=[...new Set(ACH.map(x=>x[5])),''].map(g=>{const a=(g?ACH.filter(x=>x[5]==g):[...SECRET]).sort((x,y)=>had.includes(y[0])-had.includes(x[0]));return`<h3>${tx(g)||tx("Секретные")} <i>${a.filter(x=>had.includes(x[0])).length}${tx(" из ")}${a.length}</i></h3><ul class="won">${(g?a:a.filter(x=>had.includes(x[0]))).map(row).join('')}${!g&&a.some(x=>!had.includes(x[0]))?`<li>${LOCK}${tx("<b>???</b><span>Откроются сами, если играть ещё и ещё</span></li>")}`:''}</ul>`}).join('');$('trophies').showModal();$('trophies').scrollTop=0}
-function mile(){if(!S.ms&&wins.length&&!S.over){const x=ALL.find(a=>a[0]==wins[0]);wins.shift();S.ms={title:x[1],text:x[2],ach:x[0]}}const m=S.ms;if(!m)return;$('mt').textContent=tx(m.title);$('mx').textContent=tx(m.text);$('medal').hidden=$('mp').hidden=!m.perk&&!m.ach;$('medal').style.background=m.ach=='grad'?'linear-gradient(90deg,var(--up),var(--exp),var(--down))':'';if(m.ach){$('medal').innerHTML=icon('star');$('mp').textContent=`${tx("Достижение ")}${known()}${tx(" из ")}${ALL.length}`}if(m.perk){$('medal').innerHTML=icon(m.perk);$('mp').textContent=tx("Новый опыт. ")+tx(PERK[m.perk][1])}if(!$('mile').open)$('mile').showModal()}
+function mile(){if(!S.ms&&wins.length&&!S.over){const x=ALL.find(a=>a[0]==wins[0]);wins.shift();S.ms={title:x[1],text:x[2],ach:x[0]}}const m=S.ms;if(!m)return;$('mt').textContent=tx(m.title);$('mx').textContent=tx(m.text);$('medal').hidden=$('mp').hidden=!m.ach;$('medal').style.background=m.ach=='grad'?'linear-gradient(90deg,var(--up),var(--exp),var(--down))':'';if(m.ach){$('medal').innerHTML=star;$('mp').textContent=`${tx("Достижение ")}${known()}${tx(" из ")}${ALL.length}`}if(!$('mile').open)$('mile').showModal()}
 $('next').onclick=()=>$('mile').close();$('mile').addEventListener('close',()=>{S.ms=null;if(!S.over)mile()});
 // Рискованный ответ: карточка задерживается и показывает, чем кончилось
 const pulse=old=>{for(const k in BAR){const v=clamp(S[k],0,100)-clamp(old[k],0,100);if(Math.abs(v)<.5||$('b'+k).hidden)continue;const up=v>0,c=`var(--${up?'up':'down'})`,a=$('a'+k);a.className='ar'+(up?'':' dn')+(Math.abs(v)>=20?' big':'');a.innerHTML=tri;
