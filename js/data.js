@@ -69,8 +69,8 @@ export const cases = [
     number: "7", fact: "шагов знакомства с банком",
     media: [
       { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1215], shots: [
-        { frame: 0, lift: [337, 668, 449, 516], note: "Налог и копилка", tap: [500, 948] },
-        { frame: 0, lift: [813, 993, 926, 190], note: "Знакомство с банком", tap: [1160, 1150] },
+        { frame: 0, lift: [337, 667, 449, 299], note: "Срочное дело", tap: [500, 911] },
+        { frame: 0, lift: [813, 993, 926, 190], note: "Знакомство с банком", tap: [1180, 1158] },
         { frame: 0 },
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
     ],
@@ -81,9 +81,9 @@ export const cases = [
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
     media: [{ as: "phone", frames: ["assets/statement/home-ru.webp", "assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
-        { lift: [14, 580, 180, 200], zoom: 1.9, note: "Точка входа", tap: [104, 640] },
-        { lift: [24, 282, 726, 196], note: "Готовые рядом", tap: [375, 1512] },
-        { lift: [36, 204, 700, 190], note: "Форматы сразу", tap: [375, 1512] },
+        { lift: [24, 488, 702, 184], zoom: 1.5, note: "Точка входа", tap: [641, 540] },
+        { lift: [24, 286, 726, 318], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [36, 200, 700, 208], note: "Форматы сразу", tap: [375, 1512] },
         { tap: [570, 1512] },
         { tap: [375, 1512] },
       ], alt: "Путь выписки в приложении, от главного экрана до отправки" }],
@@ -150,7 +150,7 @@ export const en = {
   "Моя карточная игра про офис, где работают котики": "My card game about an office full of cats",
   "Открыть игру": "Open the game",
   "Точка входа": "Entry point",
-  "Налог и копилка": "Tax and savings",
+  "Срочное дело": "Urgent task",
   "Знакомство с банком": "Getting to know the bank",
   "Готовые рядом": "Ready ones first",
   "Форматы сразу": "Several formats",

@@ -25,7 +25,7 @@ const T = {
     colours: "Цвет сразу говорит, что происходит", 
     palette: [
       ["blue", "Готовые", "Голубой: выписки, которые банк предлагает открыть сразу"],
-      ["lime", "Новая готова", "Лаймовый: выписка, которую клиент только что создал"],
+      ["green", "Готово", "Изумрудный: файл создан и сохранён"],
       ["violet", "Черновик", "Фиолетовый: можно продолжить с теми же настройками"],
       ["pink", "Предупреждение", "Розовый: нет операций, пропала связь или много запросов"],
     ],
@@ -37,7 +37,7 @@ const T = {
     ],
     portions: [
       ["Переход к выписке с главной", "Раньше вход вёл к старой выписке, и до новой было ещё несколько экранов", [
-        ["home", "Главная", [["Вход", "Кнопка первая среди частых действий, искать раздел не нужно"]]],
+        ["home", "Главная", [["Вход", "Кнопка среди быстрых действий на первом экране, искать раздел не нужно"]]],
         ["hub", "Выписка", [["Готовые", "Период, счёт и суммы видны без открытия"], ["Новая", "Форма начинается здесь же, до неё не нужно идти"]]],
       ]],
       ["Выбор счёта", "Клиенты просили выписку по закрытому счёту, а в форме его не было", [
@@ -47,6 +47,10 @@ const T = {
       ["Выбор форматов", "Бухгалтерии обычно нужны PDF и файл для 1С. Раньше ради второго все фильтры настраивали заново", [
         ["setup", "Форматы", [["PDF и 1С", "Выбраны заранее, настроить всё нужно один раз"], ["Тип платежей", "Можно оставить только платежи физлицам, юрлицам, в бюджет или по картам"]]],
         ["preview", "Предпросмотр", [["Одна проверка", "Содержание у PDF и 1С одинаковое"]]],
+      ]],
+      ["Сохранение в телефон", "Видно, что файл сохраняется, а экран успеха сразу предлагает следующий шаг", [
+        ["saving", "Файл сохраняется", [["Dynamic Island", "Показывает ход сохранения, предпросмотр остаётся на месте"]]],
+        ["done", "Файл сохранён", [["Что дальше", "Открыть файл, отправить его или создать ещё одну выписку"]]],
       ]],
       ["Отправка и поиск готовой", "Раньше вместо выписки появлялось сообщение, что она формируется, и её снова искали", [
         ["send", "Отправка", [["Что уйдёт", "Файлы, счёт и период видны до отправки"], ["Куда", "Адрес бухгалтера подставляется одним нажатием"]]],
@@ -93,13 +97,13 @@ const T = {
     banksList: [
       ["Т-Банк", "Вход есть среди быстрых действий на главной, готовые и новая рядом", "Файл не посмотреть до отправки, даже один PDF уходит архивом", "Готовые и новая на одном экране, предпросмотр до отправки"],
       ["Точка", "Закрытые счета видны в общем списке, форматов можно выбрать несколько", "Список периодов перегружен", "Закрытый счёт лежит в том же списке, рядом дата закрытия"],
-      ["Озон", "Несколько форматов сразу, готовая открывается в предпросмотре", "Кнопка на главной спрятана, действия нужно листать вбок", "Кнопка стоит первой среди частых действий"],
+      ["Озон", "Несколько форматов сразу, готовая открывается в предпросмотре", "Кнопка на главной спрятана, действия нужно листать вбок", "Кнопка сразу видна под остатком, листать не нужно"],
       ["Сбер", "Есть выписка по закрытым счетам и предпросмотр", "Один формат за раз, а свой период собирают в много кликов", "PDF и 1С выбраны заранее, в календаре отмечены дни с операциями"],
     ],
     path: "Четыре шага вместо шести",
     was: "Раньше", now: "Теперь", again: "Для второго формата всё сначала",
     wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
-    nowSteps: ["Нажать «Создать выписку»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
+    nowSteps: ["Нажать «Выписка»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
   },
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
@@ -122,7 +126,7 @@ const T = {
     colours: "The colour tells what is going on",
     palette: [
       ["blue", "Ready ones", "Blue: statements the bank offers to open right away"],
-      ["lime", "The new one is ready", "Lime: the statement the customer has just created"],
+      ["green", "Done", "Emerald: the file is created and saved"],
       ["violet", "Draft", "Violet: continue with the same settings"],
       ["pink", "Warning", "Pink: no transactions, no connection or high load"],
     ],
@@ -134,7 +138,7 @@ const T = {
     ],
     portions: [
       ["From the home screen to the statement", "The entry used to lead to an old statement, with several more screens before a new one", [
-        ["home", "Home", [["Entry", "The button comes first among frequent actions, there is no section to look for"]]],
+        ["home", "Home", [["Entry", "The button is among quick actions on the first screen, there is no section to look for"]]],
         ["hub", "Statement", [["Ready ones", "Period, account and totals at a glance"], ["New one", "The form starts right here"]]],
       ]],
       ["Choosing the account", "Customers asked for closed account statements, but the form didn’t list those accounts", [
@@ -144,6 +148,10 @@ const T = {
       ["Choosing the formats", "Accountants usually need a PDF and a file for 1C, their accounting software. The second one used to mean setting every filter again", [
         ["setup", "Formats", [["PDF and 1C", "Preselected, so you set everything up once"], ["Payment type", "Keep only payments to individuals, companies, the budget or by card"]]],
         ["preview", "Preview", [["One check", "PDF and 1C have the same contents"]]],
+      ]],
+      ["Saving to the phone", "You see the file being saved, and the success screen offers the next step", [
+        ["saving", "Saving the file", [["Dynamic Island", "Shows the progress while the preview stays in place"]]],
+        ["done", "File saved", [["What’s next", "Open the file, send it or create another statement"]]],
       ]],
       ["Sending it and finding it later", "Instead of the statement there used to be a message that it was being prepared, and people went looking for it again", [
         ["send", "Sending", [["What goes out", "You see the files, account and period before sending"], ["Where to", "One tap fills in the accountant’s address"]]],
@@ -190,13 +198,13 @@ const T = {
     banksList: [
       ["T-Bank", "The entry is among quick actions on Home, ready statements sit next to a new one", "No preview before sending, even a single PDF goes as an archive", "Ready and new share one screen, with a preview before sending"],
       ["Tochka", "Closed accounts are in the common list, several formats can be chosen", "The list of periods is overloaded", "A closed account sits in the same list with its closing date"],
-      ["Ozon", "Several formats at once, the ready statement opens in a preview", "The button on Home is hidden, the actions have to be scrolled sideways", "The button comes first among frequent actions"],
+      ["Ozon", "Several formats at once, the ready statement opens in a preview", "The button on Home is hidden, the actions have to be scrolled sideways", "The button is visible right under the balance, no scrolling"],
       ["Sber", "Statements for closed accounts and a preview", "One format at a time, and a custom period takes many taps", "PDF and 1C are preselected, the calendar marks days with transactions"],
     ],
     path: "Four steps instead of six",
     was: "Before", now: "Now", again: "All over again for the second format",
     wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
-    nowSteps: ["Tap New statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
+    nowSteps: ["Tap Statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
   },
 };
 

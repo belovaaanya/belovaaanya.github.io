@@ -35,6 +35,9 @@ const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
+  person: "M12 4.500a3.750 3.750 0 100 7.500 3.750 3.750 0 000-7.500zM5 20c0-3.300 3-5 7-5s7 1.700 7 5", self: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 16.500V8M8.500 11.500L12 8l3.500 3.500",
+  scan: "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h2v2H9zM13 13h2v2h-2zM15 9h.01M9 15h.01", load: "M13 3H6v18h6M13 3v5h5M13 3l5 5v3M17 14v7M14 18l3 3 3-3", sign: "M4 20h16M6 16l1-4 9-9 3 3-9 9z",
+  up: "M12 20V5M6 11l6-6 6 6",
   back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", add: "M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7", save: "M12 4v11M7 11l5 5 5-5M5 20h14", offline: "M3 3l18 18M8.5 15.5a5 5 0 017 0M5 12a10 10 0 014-2.4M19 12a10 10 0 00-5-2.7M12 19h.01", clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
@@ -69,7 +72,7 @@ const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 /* ── screens ────────────────────────────────────────────────────────── */
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
-const totals = (d) => { const p = contents(d); return `<br><span class="in">${signed(p.incoming)}</span>${NB}${NB} ${money(p.outgoing)}`; };
+const totals = (d) => { const p = contents(d); return `<span class="flow"><span>${t.cameIn}<em class="in">${signed(p.incoming)}</em></span><span>${t.wentOut}<em>${money(p.outgoing)}</em></span></span>`; };
 const unsentRow = () => (s.unsent ? `<button class="row row--field unsent" data-act="resume" data-key="resume"><span class="row__text"><b>${t.unsent}</b><small>${range(s.unsent.from, s.unsent.to)}<br>${accsName(s.unsent.accs)}, ${formatNames(s.unsent)}</small></span>${icon("next")}</button>` : "");
 const DOC_STATE = {
   ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${filters(d) && `, ${filters(d)}`}${totals(d)}`, icon("next")],
@@ -80,6 +83,11 @@ const docRow = (d, i) => {
   const [act, mark, note, end] = DOC_STATE[d.state](d);
   return `<li><button class="row" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${i}" data-key="doc${d.id}"><span class="row__icon row__icon--${mark}">${icon(mark)}</span><span class="row__text"><b>${range(d.from, d.to)}</b><small>${note}</small></span>${end}</button></li>`;
 };
+const HOME_STATE = { ready: ["open", "doc", "readyToast", icon("next")], pending: ["", "clock", "loading", '<i class="spin"></i>'], failed: ["retryDoc", "offline", "failedShort", icon("next")] };
+const homeStatement = () => { // a draft and the two latest statements, one line each
+  const row = (d, [act, mark, title, end], key) => `<button class="tile" ${act ? `data-act="${act}"` : 'aria-disabled="true"'} data-i="${s.docs.indexOf(d)}" data-key="${key}">${icon(mark)}<span class="row__text"><b>${t[title]}</b><small>${range(d.from, d.to)}, ${d.accs.map((id) => `··${NB}${ACCOUNTS[id].mask}`).join(", ")}</small></span>${end}</button>`;
+  return (s.unsent ? row(s.unsent, ["resume", "doc", "unsent", icon("next")], "resume") : "") + s.docs.filter(made).slice(0, 2).map((d) => row(d, HOME_STATE[d.state], `doc${d.id}`)).join("");
+};
 const turnover = (p, kind = "all") => {
   const line = (name, sum, cls = "", end = "") => `<div${end}><dt>${name}</dt><dd class="${cls}">${rich(sum)}</dd></div>`;
   return `<dl class="turnover">${p.isFull ? line(t.opening, money(p.opening)) : ""}${kind === "out" ? "" : line(t.incoming, signed(p.incoming), "in")}${kind === "in" ? "" : line(t.outgoing, money(p.outgoing))}${p.isFull ? line(t.closing, money(p.closing), "", ' class="turnover__end"') : ""}</dl>`;
@@ -89,20 +97,22 @@ const made = (d) => !d.made; // created during this visit
 const chips = (name, items, current, look = "") => `<div class="chips ${look}">${items.map(([key, label]) => `<button class="chip" data-act="${name}" data-v="${key}" data-key="${name}-${key}" aria-pressed="${key === current}">${label}</button>`).join("")}</div>`;
 
 const SCREENS = {
-  home: () => `<header class="bar bar--home"><i class="avatar" aria-hidden="true">${t.owner.match(/[«“"]?(\p{L})/u)[1]}</i><h1 tabindex="-1">${t.owner}</h1>
-        <button class="round" data-act="soon" data-key="profile" aria-label="${t.profile}">${solid("person")}</button><button class="round" data-act="soon" data-key="alerts" aria-label="${t.alerts}">${solid("bell")}</button></header>
-      <div class="scroll home"><ul class="accs">${["main", "deposit"].map((id) => `<li class="row"><i class="coin">₽</i><span class="row__text"><b>${rich(money(balance(id)))}</b><small>${accName(id)}</small></span></li>`).join("")}</ul>
-      <div class="home__sheet"><div class="quick">${[["doc", "receipt", "new"], ["firm", "firm", "soon"], ["person", "person", "soon"], ["qr", "qr", "soon"]].map(([key, mark, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${key}"><i>${solid(mark)}</i>${t.quick[key]}</button>`).join("")}</div>
-      ${s.unsent || s.docs.some(made) ? `<section><h2>${t.ready}</h2>${unsentRow()}${docList(made)}</section>` : ""}
-      <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div></div>
+  home: () => `<header class="bar bar--home"><i class="avatar" aria-hidden="true">${t.owner.match(/[«“"]?(\p{L})/u)[1]}</i>
+        <div class="who"><h1 tabindex="-1">${t.owner}</h1><small>${t.role}</small><button data-act="soon" data-key="profile" aria-label="${t.profile}"></button></div>
+        <button class="round" data-act="soon" data-key="alerts" aria-label="${t.alerts}">${solid("bell")}</button></header>
+      <div class="scroll home"><div class="total"><strong>${rich(money(balance("main") + balance("deposit")))}</strong><small><i class="cards" aria-hidden="true"></i>${t.inAccounts}</small></div>
+      <div class="acts">${[["person", icon("person"), "soon"], ["self", icon("self"), "soon"], ["qr", icon("scan"), "soon"], ["doc", icon("load"), "new"]].map(([key, mark, act]) => `<button class="act" data-act="${act}" data-key="q-${key}">${mark}<span>${t.quick[key]}</span></button>`).join("")}</div>
+      <div class="ads">${Object.entries(t.ads).map(([key, text]) => `<button class="ad ad--${key}" data-act="soon" data-key="ad-${key}"><span>${text}</span></button>`).join("")}</div>
+      <section><h2>${t.tasks}</h2><div class="tiles">${homeStatement()}<button class="tile" data-act="soon" data-key="task">${icon("sign")}<span class="row__text"><b>${t.task[0]}</b><small>${t.task[1]}</small></span>${icon("next")}</button></div></section>
+      <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div>
       <nav class="tabs" aria-label="${t.tabsName}">${Object.entries(t.tabs).map(([key, name], i) => `<button data-act="soon" data-key="t-${key}"${i ? "" : ' aria-current="page" disabled'}>${solid(key)}${name}</button>`).join("")}</nav>`,
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
     const people = peopleOf(s.accs, s.types);
-    return `${bar(t.statement)}<div class="scroll">
+    return `${bar(t.statement).replace('class="bar"', 'class="bar bar--hub"')}<div class="scroll hub">
       <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2, "docs--cards")}</section>
       <div class="form"><h2>${t.newTitle}</h2>
-      <section><h3>${t.account}</h3><button class="row row--field row--acc" data-act="accounts" data-key="acc"><i class="coin coin--ink" aria-hidden="true">₽</i><span class="row__text">${one && ACCOUNTS[one].isClosed ? `<b>${accName(one)}</b><small>${t.closedOn}</small>` : `<b>${rich(money(s.accs.reduce((sum, id) => sum + balance(id), 0)))}</b><small>${accsName(s.accs)}</small>`}</span>${icon("down")}</button></section>
+      <section><h3>${t.account}</h3><button class="row row--field row--acc" data-act="accounts" data-key="acc"><i class="coin" aria-hidden="true">₽</i><span class="row__text">${one && ACCOUNTS[one].isClosed ? `<b>${accName(one)}</b><small>${t.closedOn}</small>` : `<b>${rich(money(s.accs.reduce((sum, id) => sum + balance(id), 0)))}</b><small>${accsName(s.accs)}</small>`}</span>${icon("down")}</button></section>
       <section><h3>${t.period}</h3>${chips("preset", Object.entries(t.presets), s.preset, "chips--wrap")}<button class="row row--field row--slim" data-act="calendar" data-key="range"><span class="row__text">${range(s.from, s.to)}</span>${solid("cal")}</button>
         ${p.ops.length ? "" : `<div class="notice"><b>${p.isFull ? t.emptyTitle : t.emptyFilter}</b><p>${p.isFull ? `${t.emptyText}, ${money(p.closing)}` : t.emptyFilterText}</p>${near ? `<button class="link" data-act="near" data-from="${near[0]}" data-to="${near[1]}" data-key="near">${t.emptyFix(range(...near))}</button>` : ""}</div>`}</section>
       <section><h3>${t.format}</h3><div class="chips formats">${Object.entries(t.formats).map(([k, name]) => `<button class="chip" data-act="format" data-v="${k}" data-key="f-${k}" aria-pressed="${s.formats.includes(k)}">${name}</button>`).join("")}</div><p class="under">${t.formatLead}</p></section>
@@ -238,7 +248,7 @@ function tellNews() {
 }
 function say(text, act, label) {
   clearTimeout(toastTimer);
-  toast.style.bottom = `${(view.querySelector(".foot, .tabs")?.offsetHeight || 12) + 12}px`;
+  toast.style.bottom = `${(view.querySelector(".foot, .tabs")?.offsetHeight || 12) + (view.querySelector(".tabs") ? 28 : 12)}px`;
   toast.innerHTML = `<div class="toast"><span>${nbsp(text)}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
   toastDoc = null;
   toastTimer = setTimeout(() => { hideToast(); tellNews(); }, act ? 8000 : 3200);
@@ -418,6 +428,7 @@ let scrollTimer;
 $("device").addEventListener("scroll", (e) => {
   if (!e.target.matches(".scroll, .sheet__body")) return;
   $("device").classList.add("is-scrolling");
+  e.target.classList.toggle("is-moved", e.target.scrollTop > 8);
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(() => $("device").classList.remove("is-scrolling"), 900);
 }, true);
@@ -444,11 +455,12 @@ const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-sh
   busy: { screen: "setup" }, both: { screen: "setup" }, several: { screen: "setup", accs: ["main", "closed"], preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] },
   closedEmpty: { screen: "setup", accs: ["closed"] }, closedPreview: { screen: "preview", doc: { ...sampleDoc, accs: ["closed"], from: "2026-06-01", to: "2026-06-30" } },
   offline: { ...SCENARIOS.offline() }, back: { unsent: UNSENT },
+  saving: { screen: "preview", doc: sampleDoc, isSaving: true }, done: { screen: "done", done: "file", doc: sampleDoc },
   readyToast: { docs: [{ ...sampleDoc, from: PRESETS.year[0], id: 90 }] },
 };
 const wanted = params.get("scenario");
 start(SCENARIOS[wanted] ? wanted : "happy", AT[params.get("at")]);
-const at = params.get("at"), SHOW = { both: ".formats", several: "[data-key=acc]", closedEmpty: "[data-key=acc]", offline: "[data-key=range]" };
+const at = params.get("at"), SHOW = { back: ".tiles", readyToast: ".tiles", both: ".formats", several: "[data-key=acc]", closedEmpty: "[data-key=acc]", offline: "[data-key=range]" };
 if (SHOW[at]) showSection(SHOW[at]);
 if (at === "back") say(t.netBack, "resume", t.resume);
 if (at === "readyToast") say(t.readyToast, "openReady", t.openIt);

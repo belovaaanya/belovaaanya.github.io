@@ -75,7 +75,7 @@ and has diverged since: edit it here, never refresh it by plain copying (README 
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
 **Statement case is light**, built like the bank home case: the task and three goals, a claim with a hypothesis and its metric for each goal, special cases behind tabs, the palette by meaning, the result. It has no `caseCover`, `caseAbout` or `caseTakeaway`.
-Its four colours mean the same on the page and in the prototype: blue for ready statements, lime for the one just created, violet for a draft, pink for a warning. Do not use them as decoration.
+Its four colours mean the same on the page and in the prototype: blue for ready statements, emerald for a saved file, violet for a draft, pink for a warning. Do not use them as decoration.
 The page's own look (background, the coloured light at the top, the accent, the dark hypothesis card, title sizes) repeats the bank home case; change both together.
 
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
@@ -89,7 +89,7 @@ The wide window (`WIDE` in `squeven/screens.js`) is shot at 1360 × 760 at 2x wi
 A short play on a phone (`PLAYS` in `squeven/screens.js`) never opens a screen that stands beside it: the finger presses, the next phone shows what opens. The numbers of comments and pins have one look for every case, in `css/case-flow.css`.
 The turning 3D kitten of Squeven is off the site for now: `assets/squeven/kitten.*`, `js/model.js` and `as: "model"` stay for its return.
 
-**Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; both are generated from one source kept outside the repo, so a change of one needs the same change in the other. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
+**Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; edit both directly, a change of one needs the same change in the other. Mockup styles live in `#mcss`, the points progress is one plain strip (`.pb`) everywhere on the page. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
 The header buttons, language switch and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
 so measure `shots[].lift` of the home card again when it changes.
 
