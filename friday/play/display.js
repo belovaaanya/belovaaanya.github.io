@@ -1,3 +1,12 @@
+// The site's nbsp() from js/shared.js for a classic script: short words and numbers never hang at the end of a line.
+const keepShortWords = (() => {
+  const short = new Set('в во и а к ко с со о об обо у я на за из то да от до по но не ни для при над под без про что как или a an the of to in on at by for and or as my no i'.split(' '));
+  const bind = part => part
+    .replace(/(\S+)(\s+)/g, (m, word) => short.has(word.replace(/^[^A-Za-zА-Яа-яЁё]+|[^A-Za-zА-Яа-яЁё]+$/g, '').toLowerCase()) ? word + '\u00A0' : m)
+    .replace(/(\d) (?=\p{L})| (?=—)| (?=(?:бы|же|ли)(?!\p{L}))/gu, (m, digit = '') => digit + '\u00A0');
+  return text => typeof text === 'string' ? text.split(/(<[^>]*>)/).map((part, i) => i % 2 ? part : bind(part)).join('') : text;
+})();
+
 // Called only at the view boundary. The engine and saves use their original keys in both languages.
 function englishView(copy) {
   const lines = new Map(Object.entries(copy));

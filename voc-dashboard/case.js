@@ -231,9 +231,9 @@ const shot = (kind, alt) => ["dark", "light"].map((theme) => `<img class="shot--
 function build(lang) {
   const t = T[lang];
   const tr = (s) => (lang === "en" && EN[s]) || s;
-  const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${look}</figcaption></figure>`).join("");
+  const states = t.stateList.map(([kind, name, look, alt], i) => `<figure class="state ${rv(i)}">${shot(kind, alt)}<figcaption><b>${name}</b> · ${nbsp(look)}</figcaption></figure>`).join("");
   const done = `<ul class="proofs proofs--done">${t.done.map(([v, area, cap], i) => `<li class="${rv(i)}"><span>${area}</span><b>${v}</b><span>${nbsp(cap)}</span></li>`).join("")}</ul>
-    <figure class="voice ${rv(3)}"><blockquote>${lang === "en" ? `“${t.quote[0]}”` : `«${nbsp(t.quote[0])}»`}</blockquote><figcaption>${t.quote[1]}</figcaption></figure>`;
+    <figure class="voice ${rv(3)}"><blockquote>${lang === "en" ? `“${t.quote[0]}”` : `«${nbsp(t.quote[0])}»`}</blockquote><figcaption>${nbsp(t.quote[1])}</figcaption></figure>`;
   const pains = `<div class="rows rows--pains ${rv(0)}"><p class="rows__head" aria-hidden="true">${t.heads.map((h) => `<span>${h}</span>`).join("")}</p><ul>${t.pains.map(([n, heard, pain, answer]) => `<li>
     <p class="count"><b><span class="count__big">${n}</span> ${t.of} ${ASKED}</b><span class="count__kind">${t.survey}</span><span class="count__dots" aria-hidden="true">${Array.from({ length: ASKED }, (_, i) => `<i${i < n ? ` class="is-on" style="--i:${i};--near:${(i + 1) / n}"` : ""}></i>`).join("")}</span><span class="count__kind">${nbsp(t.heard(heard))}</span></p>
     <p>${nbsp(pain)}</p><p class="rows__answer">${nbsp(answer)}</p></li>`).join("")}</ul></div>`;
@@ -242,7 +242,7 @@ function build(lang) {
       <button type="button" class="action action--ghost tour__play"><span>${t.pause}</span><span>${t.play}</span><span>${t.next}</span></button></div>
     <div class="tour__screen">
       <div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><div class="tour__view"><div class="tour__canvas"><img src="../${PATH.src}" width="${PATH.size[0]}" height="${PATH.size[1]}" alt="${t.alt}"><span class="tour__hole"></span></div></div></div></div></div>`;
-  const duties = `<ol class="duties">${t.duties.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${h}</h3><p>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
+  const duties = `<ol class="duties">${t.duties.map(([h, mine, theirs], i) => `<li class="${rv(i)}"><h3>${nbsp(h)}</h3><p>${nbsp(mine)}</p><p class="duties__agent"><b>${t.agent}</b>${nbsp(theirs)}</p></li>`).join("")}</ol>`;
   const mile = (i, [date, h, text, kind]) => `<li class="${kind ? `road__${kind} ` : ""}${rv(i)}">${date ? `<p class="road__date">${nbsp(date)}</p>` : ""}<h3>${nbsp(h)}</h3><p>${nbsp(text)}</p></li>`;
   const road = `<ol class="road">${t.miles.map((m, i) => mile(i, m)).join("")}</ol>`;
   const path = `<ol class="road road--steps">${t.steps.map((step, i) => mile(i, ["", ...step])).join("")}</ol>`;
@@ -260,7 +260,7 @@ function build(lang) {
       }).join("")).join("")}
       <circle class="ring--core" cx="200" cy="200" r="58"/><text x="200" y="206" class="rings__core">${t.rings.core}</text>
       ${[["use", 66], ["near", 4]].map(([kind, y]) => { const w = t.rings[kind].length * 8 + 32; return `<g class="rings__label rings__label--${kind}" role="button" tabindex="0" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><rect class="rings__hit" x="${200 - w / 2}" y="${y - 28}" width="${w}" height="56"/><rect class="rings__pill" x="${200 - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16"/><text x="200" y="${y + 5}">${t.rings[kind]}</text></g>`; }).join("")}</svg>
-    <div class="rows rows--people">${["use", "near"].map((kind) => `<section class="people__group people__group--${kind}"><h3><button class="people__toggle" type="button" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><span>${t.rings[kind]}</span></button></h3><div class="people__body" id="people-${kind}"><div><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${who}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul></div></div></section>`).join("")}</div></div>`;
+    <div class="rows rows--people">${["use", "near"].map((kind) => `<section class="people__group people__group--${kind}"><h3><button class="people__toggle" type="button" data-group="${kind}" aria-controls="people-${kind}" aria-expanded="${kind === OPEN_GROUP}"><span>${t.rings[kind]}</span></button></h3><div class="people__body" id="people-${kind}"><div><ul>${t.who.filter(([k]) => k === kind).map(([, who, ask, get]) => `<li><p><b>${nbsp(who)}</b></p><p>${nbsp(ask)}</p><p class="rows__answer">${nbsp(get)}</p></li>`).join("")}</ul></div></div></section>`).join("")}</div></div>`;
   // The upper line carries the light: it rises from the line over the chosen stage, the lower line only closes the shape
   const arc = (i, y) => (i % 2 ? `M${i * 200} ${y}c84 0 116 ${100 - y} 200 ${100 - y}` : `M${i * 200} 100c84 0 116 ${y - 100} 200 ${y - 100}`);
   const wave = (y) => [0, 400].map((x) => `${x ? "" : "M0 100"}C${x + 84} 100 ${x + 116} ${y} ${x + 200} ${y}S${x + 316} 100 ${x + 400} 100`).join("");
@@ -295,20 +295,20 @@ function build(lang) {
     <div class="calc"><div class="fig ${rv(0)}"><svg role="img" data-live></svg>
       <ul class="fig__legend"><li><i class="k-avg"></i>${t.chart.avg}</li><li><i class="k-band"></i>${t.chart.band}</li><li><i class="k-small"></i>${t.chart.small}</li><li><i class="k-crit"></i>${t.chart.crit}</li></ul></div>
       <ol class="calc__steps">${t.calcSteps.map(([h, s], i) => `<li class="${rv(i + 1)}"><b>${h}</b>${nbsp(s)}</li>`).join("")}</ol></div>
-    <div class="events ${rv(0)}">${t.events.map(([from, list]) => `<section><h3>${from}</h3><ul>${list.map(([kind, name, text]) => `<li class="event--${kind}"><b>${name}</b><span>${nbsp(text)}</span></li>`).join("")}</ul></section>`).join("")}</div>
+    <div class="events ${rv(0)}">${t.events.map(([from, list]) => `<section><h3>${nbsp(from)}</h3><ul>${list.map(([kind, name, text]) => `<li class="event--${kind}"><b>${name}</b><span>${nbsp(text)}</span></li>`).join("")}</ul></section>`).join("")}</div>
     <div class="states">${states}</div></section>
   <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
   <section class="block case">${head(t.path, t.pathLead)}${path}
-    <div class="trace"><figure class="${rv(1)}"><div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><img src="../assets/alfa/problems-by-month.webp" width="1267" height="603" alt="${t.pathAlt}" loading="lazy" decoding="async"></div><figcaption>${t.synthetic}</figcaption></figure>
+    <div class="trace"><figure class="${rv(1)}"><div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><img src="../assets/alfa/problems-by-month.webp" width="1267" height="603" alt="${t.pathAlt}" loading="lazy" decoding="async"></div><figcaption>${nbsp(t.synthetic)}</figcaption></figure>
       <div><ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol><p>${nbsp(t.order)}</p>
         <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a></p></div></div></section>
-  <section class="block case">${head(t.process)}${duties}<h3>${t.safeLead}</h3>${columns(t.safe)}</section>
+  <section class="block case">${head(t.process)}${duties}<h3>${nbsp(t.safeLead)}</h3>${columns(t.safe)}</section>
   <section class="block case">${head(t.flow, t.flowLead)}${nodes}
     <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}#arch" target="_blank" rel="noopener">${t.flowMore}</a></p></section>
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
   <section class="block case">${sectionLabel(t.labels.result)}${head(t.result)}
-    <h3>${t.reuse}</h3>${columns(t.reuses)}
-    <h3>${t.compare}</h3>${columns(t.measures)}<p class="as-of">${t.asOf}</p></section>
+    <h3>${nbsp(t.reuse)}</h3>${columns(t.reuses)}
+    <h3>${nbsp(t.compare)}</h3>${columns(t.measures)}<p class="as-of">${nbsp(t.asOf)}</p></section>
   <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, tr, lang));
   return page.content;

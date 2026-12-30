@@ -71,7 +71,7 @@ function build(lang) {
     const a = el("article", "cv-job");
     const top = el("div", "cv-job__top");
     const title = el("h3", "cv-job__role");
-    title.append(document.createTextNode(j.role + " · "), el("span", "cv-job__company", j.company));
+    title.append(document.createTextNode(nbsp(j.role) + " · "), el("span", "cv-job__company", j.company));
     top.append(title, el("span", "cv-job__period", j.period));
     a.append(top);
     if (j.about) a.append(el("p", "cv-job__about", j.about));
