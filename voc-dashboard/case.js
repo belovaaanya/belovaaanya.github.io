@@ -7,7 +7,6 @@ import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 const OPEN_GROUP = "use";
 const ASKED = 19, FIRST_STAGE = 0;
 const DEMO = "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/";
-const JOURNAL = "https://belovaaanya.github.io/voc-dashboard-releases/journal/";
 
 // All product data on the page is synthetic; dates, sources and counts of the work come from the project journal
 const T = {
@@ -79,7 +78,6 @@ const T = {
     pathAlt: "Топ проблем в дашборде с числами по месяцам. Выписка выгружается без НДС: 16 жалоб в апреле, 50 в мае",
     funnel: [["747", "записей со встреч"], ["335", "задач в бэклоге"], ["90", "уже сделаны"]],
     order: "Сначала чинила ошибки в расчётах, потом брала быстрые победы. Крупную задачу вела только одну за раз",
-    journal: "Журнал проекта",
     diamond: ["Сначала нашла проблему, ", "потом рисовала решение"], diamondLead: "На каждом этапе оставался артефакт, на который опирался следующий",
     halves: ["Проблема", "Решение"], diamondAria: "Двойной алмаз: первый про проблему, второй про решение",
     phases: [
@@ -102,7 +100,6 @@ const T = {
 
     flow: ["Цифры в блоках сходятся, ", "потому что расчёт один"], flowLead: "Раньше у каждого отчёта был свой расчёт",
     nodes: [["Выгрузка", "Оценки, план и события из систем банка"], ["Проверка", "Файл с ошибкой дальше не пройдёт"], ["Расчёт", "Один для всех блоков", "core"], ["Главный вывод", "Языковая модель банка пишет его по готовым цифрам"], ["Страница", "Все блоки показывают один и тот же срез"]],
-    flowMore: "Полная схема в журнале",
     road: ["Вводная изменилась, ", "и дашборд быстро перестроился"], roadLead: "До этого за три месяца прототип стал рабочим инструментом",
     miles: [["Сентябрь", "Прототип", "Первый экран по итогам опроса и интервью"], ["Октябрь", "Реальные данные", "Оценки двух каналов"], ["Ноябрь", "Приложение", "Продакты поставили дашборд себе"], ["Ноябрь", "Проверка цифр", "Всё непроверенное скрыто"], ["Декабрь", "Новая вводная", "Смотреть через роли, а не каналы", "turn"], ["Декабрь", "Дашборд от ролей", "Новая главная, показ Customer Journey Owners"]],
 
@@ -180,7 +177,6 @@ const T = {
     pathAlt: "Top problems in the dashboard with a number for every month. Statement exported without VAT: 16 complaints in April, 50 in May",
     funnel: [["747", "notes from meetings"], ["335", "tasks in the backlog"], ["90", "already done"]],
     order: "I fixed calculation errors first, then took quick wins. Large tasks went one at a time",
-    journal: "Project log",
     diamond: ["First I found the problem, ", "then I drew the solution"], diamondLead: "Every stage left an artefact that the next one stood on",
     halves: ["Problem", "Solution"], diamondAria: "Double diamond: the first is about the problem, the second about the solution",
     phases: [
@@ -203,7 +199,6 @@ const T = {
 
     flow: ["The numbers agree across blocks ", "because they are calculated once"], flowLead: "Every report used to have its own calculation",
     nodes: [["Export", "Scores, plan and events from the bank’s systems"], ["Check", "A file with an error goes no further"], ["Calculation", "One for all blocks", "core"], ["Key finding", "The bank’s language model writes it from the finished numbers"], ["Page", "Every block shows the same slice"]],
-    flowMore: "The full scheme in the project log",
     road: ["The brief changed, ", "and the dashboard was quickly rebuilt"], roadLead: "Before that, a prototype had become a working tool in three months",
     miles: [["September", "Prototype", "The first screen after the survey and interviews"], ["October", "Real data", "Scores from two channels"], ["November", "App", "Product managers installed the dashboard"], ["November", "Verified numbers", "Everything unverified is hidden"], ["December", "A new brief", "Look through roles, not channels", "turn"], ["December", "Built around roles", "A new home page, shown to Customer Journey Owners"]],
 
@@ -300,11 +295,9 @@ function build(lang) {
   <section class="block case">${sectionLabel(t.labels.process)}${head(t.diamond, t.diamondLead)}${diamond}</section>
   <section class="block case">${head(t.path, t.pathLead)}${path}
     <div class="trace"><figure class="${rv(1)}"><div class="app-frame"><div class="app-frame__bar"><i></i><i></i><i></i><span>${t.app}</span></div><img src="../assets/alfa/problems-by-month.webp" width="1267" height="603" alt="${t.pathAlt}" loading="lazy" decoding="async"></div><figcaption>${nbsp(t.synthetic)}</figcaption></figure>
-      <div><ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol><p>${nbsp(t.order)}</p>
-        <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}" target="_blank" rel="noopener">${t.journal}</a></p></div></div></section>
+      <div><ol class="funnel">${t.funnel.map(([n, cap], i) => `<li class="reveal" style="--i:${i};--share:${n / t.funnel[0][0]}"><b>${n}</b><span>${cap}</span></li>`).join("")}</ol><p>${nbsp(t.order)}</p></div></div></section>
   <section class="block case">${head(t.process)}${duties}<h3>${nbsp(t.safeLead)}</h3>${columns(t.safe)}</section>
-  <section class="block case">${head(t.flow, t.flowLead)}${nodes}
-    <p class="voc-links"><a class="text-link text-link--out" href="${JOURNAL}#arch" target="_blank" rel="noopener">${t.flowMore}</a></p></section>
+  <section class="block case">${head(t.flow, t.flowLead)}${nodes}</section>
   <section class="block case">${head(t.road, t.roadLead)}${road}</section>
   <section class="block case">${sectionLabel(t.labels.result)}${head(t.result)}
     <h3>${nbsp(t.reuse)}</h3>${columns(t.reuses)}
