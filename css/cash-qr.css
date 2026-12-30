@@ -117,6 +117,7 @@
 .analogs tbody th { width: 150px; font-weight: 600; }
 .analogs td { width: 42%; }
 .analogs td:nth-child(2) { color: var(--text-2); }
+.analogs--pair :is(tbody th, td) { width: 50%; }
 @media (max-width: 1000px) {
   .checks { grid-template-columns: 1fr; }
   .flow--user { min-width: 1300px; }
