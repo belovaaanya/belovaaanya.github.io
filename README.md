@@ -111,6 +111,7 @@ The game saves its progress in `localStorage` under `dp-*` keys, apart from the 
 ### Style
 
 [`docs/style.md`](docs/style.md) holds the rules for buttons, nested corners and the VOC cover. Read it before adding a button or a page.
+[`docs/interface.md`](docs/interface.md) holds the rules for any screen (hierarchy, sizes, air, colour, icons, words) and a checklist for people and agents.
 
 ### VOC dashboard case (`voc-dashboard/`)
 
