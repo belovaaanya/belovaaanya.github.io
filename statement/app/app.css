@@ -125,9 +125,9 @@ section > h2 { margin-bottom: 16px; }
 
 /* account */
 .bar--home { --bg: var(--canvas); align-items: center; gap: 8px; height: calc(60px + var(--top)); padding: var(--top) 20px 0; }
-.bar--home { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.bar--home::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -12px; background: light-dark(rgb(236 228 246 / 0.8), rgb(28 24 40 / 0.8)); opacity: 0; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); transition: opacity 200ms; }
-.bar--home:has(+ .is-moved)::before { opacity: 1; }
+.bar--home, .bar--hub { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bar--home::before, .bar--hub::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -12px; background: light-dark(rgb(236 228 246 / 0.8), rgb(28 24 40 / 0.8)); opacity: 0; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); transition: opacity 200ms; }
+.bar:has(+ .is-moved)::before { opacity: 1; }
 .who { position: relative; flex: 1; min-width: 0; height: 44px; padding: 3px 16px; border-radius: 22px; text-align: center; }
 .who h1 { overflow: hidden; font-size: 15px; line-height: 20px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .who small { display: block; font-size: 13px; line-height: 16px; }
@@ -203,18 +203,21 @@ section > h2 { margin-bottom: 16px; }
 .chip { position: relative; flex: none; min-height: 32px; padding: 0 12px; border-radius: 8px; background: var(--fill); font-size: 15px; font-weight: 500; transition: background-color 160ms; }
 .chip::after { content: ""; position: absolute; inset: -6px -4px; }
 .chip[aria-pressed="true"] { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.scroll.hub { margin-top: calc(-44px - var(--top)); padding-top: calc(60px + var(--top)); gap: 28px; background: radial-gradient(90% 300px at 84% 60px, light-dark(#d3cbfb, #3a3366), transparent), radial-gradient(80% 280px at 6% 210px, light-dark(#f6d3ea, #4a2840), transparent), linear-gradient(light-dark(#ece6fb, #1d1a2c) 460px, var(--bg) 460px); }
+.hub .form { flex: 1 0 auto; align-content: start; margin: 0 calc(-1 * var(--side)); padding: 28px var(--side) 0; border-radius: 28px 28px 0 0; background: var(--bg); }
+.hub .past :is(.link, .past__busy) { color: var(--ink); }
+.hub :is(.past__busy, .unsent) { border: 1px solid light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.16)); border-radius: var(--r-card); background: linear-gradient(light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04)), light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12))); }
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .form > h2:not(:first-child) { margin-top: 16px; }
-.form h3 { margin-bottom: 6px; }
+.form h3 { margin-bottom: 8px; }
 .chips--wrap { flex-wrap: wrap; overflow: visible; }
 .row--all { margin-bottom: 8px; padding: 12px 4px; box-shadow: inset 0 -1px 0 var(--line); }
-.form h3:has(+ .chips) { margin-bottom: 12px; }
 .past header { display: flex; justify-content: space-between; align-items: center; }
 /* ready statements: pastel cards in a row, so the form starts higher */
-.docs--cards { display: flex; gap: 12px; margin: -4px calc(-1 * var(--side)); padding: 4px var(--side); overflow-x: auto; border-radius: 0; background: none; box-shadow: none; scrollbar-width: none; }
+.docs--cards { display: flex; gap: 12px; margin: -4px calc(-1 * var(--side)) -20px; padding: 4px var(--side) 20px; overflow-x: auto; border-radius: 0; background: none; box-shadow: none; scrollbar-width: none; }
 .docs--cards::-webkit-scrollbar { display: none; }
-.docs--cards li { flex: none; width: 280px; border-radius: var(--r-card); background: var(--blue); }
-.docs--cards .row { height: 100%; padding: 20px; }
+.docs--cards li { flex: none; width: 280px; border: 1px solid light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.16)); border-radius: var(--r-card); background: linear-gradient(light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04)), light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12))); box-shadow: 0 8px 20px -10px rgb(24 22 48 / 0.18); }
+.docs--cards .row { height: 100%; padding: 19px; }
 .docs--cards b { font-weight: 600; }
 .docs--cards .row__text > small { margin-top: 4px; }
 .docs--cards .flow { margin-top: 20px; gap: 32px; }

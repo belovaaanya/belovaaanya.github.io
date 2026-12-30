@@ -82,8 +82,8 @@ export const cases = [
     number: "4", fact: "банка, чьи сценарии я сравнила",
     media: [{ as: "phone", frames: ["assets/statement/home-ru.webp", "assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
         { lift: [24, 488, 702, 184], zoom: 1.5, note: "Точка входа", tap: [641, 540] },
-        { lift: [24, 282, 726, 308], note: "Готовые рядом", tap: [375, 1512] },
-        { lift: [36, 204, 700, 190], note: "Форматы сразу", tap: [375, 1512] },
+        { lift: [24, 286, 726, 318], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [36, 200, 700, 208], note: "Форматы сразу", tap: [375, 1512] },
         { tap: [570, 1512] },
         { tap: [375, 1512] },
       ], alt: "Путь выписки в приложении, от главного экрана до отправки" }],

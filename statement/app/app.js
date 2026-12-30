@@ -109,7 +109,7 @@ const SCREENS = {
   setup: () => {
     const p = contents(s), near = p.ops.length ? null : nearestMonth(s), one = s.accs.length === 1 && s.accs[0];
     const people = peopleOf(s.accs, s.types);
-    return `${bar(t.statement)}<div class="scroll">
+    return `${bar(t.statement).replace('class="bar"', 'class="bar bar--hub"')}<div class="scroll hub">
       <section class="past"><header><h2>${t.past}</h2><button class="link" data-act="archive" data-key="archive">${t.all}</button></header>${s.busy ? `<p class="past__busy">${t.busyNote}</p>` : ""}${unsentRow()}${docList((d, i) => i < 2, "docs--cards")}</section>
       <div class="form"><h2>${t.newTitle}</h2>
       <section><h3>${t.account}</h3><button class="row row--field row--acc" data-act="accounts" data-key="acc"><i class="coin" aria-hidden="true">₽</i><span class="row__text">${one && ACCOUNTS[one].isClosed ? `<b>${accName(one)}</b><small>${t.closedOn}</small>` : `<b>${rich(money(s.accs.reduce((sum, id) => sum + balance(id), 0)))}</b><small>${accsName(s.accs)}</small>`}</span>${icon("down")}</button></section>
