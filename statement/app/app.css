@@ -272,7 +272,7 @@ section > h2 { margin-bottom: 16px; }
 .result__card { position: relative; z-index: 1; padding: 56px 16px 24px; border-radius: 32px; background: var(--card); text-align: center; box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.5); }
 .result__card h1 { font-size: 22px; line-height: 28px; font-weight: 600; }
 .result__card p { margin-top: 6px; font-size: 15px; line-height: 20px; color: var(--ink-2); overflow-wrap: anywhere; }
-.result__mark { position: absolute; top: -40px; left: 50%; display: grid; place-items: center; width: 80px; height: 80px; margin-left: -40px; border-radius: 26px; background: linear-gradient(160deg, #2fe0a6, #06906f); color: #fff; box-shadow: 0 12px 28px -8px rgb(20 190 145 / 0.55); }
+.result__mark { position: absolute; top: -40px; left: 50%; display: grid; place-items: center; width: 80px; height: 80px; margin-left: -40px; border-radius: 26px; background: linear-gradient(in oklab, #04785c, #2be3a4); color: #fff; box-shadow: 0 12px 28px -8px rgb(20 190 145 / 0.55); }
 .result__mark svg { width: 36px; height: 36px; stroke-width: 2.500; }
 .result__acts { display: flex; justify-content: center; gap: 4px; margin-top: 24px; }
 .result__acts .quick__btn { width: 88px; }
