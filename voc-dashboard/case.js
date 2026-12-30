@@ -35,6 +35,7 @@ const T = {
     ],
 
     research: ["Спросила продактов, ", "что мешает найти причину"], researchLead: "Во втором квартале 2026 года опросила 19 продактов и взяла пять интервью. Частые жалобы стали блоками дашборда",
+    askedLead: "Как спрашивала", asked: [["Опрос", "Восемь тем. Среди них: как часто смотрят оценку, что мешает, какие задачи решают и какими инструментами"], ["Интервью", "Шли по пути отзыва: откуда он приходит, где его смотрят, как разбирают и что делают потом"], ["Анализ", "Свела темы в таблицу по респондентам и сверила с опросом, насколько проблема массовая"], ["Ограничение", "Опрашивала только продактов. Задачи других ролей собраны с их слов"]],
     heads: ["Сколько сказали", "Что мешает", "Что теперь есть в дашборде"], survey: "в опросе", heard: (n) => `и ${n} из 5 на интервью`, of: "из",
     pains: [
       [18, 3, "Ищут в отзывах идеи и гипотезы. На интервью добавили, что общие темы ничего не объясняют", "Топ конкретных проблем со словами клиентов"],
@@ -134,6 +135,7 @@ const T = {
     ],
 
     research: ["I asked product managers ", "what gets in the way"], researchLead: "In the second quarter of 2026 I surveyed 19 product managers and held five in-depth interviews. Frequent complaints became blocks of the dashboard",
+    askedLead: "How I asked", asked: [["Survey", "Eight topics, among them how often people check the score, what gets in the way, which tasks they solve and with what tools"], ["Interviews", "We followed the path of a review: where it comes from, where people read it, how they study it and what they do next"], ["Analysis", "I put the themes into a table by respondent and checked against the survey how common each problem was"], ["Limitation", "I asked only product managers. The tasks of other roles come from their words"]],
     heads: ["How many said it", "What gets in the way", "What the dashboard has now"], survey: "in the survey", heard: (n) => `and ${n} of 5 in interviews`, of: "of",
     pains: [
       [18, 3, "They look for ideas and hypotheses in reviews. In interviews they added that broad topics explain nothing", "Top concrete problems in customers’ words"],
@@ -283,7 +285,7 @@ function build(lang) {
   ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: done })}
   <section class="block case">${sectionLabel(t.labels.problem)}${head(t.problem, t.problemLead)}${columns(t.ways)}</section>
   <section class="block case">${head(t.people, t.peopleLead)}${people}</section>
-  <section class="block case">${sectionLabel(t.labels.research)}${head(t.research, t.researchLead)}${pains}</section>
+  <section class="block case">${sectionLabel(t.labels.research)}${head(t.research, t.researchLead)}${pains}<h3>${t.askedLead}</h3>${columns(t.asked)}</section>
   <section class="block case voc-demo">${sectionLabel(t.labels.solution)}${head(t.solution, t.solutionLead)}${tour}
     <p class="voc-links"><a class="text-link text-link--out" href="${DEMO}" target="_blank" rel="noopener">${t.demo}</a></p></section>
   <section class="block case">${head(t.alarm, t.alarmLead)}
