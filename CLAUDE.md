@@ -155,6 +155,8 @@ extension leaves the site's own colors alone.
 
 ## Design system
 
+Read [`docs/interface.md`](docs/interface.md) before drawing or changing any screen and go through its checklist after: hierarchy, sizes, air, colour, icons, words.
+
 Every value comes from the tokens in `:root` of `css/styles.css`: space, radii, type, motion (durations and curves; never ease-in) and colour by meaning. Move only `transform` and `opacity`. A page's own palette sits in `:root` of its CSS;
 a product screen inside a case keeps its product's values between `/* @product-screen … */` and `/* @end */`. `node tools/check-tokens.mjs` fails on
 anything off the scale: run it after every CSS change and fix the CSS, not the guard. `design/` (noindex, linked from nowhere) shows every token and
