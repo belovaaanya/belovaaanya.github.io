@@ -303,7 +303,7 @@ section > h2 { margin-bottom: 16px; }
 .day { position: relative; height: 44px; text-align: center; border-radius: var(--r); font-variant-numeric: tabular-nums; }
 .day:disabled { color: color-mix(in srgb, var(--ink-2) 55%, transparent); }
 .day--mid { border-radius: 0; background: linear-gradient(var(--fill), var(--fill)) center / 100% 36px no-repeat; }
-.day--edge { background: radial-gradient(circle 20px, var(--ink) 19.5px, transparent 20px), linear-gradient(var(--fill), var(--fill)) var(--side-x, 0) 50% / var(--half, 0) 36px no-repeat; color: var(--on-ink); font-weight: 600; }
+.day--edge { border-radius: 0; background: radial-gradient(circle 20px, var(--ink) 19.5px, transparent 20px), linear-gradient(var(--fill), var(--fill)) var(--side-x, 0) 50% / var(--half, 0) 36px no-repeat; color: var(--on-ink); font-weight: 600; }
 .day--edge:has(+ :is(.day--mid, .day--edge)) { --side-x: 100%; --half: 50%; }
 :is(.day--mid, .day--edge) + .day--edge { --half: 50%; }
 .day--ops::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
