@@ -20,7 +20,8 @@ export const SCREENS = {
 export const DEMO = ["group", "add", "balances", "transfer", "settled"];
 // The path on a wide window: a list on the left, the opened thing on the right.
 export const WIDE_SIZE = [2200, 1230];
-export const WIDE = [{ name: "wide-group", tap: [77.4, 14.2] }, { name: "wide-add", tap: [81.4, 81.7] }, { name: "wide-balance" }];
+export const PANEL_SIZE = [946, 1472];
+export const WIDE = [{ name: "wide-group", tap: [77.4, 14.2] }, { name: "wide-group", panel: true, tap: [83.6, 90.5] }, { name: "wide-balance" }];
 // Short plays on a phone of a scene. The screen named as the play is the shot itself; `hold` is ms before the finger comes to `tap`, the place in percent.
 // A play never opens a screen that stands beside it: the finger presses, and the next phone shows what opens.
 export const PLAYS = {

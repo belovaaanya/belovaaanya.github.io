@@ -36,12 +36,20 @@
 .sq-demo--wide .sq-play { justify-self: start; margin-top: 0; }
 .sq-window { border-radius: 12px; background: var(--sq-paper); }
 .sq-window__screen { position: relative; aspect-ratio: 2200 / 1230; overflow: hidden; border-radius: inherit; }
-.sq-window .sq-frame img { display: block; width: 100%; height: 100%; }
+.sq-window img { display: block; width: 100%; height: 100%; }
+.sq-dim { position: absolute; inset: 0; background: rgba(28, 28, 28, 0.45); }
+/* the form lies over the list: its place in the 1360 × 760 window */
+.sq-panel { position: absolute; left: calc(875 / 1360 * 100%); top: calc(12 / 760 * 100%); width: calc(473 / 1360 * 100%); aspect-ratio: 473 / 736; overflow: hidden; border-radius: calc(32 / 473 * 100%) / calc(32 / 736 * 100%); box-shadow: -12px 0 40px rgba(28, 28, 28, 0.25); }
 /* @end */
 @media (prefers-reduced-motion: no-preference) {
   .sq-frame { transform: translateX(24px); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out), visibility 0s var(--t-base); }
   .sq-frame.is-on { transform: none; transition-delay: 0s; }
   .sq-tap { transform: scale(1.5); transition: opacity var(--t-fast) var(--ease-out), transform var(--t-base) var(--ease-out); }
+  .sq-window .sq-frame { transform: none; }
+  .sq-dim { opacity: 0; transition: opacity var(--t-slow) var(--ease-out); }
+  .sq-panel { transform: translateX(108%); transition: transform var(--t-slow) var(--ease-out); }
+  .is-on > .sq-dim { opacity: 1; }
+  .is-on > .sq-panel { transform: none; }
   .is-tapped .sq-tap { opacity: 1; transform: scale(0.9); }
 }
 
