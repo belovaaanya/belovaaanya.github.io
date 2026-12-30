@@ -45,6 +45,8 @@
 
 /* the whole cover opens the demo; the link lies over the picture and under the cashback switch, which is its neighbour and not its child */
 .voc-page .case-cover--window { --panel-gap: calc(36 / 2520); --panel-radius: calc(42 / 2520); position: relative; isolation: isolate; }
+/* the title stays on the first screen: the cover takes what is left of the height and crops the picture at the bottom */
+@media (min-width: 861px) { .voc-page .case-cover--window { height: clamp(360px, 100svh - 490px, 520px); } }
 .cover-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .cover-link:focus-visible { outline: 3px solid var(--on-night); outline-offset: -6px; }
 .cover-link__chip { position: absolute; right: calc(var(--gap) + var(--space-4)); bottom: var(--space-5); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--on-night); color: var(--night); font-size: var(--text-14); font-weight: 600; line-height: 1.4; }
