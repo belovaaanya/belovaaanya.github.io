@@ -35,6 +35,7 @@ const accsName = (accs) => (accs.length === 1 ? accName(accs[0]) : `${t.accCount
 const who = (o) => (typeof o.who === "number" ? t.people[o.who] : t[o.who]);
 
 const PATHS = {
+  up: "M12 20V5M6 11l6-6 6 6",
   back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18", add: "M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", check: "M5 12.5l4.5 4.5L19 7.5",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7", save: "M12 4v11M7 11l5 5 5-5M5 20h14", offline: "M3 3l18 18M8.5 15.5a5 5 0 017 0M5 12a10 10 0 014-2.4M19 12a10 10 0 00-5-2.7M12 19h.01", clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
@@ -69,7 +70,7 @@ const isSlow = (d) => s.busy || contents(d).ops.length > SLOW_FROM;
 /* ── screens ────────────────────────────────────────────────────────── */
 const bar = (title, right = "") => `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${t.back}">${icon("back")}</button><h1 tabindex="-1">${title}</h1>${right || '<span class="bar__gap"></span>'}</header>`;
 const opRow = (o) => `<li class="op"><span><b>${who(o)}</b><small>${dayMonth(o.day)}</small></span><span class="${o.sum > 0 ? "in" : ""}">${signed(o.sum)}</span></li>`;
-const totals = (d) => { const p = contents(d); return `<br><span class="in">${signed(p.incoming)}</span>${NB}${NB} ${money(p.outgoing)}`; };
+const totals = (d) => { const p = contents(d); return `<span class="flow"><span>${t.cameIn}<em class="in">${signed(p.incoming)}</em></span><span>${t.wentOut}<em>${money(p.outgoing)}</em></span></span>`; };
 const unsentRow = () => (s.unsent ? `<button class="row row--field unsent" data-act="resume" data-key="resume"><span class="row__text"><b>${t.unsent}</b><small>${range(s.unsent.from, s.unsent.to)}<br>${accsName(s.unsent.accs)}, ${formatNames(s.unsent)}</small></span>${icon("next")}</button>` : "");
 const DOC_STATE = {
   ready: (d) => ["open", "doc", `${accsName(d.accs)}, ${formatNames(d)}${filters(d) && `, ${filters(d)}`}${totals(d)}`, icon("next")],
@@ -91,8 +92,9 @@ const chips = (name, items, current, look = "") => `<div class="chips ${look}">$
 const SCREENS = {
   home: () => `<header class="bar bar--home"><i class="avatar" aria-hidden="true">${t.owner.match(/[«“"]?(\p{L})/u)[1]}</i><h1 tabindex="-1">${t.owner}</h1>
         <button class="round" data-act="soon" data-key="profile" aria-label="${t.profile}">${solid("person")}</button><button class="round" data-act="soon" data-key="alerts" aria-label="${t.alerts}">${solid("bell")}</button></header>
-      <div class="scroll home"><ul class="accs">${["main", "deposit"].map((id) => `<li class="row"><i class="coin">₽</i><span class="row__text"><b>${rich(money(balance(id)))}</b><small>${accName(id)}</small></span></li>`).join("")}</ul>
-      <div class="home__sheet"><div class="quick">${[["doc", "receipt", "new"], ["firm", "firm", "soon"], ["person", "person", "soon"], ["qr", "qr", "soon"]].map(([key, mark, act]) => `<button class="quick__btn" data-act="${act}" data-key="q-${key}"><i>${solid(mark)}</i>${t.quick[key]}</button>`).join("")}</div>
+      <div class="scroll home"><div class="total"><small>${t.inAccounts}</small><strong>${money(balance("main") + balance("deposit"))}</strong></div>
+      <div class="pills">${[["doc", solid("receipt"), "new"], ["pay", icon("up"), "soon"], ["qr", solid("qr"), "soon"]].map(([key, mark, act]) => `<button class="pill" data-act="${act}" data-key="q-${key}"${key === "qr" ? ` aria-label="${t.quick.qr}"` : ""}>${mark}${key === "qr" ? "" : t.quick[key]}</button>`).join("")}</div>
+      <div class="home__sheet">
       ${s.unsent || s.docs.some(made) ? `<section><h2>${t.ready}</h2>${unsentRow()}${docList(made)}</section>` : ""}
       <section><h2>${t.recent}</h2><ul class="list ops">${ACCOUNTS.main.ops.slice(-6).reverse().map(opRow).join("")}</ul></section></div></div>
       <nav class="tabs" aria-label="${t.tabsName}">${Object.entries(t.tabs).map(([key, name], i) => `<button data-act="soon" data-key="t-${key}"${i ? "" : ' aria-current="page" disabled'}>${solid(key)}${name}</button>`).join("")}</nav>`,
@@ -444,6 +446,7 @@ const AT = { // ?at=… opens a ready screen, used by tools/capture-statement-sh
   busy: { screen: "setup" }, both: { screen: "setup" }, several: { screen: "setup", accs: ["main", "closed"], preset: "year", from: PRESETS.year[0], to: PRESETS.year[1] },
   closedEmpty: { screen: "setup", accs: ["closed"] }, closedPreview: { screen: "preview", doc: { ...sampleDoc, accs: ["closed"], from: "2026-06-01", to: "2026-06-30" } },
   offline: { ...SCENARIOS.offline() }, back: { unsent: UNSENT },
+  saving: { screen: "preview", doc: sampleDoc, isSaving: true }, done: { screen: "done", done: "file", doc: sampleDoc },
   readyToast: { docs: [{ ...sampleDoc, from: PRESETS.year[0], id: 90 }] },
 };
 const wanted = params.get("scenario");

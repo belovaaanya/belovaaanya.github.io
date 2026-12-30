@@ -25,7 +25,7 @@ const T = {
     colours: "Цвет сразу говорит, что происходит", 
     palette: [
       ["blue", "Готовые", "Голубой: выписки, которые банк предлагает открыть сразу"],
-      ["lime", "Новая готова", "Лаймовый: выписка, которую клиент только что создал"],
+      ["green", "Готово", "Изумрудный: файл создан и сохранён"],
       ["violet", "Черновик", "Фиолетовый: можно продолжить с теми же настройками"],
       ["pink", "Предупреждение", "Розовый: нет операций, пропала связь или много запросов"],
     ],
@@ -47,6 +47,10 @@ const T = {
       ["Выбор форматов", "Бухгалтерии обычно нужны PDF и файл для 1С. Раньше ради второго все фильтры настраивали заново", [
         ["setup", "Форматы", [["PDF и 1С", "Выбраны заранее, настроить всё нужно один раз"], ["Тип платежей", "Можно оставить только платежи физлицам, юрлицам, в бюджет или по картам"]]],
         ["preview", "Предпросмотр", [["Одна проверка", "Содержание у PDF и 1С одинаковое"]]],
+      ]],
+      ["Сохранение в телефон", "Видно, что файл сохраняется, а экран успеха сразу предлагает следующий шаг", [
+        ["saving", "Файл сохраняется", [["Dynamic Island", "Показывает ход сохранения, предпросмотр остаётся на месте"]]],
+        ["done", "Файл сохранён", [["Что дальше", "Открыть файл, отправить его или создать ещё одну выписку"]]],
       ]],
       ["Отправка и поиск готовой", "Раньше вместо выписки появлялось сообщение, что она формируется, и её снова искали", [
         ["send", "Отправка", [["Что уйдёт", "Файлы, счёт и период видны до отправки"], ["Куда", "Адрес бухгалтера подставляется одним нажатием"]]],
@@ -99,7 +103,7 @@ const T = {
     path: "Четыре шага вместо шести",
     was: "Раньше", now: "Теперь", again: "Для второго формата всё сначала",
     wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
-    nowSteps: ["Нажать «Создать выписку»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
+    nowSteps: ["Нажать «Выписка»", "Проверить период, PDF и 1С уже выбраны", "Посмотреть готовую", "Отправить оба файла"],
   },
   en: {
     back: "Portfolio", title: "Turned statement export", accent: "into one short flow", product: "Statement export in a banking app",
@@ -122,7 +126,7 @@ const T = {
     colours: "The colour tells what is going on",
     palette: [
       ["blue", "Ready ones", "Blue: statements the bank offers to open right away"],
-      ["lime", "The new one is ready", "Lime: the statement the customer has just created"],
+      ["green", "Done", "Emerald: the file is created and saved"],
       ["violet", "Draft", "Violet: continue with the same settings"],
       ["pink", "Warning", "Pink: no transactions, no connection or high load"],
     ],
@@ -144,6 +148,10 @@ const T = {
       ["Choosing the formats", "Accountants usually need a PDF and a file for 1C, their accounting software. The second one used to mean setting every filter again", [
         ["setup", "Formats", [["PDF and 1C", "Preselected, so you set everything up once"], ["Payment type", "Keep only payments to individuals, companies, the budget or by card"]]],
         ["preview", "Preview", [["One check", "PDF and 1C have the same contents"]]],
+      ]],
+      ["Saving to the phone", "You see the file being saved, and the success screen offers the next step", [
+        ["saving", "Saving the file", [["Dynamic Island", "Shows the progress while the preview stays in place"]]],
+        ["done", "File saved", [["What’s next", "Open the file, send it or create another statement"]]],
       ]],
       ["Sending it and finding it later", "Instead of the statement there used to be a message that it was being prepared, and people went looking for it again", [
         ["send", "Sending", [["What goes out", "You see the files, account and period before sending"], ["Where to", "One tap fills in the accountant’s address"]]],
@@ -196,7 +204,7 @@ const T = {
     path: "Four steps instead of six",
     was: "Before", now: "Now", again: "All over again for the second format",
     wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
-    nowSteps: ["Tap New statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
+    nowSteps: ["Tap Statement", "Check the period, PDF and 1C are preselected", "View the finished statement", "Send both files"],
   },
 };
 

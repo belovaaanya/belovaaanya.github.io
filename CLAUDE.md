@@ -75,7 +75,7 @@ and has diverged since: edit it here, never refresh it by plain copying (README 
 copy with `node tools/capture-qr-shots.mjs`; reshoot them whenever the prototype changes.
 
 **Statement case is light**, built like the bank home case: the task and three goals, a claim with a hypothesis and its metric for each goal, special cases behind tabs, the palette by meaning, the result. It has no `caseCover`, `caseAbout` or `caseTakeaway`.
-Its four colours mean the same on the page and in the prototype: blue for ready statements, lime for the one just created, violet for a draft, pink for a warning. Do not use them as decoration.
+Its four colours mean the same on the page and in the prototype: blue for ready statements, emerald for a saved file, violet for a draft, pink for a warning. Do not use them as decoration.
 The page's own look (background, the coloured light at the top, the accent, the dark hypothesis card, title sizes) repeats the bank home case; change both together.
 
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their

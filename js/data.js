@@ -81,8 +81,8 @@ export const cases = [
     text: "Несколько форматов сразу, готовые выписки рядом",
     number: "4", fact: "банка, чьи сценарии я сравнила",
     media: [{ as: "phone", frames: ["assets/statement/home-ru.webp", "assets/statement/hub-ru.webp", "assets/statement/setup-ru.webp", "assets/statement/preview-ru.webp", "assets/statement/send-ru.webp"], size: [750, 1624], shots: [
-        { lift: [14, 580, 180, 200], zoom: 1.9, note: "Точка входа", tap: [104, 640] },
-        { lift: [24, 282, 726, 196], note: "Готовые рядом", tap: [375, 1512] },
+        { lift: [28, 436, 296, 120], zoom: 1.5, note: "Точка входа", tap: [176, 496] },
+        { lift: [24, 282, 726, 260], note: "Готовые рядом", tap: [375, 1512] },
         { lift: [36, 204, 700, 190], note: "Форматы сразу", tap: [375, 1512] },
         { tap: [570, 1512] },
         { tap: [375, 1512] },

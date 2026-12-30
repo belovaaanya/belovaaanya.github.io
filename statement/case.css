@@ -3,7 +3,7 @@
 :root {
   --accent: #4c4ee8;
   --aura-lilac: #bfbef6; --aura-rose: #f6c8ec; --aura-aqua: #b4e4ee; --card-night: #131118; --card-violet: #6a4fd0; --card-rose: #d77fc6;
-  --blue: #7fb6f2; --blue-soft: #e4f1fc; --lime: #b3d94f; --lime-soft: #f0f8d3;
+  --blue: #7fb6f2; --blue-soft: #e4f1fc; --green: #19b886; --green-soft: #d3f5e8;
   --violet: #b3a1ee; --violet-soft: #e6defb; --pink: #f6a5eb; --pink-soft: #fdeaf8;
 }
 /* the accent, the background and the light at the top are those of the bank home case */
@@ -57,7 +57,7 @@
 .st-page .palette h3 { font-size: var(--text-16); }
 .tone { width: 56px; height: 56px; border-radius: var(--radius-16); background: radial-gradient(120% 95% at 50% 12%, var(--c), color-mix(in srgb, var(--c) 20%, var(--s)) 92%); box-shadow: inset 0 0 8px 1px var(--bg); }
 .tone--blue { --c: var(--blue); --s: var(--blue-soft); }
-.tone--lime { --c: var(--lime); --s: var(--lime-soft); }
+.tone--green { --c: var(--green); --s: var(--green-soft); }
 .tone--violet { --c: var(--violet); --s: var(--violet-soft); }
 .tone--pink { --c: var(--pink); --s: var(--pink-soft); }
 

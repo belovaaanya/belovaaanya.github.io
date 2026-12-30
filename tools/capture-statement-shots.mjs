@@ -15,6 +15,8 @@ const SCREENS = {
   several: ["at=several", ["[data-key=acc]"]],
   setup: ["at=both", [".formats", ".include ~ section .chips--wrap"]],
   preview: ["at=preview", [".paper-note"]],
+  saving: ["at=saving", [".island"]],
+  done: ["at=done", [".result__acts"]],
   send: ["at=send", [".file", ".send input"]],
   ready: ["at=saved", ["[data-act=open]"]],
   "closed-empty": ["at=closedEmpty", ["[data-key=acc]", "[data-key=near]"]],
