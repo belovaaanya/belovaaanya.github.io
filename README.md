@@ -177,7 +177,8 @@ js/components.js    building blocks of the home page (cards, pictures, footer, R
 js/dash.js          loads the captured demo dashboard into its card (shadow root) and translates it
 js/dark-frame.js    keeps the embedded QR prototype dark
 js/cv.js            renders the CV page
-js/shared.js        helpers used by all pages: nbsp(), makeLink(), buildActions(), caseActions(), theme toggle
+js/shared.js        helpers used by all pages: nbsp() (keeps short words and numbers off line ends, both languages), makeLink(),
+                    buildActions(), caseActions(), theme toggle
 js/portions.js      live comments of a case portion: light up their area on the screens
 js/cash-qr.js       the cash QR case page; js/cash-qr-flow.js draws its flow diagrams
 tools/build-cv-pdf.mjs  regenerates assets/cv/anna-belova-cv-{ru,en}.pdf from cv.html (headless Chrome)

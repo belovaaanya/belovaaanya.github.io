@@ -44,9 +44,10 @@
   --radius-card: var(--radius-24);
   --radius-pill: 999px;
   /* type: fixed steps, plus three sizes that grow with the screen */
-  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-18: 18px; --text-24: 24px; --text-32: 32px; --text-40: 40px; --text-56: 56px;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-24: 24px; --text-32: 32px; --text-48: 48px;
+  --text-diagram: 18px; /* only in a diagram: units of its viewBox, not pixels of the page */
   --text-display: clamp(32px, 3.7vw, 48px);  /* the role, a case title, the footer */
-  --text-heading: clamp(24px, 2.8vw, 40px);  /* the title of a big card */
+  --text-heading: clamp(24px, 2.8vw, 32px);  /* the title of a big card */
   --text-hero: clamp(32px, 6.4vw, 72px);     /* the h1 of a case or the CV */
   --text-figure: clamp(48px, 5.6vw, 72px);   /* a big number: a stat card, a metric card */
   /* every button: a thin light outline, no fill of its own; the main one is solid (.action--primary) */
@@ -219,13 +220,13 @@ html.js .reveal {
 .bio__title { grid-column: 2; align-self: end; font-size: var(--text-display); line-height: 1.08; letter-spacing: -0.015em; }
 .bio__photo { grid-area: 1 / 1 / 3 / 2; width: clamp(88px, 14vw, 152px); height: auto; aspect-ratio: 1; align-self: center; border-radius: 50%; object-fit: cover; } /* same circle as on the CV */
 .bio__about { grid-column: 2; align-self: start; display: grid; gap: 8px; }
-.bio__about .bio__name { font-size: 18px; line-height: 1.35; font-weight: 600; }
+.bio__about .bio__name { font-size: 16px; line-height: 1.35; font-weight: 600; }
 .bio__role {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
 .case-top .bio__role { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tone) 92%, var(--paper)) 25%, color-mix(in srgb, var(--tone) 70%, var(--night)) 135%); }
-.bio__text { font-size: var(--text-18); color: var(--text-2); max-width: 54ch; }
+.bio__text { font-size: var(--text-16); color: var(--text-2); max-width: 54ch; }
 .bio .bio__text { font-size: 16px; line-height: 1.5; max-width: 62ch; white-space: pre-line; }
 
 /* ── case block ──────────────────────────────────────────────────────── */
@@ -317,7 +318,7 @@ html.js .reveal {
 .extras { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .extra-card { display: grid; --spot-rest: 0%; --glow-lift: 8%; --card-bg: var(--night-card); }
 .extra-card .tile__inner { background: radial-gradient(60% 70% at var(--x) var(--y), color-mix(in srgb, var(--spot) var(--spot-share), transparent), transparent), var(--sheen, linear-gradient(transparent, transparent)), var(--card-bg); box-shadow: inset 0 0 0 1px var(--edge); }
-.extra { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 212px; padding: 32px; font-size: 18px; line-height: 1.35; font-weight: 300; color: var(--tone-quiet); }
+.extra { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 212px; padding: 32px; font-size: 16px; line-height: 1.4; font-weight: 300; color: var(--tone-quiet); }
 .extra__note { font-size: 14px; line-height: 1.4; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.55); }
 .extra__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .extra__state { font-size: 14px; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.55); }
@@ -353,7 +354,7 @@ html.js .reveal {
 
 /* the deck of quotes: black cards with a lit edge look out from behind each other, the front one leaves and goes to the back */
 .deck__card { position: absolute; inset: 120px 20px 20px; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 24px; border-radius: 32px; color: var(--on-night); transform-origin: 50% 0; background: radial-gradient(90% 80% at 0% 100%, rgb(255 255 255 / var(--lit, 0)), transparent 70%), var(--night-card); box-shadow: inset 0 0 0 1px rgb(255 255 255 / var(--rim, 0.12)), 0 -14px 30px -10px rgb(0 0 0 / 0.8); }
-.deck__mark { height: 24px; font: var(--display-weight) var(--text-56) / 1 var(--font-display); color: var(--tone-quiet); opacity: 0.5; }
+.deck__mark { height: 24px; font: var(--display-weight) var(--text-48) / 1 var(--font-display); color: var(--tone-quiet); opacity: 0.5; }
 .deck__card blockquote { flex: 1; display: flex; align-items: center; margin: 0; font-family: var(--font-display); font-size: var(--text-24); line-height: 1.3; font-weight: 500; text-wrap: balance; text-shadow: 0 0 28px rgb(255 255 255 / 0.4); }
 .deck__card blockquote[data-size="short"] { font-size: var(--text-32); line-height: 1.2; }
 .deck__card figcaption { font-size: var(--text-14); line-height: 1.35; font-weight: 300; color: var(--tone-quiet); }
@@ -388,8 +389,9 @@ html.js .reveal {
 .art__link:focus-visible .art__chip { opacity: 1; translate: none; }
 .art__chip { padding: 8px 12px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--night) 72%, transparent); color: var(--paper); font-size: 14px; line-height: 1.3; font-weight: 600; opacity: 0; translate: 0 -4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .art__words { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; padding: 20px; }
-.art__words b { font-family: var(--font-display); font-size: min(40px, 17cqi); font-weight: var(--display-weight); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.art__words b { font-family: var(--font-display); font-size: 32px; font-weight: var(--display-weight); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .art__words p { font-size: 14px; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+@container (max-width: 190px) { .art__words b { font-size: var(--text-24); } }
 @container (max-width: 160px) { .art__words { gap: var(--space-1); padding: var(--space-3); } .art__words p { font-size: var(--text-12); } } /* a phone of 320 */
 .pic--frames { display: grid; }
 .pic--frames > img { grid-area: 1 / 1; opacity: 0; transition: opacity 0s var(--t-base); }
@@ -423,7 +425,7 @@ html.js .reveal {
   .cover--qr, .cover--squeven { grid-area: auto / span 3; }
   .extra { padding: 24px; }
   .deck__card { inset-inline: 16px; padding: 20px; }
-  .deck__card blockquote { font-size: var(--text-18); }
+  .deck__card blockquote { font-size: var(--text-16); }
   .deck__card blockquote[data-size="short"] { font-size: var(--text-24); }
   .cover--drawings { grid-area: auto / 1 / auto / -1; grid-template: none / repeat(6, minmax(0, 1fr)); }
   .art--big { grid-area: 1 / 3 / 3 / 5; }
@@ -450,7 +452,7 @@ html.js .reveal {
   .extra-card--metric:not(:first-child) .extra { min-height: 228px; }
   .extra-card--metric:not(:first-child) .extra__state { align-self: flex-start; margin-top: 32px; }
   .extra-card--deck { order: 1; min-height: 372px; }
-  .deck__card blockquote { font-size: var(--text-18); }
+  .deck__card blockquote { font-size: var(--text-16); }
   .deck__card blockquote[data-size="short"] { font-size: var(--text-24); }
   .cover, .cover--voc { --pad: 20px; }
   .extra { min-height: 0; padding: 20px; gap: 16px; }
@@ -554,7 +556,7 @@ html.js .reveal {
 .case-top .actions { align-self: stretch; margin-bottom: var(--space-8); }
 .case-top h1 { max-width: 20ch; margin-top: var(--space-14); font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.015em; }
 .case-top h1 span { display: inline-block; }
-.case-top .bio__text { max-width: 60ch; margin: var(--space-5) 0 0; font-size: var(--text-18); text-wrap: balance; }
+.case-top .bio__text { max-width: 60ch; margin: var(--space-5) 0 0; font-size: var(--text-16); text-wrap: balance; }
 
 /* both panels are as wide as the home page, wider than the column of the case */
 .case-cover, .takeaway { --wide: min(1200px, 100vw - 2 * var(--gutter)); width: var(--wide); margin-inline: calc(50% - var(--wide) / 2); overflow: hidden; border-radius: var(--radius-32); container-type: inline-size; }

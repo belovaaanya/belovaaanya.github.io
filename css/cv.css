@@ -19,7 +19,7 @@
 
 .cv-job + .cv-job { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .cv-job__top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; }
-.cv-job__role { margin: 0; font-size: 18px; line-height: 1.35; }
+.cv-job__role { margin: 0; font-size: 16px; line-height: 1.35; }
 .cv-job__period { color: var(--text-2); font-size: 16px; }
 .cv-job__about { margin-top: 4px; color: var(--text-2); }
 .cv-job__points, .cv-list { margin: 0; padding-left: 20px; }
@@ -27,7 +27,7 @@
 .cv-job__points li + li, .cv-list li + li { margin-top: 12px; }
 /* the bullet is the same interpunct as in "role · company" */
 .cv-job__points, .cv-list { list-style: "·\00a0\00a0"; }
-.cv-job__points li::marker, .cv-list li::marker { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 18px; }
+.cv-job__points li::marker, .cv-list li::marker { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 16px; }
 .cv-job__points b { font-weight: 600; }
 
 .cv-skills { margin: 0; display: grid; grid-template-columns: 180px 1fr; gap: 16px 24px; }

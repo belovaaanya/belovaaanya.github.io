@@ -1,3 +1,4 @@
+import { nbsp } from "../../js/shared.js";
 import { TEXT } from "./texts.js";
 import { ACCOUNTS, PRESETS, TODAY, TYPE_OF, balance, contents, nearestMonth } from "./ledger.js";
 
@@ -185,7 +186,7 @@ let shownScreen, shownSheet, returnKey;
 function render() {
   const key = document.activeElement?.dataset?.key, now = s.screen === "done" ? `done-${s.done}` : s.screen, newScreen = shownScreen !== now, newSheet = shownSheet !== s.sheet;
   const scroll = view.querySelector(".scroll")?.scrollTop, sheetScroll = sheet.querySelector(".sheet__body")?.scrollTop;
-  view.innerHTML = SCREENS[s.screen]();
+  view.innerHTML = nbsp(SCREENS[s.screen]());
   view.classList.toggle("is-new", newScreen);
   if (!newScreen && scroll) view.querySelector(".scroll").scrollTop = scroll;
   const chip = view.querySelector('.chips [data-act="preset"][aria-pressed="true"]');
@@ -195,7 +196,7 @@ function render() {
   }
   if (s.sheet) {
     const old = !newSheet;
-    sheet.innerHTML = `<div class="scrim" data-act="close"></div><section class="sheet sheet--${s.sheet}${old ? " is-old" : ""}" role="dialog" aria-modal="true" aria-label="${{ accounts: t.chooseAccount, calendar: t.calendar, send: t.sendTitle }[s.sheet]}">${SHEETS[s.sheet]()}</section>`;
+    sheet.innerHTML = nbsp(`<div class="scrim" data-act="close"></div><section class="sheet sheet--${s.sheet}${old ? " is-old" : ""}" role="dialog" aria-modal="true" aria-label="${{ accounts: t.chooseAccount, calendar: t.calendar, send: t.sendTitle }[s.sheet]}">${SHEETS[s.sheet]()}</section>`);
     const body = sheet.querySelector(".sheet__body");
     if (old) body.scrollTop = sheetScroll;
     else if (s.sheet === "calendar") body.scrollTop = body.querySelector(`[data-v="${s.from}"]`).offsetTop - 96;
@@ -206,7 +207,7 @@ function render() {
 
   const [tag, text] = t.hints[hintKey()];
   guide.querySelector(".hint b").textContent = tag;
-  guide.querySelector(".hint span").textContent = text;
+  guide.querySelector(".hint span").textContent = nbsp(text);
   guide.querySelectorAll("[data-scenario]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.scenario === scenario));
 
   if (booted) {
@@ -238,7 +239,7 @@ function tellNews() {
 function say(text, act, label) {
   clearTimeout(toastTimer);
   toast.style.bottom = `${(view.querySelector(".foot, .tabs")?.offsetHeight || 12) + 12}px`;
-  toast.innerHTML = `<div class="toast"><span>${text}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
+  toast.innerHTML = `<div class="toast"><span>${nbsp(text)}</span>${act ? `<button data-act="${act}">${label}</button>` : ""}</div>`;
   toastDoc = null;
   toastTimer = setTimeout(() => { hideToast(); tellNews(); }, act ? 8000 : 3200);
 }
