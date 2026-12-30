@@ -121,7 +121,7 @@ body {
     radial-gradient(44rem 30rem at 96% 72%, var(--glow), transparent 70%),
     var(--bg);
   color: var(--fg);
-  font: 300 16px/1.45 var(--font-body);
+  font: 400 16px/1.45 var(--font-body);
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
 }
@@ -225,6 +225,8 @@ html.js .reveal {
   background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .bio__role { background-image: var(--shine-accent); }
+/* a gradient paints only its box, so the box reaches under the tails of the letters */
+.bio__role, .cv-head__role { padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .case-top .bio__role { background-image: linear-gradient(180deg, color-mix(in srgb, var(--tone) 92%, var(--paper)) 25%, color-mix(in srgb, var(--tone) 70%, var(--night)) 135%); }
 .bio__text { font-size: var(--text-16); color: var(--text-2); max-width: 54ch; }
 .bio .bio__text { font-size: 16px; line-height: 1.5; max-width: 62ch; white-space: pre-line; }
@@ -255,6 +257,8 @@ html.js .reveal {
 .cover { --pad: 32px; --veil: 90%; display: grid; grid-column: span 2; }
 .cover--voc { --pad: 40px; grid-column: 1 / -1; }
 .cover--desktop { grid-column: span 4; }
+/* this phone sets the height of the row: a taller one leaves a hole in the card beside it */
+@media (min-width: 861px) { .cover--statement { --phone: min(240px, 19vw); } }
 /* the game and the two cases beside the drawings share their five rows, so the edges meet; the tallest case sets the height */
 .cover--game { grid-area: 4 / 1 / 5 / 5; }
 .cover--qr, .cover--squeven { grid-row: 5 / 9; }
@@ -318,7 +322,7 @@ html.js .reveal {
 .extras { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .extra-card { display: grid; --spot-rest: 0%; --glow-lift: 8%; --card-bg: var(--night-card); }
 .extra-card .tile__inner { background: radial-gradient(60% 70% at var(--x) var(--y), color-mix(in srgb, var(--spot) var(--spot-share), transparent), transparent), var(--sheen, linear-gradient(transparent, transparent)), var(--card-bg); box-shadow: inset 0 0 0 1px var(--edge); }
-.extra { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 212px; padding: 32px; font-size: 16px; line-height: 1.4; font-weight: 300; color: var(--tone-quiet); }
+.extra { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 212px; padding: 32px; font-size: 16px; line-height: 1.4; color: var(--tone-quiet); }
 .extra__note { font-size: 14px; line-height: 1.4; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.55); }
 .extra__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .extra__state { font-size: 14px; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.55); }
@@ -357,7 +361,7 @@ html.js .reveal {
 .deck__mark { height: 24px; font: var(--display-weight) var(--text-48) / 1 var(--font-display); color: var(--tone-quiet); opacity: 0.5; }
 .deck__card blockquote { flex: 1; display: flex; align-items: center; margin: 0; font-family: var(--font-display); font-size: var(--text-24); line-height: 1.3; font-weight: 500; text-wrap: balance; text-shadow: 0 0 28px rgb(255 255 255 / 0.4); }
 .deck__card blockquote[data-size="short"] { font-size: var(--text-32); line-height: 1.2; }
-.deck__card figcaption { font-size: var(--text-14); line-height: 1.35; font-weight: 300; color: var(--tone-quiet); }
+.deck__card figcaption { font-size: var(--text-14); line-height: 1.35; color: var(--tone-quiet); }
 .deck__card[data-place="0"] { --rim: 0.42; --lit: 0.1; }
 .deck__card[data-place="0"] { z-index: 3; }
 .deck__card[data-place="1"] { z-index: 2; transform: translateY(-50px) scale(0.94); }
@@ -402,7 +406,7 @@ html.js .reveal {
 .pic--window > img { border-radius: 16px; }
 /* @product-screen: device frames keep the colours of their product */
 .pic--phone > img { border-radius: 13.5% / 6.2%; box-shadow: 0 0 0 7px #050506, 0 24px 60px -12px rgb(0 0 0 / 0.35); }
-.cover--desktop .pic--window { align-self: start; width: 100%; }
+.cover--desktop .pic--window { width: 100%; }
 .cover--desktop .pic--window > img { box-shadow: 0 24px 60px -16px rgb(60 30 140 / 0.35); }
 /* @end */
 
@@ -569,6 +573,7 @@ html.js .reveal {
 .screens__item--piece { box-shadow: 0 0 0 1px var(--edge); }
 
 .case-cover { display: flex; justify-content: center; align-items: flex-start; gap: 4cqi; height: clamp(320px, 40vw, 480px); padding-top: var(--space-14); background: var(--fill); }
+.bio__text + .case-cover { margin-top: var(--space-10); }
 .case-cover > .screens__item { width: clamp(168px, 22cqi, 264px); }
 .case-cover > .screens__item--atm { width: clamp(300px, 36cqi, 432px); }
 .case-cover--phone > :nth-child(odd) { margin-top: var(--space-10); }

@@ -113,6 +113,12 @@
 .legend span::before, .hyps li::after { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .legend .is-left::before, .hyps .is-left::after { border: 1px solid var(--text-2); background: none; }
 .legend span::before { display: inline-block; margin-right: 8px; vertical-align: 1px; }
+.banks { width: 100%; margin-top: var(--space-6); border-collapse: collapse; font-size: var(--text-16); line-height: 1.4; text-align: left; }
+.banks :is(th, td) { padding: var(--space-4) var(--space-6) var(--space-4) 0; border-top: 1px solid var(--pill-line); vertical-align: top; }
+.banks thead th { padding-block: 0 var(--space-2); border: 0; color: var(--text-2); font-size: var(--text-14); font-weight: 400; }
+.banks tbody th { width: 112px; font-weight: 600; }
+.banks td { width: 30%; }
+.banks td:not(:last-child) { color: var(--text-2); }
 /* stages on one line, hypotheses branch down from each */
 .hyps { --axis: calc(10px / 2 - 0.5px); /* the branch line runs through the centre of the 10px dot */ display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
 .hyps > div { position: relative; padding: 20px 24px 0 0; }
@@ -138,6 +144,11 @@
   .callouts p, .shot:last-child .callouts p { padding: 0; }
 }
 @media (max-width: 860px) {
+  .banks, .banks tbody, .banks tr, .banks :is(td, tbody th) { display: block; width: auto; }
+  .banks thead { display: none; }
+  .banks tr { padding: var(--space-4) 0; border-top: 1px solid var(--pill-line); }
+  .banks tr > * { padding: var(--space-1) 0; border: 0; }
+  .banks td::before { content: attr(data-label); display: block; color: var(--text-2); font-size: var(--text-14); }
   .portion { padding-top: 56px; }
   .aims, .st-page .facts { grid-template-columns: 1fr; }
   .sums { grid-template-columns: 1fr 1fr; }

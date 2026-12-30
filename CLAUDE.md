@@ -97,7 +97,7 @@ The game is in Russian and English: the page passes its language in `?lang=` and
 The page tells a few endings and no more, the winning one stays a secret.
 
 **Every case page has the same frame**, built by `js/components.js`, styled at the end of `css/styles.css`, shown on `design/`: `caseCover`
-(a wide cover on the colour of the home card, over a centred title), `caseAbout` («[ О проекте ]», the essence in one phrase, the facts «Задача / Моя роль / Срок / Результат»),
+(a wide cover on the colour of the home card, under a centred title: first what was made, then the picture), `caseAbout` («[ О проекте ]», the essence in one phrase, the facts «Задача / Моя роль / Срок / Результат»),
 `sectionLabel` on the first section of each part, `caseTakeaway` (a phrase from the case over 3–5 screens, right before the result). The contact buttons and the one link back to the home page come from `caseActions` (`js/shared.js`); there is no row of other cases, that was Anna's decision. The words sit in the page's `T` (`labels`, `phrase`, `facts`, `takeaway`). A fact with an empty text is not shown:
 never invent one, ask Anna. No perspective mockups, no caps.
 
