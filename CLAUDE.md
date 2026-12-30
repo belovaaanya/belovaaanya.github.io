@@ -120,10 +120,12 @@ built with the shared `makeLink()` helper; `nbsp`, `makeLink`, `buildActions`, `
 heading. There is no templating engine and no HTML for content in `index.html` (just `#app` + the
 theme toggle).
 
-Russian prose (titles, case summaries, bio paragraph, footer heading) is passed through `nbsp()`,
-which glues short prepositions/conjunctions (the `SHORT_WORDS` set) to the next word with a
-non-breaking space so they don't hang at the end of a line (висячие предлоги). It's token-based
-and punctuation-agnostic; edit `SHORT_WORDS` to tune which words get bound.
+Prose in both languages goes through `nbsp()`, which glues short words (the `SHORT_WORDS` set) and numbers with their
+units to the next word with a non-breaking space, so they don't hang at the end of a line (висячие предлоги), and the
+particles «же», «бы», «ли» to the word before. Text that a script adds later goes through it too; edit `SHORT_WORDS` to tune which words get bound.
+
+**Type scale.** Page text uses only the `--text-*` steps of `css/styles.css`; a new size is a new level, never a near twin of
+an existing one. `tools/check-tokens.mjs` guards it. The app prototypes keep their own iOS-like scales.
 
 **Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The game, QR, Squeven and the drawings share their rows (`subgrid`), so the edges of the columns meet; the QR card sets the height and the drawings stay nearly square. On narrower screens the drawings move to rows of their own. On a phone the cards go one under another, each with its own height.
 `assets/alfa/dashboard.webp` (the VOC case page) and `assets/dash/` both come from the public synthetic demo (README says how).

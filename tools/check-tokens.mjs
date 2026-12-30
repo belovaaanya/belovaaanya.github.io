@@ -12,7 +12,7 @@ const files = process.argv.length > 2 ? process.argv.slice(2) : [
   ...["statement/case.css", "squeven/case.css", "voc-dashboard/case.css", "friday/friday.css", "design/design.css"].filter((f) => existsSync(join(root, f))),
 ];
 
-const RADII = [4, 8, 12, 16, 24, 32], TEXT = [12, 14, 16, 18, 24, 32, 40, 56], SPACE = [4, 8, 12, 16, 20, 24, 32, 40, 56, 72];
+const RADII = [4, 8, 12, 16, 24, 32], TEXT = [12, 14, 16, 24, 32, 48], SPACE = [4, 8, 12, 16, 20, 24, 32, 40, 56, 72];
 const px = (s) => [...s.matchAll(/(-?\d*\.?\d+)px/g)].map((m) => Math.abs(Number(m[1])));
 const unwrapVar = (v) => v.replace(/var\(--[\w-]+\s*,?/g, "(");
 const onSpace = (n) => n <= 1 || SPACE.includes(n) || (n > 72 && n % 8 === 0);
