@@ -24,7 +24,7 @@
   --page: light-dark(#edeff4, #070708);
   --page-ink-2: light-dark(#4a4a55, #c3c3c3);
   --page-line: light-dark(rgb(11 11 15 / 0.14), rgb(255 255 255 / 0.16));
-  --accent: light-dark(#2a63bd, #a8c7ff);
+  --accent: light-dark(#4c4ee8, #a8c7ff);
   --scrim: rgb(0 0 0 / 0.45);
   --paper: #ffffff; --paper-ink: #212124; --paper-ink-2: #6a6a72; --paper-line: #e4e5e9; --paper-good: #146b36;
   --side: 20px; --r: 12px; --r-card: 20px;

@@ -1,16 +1,19 @@
 /* Statement export case, builds on styles.css: a light page like the bank home case, screens from the prototype */
 /* this page's palette, one pair of tones for each meaning; the prototype uses the same four */
 :root {
-  --accent: #2a63bd;
+  --accent: #4c4ee8;
+  --aura-lilac: #bfbef6; --aura-rose: #f6c8ec; --aura-aqua: #b4e4ee; --card-night: #131118; --card-violet: #6a4fd0; --card-rose: #d77fc6;
   --blue: #7fb6f2; --blue-soft: #e4f1fc; --lime: #b3d94f; --lime-soft: #f0f8d3;
   --violet: #b3a1ee; --violet-soft: #e6defb; --pink: #f6a5eb; --pink-soft: #fdeaf8;
 }
+/* the accent, the background and the light at the top are those of the bank home case */
+:root[data-theme="light"] { --bg: #e9eaed; }
 .st-page {
   background:
-    radial-gradient(52rem 40rem at 4% 0, color-mix(in srgb, var(--blue) 42%, transparent), transparent 70%),
-    radial-gradient(44rem 36rem at 92% 6%, color-mix(in srgb, var(--violet) 34%, transparent), transparent 70%),
-    radial-gradient(48rem 40rem at 100% 46%, color-mix(in srgb, var(--blue) 26%, transparent), transparent 70%),
-    radial-gradient(44rem 40rem at 0 78%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 70%),
+    linear-gradient(transparent 600px, var(--bg) 1100px) 0 0 / 100% 1100px no-repeat,
+    radial-gradient(min(38rem, 84vw) min(38rem, 84vw) at 16% 10rem, color-mix(in srgb, var(--aura-lilac) 70%, transparent) 25%, transparent 100%) 0 0 / 100% 1100px no-repeat,
+    radial-gradient(min(27rem, 58vw) min(27rem, 58vw) at 50% 30rem, color-mix(in srgb, var(--aura-rose) 52%, transparent), transparent 100%) 0 0 / 100% 1100px no-repeat,
+    radial-gradient(min(24rem, 54vw) min(24rem, 54vw) at 3% 50rem, color-mix(in srgb, var(--aura-aqua) 60%, transparent), transparent 100%) 0 0 / 100% 1100px no-repeat,
     var(--bg);
   font-weight: 400;
 }
@@ -20,13 +23,13 @@
 
 .st-bar { margin-bottom: var(--space-18); }
 .st-space { flex: 1; }
-.st-top h1 { max-width: 18ch; font-size: var(--text-hero); line-height: 1.1; letter-spacing: -0.02em; }
+.st-top h1 { max-width: 24ch; font-size: var(--text-display); line-height: 1.1; letter-spacing: -0.015em; }
 .st-lead { max-width: 60ch; margin-top: var(--space-5); color: var(--text-2); font-size: var(--text-16); line-height: 1.5; }
 .st-proto { display: block; width: 100%; height: 880px; margin-top: var(--space-10); border: 0; color-scheme: inherit; }
 .st-note { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-5); color: var(--text-2); }
 .st-page .case__title { max-width: 24ch; color: var(--fg); letter-spacing: -0.015em; }
 .st-page h3 { margin: 0; font: 500 var(--text-24)/1.3 var(--font-display); }
-.st-page .case__label { color: var(--accent); }
+.st-page .case__label { color: var(--accent); font-size: var(--text-16); }
 
 /* the three goals: big numbers that melt away at the foot */
 .aims { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); margin-top: var(--space-14) !important; }
@@ -35,9 +38,9 @@
 .aims p { margin-top: var(--space-2); max-width: 32ch; }
 .st-page .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-14); }
 
-.hypo { width: 100%; display: grid; justify-items: start; margin-top: var(--space-6); padding: var(--space-8); border-radius: var(--radius-24); background: radial-gradient(60% 130% at 100% 100%, color-mix(in srgb, var(--accent) 80%, transparent), transparent 72%), radial-gradient(40% 90% at 72% 112%, color-mix(in srgb, var(--violet) 55%, transparent), transparent 74%), var(--night); color: var(--on-night); }
+.hypo { width: 100%; display: grid; justify-items: start; margin-top: var(--space-6); padding: var(--space-10); border-radius: var(--radius-32); background: radial-gradient(60% 130% at 100% 100%, var(--card-violet), transparent 72%), radial-gradient(40% 90% at 72% 110%, color-mix(in srgb, var(--card-rose) 67%, transparent), transparent 70%), var(--card-night); color: var(--on-night); }
 .hypo__tag { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--paper); color: var(--night); font-size: var(--text-14); line-height: 1.2; }
-.hypo b { max-width: 34ch; margin: var(--space-5) 0 var(--space-6); font: 500 var(--text-24)/1.3 var(--font-display); text-wrap: balance; }
+.hypo b { max-width: 34ch; margin: var(--space-5) 0 var(--space-6); font: 400 var(--text-heading)/1.3 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
 .hypo small { opacity: 0.75; font-size: var(--text-14); }
 
 .cases { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-8); padding: var(--space-1); border-radius: var(--radius-24); background: rgb(255 255 255 / 0.6); }
@@ -52,7 +55,7 @@
 .palette { width: 100%; margin-top: var(--space-8) !important; }
 .palette li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: var(--space-8); padding: var(--space-4) 0; }
 .st-page .palette h3 { font-size: var(--text-16); }
-.tone { width: 56px; height: 56px; border-radius: var(--radius-16); background: linear-gradient(160deg, var(--c), var(--s)); }
+.tone { width: 56px; height: 56px; border-radius: var(--radius-16); background: radial-gradient(120% 95% at 50% 12%, var(--c), color-mix(in srgb, var(--c) 20%, var(--s)) 92%); box-shadow: inset 0 0 8px 1px var(--bg); }
 .tone--blue { --c: var(--blue); --s: var(--blue-soft); }
 .tone--lime { --c: var(--lime); --s: var(--lime-soft); }
 .tone--violet { --c: var(--violet); --s: var(--violet-soft); }
