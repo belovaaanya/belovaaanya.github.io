@@ -144,7 +144,8 @@ const SIGN = { y: "✓", n: "✕", p: "≈" };
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 const img = (name, w, h, alt, eager) => `<img src="${IMG}${name}.webp" width="${w}" height="${h}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
 const at = ([x, y]) => `left:${x}%;top:${y}%`;
-const screen = (name, alt, eager) => img(name, ...SIZE, alt, eager) + (name === "settled" ? `<i class="sq-debt" aria-hidden="true"></i>` : "");
+const PAIR = ["pair-anya", "pair-dima"].map((name) => `<i class="sq-card" aria-hidden="true">${img(name, 408, 408, "")}</i>`).join("");
+const screen = (name, alt, eager) => name === "pair-offer" ? img("pair-offer-bare", ...SIZE, alt, eager) + PAIR : img(name, ...SIZE, alt, eager) + (name === "settled" ? `<i class="sq-debt" aria-hidden="true"></i>` : "");
 const figure = (title, label, inside) => `<figure class="shot shot--phone"><figcaption>${label ? `<span>${label}</span>` : ""}<b>${nbsp(title)}</b></figcaption>${inside}</figure>`;
 
 // The app's own wave over the still one of the shot. Levels are the loudness of an invented phrase.
@@ -325,7 +326,7 @@ app.querySelectorAll(".sq-demo").forEach(runDemo);
 const showPane = () => app.querySelectorAll(".sq-window").forEach((w) => { w.scrollLeft = w.scrollWidth; });
 showPane();
 const debts = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-seen", e.isIntersecting)), { threshold: 0.8 });
-app.querySelectorAll(".phone:has(> .sq-debt)").forEach((phone) => debts.observe(phone));
+app.querySelectorAll(".phone:has(> :is(.sq-debt, .sq-card))").forEach((phone) => debts.observe(phone));
 playPortions(app);
 
 onLanguageLink(app, (lang) => {
