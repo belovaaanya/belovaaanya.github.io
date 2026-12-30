@@ -80,6 +80,21 @@
 }
 @keyframes sq-strike { to { clip-path: inset(0 0 0 100%); } }
 
+/* the two faces of a shared budget, in the app's own px: they meet, part a little and meet for good */
+.phone:has(> .sq-card) { container-type: inline-size; }
+.sq-card { --px: calc(100cqw / 390); --near: 10; --tilt: -8deg; position: absolute; left: calc(53 * var(--px)); top: calc(268 * var(--px)); width: calc(136 * var(--px)); height: calc(136 * var(--px)); translate: calc(var(--near) * var(--px)); rotate: var(--tilt); border-radius: 28%; overflow: hidden; box-shadow: 0 0 0 calc(4 * var(--px)) var(--sq-lime); }
+.sq-card + .sq-card { --near: -10; --tilt: 9deg; left: calc(201 * var(--px)); }
+.sq-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.is-on, .is-seen) > .sq-card { animation: sq-meet 1500ms ease-in-out var(--t-slow) backwards; }
+  .portion--live.is-lit .shot:not(.is-on) .sq-card { animation: none; }
+}
+@keyframes sq-meet {
+  from { translate: calc(var(--near) * -1.4 * var(--px)); }
+  35% { translate: calc(var(--near) * 1.2 * var(--px)); }
+  65% { translate: calc(var(--near) * -0.4 * var(--px)); }
+}
+
 /* the voice wave and the seconds over the still ones of the shot, in the app's own px: 1 px = 1/390 of the screen */
 .phone:has(.sq-wave) { container-type: inline-size; }
 .sq-wave, .sq-time { --px: calc(100cqw / 390); position: absolute; left: calc(16 * var(--px)); }
