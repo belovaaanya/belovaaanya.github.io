@@ -15,7 +15,7 @@ const T = {
     lead: "VOC это средняя оценка канала банка от 1 до 5. Дашборд объясняет, почему она изменилась",
     labels: { about: "О проекте", problem: "Проблема", research: "Исследование", solution: "Решение", process: "Процесс", result: "Результат" },
     phrase: "Продакт сам отвечает, почему изменилась оценка, в день вопроса",
-    facts: [["Задача", "Дать командам один инструмент вместо восьми с лишним отчётов, где цифры расходились"], ["Что сделала", "Опросила продактов, описала расчёты, спроектировала интерфейс и довела дашборд до релиза"], ["Результат", "Дашборд открывается по ссылке внутри банка и отвечает на частые вопросы без запроса аналитику"]],
+    facts: [["Для кого", "Продакты, владельцы ролей и каналов, бизнес-партнёры и дизайнеры"], ["Вместо чего", "Больше восьми отчётов, где цифры расходились"], ["Что сделала", "Опросила продактов, описала расчёты, спроектировала интерфейс и довела дашборд до релиза"], ["Результат", "Дашборд открывается по ссылке внутри банка и отвечает на частые вопросы без запроса аналитику"]],
     done: [["27", "Требования", "встреч и разборов с продактами, аналитиками и руководителями"], ["66 → 1,5 с", "Расчёты", "повторная сборка большой выгрузки"], ["12", "Дизайн", "блоков сверены с макетом"], ["2223", "Качество", "автотеста проверяют каждую правку до выпуска"]],
     quote: ["Это улучшение процесса работы с VOC для всех команд", "Продакт B2B"],
 
@@ -114,7 +114,7 @@ const T = {
     lead: "VOC is the average score of a bank channel, from 1 to 5. The dashboard explains why it changed",
     labels: { about: "About", problem: "Problem", research: "Research", solution: "Solution", process: "Process", result: "Outcome" },
     phrase: "Product managers answer why the score changed themselves, the day the question comes up",
-    facts: [["Task", "Give teams one tool for working with VOC. The score lived in more than eight reports, and their numbers disagreed"], ["What I did", "I surveyed product managers, worked out the logic and calculations, designed the interface and took the dashboard to release"], ["Outcome", "The dashboard opens by link inside the bank and answers common questions without a request to an analyst"]],
+    facts: [["Who it is for", "Product managers, role and channel owners, business partners and designers"], ["What it replaces", "More than eight reports with numbers that disagreed"], ["What I did", "I surveyed product managers, worked out the logic and calculations, designed the interface and took the dashboard to release"], ["Outcome", "The dashboard opens by link inside the bank and answers common questions without a request to an analyst"]],
     done: [["27", "Requirements", "meetings and reviews with product managers, analysts and executives"], ["66 → 1.5 s", "Calculations", "to rebuild a large export"], ["12", "Design", "blocks checked against the mockups"], ["2223", "Quality", "automated tests check every change before release"]],
     quote: ["This improves how every team works with VOC", "B2B product manager"],
 
@@ -274,11 +274,11 @@ function build(lang) {
   <header class="block case-top" style="${caseTone("voc")}">
     <div class="actions voc-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="voc-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("voc", [{ as: "window", ...COVER, over: STICKER + coverSwitch(t) }], coverLink(t))}
-    <p class="voc-synth">${tr("Данные на экранах синтетические")}</p>
     <p class="voc-kicker">${t.kicker}</p>
     <h1>${nbsp(t.h1[0])}<span class="bio__role">${nbsp(t.h1[1])}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
+    ${caseCover("voc", [{ as: "window", ...COVER, over: STICKER + coverSwitch(t) }], coverLink(t))}
+    <p class="voc-synth">${tr("Данные на экранах синтетические")}</p>
   </header>
   ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: done })}
   <section class="block case">${sectionLabel(t.labels.problem)}${head(t.problem, t.problemLead)}${columns(t.ways)}</section>

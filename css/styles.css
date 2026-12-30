@@ -577,6 +577,7 @@ html.js .reveal {
 .screens__item--piece { box-shadow: 0 0 0 1px var(--edge); }
 
 .case-cover { display: flex; justify-content: center; align-items: flex-start; gap: 4cqi; height: clamp(320px, 40vw, 480px); padding-top: var(--space-14); background: var(--fill); }
+.bio__text + .case-cover { margin-top: var(--space-10); }
 .case-cover > .screens__item { width: clamp(168px, 22cqi, 264px); }
 .case-cover > .screens__item--atm { width: clamp(300px, 36cqi, 432px); }
 .case-cover--phone > :nth-child(odd) { margin-top: var(--space-10); }

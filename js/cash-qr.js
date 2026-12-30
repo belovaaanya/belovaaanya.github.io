@@ -192,9 +192,9 @@ function build(lang) {
   <header class="case-top" style="${caseTone("qr")}">
     <div class="actions qr-bar"><a class="action action--ghost" href="../">← ${t.back}</a><span class="qr-space"></span>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div></div>
-    ${caseCover("qr", [still("qr"), lower("atm-scan", 800), still("confirm")])}
     <h1>${t.title} <span class="bio__role">${t.accent}</span></h1>
     <p class="bio__text">${nbsp(t.lead)}</p>
+    ${caseCover("qr", [still("qr"), lower("atm-scan", 800), still("confirm")])}
   </header>
   ${caseAbout({ label: t.labels.about, phrase: t.phrase, facts: t.facts, action: `<a class="action action--primary" href="#prototype">${t.tryIt}</a>` })}
   <section>${scene(t)}</section>
