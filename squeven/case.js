@@ -1,6 +1,6 @@
 import { bio, en as EN } from "../js/data.js";
 import { nbsp, caseActions, initTheme } from "../js/shared.js";
-import { SIZE, AREA_SIZE, SCREENS, DEMO, PLAYS, WIDE, WIDE_SIZE } from "./screens.js";
+import { SIZE, AREA_SIZE, SCREENS, DEMO, PLAYS, WIDE, WIDE_SIZE, PANEL_SIZE } from "./screens.js";
 import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "../js/components.js";
 import { swapLanguage, onLanguageLink } from "../js/lang-swap.js";
 import { livePin, liveNotes, playPortions } from "../js/portions.js";
@@ -14,7 +14,7 @@ const T = {
   ru: {
     back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
-    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а рукописные суммы, иконки, персонажи и шапка на большом экране — моё предложение, в приложении их пока нет",
+    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а рукописные суммы, иконки, персонажи, а на большом экране шапка и форма поверх списка — моё предложение, в приложении их пока нет",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", resume: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Перевод", "Сумма уже подставлена"], ["Готово", "Я в расчёте со всеми"]],
     labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
@@ -47,9 +47,9 @@ const T = {
         ["settled", "Всё ровно", "Экран в цвете группы, «Ты в расчёте»", ["Итог написан словами на весь экран в цвете группы. Он появляется один раз, после перевода, который закрыл мой баланс"]],
       ] },
     ],
-    wide: { title: "То же самое на большом экране", lead: "Список остаётся слева, а справа открывается та же форма, что и на телефоне. Привыкать заново не нужно", label: "Путь на большом экране, от группы до балансов", steps: [
+    wide: { title: "То же самое на большом экране", lead: "Справа открывается та же форма, что и на телефоне, а список остаётся на своём месте. Привыкать заново не нужно", label: "Путь на большом экране, от группы до балансов", steps: [
       ["Группа", "Расходы слева, а сколько мне должны и кто вернёт, справа", "Широкое окно, группа «Грузия». Слева расходы по дням, справа кнопка «Расход» и сумма 47,95 €, которую мне должны"],
-      ["Новый расход", "Форма открывается рядом, и список не пропадает", "Слева те же расходы, справа форма: хинкали за 186 лари, это 65,10 €, платит Дима"],
+      ["Новый расход", "Форма выезжает справа поверх списка, а список под ней темнеет", "Поверх затемнённых расходов справа лежит форма «Новый расход»: хинкали за 186 лари, это 65,10 €, платит Дима"],
       ["Балансы", "Слева итог по людям, справа расходы, из которых он сложился", "Слева три перевода и итог по людям, выбраны Аня и Дима. Справа их +112,21 € и пять расходов"],
     ] },
     edges: [
@@ -76,7 +76,7 @@ const T = {
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
-    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the handwritten sums, icons, characters and the header on the large screen are my proposal, not in the app yet",
+    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the handwritten sums, icons, characters and, on the large screen, the header and the form over the list are my proposal, not in the app yet",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", resume: "Play",
     demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfer", "The amount is filled in"], ["Done", "I am even with everyone"]],
     labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
@@ -109,9 +109,9 @@ const T = {
         ["settled", "All even", "A screen in the group’s colour saying “You are settled”", ["The outcome fills the screen in the group’s colour. It shows once, after the transfer that brings my balance to zero"]],
       ] },
     ],
-    wide: { title: "The same on a large screen", lead: "The list stays on the left, and the same form as on the phone opens on the right. There is nothing to relearn", label: "The path on a large screen, from the group to the balances", steps: [
+    wide: { title: "The same on a large screen", lead: "The same form as on the phone opens on the right, and the list stays where it was. There is nothing to relearn", label: "The path on a large screen, from the group to the balances", steps: [
       ["Group", "Expenses on the left, what I am owed and who pays it back on the right", "A wide window with the Georgia group. Expenses by day on the left, the Expense button and €47.95 owed to me on the right"],
-      ["New expense", "The form opens beside the list, and the list stays", "The same expenses on the left, the form on the right: khinkali for 186 lari, which is €65.10, paid by Dima"],
+      ["New expense", "The form slides in from the right over the list, and the list goes dark", "The New expense form lies on the right over the dimmed expenses: khinkali for 186 lari, which is €65.10, paid by Dima"],
       ["Balances", "Everyone’s total on the left, the expenses behind it on the right", "Three transfers and everyone’s total on the left, Anya and Dima are chosen. Their +€112.21 and five expenses are on the right"],
     ] },
     edges: [
@@ -188,7 +188,7 @@ const demo = (t) => `<div class="sq-demo reveal" style="--i:1" role="group" aria
 const wide = ({ title, lead, label, steps }, pause, resume) => `<div class="artifact"><h3>${nbsp(title)}</h3><p class="case__summary">${nbsp(lead)}</p>
       <div class="sq-demo sq-demo--wide" role="group" aria-label="${label}">
       <div class="sq-tabs">${steps.map(([name, text], i) => `<button class="sq-tab" type="button" aria-pressed="${!i}"><b>${i + 1}. ${name}</b><span>${nbsp(text)}</span></button>`).join("")}</div>
-      <div class="sq-window scroll-x" tabindex="0" role="group" aria-label="${title}"><div class="sq-window__screen">${WIDE.map(({ name, tap }, i) => `<span class="sq-frame${i ? "" : " is-on"}">${img(name, ...WIDE_SIZE, steps[i][2])}${tap ? `<i class="sq-tap" style="${at(tap)}"></i>` : ""}</span>`).join("")}</div></div>
+      <div class="sq-window scroll-x" tabindex="0" role="group" aria-label="${title}"><div class="sq-window__screen">${WIDE.map(({ name, panel, tap }, i) => `<span class="sq-frame${i ? "" : " is-on"}">${img(name, ...WIDE_SIZE, steps[i][2])}${panel ? `<i class="sq-dim"></i><span class="sq-panel">${img("wide-panel", ...PANEL_SIZE, "")}</span>` : ""}${tap ? `<i class="sq-tap" style="${at(tap)}"></i>` : ""}</span>`).join("")}</div></div>
       <button class="sq-play" type="button"><span>${pause}</span><span>${resume}</span></button></div></div>`;
 
 const PLAY_ICON = '<svg class="sq-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a0ff" d="M3.6 1.9c-.3.3-.4.7-.4 1.200v17.800c0 .5.1.9.4 1.200L13.400 12z"/><path fill="#ffbc00" d="m16.700 8.700-3.300 3.300 3.300 3.300 3.900-2.200c1.100-.6 1.100-1.600 0-2.200z"/><path fill="#ff3a44" d="M13.400 12 3.600 22.100c.4.4 1 .4 1.700 0l11.400-6.800z"/><path fill="#00c853" d="M13.400 12 16.700 8.700 5.300 1.900c-.7-.4-1.300-.4-1.700 0z"/></svg>';
