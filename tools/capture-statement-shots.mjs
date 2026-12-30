@@ -22,7 +22,7 @@ const SCREENS = {
   "closed-empty": ["at=closedEmpty", ["[data-key=acc]", "[data-key=near]"]],
   "closed-preview": ["at=closedPreview", [".turnover__end"]],
   offline: ["scenario=offline&at=offline", [".foot__note"]],
-  back: ["at=back", [".unsent", ".toast"]],
+  back: ["at=back", ["[data-act=resume]", ".toast"]],
   empty: ["scenario=empty", [".notice"]],
   calendar: ["at=calendar", [".day--ops[data-v^='2026-12']"]],
   busy: ["scenario=busy&at=busy", [".past__busy"]],

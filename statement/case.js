@@ -37,7 +37,7 @@ const T = {
     ],
     portions: [
       ["Переход к выписке с главной", "Раньше вход вёл к старой выписке, и до новой было ещё несколько экранов", [
-        ["home", "Главная", [["Вход", "Кнопка первая среди частых действий, искать раздел не нужно"]]],
+        ["home", "Главная", [["Вход", "Кнопка среди быстрых действий на первом экране, искать раздел не нужно"]]],
         ["hub", "Выписка", [["Готовые", "Период, счёт и суммы видны без открытия"], ["Новая", "Форма начинается здесь же, до неё не нужно идти"]]],
       ]],
       ["Выбор счёта", "Клиенты просили выписку по закрытому счёту, а в форме его не было", [
@@ -97,7 +97,7 @@ const T = {
     banksList: [
       ["Т-Банк", "Вход есть среди быстрых действий на главной, готовые и новая рядом", "Файл не посмотреть до отправки, даже один PDF уходит архивом", "Готовые и новая на одном экране, предпросмотр до отправки"],
       ["Точка", "Закрытые счета видны в общем списке, форматов можно выбрать несколько", "Список периодов перегружен", "Закрытый счёт лежит в том же списке, рядом дата закрытия"],
-      ["Озон", "Несколько форматов сразу, готовая открывается в предпросмотре", "Кнопка на главной спрятана, действия нужно листать вбок", "Кнопка стоит первой среди частых действий"],
+      ["Озон", "Несколько форматов сразу, готовая открывается в предпросмотре", "Кнопка на главной спрятана, действия нужно листать вбок", "Кнопка сразу видна под остатком, листать не нужно"],
       ["Сбер", "Есть выписка по закрытым счетам и предпросмотр", "Один формат за раз, а свой период собирают в много кликов", "PDF и 1С выбраны заранее, в календаре отмечены дни с операциями"],
     ],
     path: "Четыре шага вместо шести",
@@ -138,7 +138,7 @@ const T = {
     ],
     portions: [
       ["From the home screen to the statement", "The entry used to lead to an old statement, with several more screens before a new one", [
-        ["home", "Home", [["Entry", "The button comes first among frequent actions, there is no section to look for"]]],
+        ["home", "Home", [["Entry", "The button is among quick actions on the first screen, there is no section to look for"]]],
         ["hub", "Statement", [["Ready ones", "Period, account and totals at a glance"], ["New one", "The form starts right here"]]],
       ]],
       ["Choosing the account", "Customers asked for closed account statements, but the form didn’t list those accounts", [
@@ -198,7 +198,7 @@ const T = {
     banksList: [
       ["T-Bank", "The entry is among quick actions on Home, ready statements sit next to a new one", "No preview before sending, even a single PDF goes as an archive", "Ready and new share one screen, with a preview before sending"],
       ["Tochka", "Closed accounts are in the common list, several formats can be chosen", "The list of periods is overloaded", "A closed account sits in the same list with its closing date"],
-      ["Ozon", "Several formats at once, the ready statement opens in a preview", "The button on Home is hidden, the actions have to be scrolled sideways", "The button comes first among frequent actions"],
+      ["Ozon", "Several formats at once, the ready statement opens in a preview", "The button on Home is hidden, the actions have to be scrolled sideways", "The button is visible right under the balance, no scrolling"],
       ["Sber", "Statements for closed accounts and a preview", "One format at a time, and a custom period takes many taps", "PDF and 1C are preselected, the calendar marks days with transactions"],
     ],
     path: "Four steps instead of six",
