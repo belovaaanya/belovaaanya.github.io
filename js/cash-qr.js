@@ -22,7 +22,7 @@ const T = {
     flowTitle: ["Сценарий ", "по шагам"], flowLead: "Номера на экранах ведут к комментариям рядом",
     edgeTitle: ["Если что-то ", "пошло не так"], edgeLead: "У каждого сбоя есть понятный следующий шаг",
     portions: [
-      ["Точка входа", "Снятие лежит рядом с деньгами", ["home", "payments"], ["Карточка стоит на главной над счетами. Нажатие сразу открывает сумму", "Та же карточка есть в платежах, где её тоже ищут"]],
+      ["Точка входа", "Снятие лежит рядом с деньгами", ["home", "payments"], ["По условию задания снятие нельзя ставить рядом с Transfer и Deposit. Поэтому карточка стоит на главной над счетами", "Та же карточка есть в платежах, где её тоже ищут"]],
       ["Создание QR", "Условия видны до того, как появится QR", ["amount", "creating", "qr"], ["Счёт меняют здесь же, не уходя с экрана суммы", "Комиссия, итог и резерв стоят прямо над кнопкой", "Если ответ задержался, сумма всё равно резервируется один раз", "Срок QR идёт на самом экране, всего у клиента 24 часа"]],
       ["Где найти созданный QR", "Карточка лежит там же, где начиналось снятие", ["home-qr", "qr-list"], ["Карточка QR занимает место входа. Монета в углу QR говорит, что это наличные", "Зарезервированная сумма видна на счёте", "Несколько QR собраны в одном списке, первым стоит тот, что раньше истечёт"]],
       ["QR вне приложения", "Срок виден, даже когда Plata закрыта", ["lock-screen", "island"], ["QR открывается с экрана блокировки", "Остаток срока идёт в Dynamic Island"]],
@@ -39,10 +39,13 @@ const T = {
     ],
     shots: { "home": "Главная", "payments": "Платежи", "amount": "Сумма", "creating": "Создание", "qr": "QR готов", "home-qr": "Главная с QR", "lock-screen": "Экран блокировки", "island": "Dynamic Island", "qr-list": "Все QR", "map": "Карта", "atm-card": "Карточка банкомата", "atm-home": "Начало", "atm-scan": "Скан", "confirm": "Face ID", "atm-code": "Нет интернета, код из SMS", "atm-cash": "Деньги", "receipt": "Чек", "amount-over": "Не хватает денег", "amount-limit": "Дневной лимит", "draft-offline": "Нет связи", "draft-home": "Черновик на главной", "not-me": "«Это не я»", "atm-locked": "Код не подошёл", "atm-checking": "Проверка", "refunded": "Возврат" },
     alts: { "home": "Главная приложения, карточка снятия по QR стоит над счетами", "payments": "Раздел платежей, внизу такая же карточка снятия по QR", "amount": "Сумма $1,000, счёт, комиссия и кнопка Create QR", "creating": "QR ещё собирается, под ним сказано, что сумма резервируется один раз", "qr": "Готовый QR на $1,000 с обратным отсчётом", "home-qr": "Главная, на месте карточки снятия лежит готовый QR", "lock-screen": "Экран блокировки с карточкой QR", "island": "Экран телефона вне приложения, в Dynamic Island сумма и остаток срока", "qr-list": "Шторка со всеми QR и ближайшими банкоматами", "map": "Карта банкоматов и список ближайших с отметкой о наличных", "atm-card": "Карточка банкомата с остатком денег, часами и соседним банкоматом", "atm-home": "Первый экран банкомата, кнопка для снятия по QR рядом с Withdraw", "atm-scan": "Банкомат просит поднести QR к сканеру под экраном", "confirm": "Телефон просит подтвердить снятие по Face ID", "atm-code": "Банкомат просит код из SMS, работает клавиатура", "atm-cash": "Банкомат выдал $1,000, купюры лежат в лотке", "receipt": "Чек на $1,000 с банкоматом, временем и купюрами", "amount-over": "Сумма $10,000 больше остатка, экран предлагает $5,000", "amount-limit": "Сумма $10,000 больше дневного лимита, рядом кнопка Change limit", "draft-offline": "Сумма на месте, сообщение No internet, кнопка Create QR не нажимается", "draft-home": "На главной карточка Finish your cash QR с кнопкой Continue", "not-me": "Снятие остановлено, QR заблокирован, резерв снят", "atm-locked": "Банкомат не подтвердил снятие и деньги не выдал", "atm-checking": "Банкомат проверяет снятие и отправляет в приложение", "refunded": "Возвращено $400, снято $600" },
+    threatsHead: ["Что может случиться", "Что защищает деньги"],
+    threats: [["Скриншот или фото QR", "Без подтверждения владельца деньги не выйдут"], ["Одна копия у двух банкоматов", "Первый скан закрепляет QR за одним банкоматом"], ["Чужой запрос на снятие", "«It wasn’t me» блокирует QR и снимает резерв"], ["Украли телефон", "Нужен Face ID владельца, пароль от телефона или приложения не подойдёт"], ["Вход с нового устройства", "Снятие по QR включается через 24 часа"], ["Просят показать QR", "Экран напоминает показывать его только банкомату"], ["Просят назвать код", "В SMS есть сумма и банкомат, и сказано, что Plata код не спрашивает"]],
     learned: "Что узнала", changed: "Что изменила",
     artifacts: {
       analogs: ["Разбор 7 аналогов", "У Т-Банка снятие по QR уже есть, но вход спрятан в платежах", "Поставила снятие на главную рядом с деньгами, а в списке банкоматов показала, где есть наличные"],
       path: ["Схема пути от приложения до наличных", "От QR до банкомата может пройти до 24 часов, а на месте телефон и банкомат работают вместе на трёх шагах", "В QR нет денег, сумма стоит в резерве. Сам QR ждёт клиента на главной и на экране блокировки"],
+      threats: ["Копии QR мало, чтобы снять деньги", "QR легко выходит за пределы приложения: его можно сфотографировать, переслать или показать чужому", "Сам QR ничего не выдаёт. Последнее слово всегда за владельцем"],
       checks: ["Куда ведёт каждая проверка", "От скана до выдачи путь может прерваться в девяти местах", "У каждой проверки свой выход. Например, без интернета код из SMS вводят прямо на банкомате"],
     },
     analogsHead: ["Сервис", "Что увидела", "Что сделала"],
@@ -56,8 +59,9 @@ const T = {
       ["Выдача", ["*Сервер разрешает|резерв → списание", "*«Take your cash»|30 секунд", ["*Вышли все деньги?", "Проверка, затем|чек или возврат"], ["*Забрали за 30 с?", "Купюры уходят назад,|деньги возвращаются"], "!*Чек в приложении|*Банкомат ждёт"]]],
     outcome: ["Что получилось ", "и что дальше"],
     outcomeText: ["Получился прототип, в котором телефон и банкомат отвечают друг другу. Его можно пройти самому",
-      "На настоящем банкомате и с клиентами решение не проверялось. Дальше дала бы прототип пяти людям и попросила снять $500 без карты, найти свой QR и выйти из сбоя у банкомата",
-      "Логику, правила и решения продумывала сама. Многие элементы отрисовала вручную, например монетки, градиенты и иконки для экрана успеха. Агенты Claude Code затем обновляли UI kit и собирали прототип"],
+      "Логику, правила и решения продумывала сама. Многие элементы отрисовала вручную, например монетки, градиенты и иконки для экрана успеха. Агенты Claude Code затем обновляли UI kit и собирали прототип",
+      "На настоящем банкомате и с клиентами решение не проверялось. Ниже то, что я бы сделала дальше"],
+    next: [["Проверить до запуска", "Дать прототип пяти людям: снять $500 без карты, найти вчерашний QR, отклонить чужой запрос"], ["Измерить после запуска", "Какая доля QR заканчивается выдачей денег, почему их отменяют и сколько обращений в поддержку"], ["Спросить у банка", "Передают ли банкоматы остаток денег сразу и сколько времени занимает возврат"]],
     note: "Нажимайте на экраны или Next. Интерфейс на английском, данные вымышленные", full: "Все сценарии на весь экран",
   },
   en: {
@@ -75,7 +79,7 @@ const T = {
     flowTitle: ["The flow, ", "step by step"], flowLead: "Numbers on the screens lead to the comments next to them",
     edgeTitle: ["When something ", "goes wrong"], edgeLead: "Every failure has a clear next step",
     portions: [
-      ["Entry points", "Cash sits next to the money", ["home", "payments"], ["The card sits on Home above the accounts. A tap opens the amount", "The same card is in Payments, where people look for it too"]],
+      ["Entry points", "Cash sits next to the money", ["home", "payments"], ["The brief ruled out a spot next to Transfer and Deposit, so the card sits on Home above the accounts", "The same card is in Payments, where people look for it too"]],
       ["Creating the QR", "The terms show up before the QR does", ["amount", "creating", "qr"], ["The account is changed right here, without leaving the amount", "The fee, the total and the hold sit right above the button", "If the answer is slow, the amount is still held only once", "The QR timer runs on the screen itself, the customer has 24 hours"]],
       ["Finding the QR later", "The card sits where the withdrawal began", ["home-qr", "qr-list"], ["The QR card takes the place of the entry. A coin in the corner of the QR says this is cash", "The amount on hold is visible on the account", "Several QRs live in one list, the first to expire comes first"]],
       ["The QR outside the app", "The time left is visible even when Plata is closed", ["lock-screen", "island"], ["The QR opens from the lock screen", "The time left runs in the Dynamic Island"]],
@@ -92,10 +96,13 @@ const T = {
     ],
     shots: { "home": "Home", "payments": "Payments", "amount": "Amount", "creating": "Creating", "qr": "QR ready", "home-qr": "Home with a QR", "lock-screen": "Lock screen", "island": "Dynamic Island", "qr-list": "All QRs", "map": "Map", "atm-card": "ATM details", "atm-home": "Start", "atm-scan": "Scan", "confirm": "Face ID", "atm-code": "No internet, a code by SMS", "atm-cash": "Cash", "receipt": "Receipt", "amount-over": "Not enough money", "amount-limit": "Daily limit", "draft-offline": "Offline", "draft-home": "Draft on Home", "not-me": "“It wasn’t me”", "atm-locked": "Wrong code", "atm-checking": "Checking", "refunded": "Refund" },
     alts: { "home": "App home, the cash QR card sits above the accounts", "payments": "Payments, the same cash QR card at the bottom", "amount": "Amount of $1,000, the account, the fee and the Create QR button", "creating": "The QR is being built, a line says the amount is held only once", "qr": "A ready QR for $1,000 with a countdown", "home-qr": "Home, the ready QR takes the place of the withdrawal card", "lock-screen": "Lock screen with the QR card", "island": "The phone outside the app, the amount and the time left in the Dynamic Island", "qr-list": "A sheet with all QRs and the nearest ATMs", "map": "ATM map and a list of the nearest ones with cash status", "atm-card": "ATM details with cash level, hours and a nearby ATM", "atm-home": "The ATM’s first screen, the QR button is next to Withdraw", "atm-scan": "The ATM asks to show the QR to the scanner below the screen", "confirm": "The phone asks to confirm the withdrawal with Face ID", "atm-code": "The ATM asks for the texted code, the keypad is active", "atm-cash": "The ATM gave out $1,000, the bills are in the tray", "receipt": "A $1,000 receipt with the ATM, the time and the bills", "amount-over": "$10,000 is more than the balance, the screen offers $5,000", "amount-limit": "$10,000 is over the daily limit, with a Change limit button", "draft-offline": "The amount is kept, a No internet message, Create QR is disabled", "draft-home": "Home with a Finish your cash QR card and a Continue button", "not-me": "The withdrawal is stopped, the QR is blocked, the hold is released", "atm-locked": "The ATM could not confirm the withdrawal and gave out no cash", "atm-checking": "The ATM is checking the withdrawal and points to the app", "refunded": "$400 refunded, $600 withdrawn" },
+    threatsHead: ["What can happen", "What protects the money"],
+    threats: [["A screenshot or photo of the QR", "No cash without the owner’s confirmation"], ["One copy, two ATMs", "The first scan locks the QR to one ATM"], ["Someone else’s request", "“It wasn’t me” blocks the QR and releases the hold"], ["A stolen phone", "It takes the owner’s Face ID, the phone or app passcode won’t do"], ["Sign-in on a new device", "Cash by QR turns on after 24 hours"], ["“Show me your QR”", "The screen reminds the customer to show it only to the ATM"], ["“Tell me your code”", "The SMS names the amount and the ATM, and says Plata never asks for the code"]],
     learned: "What I learned", changed: "What I changed",
     artifacts: {
       analogs: ["A review of 7 products", "T-Bank already has cash by QR, but the entry is buried in Payments", "I put cash on Home next to the money and showed in the ATM list where there is cash"],
       path: ["The path from the app to cash", "Up to 24 hours can pass between the QR and the ATM, and on the spot the phone and the ATM work together on three steps", "The QR holds no money, the amount stays on hold. The QR itself waits on Home and on the lock screen"],
+      threats: ["A copy of the QR isn’t enough to get cash", "A QR easily leaves the app: people can photograph it, forward it or show it to a stranger", "The QR alone releases nothing. The owner always has the last word"],
       checks: ["Where each check leads", "From the scan to the cash the path can break in nine places", "Every check has its own way out. For example, without internet the texted code is typed right on the ATM"],
     },
     analogsHead: ["Product", "What I saw", "What I did"],
@@ -109,8 +116,9 @@ const T = {
       ["Cash out", ["*Server allows it|hold becomes a charge", "*“Take your cash”|30 s to take it", ["*All cash out?", "A check, then a receipt|or a refund"], ["*Taken in 30 s?", "Bills retracted,|then a refund"], "!*Receipt in the app|*ATM waits again"]]],
     outcome: ["The outcome ", "and what is next"],
     outcomeText: ["The result is a prototype where the phone and the ATM respond to each other. You can walk through it yourself",
-      "It has not been tested on a real ATM or with customers. Next I would give the prototype to five people and ask them to withdraw $500 without a card, find their QR and get out of a failure at the ATM",
-      "The logic, the rules and the decisions are mine. I drew many elements by hand, such as the coins, the gradients and the success screen icons. Claude Code agents then updated the UI kit and built the prototype"],
+      "The logic, the rules and the decisions are mine. I drew many elements by hand, such as the coins, the gradients and the success screen icons. Claude Code agents then updated the UI kit and built the prototype",
+      "It has not been tested on a real ATM or with customers. Below is what I would do next"],
+    next: [["Test before launch", "Give the prototype to five people: withdraw $500 without a card, find yesterday’s QR, reject someone else’s request"], ["Measure after launch", "The share of QRs that end in cash, the reasons for cancellations and the number of support requests"], ["Ask the bank", "Whether ATMs report their cash level live, and how long a refund takes"]],
     note: "Tap the screens or Next. All data is fictional", full: "All scenarios full screen",
   },
 };
@@ -184,6 +192,8 @@ function build(lang) {
   const page = document.createElement("template");
   const analogs = `<table class="analogs"><thead><tr>${t.analogsHead.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
     <tbody>${t.analogs.map(([n, saw, did]) => `<tr><th scope="row">${n}</th><td>${nbsp(saw)}</td><td>${nbsp(did)}</td></tr>`).join("")}</tbody></table>`;
+  const threats = `<table class="analogs analogs--pair"><thead><tr>${t.threatsHead.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
+    <tbody>${t.threats.map(([risk, guard]) => `<tr><th scope="row">${nbsp(risk)}</th><td>${nbsp(guard)}</td></tr>`).join("")}</tbody></table>`;
   const path = `<div class="scroll-x" tabindex="0" role="group" aria-label="${t.artifacts.path[0]}">${userFlow({ ...t, flow: [t.artifacts.path[0]] })}</div>
     <ul class="legend">${t.legend.map((x, i) => `<li><i class="key key--${["main", "back", "qr", "ask", "step", "end"][i]}"></i>${x}</li>`).join("")}</ul>`;
   const checks = `<div class="checks">${t.groups.map(([n, rows], i) => `<div class="card"><h4><i>${i + 1}</i>${n}</h4>${checkFlow(rows, t.no, n)}</div>`).join("")}</div>`;
@@ -203,10 +213,11 @@ function build(lang) {
   <section class="case">${sectionLabel(t.labels.solution)}${head(t.flowTitle, t.flowLead)}
     ${portions.join("")}</section>
   <section class="case">${head(t.edgeTitle, t.edgeLead)}
-    ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "checks", checks)}</section>
+    ${t.edges.map((x) => portion(t, x)).join("")}${artifact(t, "threats", threats)}${artifact(t, "checks", checks)}</section>
   ${caseTakeaway(t.takeaway, [still("qr"), [lower("atm-home", 1230), lower("atm-scan", 1230)], still("receipt")])}
   <section class="case">${sectionLabel(t.labels.result)}${head(t.outcome)}
     <div class="case__summary">${t.outcomeText.map((x) => `<p>${nbsp(x)}</p>`).join("")}</div>
+    <dl class="facts">${t.next.map(([name, text]) => `<div><dt>${name}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl>
     <iframe class="qr-proto" id="prototype" src="app/?embed&lang=${lang}" loading="lazy" title="${t.name}"></iframe>
     <p class="qr-note">${nbsp(t.note)}</p>
     <div class="case__links"><a class="text-link text-link--out" href="full/" target="_blank" rel="noopener">${t.full}</a></div></section>
