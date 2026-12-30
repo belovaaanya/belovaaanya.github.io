@@ -88,6 +88,14 @@ const T = {
       ["Создание", ["Неудобно выбирать период", "Неудобно настраивать счёт", "Нет закрытых счетов", "Нужно несколько форматов"]],
       ["Готовая выписка", ["Трудно найти созданную", "Неудобно делиться", "Нужен предпросмотр"], "Вид файла, подтверждений нет"],
     ],
+    banks: "Как это устроено в четырёх банках",
+    banksHead: ["Банк", "Что удобно", "Что мешает", "Что сделала"],
+    banksList: [
+      ["Т-Банк", "Вход есть среди быстрых действий на главной, готовые и новая рядом", "Файл не посмотреть до отправки, даже один PDF уходит архивом", "Готовые и новая на одном экране, предпросмотр до отправки"],
+      ["Точка", "Закрытые счета видны в общем списке, форматов можно выбрать несколько", "Список периодов перегружен", "Закрытый счёт лежит в том же списке, рядом дата закрытия"],
+      ["Озон", "Несколько форматов сразу, готовая открывается в предпросмотре", "Кнопка на главной спрятана, действия нужно листать вбок", "Кнопка стоит первой среди частых действий"],
+      ["Сбер", "Есть выписка по закрытым счетам и предпросмотр", "Один формат за раз, а свой период собирают в много кликов", "PDF и 1С выбраны заранее, в календаре отмечены дни с операциями"],
+    ],
     path: "Четыре шага вместо шести",
     was: "Раньше", now: "Теперь", again: "Для второго формата всё сначала",
     wasSteps: ["Найти раздел", "Понять, что за старая выписка", "Отказаться от неё", "Настроить счёт, период, формат", "Снова найти раздел", "Узнать нужную и отправить"],
@@ -177,6 +185,14 @@ const T = {
       ["Creating", ["Choosing a period is awkward", "Setting the account is awkward", "No closed accounts", "Several formats are needed"]],
       ["Finished statement", ["Hard to find the one you created", "Sharing is awkward", "A preview is needed"], "File design, no evidence found"],
     ],
+    banks: "How four banks do it",
+    banksHead: ["Bank", "What works", "What gets in the way", "What I did"],
+    banksList: [
+      ["T-Bank", "The entry is among quick actions on Home, ready statements sit next to a new one", "No preview before sending, even a single PDF goes as an archive", "Ready and new share one screen, with a preview before sending"],
+      ["Tochka", "Closed accounts are in the common list, several formats can be chosen", "The list of periods is overloaded", "A closed account sits in the same list with its closing date"],
+      ["Ozon", "Several formats at once, the ready statement opens in a preview", "The button on Home is hidden, the actions have to be scrolled sideways", "The button comes first among frequent actions"],
+      ["Sber", "Statements for closed accounts and a preview", "One format at a time, and a custom period takes many taps", "PDF and 1C are preselected, the calendar marks days with transactions"],
+    ],
     path: "Four steps instead of six",
     was: "Before", now: "Now", again: "All over again for the second format",
     wasSteps: ["Find the section", "Work out what the old statement is", "Decline it", "Set account, period, format", "Find the section again", "Spot the right one and send it"],
@@ -215,6 +231,8 @@ function build(lang) {
     <dl class="facts">${t.facts.map(([name, text]) => `<div><dt>${name}</dt><dd>${nbsp(text)}</dd></div>`).join("")}</dl></section>
   <section class="block case">${label(t.labels.process)}${head(t.process)}
     <div class="artifact"><h3>${t.story}</h3><ol class="timeline">${t.storySteps.map(([name, text]) => `<li><b>${name}</b><p>${nbsp(text)}</p></li>`).join("")}</ol></div>
+    <div class="artifact"><h3>${t.banks}</h3><table class="banks"><thead><tr>${t.banksHead.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
+      <tbody>${t.banksList.map(([name, ...cells]) => `<tr><th scope="row">${name}</th>${cells.map((x, i) => `<td data-label="${t.banksHead[i + 1]}">${nbsp(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <div class="artifact"><h3>${t.hyp}</h3><p class="legend"><span>${t.taken}</span><span class="is-left">${t.notTaken}</span></p><div class="hyps">${t.hypotheses.map(([stage, list, left]) => `<div><h4>${stage}</h4><ul>${list.map((x) => `<li>${nbsp(x)}</li>`).join("")}${left ? `<li class="is-left">${nbsp(left)}</li>` : ""}</ul></div>`).join("")}</div></div></section>
   ${goal(t, 0, t.portions.slice(0, 1))}${goal(t, 1, t.portions.slice(1, 3))}${goal(t, 2, t.portions.slice(3))}
   <section class="block case">${head(t.edge)}<p class="st-lead">${nbsp(t.edgeLead)}</p>
