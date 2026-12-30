@@ -1,3 +1,12 @@
+// The site's nbsp() from js/shared.js for a classic script: short words and numbers never hang at the end of a line.
+const keepShortWords = (() => {
+  const short = new Set('в во и а к ко с со о об обо у я на за из то да от до по но не ни для при над под без про что как или a an the of to in on at by for and or as my no i'.split(' '));
+  const bind = part => part
+    .replace(/(\S+)(\s+)/g, (m, word) => short.has(word.replace(/^[^A-Za-zА-Яа-яЁё]+|[^A-Za-zА-Яа-яЁё]+$/g, '').toLowerCase()) ? word + '\u00A0' : m)
+    .replace(/(\d) (?=\p{L})| (?=—)| (?=(?:бы|же|ли)(?!\p{L}))/gu, (m, digit = '') => digit + '\u00A0');
+  return text => typeof text === 'string' ? text.split(/(<[^>]*>)/).map((part, i) => i % 2 ? part : bind(part)).join('') : text;
+})();
+
 // Called only at the view boundary. The engine and saves use their original keys in both languages.
 function englishView(copy) {
   const lines = new Map(Object.entries(copy));
@@ -33,7 +42,7 @@ function englishView(copy) {
     for (const phrase of [' берёт ошибку на себя. К тебе вопросов нет.',' на твоей стороне: ошибку никто не заметил.',' это запомнит.',' теперь на твоей стороне: прикроет, если ошибёшься.',' напомнит о нём через 4–8 месяцев.',' доверяет тебе больше.',' больше не на твоей стороне. Остальные тоже слышали.',' больше не на твоей стороне.',' не в обиде.',' это зашло.']) {
       lines.set(name+phrase,read(name)+read(phrase));
     }
-    for (const [left,right] of [['Для ',' ты теперь свой человек. Прикроет, если ошибёшься.'],['У вас с ',' роман'],['Вы с ',' каждое утро приходите с одинаковым кофе и по очереди краснеете. У вас роман?'],['Источник слуха: ','.'],['Это был бы конец. Но у тебя есть ','.']]) {
+    for (const [left,right] of [['Для ',' ты теперь свой человек. Прикроет, если ошибёшься.'],['У вас с ',' роман'],['Вы с ',' каждое утро приходите с одинаковым кофе и по очереди краснеете. У вас роман?'],['Это был бы конец. Но у тебя есть ','.']]) {
       lines.set(left+name+right,read(left)+read(name)+read(right));
     }
   }

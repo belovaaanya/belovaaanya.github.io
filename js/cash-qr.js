@@ -1,7 +1,7 @@
 import { darkenFrame } from "./dark-frame.js";
 import { bio, en as EN } from "./data.js";
 import { userFlow, checkFlow } from "./cash-qr-flow.js";
-import { nbsp as joinShort, caseActions, initTheme } from "./shared.js";
+import { nbsp, caseActions, initTheme } from "./shared.js";
 import { caseCover, caseAbout, caseTone, caseTakeaway, sectionLabel } from "./components.js";
 import { livePin, liveNotes, playPortions } from "./portions.js";
 import { swapLanguage, onLanguageLink } from "./lang-swap.js";
@@ -115,7 +115,6 @@ const T = {
   },
 };
 // A number stays on one line with the word it counts.
-const nbsp = (text) => joinShort(text).replace(/(\d) (?=[a-zа-яё])/gi, "$1\u00a0");
 const head = ([a, b], lead) => `<h2 class="case__title">${nbsp(a)}<span class="accent">${nbsp(b)}</span></h2>${lead ? `<p class="case__summary">${nbsp(lead)}</p>` : ""}`;
 
 const isAtm = (name) => name.startsWith("atm-") && name !== "atm-card";

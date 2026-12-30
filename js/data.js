@@ -33,7 +33,7 @@ export const bio = {
   contactTitle: "Связаться со мной",
   actions: [
     { label: "Смотреть CV", href: "cv.html", variant: "ghost", inHeader: true },
-    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belova.annya@gmail.com", variant: "ghost" },
+    { label: "Написать по почте", done: "Почта скопирована", href: "mailto:belovaaanya@gmail.com", variant: "ghost" },
     { label: "Написать в tg", href: "https://t.me/belovannaaa", variant: "primary", inHeader: true },
   ],
   text: "7 лет в UX и аналитике, финтех и enterprise\n4+ года в B2B Альфа-Банка, веду продукт от интервью до релиза",
@@ -68,9 +68,9 @@ export const cases = [
     text: "Концепт для Альфа-Бизнеса: знакомство с банком прямо в делах",
     number: "7", fact: "шагов знакомства с банком",
     media: [
-      { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1194], shots: [
-        { frame: 0, lift: [337, 667, 449, 494], note: "Налог и копилка", tap: [500, 945] },
-        { frame: 0, lift: [814, 990, 501, 171], note: "Знакомство с банком", tap: [1215, 1090] },
+      { as: "window", frames: ["assets/desktop/main.webp"], size: [1800, 1215], shots: [
+        { frame: 0, lift: [337, 668, 449, 516], note: "Налог и копилка", tap: [500, 948] },
+        { frame: 0, lift: [813, 993, 926, 190], note: "Знакомство с банком", tap: [1160, 1150] },
         { frame: 0 },
       ], alt: "Макет главной страницы интернет-банка для бизнеса, данные вымышленные" },
     ],
@@ -256,7 +256,7 @@ const cvRu = {
   pdf: "assets/cv/anna-belova-cv-ru.pdf",
   pdfName: "Anna_Belova_Product_Designer_CV_RU.pdf",
   contacts: [
-    { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
+    { label: "belovaaanya@gmail.com", href: "mailto:belovaaanya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "Портфолио: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
@@ -350,8 +350,7 @@ const cvRu = {
   ],
   artifacts: [
     { label: "VoC-дашборд", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "живое демо на синтетических данных" },
-    { label: "Журнал проекта", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "путь дашборда от макета до продукта с решениями, метриками и архитектурой" },
-    { label: "Снятие наличных по QR", href: "https://belovaaanya.github.io/cash-qr/", text: "кликабельный прототип приложения и банкомата" },
+    { label: "Главная банка для бизнеса", href: "https://belovaaanya.github.io/bank-home/", text: "концепт, где дела на сегодня и знакомство с банком собраны в одном разделе" },
   ],
   skills: [
     { group: "Продуктовый дизайн", items: "User flows, информационная архитектура, service blueprint, wireframes, интерактивные прототипы, high-fidelity UI, визуализация данных, дизайн-системы, токены, документация компонентов, iOS HIG, Material Design, дизайн-ревью, передача макетов в разработку (handoff)" },
@@ -382,7 +381,7 @@ const cvEn = {
   pdf: "assets/cv/anna-belova-cv-en.pdf",
   pdfName: "Anna_Belova_Product_Designer_CV_EN.pdf",
   contacts: [
-    { label: "belova.annya@gmail.com", href: "mailto:belova.annya@gmail.com" },
+    { label: "belovaaanya@gmail.com", href: "mailto:belovaaanya@gmail.com" },
     { label: "Telegram: @belovannaaa", href: "https://t.me/belovannaaa" },
     { label: "Portfolio: belovaaanya.github.io", href: "https://belovaaanya.github.io/" },
   ],
@@ -476,8 +475,7 @@ const cvEn = {
   ],
   artifacts: [
     { label: "VoC dashboard", href: "https://belovaaanya.github.io/voc-dashboard-releases/dashboard/", text: "live demo on synthetic data (in Russian)" },
-    { label: "Project journal", href: "https://belovaaanya.github.io/voc-dashboard-releases/journal/", text: "how the dashboard went from mockup to product, with decisions, metrics and architecture (in Russian)" },
-    { label: "Cardless cash withdrawal", href: "https://belovaaanya.github.io/cash-qr/", text: "clickable prototype of the app and the ATM" },
+    { label: "Business banking home page", href: "https://belovaaanya.github.io/bank-home/en.html", text: "a concept that puts today’s tasks and getting to know the bank in one section" },
   ],
   skills: [
     { group: "Product design", items: "User flows, information architecture, service blueprints, wireframing, interactive prototypes, high-fidelity UI, data visualization, design systems, tokens, component documentation, iOS HIG, Material Design, design reviews, developer handoff" },

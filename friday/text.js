@@ -61,7 +61,7 @@ export const CAST = {
 
 export const T = {
   ru: {
-    back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»", office: "Бонус. Шесть отсылок к «Офису»",
+    back: "Портфолио", title: "Дожить до пятницы", frame: "Игра «Дожить до пятницы»",
     idea: ["Офисный абсурд с котиками", "Мне нравятся котики и керамика. А ещё хотелось посмотреть на абсурдные рабочие ситуации по-доброму и с юмором, хотя в реальности многое расстраивает. Вдохновилась игрой Reigns: там тоже свайпы и шкалы, за которыми надо следить, чтобы не опустели и не переполнились"],
     scales: ["Держи шкалы подальше от краёв", "Каждый ответ двигает одну или две, часто в разные стороны. Бюджет появится, когда дорастёшь до тимлида"],
     low: "На нуле", high: "До края",
@@ -70,7 +70,7 @@ export const T = {
     rule: [
       ["Обещания возвращаются", "Пообещать легко. Через несколько месяцев придётся сдержать слово или нарушить его"],
       ["Риск видно заранее", "Под смелым ответом написаны шансы. Чем меньше сил, тем они хуже"],
-      ["Коллеги всё помнят", "Поможешь, и тебя прикроют. А шёпотом могут и соврать"],
+      ["Коллеги всё помнят", "Поможешь, и тебя прикроют"],
       ["Раз в год итоги", "Начальство вспоминает твои дела и решает, будет ли премия"],
     ],
     path: ["От джуна до кресла генерального", "Начинаешь с тремя шкалами. На тимлиде появляется команда, а с ней и четвёртая шкала"],
@@ -105,7 +105,7 @@ export const T = {
     fine: "Любые совпадения с реальными коллегами случайны",
   },
   en: {
-    back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”", office: "Bonus round. Six nods to The Office",
+    back: "Portfolio", title: "Survive till Friday", frame: "The game “Survive till Friday”",
     idea: ["Office absurdity, with cats", "I love cats and ceramics. I also wanted to look at absurd office moments with kindness and humor, because in real life a lot of them are just upsetting. The inspiration was Reigns, which also has swipes and meters you can’t let run empty or overflow"],
     scales: ["Keep every meter away from the edge", "If nobody likes you, you’re out. If everybody likes you, you’re doing their jobs. Budget joins in once you make team lead"],
     low: "At zero", high: "At the top",
@@ -114,7 +114,7 @@ export const T = {
     rule: [
       ["Promises return", "Promising is easy. A few months later you keep your word or break it"],
       ["You see the risk upfront", "A bold answer shows its odds. The less energy you have, the worse they get"],
-      ["Coworkers remember", "Help them and they’ll cover for you. Their whispered tips may still be lies"],
+      ["Coworkers remember", "Help them and they’ll cover for you"],
       ["Once a year, a review", "The bosses go over what you did and decide on your bonus"],
     ],
     path: ["From junior to the CEO’s chair", "You start with three meters. Team lead brings a team, and a fourth meter with it"],

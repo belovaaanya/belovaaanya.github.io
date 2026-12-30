@@ -1,5 +1,5 @@
-/* New Year snow, see js/snow.js */
-.snow { position: fixed; z-index: 90; inset: 0; overflow: hidden; color: light-dark(#3d74b8, #fff); pointer-events: none; }
+/* New Year snow, see js/snow.js. It falls behind the content and fades in the text column */
+.snow { position: fixed; z-index: -1; inset: 0; overflow: hidden; color: light-dark(#3d74b8, #fff); pointer-events: none; --snow-quiet: rgb(0 0 0 / 0.3); mask-image: linear-gradient(90deg, #000 calc(50% - 640px), var(--snow-quiet) calc(50% - 540px) calc(50% + 540px), #000 calc(50% + 640px)); }
 .snow__flake { position: absolute; top: 0; left: var(--snow-left); width: var(--snow-size); height: var(--snow-size); animation: snow-fall var(--snow-fall) linear var(--snow-delay) infinite; }
 /* the spin is on the drawing inside, otherwise the wind would blow along a turned axis */
 .snow__shape { display: block; width: 100%; height: 100%; opacity: var(--snow-opacity); animation: snow-spin var(--snow-spin) linear var(--snow-spin-delay) infinite var(--snow-spin-direction), snow-twinkle var(--snow-twinkle) ease-in-out var(--snow-twinkle-delay) infinite alternate; }

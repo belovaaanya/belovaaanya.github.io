@@ -1,22 +1,20 @@
 // Helpers shared by the portfolio (main.js) and the CV page (cv.js).
 
-// Bind short Russian prepositions/conjunctions to the next word with a non-breaking
-// space so they never hang at the end of a line (борьба с висячими предлогами).
-// Targets only genuine function words — a plain space elsewhere still wraps normally.
+// Keeps short function words, "же / бы / ли" and numbers with their units off the end of a line, in both languages.
+// Tags inside the text are left alone, so an attribute never gets a non-breaking space.
 const SHORT_WORDS = new Set([
-  "в", "во", "и", "а", "к", "ко", "с", "со", "о", "об", "у", "я", "на", "за", "из",
-  "от", "до", "по", "но", "не", "для", "при", "над", "под", "без", "про", "что", "как", "или", "ни", "где",
+  "в", "во", "и", "а", "к", "ко", "с", "со", "о", "об", "обо", "у", "я", "на", "за", "из", "то", "да",
+  "от", "до", "по", "но", "не", "ни", "для", "при", "над", "под", "без", "про", "что", "как", "или", "где",
+  "a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "and", "or", "as", "my", "no", "i",
 ]);
+const bindWords = (text) => text.replace(/(\S+)(\s+)/g, (m, word) => {
+  const bare = word.replace(/^[^A-Za-zА-Яа-яЁё]+|[^A-Za-zА-Яа-яЁё]+$/g, "").toLowerCase();
+  return SHORT_WORDS.has(bare) ? word + "\u00A0" : m;
+});
 export function nbsp(text) {
-  // For each word + trailing whitespace: if the word (ignoring surrounding
-  // punctuation / **accent** markers) is a short function word, glue it to the
-  // next word with a non-breaking space. Token-based, so every gap is handled
-  // exactly once — no boundary-consumption gaps, works next to punctuation.
-  return text.replace(/(\S+)(\s+)/g, (m, word) => {
-    const bare = word.replace(/^[^A-Za-zА-Яа-яЁё]+|[^A-Za-zА-Яа-яЁё]+$/g, "").toLowerCase();
-    return SHORT_WORDS.has(bare) ? word + "\u00A0" : m;
-  }).replace(/(\d) (?=\d{3})| (?=[—×₽])/g, (m, digit = "") => digit + "\u00A0") // "1 600", "слово —"
-    .replace(/\b(C|CEO)-/g, "$1\u2011");
+  return text.split(/(<[^>]*>)/).map((part, i) => (i % 2 ? part : bindWords(part)
+    .replace(/(\d) (?=[\p{L}%€$]|\d{3})| (?=[—×₽])| (?=(?:бы|же|ли)(?!\p{L}))/gu, (m, digit = "") => digit + "\u00A0") // "1 600", "7 недель", "слово —", "ту же"
+    .replace(/\b(C|CEO)-/g, "$1\u2011"))).join("");
 }
 
 // Anchor from an action ({label, href}); opens real (non-"#") links in a new tab.

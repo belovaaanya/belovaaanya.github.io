@@ -6,7 +6,7 @@
   gap: 24px 40px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--pill-line);
 }
 .portion__claim { grid-area: claim; }
-.portion__claim p { margin-top: 8px; font-size: 18px; font-weight: 400; line-height: 1.4; }
+.portion__claim p { margin-top: 8px; font-size: 16px; font-weight: 400; line-height: 1.5; }
 .portion__claim .portion__origin { color: var(--text-2); font-size: 16px; }
 .portion__screens { grid-area: screens; }
 .portion__notes { grid-area: notes; display: grid; align-content: start; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: note; }

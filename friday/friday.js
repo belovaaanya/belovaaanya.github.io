@@ -47,8 +47,7 @@ function build(lang) {
   <section class="stage"><header class="top">
       <a class="action action--ghost" href="../${lang === "en" ? "?lang=en" : ""}">← ${t.back}</a><h1>${nbsp(t.title)}</h1>
       <div class="lang-switch">${["ru", "en"].map((l) => `<a class="lang-switch__opt" lang="${l}" href="${l === "en" ? "?lang=en" : "./"}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("")}</div>
-    </header><iframe class="game" src="play/index.html?lang=${lang}" title="${t.frame}"></iframe>
-    <p class="stage__note"><a class="text-link" href="play/index.html?lang=${lang}&amp;office=1">${nbsp(t.office)}</a></p></section>
+    </header><iframe class="game" src="play/index.html?lang=${lang}" title="${t.frame}"></iframe></section>
   ${part(t.idea, "", ASIDES.idea)}
   ${part(t.scales, `<div class="scales">${t.scale.map(([name, low, high], i) => `<div>${shape(SCALES[i])}<h3>${name}</h3><p><b>${t.low}</b> ${nbsp(low)}</p><p><b>${t.high}</b> ${nbsp(high)}</p></div>`).join("")}</div>`, ASIDES.scales)}
   ${part(t.rules, `<div class="rules">${t.rule.map(([title, text]) => `<div><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></div>`).join("")}</div>`, ASIDES.rules)}
