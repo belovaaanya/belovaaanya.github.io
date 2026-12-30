@@ -14,7 +14,7 @@ const T = {
   ru: {
     back: "Портфолио", title: "Спроектировала приложение", accent: "для общих трат",
     lead: "Сервисам для сплита не хватало пары с общим бюджетом. Мы с мужем-разработчиком сделали Squeven для себя, и в нём пара считается одним участником",
-    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а рукописные суммы, иконки и персонажи — моё предложение, в приложении их пока нет",
+    play: "Попробовать в Google Play", open: "Открыть в браузере", note: "Это экраны самого приложения. Поездка, имена и суммы вымышленные, а рукописные суммы, иконки, персонажи и шапка на большом экране — моё предложение, в приложении их пока нет",
     demoLabel: "Короткий сценарий, от расхода до закрытого долга", pause: "Пауза", resume: "Смотреть",
     demo: [["Группа", "Сразу видно, сколько мне должны"], ["Новый расход", "Лари пересчитаны в евро"], ["Балансы", "Аня и Дима считаются вместе"], ["Перевод", "Сумма уже подставлена"], ["Готово", "Я в расчёте со всеми"]],
     labels: { about: "О проекте", process: "Процесс", solution: "Решение", result: "Результат" },
@@ -76,7 +76,7 @@ const T = {
   en: {
     back: "Portfolio", title: "Designed an app", accent: "for shared expenses",
     lead: "Bill-splitting apps had no place for a couple with a shared budget. My husband, a developer, and I made Squeven for ourselves, and it counts a couple as one member",
-    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the handwritten sums, icons and characters are my proposal, not in the app yet",
+    play: "Try it on Google Play", open: "Open in the browser", note: "These are screens of the app itself, in Russian. The trip, names and amounts are made up, and the handwritten sums, icons, characters and the header on the large screen are my proposal, not in the app yet",
     demoLabel: "A short walkthrough, from an expense to a cleared debt", pause: "Pause", resume: "Play",
     demo: [["Group", "I see what I am owed right away"], ["New expense", "Lari converted to euros"], ["Balances", "Anya and Dima count as one"], ["Transfer", "The amount is filled in"], ["Done", "I am even with everyone"]],
     labels: { about: "About", process: "Process", solution: "Solution", result: "Outcome" },
