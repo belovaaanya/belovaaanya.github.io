@@ -224,9 +224,9 @@ export function caseTakeaway(phrase, screens) {
   return `<section class="takeaway" style="--total:${total.toFixed(4)};--count:${screens.length}"><div class="takeaway__screens" aria-hidden="true">${screens.map(screenPiece).join("").replaceAll("<img", '<img loading="lazy"')}</div><h2 class="takeaway__phrase">${nbsp(phrase)}</h2></section>`;
 }
 
-// The contact footer: white on the home page and in the game, dark on the case pages.
-export function renderFooter(b, variant) {
-  const f = box("footer", `block footer${variant === "light" ? " footer--light" : ""}`);
+// The contact footer.
+export function renderFooter(b) {
+  const f = box("footer", "block footer");
   const title = textEl("h2", "footer__title", b.contactTitle);
   f.append(reveal(title, 0), reveal(buildActions(b.actions, "footer__actions"), 1));
   return f;

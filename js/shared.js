@@ -4,7 +4,7 @@
 // Tags inside the text are left alone, so an attribute never gets a non-breaking space.
 const SHORT_WORDS = new Set([
   "в", "во", "и", "а", "к", "ко", "с", "со", "о", "об", "обо", "у", "я", "на", "за", "из", "то", "да",
-  "от", "до", "по", "но", "не", "ни", "для", "при", "над", "под", "без", "про", "что", "как", "или",
+  "от", "до", "по", "но", "не", "ни", "для", "при", "над", "под", "без", "про", "что", "как", "или", "где",
   "a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "and", "or", "as", "my", "no", "i",
 ]);
 const bindWords = (text) => text.replace(/(\S+)(\s+)/g, (m, word) => {

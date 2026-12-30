@@ -1,25 +1,28 @@
-// Taps come with the images from the screen builder, pins are placed beside the text they explain; both are percent of the screen. Areas are set by hand in px of a 390 × 844 screen: what stays sharp for each pin.
+// Taps mark the button that leads to the next screen, pins are placed beside the text they explain; both are percent of the screen. Areas are set by hand in px of a 390 × 844 screen: what stays sharp for each pin.
 export const SIZE = [780, 1688];
 export const AREA_SIZE = [390, 844];
 export const SCREENS = {
-  "group": { tap: [50, 93.8], pins: [[99, 27.5], [77.7, 35.1], [99, 59.4], [99, 90]], areas: [[285, 214, 75, 36], [36, 222, 246, 106], [16, 502, 358, 170], [16, 760, 358, 64]] },
-  "add": { tap: [50, 93.8], pins: [[95, 23], [99, 44.1], [99, 90]], areas: [[56, 145, 278, 140], [28, 372, 334, 44], [16, 760, 358, 64]] },
-  "balances": { tap: [50, 93.8], pins: [[99, 34.6], [56.7, 48.5], [99, 87]], areas: [[24, 262, 342, 62], [236, 262, 130, 290], [16, 720, 358, 104]] },
-  "categories": { pins: [[90.3, 29.1], [95.4, 65.6]], areas: [[26, 246, 318, 308], [16, 554, 358, 270]] },
-  "add-part": { pins: [[6, 41.3], [57, 61.2]], areas: [[42, 326, 306, 44], [16, 498, 358, 136]] },
-  "split-shares": { pins: [[52, 31.4], [43, 46]], areas: [[36, 252, 150, 28], [184, 384, 184, 356]] },
-  "split-exact": { pins: [[69, 31.4], [99, 39]], areas: [[36, 252, 204, 28], [16, 308, 356, 44]] },
-  "payers": { pins: [[75.5, 31.4], [99, 51.5]], areas: [[36, 252, 230, 28], [24, 322, 342, 226]] },
-  "trips": { pins: [[95.4, 29.1], [95.4, 65.6]], areas: [[16, 246, 358, 144], [250, 316, 108, 362]] },
-  "category-new": { pins: [[67.8, 26.1], [95.4, 37.3]], areas: [[36, 156, 206, 76], [16, 316, 358, 410]] },
-  "avatar": { pins: [[82, 35.2], [99, 49.2]], areas: [[150, 276, 146, 44], [16, 414, 358, 334]] },
-  "people": { pins: [[95.4, 23.7], [95.4, 44.3]], areas: [[16, 202, 358, 510], [200, 374, 174, 164]] },
-  "transfers": { tap: [78.9, 35.3], pins: [[97, 23.4], [62.5, 46.1]], areas: [[20, 134, 338, 86], [258, 270, 102, 238]] },
-  "transfers-done": { pins: [[86.1, 23.4], [99, 35.1]], areas: [[20, 134, 292, 86], [24, 264, 342, 64]] },
-  "settled": { pins: [[84, 65.6], [94, 75.8]], areas: [[90, 508, 210, 94], [58, 614, 274, 48]] },
-  "pair-offer": { pins: [[93.5, 63], [99, 90]], areas: [[28, 344, 334, 224], [16, 686, 358, 138]] },
-  "edge-offline": { pins: [[95.4, 23.2], [46.8, 70.1]], areas: [[16, 196, 358, 52], [24, 518, 342, 90]] },
-  "edge-rate": { pins: [[95.5, 47.4], [95.5, 56.9]], areas: [[24, 376, 342, 48], [24, 456, 342, 50]] },
-  "edge-pending": { pins: [[99, 18], [92, 61.5]], areas: [[16, 126, 358, 52], [36, 440, 310, 154]] },
+  "group": { tap: [50, 93.4], pins: [[99, 24], [51, 43.6], [99, 67], [99, 93.4]], areas: [[16, 163, 358, 163], [16, 334, 176, 68], [16, 422, 358, 302], [24, 752, 342, 72]] },
+  "add": { tap: [65.6, 93.8], pins: [[31, 48.6], [99, 62.3], [99, 76.9]], areas: [[16, 280, 310, 150], [24, 502, 342, 48], [16, 558, 358, 182]] },
+  "balances": { tap: [50, 28.8], pins: [[99, 32.2], [99, 59.2]], areas: [[16, 188, 358, 196], [16, 500, 358, 58]] },
+  "trips": { pins: [[95.4, 24.9], [95.4, 61]], areas: [[16, 159, 358, 264], [16, 431, 358, 172]] },
+  "voice": { pins: [[94, 16], [91, 54.5]], areas: [[16, 112, 350, 92], [16, 408, 312, 146]] },
+  "voice-heard": { pins: [[99, 50.4], [99, 75.3]], areas: [[16, 400, 358, 74], [16, 531, 358, 209]] },
+  "split": { pins: [[63, 59.2], [99, 67.6]], areas: [[16, 484, 204, 34], [16, 526, 358, 214]] },
+  "split-exact": { pins: [[99, 59.4], [43.5, 85.6]], areas: [[16, 386, 358, 292], [16, 698, 358, 48]] },
+  "pair-offer": { pins: [[97, 47.1], [99, 88.6]], areas: [[24, 384, 342, 172], [16, 668, 358, 164]] },
+  "balance-trace": { pins: [[99, 38.3], [99, 71]], areas: [[16, 274, 358, 98], [16, 400, 358, 384]] },
+  "transfer": { tap: [50, 93.8], pins: [[95, 43.3], [99, 76.9]], areas: [[16, 322, 302, 124], [16, 558, 358, 182]] },
+  "settled": { pins: [[84, 35]], areas: [[48, 190, 294, 432]] },
+  "edge-offline": { pins: [[99, 22], [99, 63.4]], areas: [[16, 160, 358, 54], [16, 508, 358, 54]] },
+  "edge-rate": { pins: [[92, 48.6]], areas: [[16, 392, 328, 36]] },
 };
-export const DEMO = ["group", "add", "balances", "transfers", "settled"];
+export const DEMO = ["group", "add", "balances", "transfer", "settled"];
+// Short plays on a phone of a scene. The screen named as the play is the shot itself; `hold` is ms before the finger comes to `tap`, the place in percent.
+// A play never opens a screen that stands beside it: the finger presses, and the next phone shows what opens.
+export const PLAYS = {
+  "trips": [{ screen: "trips", hold: 2600, tap: [50, 34] }],
+  "voice": [{ screen: "voice-form", hold: 1000, tap: [6.4, 93.8] }, { screen: "voice", hold: 3800, tap: [70.8, 93.8] }],
+  "balances": [{ screen: "balances", hold: 2600, tap: [40, 63] }],
+  "transfer": [{ screen: "transfer", hold: 2600, tap: [50, 93.8] }],
+};

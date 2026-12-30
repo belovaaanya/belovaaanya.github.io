@@ -56,7 +56,7 @@ function build(lang) {
   ${part(t.kinds, `<ul class="kinds">${t.kind.map(([title, text], i) => `<li><img src="${PICTURES}${KINDS[i]}-front.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><h3>${nbsp(title)}</h3><p>${nbsp(text)}</p></li>`).join("")}</ul>`)}
   ${part(t.wins, `<ul class="wins">${t.win.map((name, i) => `<li${i === t.win.length - 1 ? ' class="is-secret"' : ""}><button type="button" class="win" data-win="${i}" aria-label="${name}. ${t.why[i]}"><i${WIN_ICONS[i] ? "" : ' class="is-gradient"'}>${WIN_ICONS[i] && drawn(WIN_ICONS[i])}</i><span>${nbsp(name)}</span></button></li>`).join("")}</ul>`, ASIDES.wins)}
   ${part([t.cast[0], t.cast[touch ? 2 : 1]], `<div class="crowd" data-live></div><p class="fine">${nbsp(t.fine)}</p>`)}
-  <footer class="footer footer--light"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
+  <footer class="footer"><h2 class="footer__title">${tr(bio.contactTitle, lang)}</h2></footer>`;
   page.content.querySelector(".footer").append(caseActions(bio, (s) => tr(s, lang), lang));
   return page.content;
 }

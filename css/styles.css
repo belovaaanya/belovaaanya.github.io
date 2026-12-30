@@ -372,7 +372,7 @@ html.js .reveal {
 .lift { position: absolute; z-index: 3; overflow: hidden; border-radius: var(--lift-corner, 16px); opacity: 0; }
 .pic .lift img { position: absolute; max-width: none; height: auto; opacity: 1; border-radius: 0; box-shadow: none; }
 .lift.is-up { opacity: 1; scale: var(--lift, 1.28); box-shadow: 0 30px 60px -14px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04); }
-.cover--squeven { --lift-corner: 24px; --shift: var(--space-3); }
+.cover--squeven { --lift-corner: 24px; --shift: 0px; }
 /* the character hides behind the phone's left edge and leans out of it, tail kept behind; the canvas replaces the still picture */
 .cover--squeven .cover__scene { align-items: start; }
 .cover--squeven .pic--phone { z-index: 1; translate: var(--shift) 0; border-radius: 13.5% / 6.2%; background: var(--fill); box-shadow: 0 0 0 7px var(--fill); } /* the dimmed screen hides the character behind it */
@@ -411,17 +411,14 @@ html.js .reveal {
 /* @end */
 
 
-/* ── footer (contact): a glowing stat card of the «Итоги 2026» page, dark in both themes ── */
+/* ── footer (contact): the white card on every page ── */
 .footer {
-  --fg: var(--on-night); --bg: var(--night);
+  --fg: var(--night); --bg: var(--paper);
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
-  padding: 40px; border-radius: 32px;
-  background: radial-gradient(60% 120% at 0 100%, rgb(255 255 255 / 0.1), transparent 70%), var(--bg); color: var(--fg);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42), 0 24px 80px -24px light-dark(color-mix(in srgb, var(--night) 40%, transparent), rgb(255 255 255 / 0.22));
+  padding: 40px; border-radius: 32px; background: var(--bg); color: var(--fg);
+  box-shadow: 0 24px 100px -24px rgb(255 255 255 / 0.35);
 }
-.footer--light { --fg: var(--night); --bg: var(--paper); box-shadow: 0 24px 100px -24px rgb(255 255 255 / 0.35); }
-.footer--light .footer__title { text-shadow: none; }
-.footer__title { font-size: var(--text-display); line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 0 28px rgb(255 255 255 / 0.42); }
+.footer__title { font-size: var(--text-display); line-height: 1.14; letter-spacing: -0.01em; }
 
 @media (max-width: 1180px) {
   .covers { grid-template-rows: clamp(820px, 88vw, 1050px); }
@@ -431,8 +428,8 @@ html.js .reveal {
   .deck__card { inset-inline: 16px; padding: 20px; }
   .deck__card blockquote { font-size: var(--text-16); }
   .deck__card blockquote[data-size="short"] { font-size: var(--text-24); }
-  .cover--drawings { grid-area: auto / 1 / auto / -1; grid-template: none / repeat(6, minmax(0, 1fr)); }
-  .art--big { grid-area: 1 / 3 / 3 / 5; }
+  .cover--drawings { grid-area: auto / 1 / auto / -1; grid-template: none / repeat(4, minmax(0, 1fr)); }
+  .art--big { grid-area: 1 / 2 / 3 / 4; }
 }
 
 /* ── mobile / narrow ─────────────────────────────────────────────────── */
@@ -472,7 +469,6 @@ html.js .reveal {
   .cover--voc .pic--dash { top: 28px; left: 20px; right: auto; width: 150%; }
   .cover__scene { padding-top: 32px; }
   .cover--desktop .cover__scene { padding-bottom: 96px; }
-  .cover--squeven .cover__scene { padding-bottom: 104px; }
   .cover--desktop .pic--window > img { border-radius: 12px; }
   }
 @media (max-width: 560px) {

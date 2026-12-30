@@ -11,7 +11,7 @@ bio header followed by case studies. Built from a Figma design as **vanilla HTML
 The design lives in Figma (see `docs/superpowers/asset-manifest.md` for file key + node ids);
 the home grid follows its frame «1 · Ритм — 1441». The home page is a 1200px column: the role as a large
 `h1` with the round photo beside it (next to the name on narrow screens), then one big card per case
-with the low card of a game among them, then the white contact footer (`friday/` has it too, the case pages keep the dark one). The case and CV pages keep the 1080px column. Details belong on the case pages.
+with the low card of a game among them, then the white contact footer (the same on every page). The case and CV pages keep the 1080px column. Details belong on the case pages.
 
 ## Commands
 
@@ -80,7 +80,9 @@ Its four colours mean the same on the page and in the prototype: blue for ready 
 **Statement and Squeven cases.** `statement/` and `squeven/` are self-contained like the VOC case: copy in the `T` object of their
 `case.js`, styles in `case.css`, the shared look in `css/case-flow.css`. `statement/app/` is a clickable prototype of the statement flow;
 the screens in `assets/statement/` are shot from it, and the home card plays some of them, so measure `shots[].lift` again after a reshoot.
-Squeven's screens, their pins and the areas the pins light up are in `squeven/screens.js`. Names and amounts in both cases are invented.
+Squeven's screens are shots of the real app (390 × 797 at 2x under a drawn status bar) filled with an invented trip; retake them when the app changes, do not redraw them. The handwritten sums, drawn icons, characters and the struck-out debt are Anya's proposal that the released app does not have, and the note under the walkthrough says so. On the settled screen `settled-debt.webp`, the same words without the stroke, lies over the shot and goes from left to right, so retake both together. Their pins and the areas the pins light up are in `squeven/screens.js`. So are the short plays (`PLAYS`): a finger presses and the next screen comes over the shot; a lit comment stops them, and reduced motion keeps the shot still. The voice wave and the seconds are drawn over the shot in `case.js`. Names and amounts in both cases are invented.
+A short play on a phone (`PLAYS` in `squeven/screens.js`) never opens a screen that stands beside it: the finger presses, the next phone shows what opens. The numbers of comments and pins have one look for every case, in `css/case-flow.css`.
+The turning 3D kitten of Squeven is off the site for now: `assets/squeven/kitten.*`, `js/model.js` and `as: "model"` stay for its return.
 
 **Bank home page case.** `bank-home/index.html` (Russian) and `bank-home/en.html` (English) are light pages with their own script and the live mockup as data inside; both are generated from one source kept outside the repo, so a change of one needs the same change in the other. The language switch opens the other page, `?lang=` and the saved language lead to the right one. Their pictures are shared in `assets/desktop/case/`.
 The header buttons, language switch and contacts are the shared ones. It is Anna's concept for Alfa-Business and says so; names and amounts are invented. What the roles need is worded as hypotheses: no figures from the bank's customer feedback on this page. `assets/desktop/main.webp` and `main-en.webp` are shots of the same mockup,
@@ -127,7 +129,7 @@ particles «же», «бы», «ли» to the word before. Text that a script ad
 **Type scale.** Page text uses only the `--text-*` steps of `css/styles.css`; a new size is a new level, never a near twin of
 an existing one. `tools/check-tokens.mjs` guards it. The app prototypes keep their own iOS-like scales.
 
-**Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The game, QR, Squeven and the drawings share their rows (`subgrid`), so the edges of the columns meet; the QR card sets the height and the drawings stay nearly square. On narrower screens the drawings move to rows of their own. On a phone the cards go one under another, each with its own height.
+**Card grid.** `.covers` has 6 columns; `.cover--<id>` places a card and its pictures. The game, QR, Squeven and the drawings share their rows (`subgrid`), so the edges of the columns meet; the QR card sets the height and the drawings stay nearly square. On narrower screens the drawings move to rows of their own, four in a row with the big one in the middle. A drawing with `frames` rests on the second one. On a phone the cards go one under another, each with its own height.
 `assets/alfa/dashboard.webp` (the VOC case page) and `assets/dash/` both come from the public synthetic demo (README says how).
 
 **Reveal-on-scroll (this is the scroll model — not a carousel).** The page is a normal vertical

@@ -86,7 +86,7 @@ function buildPage() {
   if (LANG === "en") [...cs, g].forEach((c) => { if (c.href) c.href += "?lang=en"; });
   page.appendChild(renderBio(b));
   page.append(renderCovers(cs, g));
-  page.appendChild(renderFooter(b, "light"));
+  page.appendChild(renderFooter(b));
   return page;
 }
 renderLangBtn();
